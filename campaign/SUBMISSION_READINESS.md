@@ -1,13 +1,12 @@
-# Submission readiness — IEEE Access (Q1) — after S1
+# Submission readiness — IEEE Access (Q1) — after S2
 
 | Criterion | State | Evidence / gap |
 |---|---|---|
-| Originality and gap analysis | adequate | G1–G5, 15 recent indexed references added |
-| Mathematical formalisation consistent with code | adequate for v1; late fusion to be formalised (H = αH_s+βH_g+γH_e on decision values, α+β+γ=1) once frozen | DECISIONS D4 |
-| Effectiveness vs strongest baseline | **improved on development data** (late fusion), not yet confirmed | RESEARCH_EVIDENCE S1 |
-| External generalisation with executed labels | **missing** | E1 GitBug-Java planned S2 |
-| Genuine LLM oracles at scale (≥ 3 families) | **missing** (103 oracles, one model, 1 invalid) | needs Colab or networked machine |
-| Statistical robustness | partial (cluster bootstrap, Holm) | seed sensitivity, learning curves pending |
-| Reproducibility | good (frozen baseline, scripts, seeds, logs) | Docker build unverified |
-| Manuscript | IEEE Access template applied (v1 results) | update after confirmation, keep ≤ 20 pages |
-| Verdict | **not yet ready for a Q1 submission** | main blockers: confirmatory external evaluation and larger genuine LLM corpus |
+| Originality and gap analysis | adequate | G1–G5; 15 recent indexed references |
+| Formalisation consistent with code | adequate; late fusion and decision rules formalised (docs/decision_rules_formal.md), to be moved into the manuscript | D12 |
+| Effectiveness on development data | late fusion better than v1 on AURC, coverage, risk; FAR@0.40 gain borderline (p = 0.075) | EXP-S1, EXP-S2-03 |
+| External generalisation (executed labels) | **mixed / negative**: no valid-oracle rejection errors, but higher review workload for the candidate; no discrimination without execution (E4) | EXP-S2-05 |
+| Genuine LLM oracles | 168 labelled (2 corpora, 1 model); 3 genuine invalid out of 213 executed → FAR on genuine LLM oracles **not established**; red-but-valid preservation **supported** | D14 |
+| Statistics | cluster bootstrap, Holm, matched coverage; seed sensitivity and learning curves pending | NEXT_RUN 3 |
+| Reproducibility | strong (frozen tags, hashes, write-once confirmatory run, adapters with tests) | Docker build still unverified |
+| Verdict | **not ready for a Q1 claim of superiority**; a credible IEEE Access paper is possible if framed around (i) the verdict/action separation and red-but-valid preservation on genuine LLM tests, (ii) late fusion on development data, (iii) the documented negative findings (graph indistinguishability, mutation anti-correlation, threshold transfer) as experimentally supported insights | — |

@@ -59,3 +59,12 @@ developer oracle holds on the released code.
 https://github.com/darthdaver/llm-prompts-empirical-study (checked 2026-12-21) — not redistributed; only the adapter,
 the audit scripts, instance IDs and aggregate results are released. LLM corpus: generated tests are released with
 their prompts and a provenance manifest; check the model provider's output terms before reuse.
+
+### Campaign S2 populations (not part of the v1 release files)
+| path | population | labels |
+|---|---|---|
+| `processed/external_gitbug/` | E1 — GitBug-Java (MIT) developer assertions, 34 bugs, 32 projects | VALID only; method-level recorded outcomes + documented assertion-level rules |
+| `processed/external_gitbug_e4/` | E4 — constructed challenge variants of E1 | constructed, not executed |
+| `processed/llm_math/` | E3b — genuine LLM-generated oracles, Commons Math | executed (buggy/fixed, ×2) |
+E1/E4 instances contain short excerpts (focal methods, test assertions) of 32 open-source projects under their own
+licences; check each project's licence before any public redistribution (see `adapters/gitbug_java/inclusion_log.json`).

@@ -93,7 +93,8 @@ def run_one(entry, rows, provenance):
             coverage[t.split("::")[1]] = ex.jacoco_lines(exf, work / "cls_buggy", buggy / src_dir, work)
     index = SourceIndex(buggy / src_dir)
     focal_guess = entry["class"].replace("LLMTest", "")
-    insts, excl = [], {"flaky": 0, "error_on_fixed": 0, "not_reached": 0, "unresolved_focal": 0}
+    insts, excl = [], {"flaky": 0, "error_on_fixed": 0, "not_reached": 0, "unresolved_focal": 0,
+                       "unresolved_focal_outcome_on_fixed": {}}
     for a in dev:
         b = [r.get(a.id, "N") for r in runs["buggy"]]
         f = [r.get(a.id, "N") for r in runs["fixed"]]
@@ -109,6 +110,8 @@ def run_one(entry, rows, provenance):
         path, m, how = index.resolve(a.qualified_calls, focal_guess)
         if m is None:
             excl["unresolved_focal"] += 1
+            u = excl["unresolved_focal_outcome_on_fixed"]
+            u[f[0]] = u.get(f[0], 0) + 1   # recorded so that excluded invalid oracles stay visible
             continue
         relp = str(path.relative_to(buggy / src_dir))
         cov = coverage.get(a.test_method, {}).get(relp, {})
