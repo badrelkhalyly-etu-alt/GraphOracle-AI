@@ -28,3 +28,12 @@ notebooks:          ## execute all notebooks from a clean kernel
 platform:           ## full stack
 	docker compose up --build
 all: test experiments external figures train demo-export notebooks
+
+reproduce-final:    ## final campaign analyses (CPU): cost, benchmark harness, genuine oracles, figures
+	$(PY) campaign/experiments/exp_s4_cost.py
+	$(PY) campaign/experiments/exp_final_benchmark.py
+	$(PY) campaign/experiments/exp_final_genuine.py
+	$(PY) campaign/experiments/make_cost_figures.py
+	$(PY) campaign/experiments/make_final_figures.py
+colab-export:       ## pack notebook outputs into colab_results_<UTC>.zip
+	$(PY) scripts/export_colab_results.py

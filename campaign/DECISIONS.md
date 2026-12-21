@@ -21,3 +21,12 @@ D18 (S3) **S3 candidate** = late fusion of text (B5), SOEG and execution with cl
 D19 (S3) **E5 outcome per the pre-registered claim rule**: S3 vs v1 and S3 vs S2 on FAR@0.40 — inconclusive (CIs include 0); AURC favours v1 (n.s.). All three model versions vs pass/fail — advantage confirmed on FAR, FRR and bug-revealing preservation (CIs exclude 0).
 D20 (S3) **Paper framing (conditional advantage)**: "Under executed evidence and cross-project transfer, calibrated oracle verification with abstention reduces false acceptance and false rejection relative to pass/fail filtering and preserves bug-revealing oracles; architectural refinements beyond v1 (late fusion, SOEG) did not yield a confirmed further gain." Abstention is never counted as detection; automatic bug detection is reported separately (S3 class-specific: 13.5 % of red-but-valid oracles on E5).
 D21 (S3) SOEG novelty is not claimed (Toradocu, Jdoctor, Doc2OracLL, AugmenTest, Cascade use documentation to generate or check oracles/code); its role is reported as verification evidence, with its measured limits.
+
+## Final campaign (S4 + cycles A–C, 2026-12-21)
+D22 **Costs** are hypothetical everywhere; only ratios to one review are used; no industrial measurement is claimed.
+D23 **E6 erratum**: registered text said 112 prompts; the frozen prompt files hold 102 (306 classes). Files kept; text corrected before any generation.
+D24 **Competitor protocol** (B1–B8) frozen before any competitor score (tag `benchmark-protocol-frozen`); CPU amendment A1 registered before scoring (tag `protocol-amendment-A1`). Mock judge outputs are refused by the harness.
+D25 **Title**: "Beyond Pass/Fail Filtering: Uncertainty-Aware Oracle Verification for AI-Assisted Software Testing". The directive's alternative "Graph-Guided Probabilistic …" was not used: graph structure gave no measurable accuracy gain (EXP-S3-01), so "graph-guided" in the title would overstate it. The GraphOracle-AI name is kept.
+D26 **Configuration names** in the paper: concatenated verifier (CV, original), late-fusion verifier (LFV), semantic-evidence verifier (SEV); no session or version names.
+D27 **Notebooks renamed** to the requested 01–15 suite (git mv; references updated). 12–15 executed here; 09–11 Colab/GPU.
+D28 **LICENSE holder** changed to "The GraphOracle-AI authors (see CITATION.cff)" because the earlier holder list no longer matched the author list (Soumia Ziti removed). To be confirmed by the authors.

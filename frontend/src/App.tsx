@@ -1,3 +1,4 @@
+import FinalEvaluation from "./screens/FinalEvaluation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import cytoscape from "cytoscape";
 import { useRef } from "react";
@@ -11,7 +12,7 @@ const SCREENS = [
   ["Research", [["dash", "Research dashboard"], ["bugs", "Projects & bugs"]]],
   ["Evidence", [["code", "Java code viewer"], ["req", "Requirements viewer"], ["tests", "Test & oracle viewer"], ["cfg", "Interactive CFG"], ["trace", "Traceability graph"]]],
   ["Decision", [["verify", "Oracle verification"], ["typed", "Typed decisions"], ["exec", "Execution & coverage"]]],
-  ["Evaluation", [["compare", "Comparative experiments"], ["confusion", "Confusion & metrics"], ["history", "Experiment history"], ["export", "Report export"]]],
+  ["Evaluation", [["final", "Final evaluation (E5)"], ["compare", "Comparative experiments"], ["confusion", "Confusion & metrics"], ["history", "Experiment history"], ["export", "Report export"]]],
 ] as const;
 
 const f3 = (x: unknown) => (typeof x === "number" && isFinite(x) ? x.toFixed(3) : "–");
@@ -90,6 +91,7 @@ export default function App() {
         {screen === "verify" && inst && <VerifyScreen inst={inst} evalMode={evalMode} insts={insts} setInstId={setInstId} />}
         {screen === "typed" && inst && <TypedScreen v={inst.verification} />}
         {screen === "exec" && <ExecScreen insts={insts} evalMode={evalMode} />}
+        {screen === "final" && <FinalEvaluation />}
         {screen === "compare" && summary && <CompareScreen summary={summary} />}
         {screen === "confusion" && summary && <ConfusionScreen summary={summary} />}
         {screen === "history" && <HistoryScreen />}

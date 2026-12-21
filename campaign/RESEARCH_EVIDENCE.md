@@ -83,3 +83,21 @@ On the 15 red-but-valid E3b oracles: pass/fail rejects all 15; candidate → 13 
 Paired (bug bootstrap): S3 − v1 ΔFAR@0.40 −0.021 [−0.063; 0.030] (inconclusive); S3 − S2 −0.008 [−0.048; 0.042] (inconclusive); ΔAURC S3 − v1 +0.034 [−0.008; 0.069]. Versus pass/fail: S3 (matched) ΔFAR −0.176 [−0.291; −0.055], ΔFRR −0.352 [−0.516; −0.220], bug-revealing preserved +0.813 [0.557; 1.000]; v1 (matched) ΔFAR −0.155 [−0.260; −0.051], ΔFRR −0.425 [−0.549; −0.315]. Per project (FAR S3 / v1 / pass-fail): CLI 0.032 / 0.032 / 0.290; Codec 0.019 / 0.057 / 0.170; CSV 0 / 0 / 0 (5 invalid only).
 
 **Interpretation.** Confirmed (fresh, cross-project, executed labels; constructed invalid oracles): calibrated verification with abstention beats pass/fail filtering on false acceptance, false rejection and bug-revealing preservation — for every GraphOracle-AI version. Not confirmed: any gain of the S2/S3 refinements over v1 (inconclusive FAR; AURC favours v1). Genuine LLM evidence (development): 3 invalid among 203 included oracles; S3 accepted 1 of the 2 regression-style invalid ones — the remaining hard case is an oracle that encodes the bug.
+
+## Final campaign (S4 + cycles A–C)
+
+**Cost (EXP-S4-01, E5, hypothetical costs, c_HR = 1).** Counts: PF 18 FA / 52 FR / 0 HR; SEV 3 / 0 / 148; CV 0 / 0 / 201; LFV 1 / 1 / 189.
+SEV < PF iff 15c_FA + 52c_FR > 148c_HR. ΔJ per oracle SEV−PF: −0.90 [−1.45; −0.44] (5,5); −0.76 [−1.55; −0.18] (10,3);
+−1.24 [−2.78; −0.16] (20,2); +0.32 [0.14; 0.52] (2,1). SEV−CV: −0.18 [−0.30; −0.07] (5,5); +0.03 [−0.25; 0.37] (20,2).
+Equal budget 148: SEV 0 FA / 8 FR vs CV 4 / 1 → SEV cheaper iff 4c_FA > 7c_FR. No configuration dominates.
+
+**Seeds (EXP-S4-02, development).** AURC CV 0.172±0.012, LFV 0.154±0.017, SEV 0.141±0.017; SEV best in 5/5 seeds (d_z −1.96 vs CV).
+Learning curve (1 seed): SEV worst at 25 % (AURC 0.444), best from 50 %.
+
+**Benchmark (EXP-F-01, E5).** MCC: PF 0.369, CV 0.541, LFV 0.417, SEV 0.494. SEV vs PF: ΔFAR −0.169 [−0.272; −0.051], ΔFRR −0.430 [−0.548; −0.320],
+ΔMCC +0.125 [0.039; 0.226], Δinvalid-F1 +0.050 [0.008; 0.114] (Holm p ≤ 0.02). SEV vs CV, SEV vs LFV: every endpoint n.s. after Holm.
+B2 coverage = PF on E5. Latency (CPU, cached evidence): CV 0.14, LFV 0.15, SEV 0.32 ms/oracle. B5–B7: not executed (L18).
+
+**Genuine LLM oracles (EXP-F-02).** E3 105 (1 invalid, FF), E3b 94 (1 invalid, PF) after dedup; recall CIs [0.03; 1.00] / [0.00; 0.97].
+E3 invalid: reviewed by all verifiers, rejected by PF. E3b invalid: accepted by PF and SEV (focal mis-resolved to a result getter), reviewed by CV, LFV.
+PF rejects all 17 / 24 bug-revealing oracles; verifiers keep ≥ 94 %. Remaining unresolved exclusions all pass on the fixed version (none hides an invalid oracle).

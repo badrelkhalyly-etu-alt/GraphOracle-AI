@@ -1,21 +1,18 @@
-# Campaign status — IEEE Access consolidation
+# Campaign status — IEEE Access consolidation (final)
 
-**Current phase:** after S3 (2026-12-21). Day-3 activities done except the manuscript rewrite and the two external (Colab) runs. Measured compute in S3 ≈ 45 min (E5 build ≈ 20 min, SOEG study ≈ 15 min).
+**Phase:** final three-cycle campaign completed to the extent executable in the build environment (2026-12-21).
 
-## Completed in S3
-Type-aware focal resolution (tests; before/after counts) · SOEG representation and A–F comparison · threshold-transfer diagnosis and dev selection · mutation-paradox formalisation · notebooks 09/10 upgraded to a Colab Pro pathway (not executed) · E5 and E6 pre-registered · S3 candidate frozen · E5 built and opened once.
+## Done
+* S4 cost-sensitive analysis (EXP-S4-01), seed sensitivity/learning curve (EXP-S4-02), E6/E5 overlap (EXP-S4-03).
+* Cycle A: competitor dossier (`docs/competitors/competitor_dossier.md`), frozen benchmark protocol + amendment A1, E6 erratum,
+  B5–B7 implementations (`experiments/advanced/`) with parsing tests, notebooks 11–15, results export/import.
+* Cycle B: benchmark harness on E5 (EXP-F-01; B1, B2, B3, B4, B8 executed), genuine-oracle analysis (EXP-F-02).
+* Cycle C: manuscript rewritten (19 pages, IEEE Access class), README with Colab table (placeholders), web "Final evaluation"
+  screen fed by measured outputs, defense guide, final audit.
 
-## Key measurements
-- E5 (fresh, confirmatory): GraphOracle-AI (any version) vs pass/fail — FAR −0.15 to −0.18, FRR −0.35 to −0.43, bug-revealing preservation +0.81 to +1.00 (all CIs exclude 0). S3 vs v1: inconclusive.
-- Development: SOEG is a real but largely redundant semantic signal; CFG representations carry no label information on constructed populations; thresholds fail to transfer because of channel compression and missing evidence.
-
-## Files created / modified in S3
-java-analyzer/goanalyzer/{resolve.py, semantic_graph.py}, java-analyzer/tests/test_resolve.py; experiments/build_dataset.py (new projects, GO_MUTANTS, GO_TYPE_AWARE), experiments/llm_corpus/{run_llm_corpus.py, make_prompts.py, prompts_{cli,csv,codec}.json}; datasets/adapters/gitbug_java/adapter.py (type-aware), inclusion_log_v{1,2}.json; datasets/processed/{external_gitbug_v2, llm_lang_v2, llm_math_v2}; datasets/processed_e5/; campaign/{preregistration/, docs/mutation_paradox.md, experiments/{exp_s3_*.py, freeze_s3.py, fusionlib.py}, models/{FROZEN_S3.json, candidate_S3_*.pkl}, results/EXP-S3-0{1..5}}; notebooks 09, 10; scripts/make_colab_notebooks.py.
-
-## Unresolved questions
-1. Genuine invalid LLM oracles at scale (E6, needs Colab).
-2. Do code encoders / NLI probes separate wrong expected values without execution (notebook 09)?
-3. Detecting oracles that encode the bug ('obs') without access to the fixed version — likely out of reach for implementation-side evidence.
-
-## Blockers
-Model hubs (09, 10), Maven Central (OpenMRS, HAPI FHIR, GHRB), Docker Hub.
+## Not done (exact dependency)
+* B5/B6/B7 and notebook 09: Hugging Face weights are served from `*.hf.co` (us.aws.cdn.hf.co, cas-server.xethub.hf.co), refused by the
+  proxy even after huggingface.co was allowed. Run notebook 11 on Colab, or allow `*.hf.co` and run
+  `python experiments/advanced/encoder_baselines.py --method nli|frozen_head` and `llm_judge.py --family qwen_small_cpu`.
+* E6 (notebook 10): GPU + Hub.
+* Public release: requires the authors' authorisation.
