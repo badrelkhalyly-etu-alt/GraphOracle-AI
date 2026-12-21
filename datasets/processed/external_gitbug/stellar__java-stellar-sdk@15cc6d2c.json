@@ -1,0 +1,2059 @@
+{
+ "bug": "stellar__java-stellar-sdk@15cc6d2c",
+ "instances": [
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testFromSecretSeedCharArray@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testFromSecretSeedCharArray",
+   "test_method_recorded_name": "testFromSecretSeedCharArray",
+   "assert_id": "testFromSecretSeedCharArray@1",
+   "variant": "dev",
+   "parent": "testFromSecretSeedCharArray@1",
+   "assert_kind": "assertArrayEquals",
+   "assert_style": "junit",
+   "assert_text": "assertArrayEquals(original.getSecretSeed(), newPair.getSecretSeed());",
+   "expected": "original.getSecretSeed()",
+   "actual": "newPair.getSecretSeed()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "getSecretSeed",
+    "signature": "KeyPair.getSecretSeed()",
+    "start_line": 165,
+    "end_line": 167,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the human readable secret seed encoded in strkey.",
+   "method_source": "  public char[] getSecretSeed() {\n    return StrKey.encodeStellarSecretSeed(mPrivateKey.getSeed());\n  }",
+   "cfg": {
+    "method": "KeyPair.getSecretSeed()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StrKey.encodeStellarSecretSeed(mPrivateKey.getSeed());",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testFromSecretSeedCharArray@2",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testFromSecretSeedCharArray",
+   "test_method_recorded_name": "testFromSecretSeedCharArray",
+   "assert_id": "testFromSecretSeedCharArray@2",
+   "variant": "dev",
+   "parent": "testFromSecretSeedCharArray@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(original.getAccountId(), newPair.getAccountId());",
+   "expected": "original.getAccountId()",
+   "actual": "newPair.getAccountId()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "getAccountId",
+    "signature": "KeyPair.getAccountId()",
+    "start_line": 158,
+    "end_line": 160,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the human readable account ID encoded in strkey.",
+   "method_source": "  public String getAccountId() {\n    return StrKey.encodeStellarAccountId(mPublicKey.getAbyte());\n  }",
+   "cfg": {
+    "method": "KeyPair.getAccountId()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StrKey.encodeStellarAccountId(mPublicKey.getAbyte());",
+      "start_line": 159,
+      "end_line": 159,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testPublicEqual@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testPublicEqual",
+   "test_method_recorded_name": "testPublicEqual",
+   "assert_id": "testPublicEqual@1",
+   "variant": "dev",
+   "parent": "testPublicEqual@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertEquals(keypairCopy, keypair);",
+   "expected": "keypairCopy",
+   "actual": "keypair",
+   "message": "",
+   "traced_from": "KeyPair.fromAccountId(\"GDEAOZWTVHQZGGJY6KG4NAGJQ6DXATXAJO3AMW7C4IXLKMPWWB4FDNFZ\")",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "fromAccountId",
+    "signature": "KeyPair.fromAccountId(String accountId)",
+    "start_line": 110,
+    "end_line": 113,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Creates a new Stellar KeyPair from a strkey encoded Stellar account ID.\n@param accountId The strkey encoded Stellar account ID.\n@return {@link KeyPair}",
+   "method_source": "  public static KeyPair fromAccountId(String accountId) {\n    byte[] decoded = StrKey.decodeStellarAccountId(accountId);\n    return fromPublicKey(decoded);\n  }",
+   "cfg": {
+    "method": "KeyPair.fromAccountId(String accountId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "byte[] decoded = StrKey.decodeStellarAccountId(accountId);",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return fromPublicKey(decoded);",
+      "start_line": 112,
+      "end_line": 112,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.NullPointerException",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testVerifyTrue@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testVerifyTrue",
+   "test_method_recorded_name": "testVerifyTrue",
+   "assert_id": "testVerifyTrue@1",
+   "variant": "dev",
+   "parent": "testVerifyTrue@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertTrue(keypair.verify(data.getBytes(), Util.hexToBytes(sig)));",
+   "expected": "",
+   "actual": "keypair.verify(data.getBytes(), Util.hexToBytes(sig))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "verify",
+    "signature": "KeyPair.verify(byte[] data, byte[] signature)",
+    "start_line": 287,
+    "end_line": 298,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Verify the provided data and signature match this keypair's public key.\n@param data The data that was signed.\n@param signature The signature.\n@return True if they match, false otherwise.\n@throws RuntimeException",
+   "method_source": "  public boolean verify(byte[] data, byte[] signature) {\n    try {\n      Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));\n      sgr.initVerify(mPublicKey);\n      sgr.update(data);\n      return sgr.verify(signature);\n    } catch (SignatureException e) {\n      return false;\n    } catch (GeneralSecurityException e) {\n      throw new RuntimeException(e);\n    }\n  }",
+   "cfg": {
+    "method": "KeyPair.verify(byte[] data, byte[] signature)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch SignatureException e",
+      "start_line": 293,
+      "end_line": 295,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "CATCH",
+      "label": "catch GeneralSecurityException e",
+      "start_line": 295,
+      "end_line": 297,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));",
+      "start_line": 289,
+      "end_line": 289,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "sgr.initVerify(mPublicKey);",
+      "start_line": 290,
+      "end_line": 290,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "sgr.update(data);",
+      "start_line": 291,
+      "end_line": 291,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return sgr.verify(signature);",
+      "start_line": 292,
+      "end_line": 292,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 294,
+      "end_line": 294,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new RuntimeException(e);",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 17,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 2,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testSign@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testSign",
+   "test_method_recorded_name": "testSign",
+   "assert_id": "testSign@1",
+   "variant": "dev",
+   "parent": "testSign@1",
+   "assert_kind": "assertArrayEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertArrayEquals(Util.hexToBytes(expectedSig), sig);",
+   "expected": "Util.hexToBytes(expectedSig)",
+   "actual": "sig",
+   "message": "",
+   "traced_from": "keypair.sign(data.getBytes())",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "sign",
+    "signature": "KeyPair.sign(byte[] data)",
+    "start_line": 220,
+    "end_line": 232,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Sign the provided data with the keypair's private key.\n@param data The data to sign.\n@return signed bytes, null if the private key for this keypair is null.",
+   "method_source": "  public byte[] sign(byte[] data) {\n    if (mPrivateKey == null) {\n      throw new RuntimeException(\"KeyPair does not contain secret key. Use KeyPair.fromSecretSeed method to create a new KeyPair with a secret key.\");\n    }\n    try {\n      Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));\n      sgr.initSign(mPrivateKey);\n      sgr.update(data);\n      return sgr.sign();\n    } catch (GeneralSecurityException e) {\n      throw new RuntimeException(e);\n    }\n  }",
+   "cfg": {
+    "method": "KeyPair.sign(byte[] data)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (mPrivateKey == null)",
+      "start_line": 221,
+      "end_line": 223,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new RuntimeException(\"KeyPair does not contain secret key. Use KeyPair.fromSecret...",
+      "start_line": 222,
+      "end_line": 222,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch GeneralSecurityException e",
+      "start_line": 229,
+      "end_line": 231,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));",
+      "start_line": 225,
+      "end_line": 225,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "sgr.initSign(mPrivateKey);",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "sgr.update(data);",
+      "start_line": 227,
+      "end_line": 227,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return sgr.sign();",
+      "start_line": 228,
+      "end_line": 228,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new RuntimeException(e);",
+      "start_line": 230,
+      "end_line": 230,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 14,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 2,
+     "n_catch": 1,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testFromSecretSeed@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testFromSecretSeed",
+   "test_method_recorded_name": "testFromSecretSeed",
+   "assert_id": "testFromSecretSeed@1",
+   "variant": "dev",
+   "parent": "testFromSecretSeed@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(accountId, keypair.getAccountId());",
+   "expected": "accountId",
+   "actual": "keypair.getAccountId()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "getAccountId",
+    "signature": "KeyPair.getAccountId()",
+    "start_line": 158,
+    "end_line": 160,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the human readable account ID encoded in strkey.",
+   "method_source": "  public String getAccountId() {\n    return StrKey.encodeStellarAccountId(mPublicKey.getAbyte());\n  }",
+   "cfg": {
+    "method": "KeyPair.getAccountId()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StrKey.encodeStellarAccountId(mPublicKey.getAbyte());",
+      "start_line": 159,
+      "end_line": 159,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testFromSecretSeed@2",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testFromSecretSeed",
+   "test_method_recorded_name": "testFromSecretSeed",
+   "assert_id": "testFromSecretSeed@2",
+   "variant": "dev",
+   "parent": "testFromSecretSeed@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(seed, String.valueOf(keypair.getSecretSeed()));",
+   "expected": "seed",
+   "actual": "String.valueOf(keypair.getSecretSeed())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "getSecretSeed",
+    "signature": "KeyPair.getSecretSeed()",
+    "start_line": 165,
+    "end_line": 167,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the human readable secret seed encoded in strkey.",
+   "method_source": "  public char[] getSecretSeed() {\n    return StrKey.encodeStellarSecretSeed(mPrivateKey.getSeed());\n  }",
+   "cfg": {
+    "method": "KeyPair.getSecretSeed()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StrKey.encodeStellarSecretSeed(mPrivateKey.getSeed());",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testCanSign@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testCanSign",
+   "test_method_recorded_name": "testCanSign",
+   "assert_id": "testCanSign@1",
+   "variant": "dev",
+   "parent": "testCanSign@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(keypair.canSign());",
+   "expected": "",
+   "actual": "keypair.canSign()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "canSign",
+    "signature": "KeyPair.canSign()",
+    "start_line": 64,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns true if this Keypair is capable of signing",
+   "method_source": "  public boolean canSign() {\n    return mPrivateKey != null;\n  }",
+   "cfg": {
+    "method": "KeyPair.canSign()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mPrivateKey != null;",
+      "start_line": 65,
+      "end_line": 65,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testCanSign@2",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testCanSign",
+   "test_method_recorded_name": "testCanSign",
+   "assert_id": "testCanSign@2",
+   "variant": "dev",
+   "parent": "testCanSign@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(keypair.canSign());",
+   "expected": "",
+   "actual": "keypair.canSign()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "canSign",
+    "signature": "KeyPair.canSign()",
+    "start_line": 64,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns true if this Keypair is capable of signing",
+   "method_source": "  public boolean canSign() {\n    return mPrivateKey != null;\n  }",
+   "cfg": {
+    "method": "KeyPair.canSign()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mPrivateKey != null;",
+      "start_line": 65,
+      "end_line": 65,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testPublicPrivateNotEquals@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testPublicPrivateNotEquals",
+   "test_method_recorded_name": "testPublicPrivateNotEquals",
+   "assert_id": "testPublicPrivateNotEquals@1",
+   "variant": "dev",
+   "parent": "testPublicPrivateNotEquals@1",
+   "assert_kind": "assertNotEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertNotEquals(keypairPublicCopy, keypair);",
+   "expected": "keypairPublicCopy",
+   "actual": "keypair",
+   "message": "",
+   "traced_from": "KeyPair.random()",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "random",
+    "signature": "KeyPair.random()",
+    "start_line": 150,
+    "end_line": 153,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Generates a random Stellar keypair.\n@return a random Stellar keypair.",
+   "method_source": "  public static KeyPair random() {\n    java.security.KeyPair keypair = new KeyPairGenerator().generateKeyPair();\n    return new KeyPair((EdDSAPublicKey) keypair.getPublic(), (EdDSAPrivateKey) keypair.getPrivate());\n  }",
+   "cfg": {
+    "method": "KeyPair.random()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "java.security.KeyPair keypair = new KeyPairGenerator().generateKeyPair();",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return new KeyPair((EdDSAPublicKey) keypair.getPublic(), (EdDSAPrivateKey) keypair.getP...",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.NullPointerException",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testVerifyFalse@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testVerifyFalse",
+   "test_method_recorded_name": "testVerifyFalse",
+   "assert_id": "testVerifyFalse@1",
+   "variant": "dev",
+   "parent": "testVerifyFalse@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(keypair.verify(data.getBytes(), Util.hexToBytes(badSig)));",
+   "expected": "",
+   "actual": "keypair.verify(data.getBytes(), Util.hexToBytes(badSig))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "verify",
+    "signature": "KeyPair.verify(byte[] data, byte[] signature)",
+    "start_line": 287,
+    "end_line": 298,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Verify the provided data and signature match this keypair's public key.\n@param data The data that was signed.\n@param signature The signature.\n@return True if they match, false otherwise.\n@throws RuntimeException",
+   "method_source": "  public boolean verify(byte[] data, byte[] signature) {\n    try {\n      Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));\n      sgr.initVerify(mPublicKey);\n      sgr.update(data);\n      return sgr.verify(signature);\n    } catch (SignatureException e) {\n      return false;\n    } catch (GeneralSecurityException e) {\n      throw new RuntimeException(e);\n    }\n  }",
+   "cfg": {
+    "method": "KeyPair.verify(byte[] data, byte[] signature)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch SignatureException e",
+      "start_line": 293,
+      "end_line": 295,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "CATCH",
+      "label": "catch GeneralSecurityException e",
+      "start_line": 295,
+      "end_line": 297,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));",
+      "start_line": 289,
+      "end_line": 289,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "sgr.initVerify(mPublicKey);",
+      "start_line": 290,
+      "end_line": 290,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "sgr.update(data);",
+      "start_line": 291,
+      "end_line": 291,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return sgr.verify(signature);",
+      "start_line": 292,
+      "end_line": 292,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 294,
+      "end_line": 294,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new RuntimeException(e);",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 17,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 2,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testVerifyFalse@2",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testVerifyFalse",
+   "test_method_recorded_name": "testVerifyFalse",
+   "assert_id": "testVerifyFalse@2",
+   "variant": "dev",
+   "parent": "testVerifyFalse@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(keypair.verify(data.getBytes(), corrupt));",
+   "expected": "",
+   "actual": "keypair.verify(data.getBytes(), corrupt)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "verify",
+    "signature": "KeyPair.verify(byte[] data, byte[] signature)",
+    "start_line": 287,
+    "end_line": 298,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Verify the provided data and signature match this keypair's public key.\n@param data The data that was signed.\n@param signature The signature.\n@return True if they match, false otherwise.\n@throws RuntimeException",
+   "method_source": "  public boolean verify(byte[] data, byte[] signature) {\n    try {\n      Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));\n      sgr.initVerify(mPublicKey);\n      sgr.update(data);\n      return sgr.verify(signature);\n    } catch (SignatureException e) {\n      return false;\n    } catch (GeneralSecurityException e) {\n      throw new RuntimeException(e);\n    }\n  }",
+   "cfg": {
+    "method": "KeyPair.verify(byte[] data, byte[] signature)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch SignatureException e",
+      "start_line": 293,
+      "end_line": 295,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "CATCH",
+      "label": "catch GeneralSecurityException e",
+      "start_line": 295,
+      "end_line": 297,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Signature sgr = new EdDSAEngine(MessageDigest.getInstance(\"SHA-512\"));",
+      "start_line": 289,
+      "end_line": 289,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "sgr.initVerify(mPublicKey);",
+      "start_line": 290,
+      "end_line": 290,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "sgr.update(data);",
+      "start_line": 291,
+      "end_line": 291,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return sgr.verify(signature);",
+      "start_line": 292,
+      "end_line": 292,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 294,
+      "end_line": 294,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new RuntimeException(e);",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 17,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 2,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:stellar__java-stellar-sdk@15cc6d2c:KeyPairTest:testPrivateEquals@1",
+   "project": "stellar/java-stellar-sdk",
+   "bug": "stellar__java-stellar-sdk@15cc6d2c",
+   "population": "E1",
+   "test_class": "org.stellar.sdk.KeyPairTest",
+   "test_method": "testPrivateEquals",
+   "test_method_recorded_name": "testPrivateEquals",
+   "assert_id": "testPrivateEquals@1",
+   "variant": "dev",
+   "parent": "testPrivateEquals@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertEquals(keyPair, keypairCopy);",
+   "expected": "keyPair",
+   "actual": "keypairCopy",
+   "message": "",
+   "traced_from": "KeyPair.fromSecretSeed(keyPair.getSecretSeed())",
+   "focal": {
+    "file": "src/main/java/org/stellar/sdk/KeyPair.java",
+    "class": "KeyPair",
+    "method": "fromSecretSeed",
+    "signature": "KeyPair.fromSecretSeed(char[] seed)",
+    "start_line": 73,
+    "end_line": 77,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Creates a new Stellar KeyPair from a strkey encoded Stellar secret seed.\n@param seed Char array containing strkey encoded Stellar secret seed.\n@return {@link KeyPair}",
+   "method_source": "  public static KeyPair fromSecretSeed(char[] seed) {\n    byte[] decoded = StrKey.decodeStellarSecretSeed(seed);\n    KeyPair keypair = fromSecretSeed(decoded);\n    return keypair;\n  }",
+   "cfg": {
+    "method": "KeyPair.fromSecretSeed(char[] seed)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "byte[] decoded = StrKey.decodeStellarSecretSeed(seed);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "KeyPair keypair = fromSecretSeed(decoded);",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return keypair;",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

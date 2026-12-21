@@ -1,0 +1,574 @@
+{
+ "bug": "Math-9",
+ "class": "org.apache.commons.math3.geometry.euclidean.threed.LineLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Math-9:LLM:testRevertDirection@1",
+   "project": "Math",
+   "bug": "Math-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.LineLLMTest",
+   "test_method": "testRevertDirection",
+   "assert_id": "testRevertDirection@1",
+   "variant": "llm",
+   "parent": "testRevertDirection@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.0, expected.subtract(reverted.getDirection()).getNorm(), 1e-15);",
+   "expected": "0.0",
+   "actual": "expected.subtract(reverted.getDirection()).getNorm()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+    "class": "Line",
+    "method": "getDirection",
+    "signature": "Line.getDirection()",
+    "start_line": 94,
+    "end_line": 96,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the normalized direction vector.\n@return normalized direction vector",
+   "method_source": "    public Vector3D getDirection() {\n        return direction;\n    }",
+   "cfg": {
+    "method": "Line.getDirection()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return direction;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-9:LLM:testRevertKeepsPoints@1",
+   "project": "Math",
+   "bug": "Math-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.LineLLMTest",
+   "test_method": "testRevertKeepsPoints",
+   "assert_id": "testRevertKeepsPoints@1",
+   "variant": "llm",
+   "parent": "testRevertKeepsPoints@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(reverted.contains(new Vector3D(0, 0, 1)));",
+   "expected": "",
+   "actual": "reverted.contains(new Vector3D(0, 0, 1))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+    "class": "Line",
+    "method": "contains",
+    "signature": "Line.contains(final Vector3D p)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Check if the instance contains a point.\n@param p point to check\n@return true if p belongs to the line",
+   "method_source": "    public boolean contains(final Vector3D p) {\n        return distance(p) < 1.0e-10;\n    }",
+   "cfg": {
+    "method": "Line.contains(final Vector3D p)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return distance(p) < 1.0e-10;",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     1,
+     9,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-9:LLM:testRevertKeepsPoints@2",
+   "project": "Math",
+   "bug": "Math-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.LineLLMTest",
+   "test_method": "testRevertKeepsPoints",
+   "assert_id": "testRevertKeepsPoints@2",
+   "variant": "llm",
+   "parent": "testRevertKeepsPoints@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(reverted.contains(new Vector3D(5, 0, 1)));",
+   "expected": "",
+   "actual": "reverted.contains(new Vector3D(5, 0, 1))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+    "class": "Line",
+    "method": "contains",
+    "signature": "Line.contains(final Vector3D p)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Check if the instance contains a point.\n@param p point to check\n@return true if p belongs to the line",
+   "method_source": "    public boolean contains(final Vector3D p) {\n        return distance(p) < 1.0e-10;\n    }",
+   "cfg": {
+    "method": "Line.contains(final Vector3D p)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return distance(p) < 1.0e-10;",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     1,
+     9,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-9:LLM:testRevertTwiceIsSameDirection@1",
+   "project": "Math",
+   "bug": "Math-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.LineLLMTest",
+   "test_method": "testRevertTwiceIsSameDirection",
+   "assert_id": "testRevertTwiceIsSameDirection@1",
+   "variant": "llm",
+   "parent": "testRevertTwiceIsSameDirection@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.0, line.getDirection().subtract(twice.getDirection()).getNorm(), 1e-12);",
+   "expected": "0.0",
+   "actual": "line.getDirection().subtract(twice.getDirection()).getNorm()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+    "class": "Line",
+    "method": "getDirection",
+    "signature": "Line.getDirection()",
+    "start_line": 94,
+    "end_line": 96,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the normalized direction vector.\n@return normalized direction vector",
+   "method_source": "    public Vector3D getDirection() {\n        return direction;\n    }",
+   "cfg": {
+    "method": "Line.getDirection()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return direction;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-9:LLM:testRevertedDirectionIsExactNegation@1",
+   "project": "Math",
+   "bug": "Math-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.LineLLMTest",
+   "test_method": "testRevertedDirectionIsExactNegation",
+   "assert_id": "testRevertedDirectionIsExactNegation@1",
+   "variant": "llm",
+   "parent": "testRevertedDirectionIsExactNegation@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "assertArrayEquals(expected.toArray(), reverted.getDirection().toArray(), 0);",
+   "expected": "expected.toArray()",
+   "actual": "reverted.getDirection().toArray()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+    "class": "Line",
+    "method": "getDirection",
+    "signature": "Line.getDirection()",
+    "start_line": 94,
+    "end_line": 96,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the normalized direction vector.\n@return normalized direction vector",
+   "method_source": "    public Vector3D getDirection() {\n        return direction;\n    }",
+   "cfg": {
+    "method": "Line.getDirection()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return direction;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

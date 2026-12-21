@@ -1,0 +1,1747 @@
+{
+ "bug": "bhlangonijr__chesslib@cf68677e",
+ "instances": [
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNIterationWithComments@1",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNIterationWithComments",
+   "test_method_recorded_name": "testPGNIterationWithComments",
+   "assert_id": "testPGNIterationWithComments@1",
+   "variant": "dev",
+   "parent": "testPGNIterationWithComments@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Ponomariov plays 1. e4 in much the same way as any of the other top-level GMs.\",\n                commentedMoves.get(\"1 e4\"));",
+   "expected": "\"Ponomariov plays 1. e4 in much the same way as any of the other top-level GMs.\"",
+   "actual": "commentedMoves.get(\"1 e4\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator",
+    "method": "PgnIterator",
+    "signature": "PgnIterator.PgnIterator(String filename)",
+    "start_line": 41,
+    "end_line": 44,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Constructs a new PGN iterator from the filename of the PGN file.\n@param filename the PGN filename\n@throws Exception in case the PGN file can not be accessed",
+   "method_source": "    public PgnIterator(String filename) throws Exception {\n\n        this(new LargeFile(filename));\n    }",
+   "cfg": {
+    "method": "PgnIterator.PgnIterator(String filename)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(new LargeFile(filename));",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNIterationWithComments@2",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNIterationWithComments",
+   "test_method_recorded_name": "testPGNIterationWithComments",
+   "assert_id": "testPGNIterationWithComments@2",
+   "variant": "dev",
+   "parent": "testPGNIterationWithComments@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Now, along with Pe4 there is an indication Black will place pawns on light-color \" +\n                        \"squares to prevent Bf1 from ever being dangerous. White will probably have to meet 2...d5 \" +\n                        \"with e4-e5 to open the d3-h7 diagonal. So, White needs a Pd4 to support Pe5.\",\n                commentedMoves.get(\"1..e6\"));",
+   "expected": "\"Now, along with Pe4 there is an indication Black will place pawns on light-color \" +\n                        \"squares to prevent Bf1 from ever being dangerous. White will probably have to meet 2...d5 \" +\n                        \"with e4-e5 to open the d3-h7 diagonal. So, White needs a Pd4 to support Pe5.\"",
+   "actual": "commentedMoves.get(\"1..e6\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator",
+    "method": "PgnIterator",
+    "signature": "PgnIterator.PgnIterator(String filename)",
+    "start_line": 41,
+    "end_line": 44,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Constructs a new PGN iterator from the filename of the PGN file.\n@param filename the PGN filename\n@throws Exception in case the PGN file can not be accessed",
+   "method_source": "    public PgnIterator(String filename) throws Exception {\n\n        this(new LargeFile(filename));\n    }",
+   "cfg": {
+    "method": "PgnIterator.PgnIterator(String filename)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(new LargeFile(filename));",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNIterationWithComments@3",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNIterationWithComments",
+   "test_method_recorded_name": "testPGNIterationWithComments",
+   "assert_id": "testPGNIterationWithComments@3",
+   "variant": "dev",
+   "parent": "testPGNIterationWithComments@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"While Black is moving the pawns in front of his king White aims to control f4, \" +\n                        \"leaving Black's center and king weak. Those two factors ( if achieved by White ) \" +\n                        \"could lead to a won position.\",\n                commentedMoves.get(\"38..Nd2\"));",
+   "expected": "\"While Black is moving the pawns in front of his king White aims to control f4, \" +\n                        \"leaving Black's center and king weak. Those two factors ( if achieved by White ) \" +\n                        \"could lead to a won position.\"",
+   "actual": "commentedMoves.get(\"38..Nd2\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator",
+    "method": "PgnIterator",
+    "signature": "PgnIterator.PgnIterator(String filename)",
+    "start_line": 41,
+    "end_line": 44,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Constructs a new PGN iterator from the filename of the PGN file.\n@param filename the PGN filename\n@throws Exception in case the PGN file can not be accessed",
+   "method_source": "    public PgnIterator(String filename) throws Exception {\n\n        this(new LargeFile(filename));\n    }",
+   "cfg": {
+    "method": "PgnIterator.PgnIterator(String filename)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(new LargeFile(filename));",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNIterationWithComments@4",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNIterationWithComments",
+   "test_method_recorded_name": "testPGNIterationWithComments",
+   "assert_id": "testPGNIterationWithComments@4",
+   "variant": "dev",
+   "parent": "testPGNIterationWithComments@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Ponomariov prefers to simplify the position; rightly so I think. His pieces need \" +\n                        \"room to fight, before Black gets in ...e6-e5.\",\n                commentedMoves.get(\"42..g4\"));",
+   "expected": "\"Ponomariov prefers to simplify the position; rightly so I think. His pieces need \" +\n                        \"room to fight, before Black gets in ...e6-e5.\"",
+   "actual": "commentedMoves.get(\"42..g4\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator",
+    "method": "PgnIterator",
+    "signature": "PgnIterator.PgnIterator(String filename)",
+    "start_line": 41,
+    "end_line": 44,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Constructs a new PGN iterator from the filename of the PGN file.\n@param filename the PGN filename\n@throws Exception in case the PGN file can not be accessed",
+   "method_source": "    public PgnIterator(String filename) throws Exception {\n\n        this(new LargeFile(filename));\n    }",
+   "cfg": {
+    "method": "PgnIterator.PgnIterator(String filename)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(new LargeFile(filename));",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@1",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@1",
+   "variant": "dev",
+   "parent": "testPGNOrder@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"1st World U20 ch\", game.getRound().getEvent().getName());",
+   "expected": "\"1st World U20 ch\"",
+   "actual": "game.getRound().getEvent().getName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@2",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@2",
+   "variant": "dev",
+   "parent": "testPGNOrder@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Birmingham ENG\", game.getRound().getEvent().getSite());",
+   "expected": "\"Birmingham ENG\"",
+   "actual": "game.getRound().getEvent().getSite()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@3",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@3",
+   "variant": "dev",
+   "parent": "testPGNOrder@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"1951.06.20\", game.getDate());",
+   "expected": "\"1951.06.20\"",
+   "actual": "game.getDate()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@4",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@4",
+   "variant": "dev",
+   "parent": "testPGNOrder@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(9, game.getRound().getNumber());",
+   "expected": "9",
+   "actual": "game.getRound().getNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@5",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@5",
+   "variant": "dev",
+   "parent": "testPGNOrder@5",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(GameResult.WHITE_WON, game.getResult());",
+   "expected": "GameResult.WHITE_WON",
+   "actual": "game.getResult()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@6",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@6",
+   "variant": "dev",
+   "parent": "testPGNOrder@6",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Bent Larsen\", game.getWhitePlayer().getName());",
+   "expected": "\"Bent Larsen\"",
+   "actual": "game.getWhitePlayer().getName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@7",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@7",
+   "variant": "dev",
+   "parent": "testPGNOrder@7",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Lionel Joyner\", game.getBlackPlayer().getName());",
+   "expected": "\"Lionel Joyner\"",
+   "actual": "game.getBlackPlayer().getName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@8",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@8",
+   "variant": "dev",
+   "parent": "testPGNOrder@8",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"C30\", game.getEco());",
+   "expected": "\"C30\"",
+   "actual": "game.getEco()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:bhlangonijr__chesslib@cf68677e:PgnIteratorTest:testPGNOrder@9",
+   "project": "bhlangonijr/chesslib",
+   "bug": "bhlangonijr__chesslib@cf68677e",
+   "population": "E1",
+   "test_class": "com.github.bhlangonijr.chesslib.PgnIteratorTest",
+   "test_method": "testPGNOrder",
+   "test_method_recorded_name": "testPGNOrder",
+   "assert_id": "testPGNOrder@9",
+   "variant": "dev",
+   "parent": "testPGNOrder@9",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"63\", game.getPlyCount());",
+   "expected": "\"63\"",
+   "actual": "game.getPlyCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/github/bhlangonijr/chesslib/pgn/PgnIterator.java",
+    "class": "PgnIterator.GameIterator",
+    "method": "next",
+    "signature": "PgnIterator.GameIterator.next()",
+    "start_line": 112,
+    "end_line": 117,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public Game next() {\n\n            Game current = game;\n            loadNextGame();\n            return current;\n        }",
+   "cfg": {
+    "method": "PgnIterator.GameIterator.next()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Game current = game;",
+      "start_line": 114,
+      "end_line": 114,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "loadNextGame();",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return current;",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

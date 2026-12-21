@@ -1,0 +1,703 @@
+{
+ "bug": "Math-2",
+ "class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Math-2:LLM:testMeanSmall@1",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testMeanSmall",
+   "assert_id": "testMeanSmall@1",
+   "variant": "llm",
+   "parent": "testMeanSmall@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2.0, d.getNumericalMean(), 1e-12);",
+   "expected": "2.0",
+   "actual": "d.getNumericalMean()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testMeanFormula@1",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testMeanFormula",
+   "assert_id": "testMeanFormula@1",
+   "variant": "llm",
+   "parent": "testMeanFormula@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(10 * 20 / 50.0, d.getNumericalMean(), 1e-12);",
+   "expected": "10 * 20 / 50.0",
+   "actual": "d.getNumericalMean()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testMeanLargePopulation@1",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testMeanLargePopulation",
+   "assert_id": "testMeanLargePopulation@1",
+   "variant": "llm",
+   "parent": "testMeanLargePopulation@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(50.0 * 42976365 / 43130568, d.getNumericalMean(), 1e-9);",
+   "expected": "50.0 * 42976365 / 43130568",
+   "actual": "d.getNumericalMean()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testMeanLargePopulation@2",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testMeanLargePopulation",
+   "assert_id": "testMeanLargePopulation@2",
+   "variant": "llm",
+   "parent": "testMeanLargePopulation@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(d.getNumericalMean() > 0);",
+   "expected": "",
+   "actual": "d.getNumericalMean() > 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testMeanZeroSuccesses@1",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testMeanZeroSuccesses",
+   "assert_id": "testMeanZeroSuccesses@1",
+   "variant": "llm",
+   "parent": "testMeanZeroSuccesses@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.0, d.getNumericalMean(), 0.0);",
+   "expected": "0.0",
+   "actual": "d.getNumericalMean()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testMeanAllSuccesses@1",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testMeanAllSuccesses",
+   "assert_id": "testMeanAllSuccesses@1",
+   "variant": "llm",
+   "parent": "testMeanAllSuccesses@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3.0, d.getNumericalMean(), 1e-12);",
+   "expected": "3.0",
+   "actual": "d.getNumericalMean()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

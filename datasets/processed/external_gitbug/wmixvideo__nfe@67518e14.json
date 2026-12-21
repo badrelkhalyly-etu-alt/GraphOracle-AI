@@ -1,0 +1,121 @@
+{
+ "bug": "wmixvideo__nfe@67518e14",
+ "instances": [
+  {
+   "instance_id": "GB:wmixvideo__nfe@67518e14:MDFProcessadoTest:deveValidarMDFeProcessado@1",
+   "project": "wmixvideo/nfe",
+   "bug": "wmixvideo__nfe@67518e14",
+   "population": "E1",
+   "test_class": "com.fincatto.documentofiscal.mdfe3.classes.nota.MDFProcessadoTest",
+   "test_method": "deveValidarMDFeProcessado",
+   "test_method_recorded_name": "deveValidarMDFeProcessado",
+   "assert_id": "deveValidarMDFeProcessado@1",
+   "variant": "dev",
+   "parent": "deveValidarMDFeProcessado@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertTrue(DFXMLValidador.validaMDFeProcessado(xmlActual.replace(\"schemaLocation=\\\"\\\" \", \"\")));",
+   "expected": "",
+   "actual": "DFXMLValidador.validaMDFeProcessado(xmlActual.replace(\"schemaLocation=\\\"\\\" \", \"\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/fincatto/documentofiscal/validadores/DFXMLValidador.java",
+    "class": "DFXMLValidador",
+    "method": "validaMDFeProcessado",
+    "signature": "DFXMLValidador.validaMDFeProcessado(final String xml)",
+    "start_line": 76,
+    "end_line": 78,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static boolean validaMDFeProcessado(final String xml) throws Exception {\n        return DFXMLValidador.validaMDF(xml, \"procMDFe_v3.00.xsd\");\n    }",
+   "cfg": {
+    "method": "DFXMLValidador.validaMDFeProcessado(final String xml)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return DFXMLValidador.validaMDF(xml, \"procMDFe_v3.00.xsd\");",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

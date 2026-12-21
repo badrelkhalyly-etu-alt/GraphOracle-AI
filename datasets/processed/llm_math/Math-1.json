@@ -1,0 +1,1440 @@
+{
+ "bug": "Math-1",
+ "class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 6,
+ "n_assertions": 12,
+ "status": "ok",
+ "n_instances": 12,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Math-1:LLM:testExactIntegerValue@1",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testExactIntegerValue",
+   "assert_id": "testExactIntegerValue@1",
+   "variant": "llm",
+   "parent": "testExactIntegerValue@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(3), f.getNumerator());",
+   "expected": "BigInteger.valueOf(3)",
+   "actual": "f.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getNumerator",
+    "signature": "BigFraction.getNumerator()",
+    "start_line": 789,
+    "end_line": 791,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the numerator as a <code>BigInteger</code>.\n</p>\n@return the numerator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 790,
+      "end_line": 790,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "790": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testExactIntegerValue@2",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testExactIntegerValue",
+   "assert_id": "testExactIntegerValue@2",
+   "variant": "llm",
+   "parent": "testExactIntegerValue@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.ONE, f.getDenominator());",
+   "expected": "BigInteger.ONE",
+   "actual": "f.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getDenominator",
+    "signature": "BigFraction.getDenominator()",
+    "start_line": 756,
+    "end_line": 758,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the denominator as a <code>BigInteger</code>.\n</p>\n@return the denominator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 757,
+      "end_line": 757,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "757": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testOneHalf@1",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testOneHalf",
+   "assert_id": "testOneHalf@1",
+   "variant": "llm",
+   "parent": "testOneHalf@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.ONE, f.getNumerator());",
+   "expected": "BigInteger.ONE",
+   "actual": "f.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getNumerator",
+    "signature": "BigFraction.getNumerator()",
+    "start_line": 789,
+    "end_line": 791,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the numerator as a <code>BigInteger</code>.\n</p>\n@return the numerator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 790,
+      "end_line": 790,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "790": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testOneHalf@2",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testOneHalf",
+   "assert_id": "testOneHalf@2",
+   "variant": "llm",
+   "parent": "testOneHalf@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(2), f.getDenominator());",
+   "expected": "BigInteger.valueOf(2)",
+   "actual": "f.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getDenominator",
+    "signature": "BigFraction.getDenominator()",
+    "start_line": 756,
+    "end_line": 758,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the denominator as a <code>BigInteger</code>.\n</p>\n@return the denominator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 757,
+      "end_line": 757,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "757": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testOneThirdWithMaxDenominator@1",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testOneThirdWithMaxDenominator",
+   "assert_id": "testOneThirdWithMaxDenominator@1",
+   "variant": "llm",
+   "parent": "testOneThirdWithMaxDenominator@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.ONE, f.getNumerator());",
+   "expected": "BigInteger.ONE",
+   "actual": "f.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getNumerator",
+    "signature": "BigFraction.getNumerator()",
+    "start_line": 789,
+    "end_line": 791,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the numerator as a <code>BigInteger</code>.\n</p>\n@return the numerator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 790,
+      "end_line": 790,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "790": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testOneThirdWithMaxDenominator@2",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testOneThirdWithMaxDenominator",
+   "assert_id": "testOneThirdWithMaxDenominator@2",
+   "variant": "llm",
+   "parent": "testOneThirdWithMaxDenominator@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(3), f.getDenominator());",
+   "expected": "BigInteger.valueOf(3)",
+   "actual": "f.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getDenominator",
+    "signature": "BigFraction.getDenominator()",
+    "start_line": 756,
+    "end_line": 758,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the denominator as a <code>BigInteger</code>.\n</p>\n@return the denominator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 757,
+      "end_line": 757,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "757": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testPiApproximationMaxDenominator@1",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testPiApproximationMaxDenominator",
+   "assert_id": "testPiApproximationMaxDenominator@1",
+   "variant": "llm",
+   "parent": "testPiApproximationMaxDenominator@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(355), f.getNumerator());",
+   "expected": "BigInteger.valueOf(355)",
+   "actual": "f.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getNumerator",
+    "signature": "BigFraction.getNumerator()",
+    "start_line": 789,
+    "end_line": 791,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the numerator as a <code>BigInteger</code>.\n</p>\n@return the numerator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 790,
+      "end_line": 790,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "790": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testPiApproximationMaxDenominator@2",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testPiApproximationMaxDenominator",
+   "assert_id": "testPiApproximationMaxDenominator@2",
+   "variant": "llm",
+   "parent": "testPiApproximationMaxDenominator@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(113), f.getDenominator());",
+   "expected": "BigInteger.valueOf(113)",
+   "actual": "f.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getDenominator",
+    "signature": "BigFraction.getDenominator()",
+    "start_line": 756,
+    "end_line": 758,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the denominator as a <code>BigInteger</code>.\n</p>\n@return the denominator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 757,
+      "end_line": 757,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "757": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testValueWithinEpsilon@1",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testValueWithinEpsilon",
+   "assert_id": "testValueWithinEpsilon@1",
+   "variant": "llm",
+   "parent": "testValueWithinEpsilon@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.75, f.doubleValue(), 1.0e-6);",
+   "expected": "0.75",
+   "actual": "f.doubleValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "doubleValue",
+    "signature": "BigFraction.doubleValue()",
+    "start_line": 682,
+    "end_line": 694,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nGets the fraction as a <tt>double</tt>. This calculates the fraction as\nthe numerator divided by denominator.\n</p>\n@return the fraction as a <tt>double</tt>\n@see java.lang.Number#doubleValue()",
+   "method_source": "    @Override\n    public double doubleValue() {\n        double result = numerator.doubleValue() / denominator.doubleValue();\n        if (Double.isNaN(result)) {\n            // Numerator and/or denominator must be out of range:\n            // Calculate how far to shift them to put them in range.\n            int shift = Math.max(numerator.bitLength(),\n                                 denominator.bitLength()) - FastMath.getExponent(Double.MAX_VALUE);\n            result = numerator.shiftRight(shift).doubleValue() /\n                denominator.shiftRight(shift).doubleValue();\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "BigFraction.doubleValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "double result = numerator.doubleValue() / denominator.doubleValue();",
+      "start_line": 684,
+      "end_line": 684,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (Double.isNaN(result))",
+      "start_line": 685,
+      "end_line": 692,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int shift = Math.max(numerator.bitLength(), denominator.bitLength()) - FastMath.getExpo...",
+      "start_line": 688,
+      "end_line": 689,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result = numerator.shiftRight(shift).doubleValue() / denominator.shiftRight(shift).doub...",
+      "start_line": 690,
+      "end_line": 691,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 693,
+      "end_line": 693,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 11,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "684": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "685": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "688": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "689": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "690": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "691": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "693": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testValueWithinEpsilon@2",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testValueWithinEpsilon",
+   "assert_id": "testValueWithinEpsilon@2",
+   "variant": "llm",
+   "parent": "testValueWithinEpsilon@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(4), f.getDenominator());",
+   "expected": "BigInteger.valueOf(4)",
+   "actual": "f.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getDenominator",
+    "signature": "BigFraction.getDenominator()",
+    "start_line": 756,
+    "end_line": 758,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the denominator as a <code>BigInteger</code>.\n</p>\n@return the denominator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 757,
+      "end_line": 757,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "757": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testDigitsLimitedRepresentation@1",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testDigitsLimitedRepresentation",
+   "assert_id": "testDigitsLimitedRepresentation@1",
+   "variant": "llm",
+   "parent": "testDigitsLimitedRepresentation@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(769), f.getNumerator());",
+   "expected": "BigInteger.valueOf(769)",
+   "actual": "f.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getNumerator",
+    "signature": "BigFraction.getNumerator()",
+    "start_line": 789,
+    "end_line": 791,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the numerator as a <code>BigInteger</code>.\n</p>\n@return the numerator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 790,
+      "end_line": 790,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "790": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-1:LLM:testDigitsLimitedRepresentation@2",
+   "project": "Math",
+   "bug": "Math-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.math3.fraction.BigFractionLLMTest",
+   "test_method": "testDigitsLimitedRepresentation",
+   "assert_id": "testDigitsLimitedRepresentation@2",
+   "variant": "llm",
+   "parent": "testDigitsLimitedRepresentation@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(BigInteger.valueOf(1250), f.getDenominator());",
+   "expected": "BigInteger.valueOf(1250)",
+   "actual": "f.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "getDenominator",
+    "signature": "BigFraction.getDenominator()",
+    "start_line": 756,
+    "end_line": 758,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nAccess the denominator as a <code>BigInteger</code>.\n</p>\n@return the denominator as a <code>BigInteger</code>.",
+   "method_source": "    public BigInteger getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "BigFraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 757,
+      "end_line": 757,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "757": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

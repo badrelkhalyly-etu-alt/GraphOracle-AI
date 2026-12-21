@@ -36,18 +36,20 @@ def patched_method(buggy: Path, src_dir: str, patch: Path):
             "signature": m.signature, "source": "\n".join(lines[jd_start:m.end_line])}
 
 bugs = json.loads(sys.argv[1]) if len(sys.argv) > 1 else None
-rows = {r.split(",")[0]: r.split(",") for r in (D4J / "Lang/active-bugs.csv").read_text().splitlines()[1:]}
+PROJECT = sys.argv[2] if len(sys.argv) > 2 else "Lang"
+OUTFILE = ROOT / "experiments/llm_corpus" / (sys.argv[3] if len(sys.argv) > 3 else "prompts.json")
+rows = {r.split(",")[0]: r.split(",") for r in (D4J / PROJECT / "active-bugs.csv").read_text().splitlines()[1:]}
 out = []
 for bid in bugs:
     _, rb, rf = rows[str(bid)][:3]
     tmp = Path(tempfile.mkdtemp())
-    materialise(REPOS["Lang"], rf, tmp / "b")
-    sh(f"patch -p1 -s --no-backup-if-mismatch -d {tmp/'b'} < {D4J/'Lang/patches'/f'{bid}.src.patch'}")
-    pm = patched_method(tmp / "b", layout("Lang", rf, rb)[0], D4J / "Lang/patches" / f"{bid}.src.patch")
+    materialise(REPOS[PROJECT], rf, tmp / "b")
+    sh(f"patch -p1 -s --no-backup-if-mismatch -d {tmp/'b'} < {D4J/PROJECT/'patches'/f'{bid}.src.patch'}")
+    pm = patched_method(tmp / "b", layout(PROJECT, rf, rb)[0], D4J / PROJECT / "patches" / f"{bid}.src.patch")
     shutil.rmtree(tmp)
     if pm:
-        pm["bug"] = f"Lang-{bid}"
+        pm["bug"] = f"{PROJECT}-{bid}"
         pm["prompt"] = PROMPT.format(cls=pm["class"], pkg=pm["package"], source=pm["source"])
         out.append(pm)
         print(pm["bug"], pm["signature"][:90], len(pm["source"].splitlines()), "lines")
-(ROOT / "experiments/llm_corpus/prompts.json").write_text(json.dumps(out, indent=1))
+OUTFILE.write_text(json.dumps(out, indent=1))

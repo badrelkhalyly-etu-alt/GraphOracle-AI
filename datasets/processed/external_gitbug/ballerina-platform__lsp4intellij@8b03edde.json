@@ -1,0 +1,2245 @@
+{
+ "bug": "ballerina-platform__lsp4intellij@8b03edde",
+ "instances": [
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testVFSToURINotNull@1",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testVFSToURINotNull",
+   "test_method_recorded_name": "testVFSToURINotNull",
+   "assert_id": "testVFSToURINotNull@1",
+   "variant": "dev",
+   "parent": "testVFSToURINotNull@1",
+   "assert_kind": "assertNotNull",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertNotNull(uri);",
+   "expected": "",
+   "actual": "uri",
+   "message": "",
+   "traced_from": "FileUtils.VFSToURI((new LightVirtualFile()))",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "VFSToURI",
+    "signature": "FileUtils.VFSToURI(VirtualFile file)",
+    "start_line": 200,
+    "end_line": 207,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Returns the URI string corresponding to a VirtualFileSystem file\n@param file The file\n@return the URI",
+   "method_source": "    public static String VFSToURI(VirtualFile file) {\n        try {\n            return sanitizeURI(new URL(file.getUrl().replace(\" \", SPACE_ENCODED)).toURI().toString());\n        } catch (MalformedURLException | URISyntaxException e) {\n            LOG.warn(e);\n            return null;\n        }\n    }",
+   "cfg": {
+    "method": "FileUtils.VFSToURI(VirtualFile file)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch MalformedURLException | URISyntaxException e",
+      "start_line": 203,
+      "end_line": 206,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return sanitizeURI(new URL(file.getUrl().replace(\" \", SPACE_ENCODED)).toURI().toString());",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "LOG.warn(e);",
+      "start_line": 204,
+      "end_line": 204,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 205,
+      "end_line": 205,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testVFSToURINotNull@2",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testVFSToURINotNull",
+   "test_method_recorded_name": "testVFSToURINotNull",
+   "assert_id": "testVFSToURINotNull@2",
+   "variant": "dev",
+   "parent": "testVFSToURINotNull@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertEquals(expectedUri, uri);",
+   "expected": "expectedUri",
+   "actual": "uri",
+   "message": "",
+   "traced_from": "FileUtils.VFSToURI((new LightVirtualFile()))",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "VFSToURI",
+    "signature": "FileUtils.VFSToURI(VirtualFile file)",
+    "start_line": 200,
+    "end_line": 207,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Returns the URI string corresponding to a VirtualFileSystem file\n@param file The file\n@return the URI",
+   "method_source": "    public static String VFSToURI(VirtualFile file) {\n        try {\n            return sanitizeURI(new URL(file.getUrl().replace(\" \", SPACE_ENCODED)).toURI().toString());\n        } catch (MalformedURLException | URISyntaxException e) {\n            LOG.warn(e);\n            return null;\n        }\n    }",
+   "cfg": {
+    "method": "FileUtils.VFSToURI(VirtualFile file)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch MalformedURLException | URISyntaxException e",
+      "start_line": 203,
+      "end_line": 206,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return sanitizeURI(new URL(file.getUrl().replace(\" \", SPACE_ENCODED)).toURI().toString());",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "LOG.warn(e);",
+      "start_line": 204,
+      "end_line": 204,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 205,
+      "end_line": 205,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testIsFileSupported@1",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testIsFileSupported",
+   "test_method_recorded_name": "testIsFileSupported",
+   "assert_id": "testIsFileSupported@1",
+   "variant": "dev",
+   "parent": "testIsFileSupported@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(FileUtils.isFileSupported(null));",
+   "expected": "",
+   "actual": "FileUtils.isFileSupported(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "isFileSupported",
+    "signature": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "start_line": 313,
+    "end_line": 327,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Checks if the given virtual file instance is supported by this LS client library.",
+   "method_source": "    public static boolean isFileSupported(@Nullable VirtualFile file) {\n        if (file == null) {\n            return false;\n        }\n\n        if (file instanceof LightVirtualFileBase) {\n            return false;\n        }\n\n        if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\")) {\n            return false;\n        }\n\n        return IntellijLanguageClient.isExtensionSupported(file);\n    }",
+   "cfg": {
+    "method": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (file == null)",
+      "start_line": 314,
+      "end_line": 316,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (file instanceof LightVirtualFileBase)",
+      "start_line": 318,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\"))",
+      "start_line": 322,
+      "end_line": 324,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 323,
+      "end_line": 323,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return IntellijLanguageClient.isExtensionSupported(file);",
+      "start_line": 326,
+      "end_line": 326,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testIsFileSupported@2",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testIsFileSupported",
+   "test_method_recorded_name": "testIsFileSupported",
+   "assert_id": "testIsFileSupported@2",
+   "variant": "dev",
+   "parent": "testIsFileSupported@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(FileUtils.isFileSupported(new BinaryLightVirtualFile(\"testFile\")));",
+   "expected": "",
+   "actual": "FileUtils.isFileSupported(new BinaryLightVirtualFile(\"testFile\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "isFileSupported",
+    "signature": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "start_line": 313,
+    "end_line": 327,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Checks if the given virtual file instance is supported by this LS client library.",
+   "method_source": "    public static boolean isFileSupported(@Nullable VirtualFile file) {\n        if (file == null) {\n            return false;\n        }\n\n        if (file instanceof LightVirtualFileBase) {\n            return false;\n        }\n\n        if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\")) {\n            return false;\n        }\n\n        return IntellijLanguageClient.isExtensionSupported(file);\n    }",
+   "cfg": {
+    "method": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (file == null)",
+      "start_line": 314,
+      "end_line": 316,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (file instanceof LightVirtualFileBase)",
+      "start_line": 318,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\"))",
+      "start_line": 322,
+      "end_line": 324,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 323,
+      "end_line": 323,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return IntellijLanguageClient.isExtensionSupported(file);",
+      "start_line": 326,
+      "end_line": 326,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testIsFileSupported@3",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testIsFileSupported",
+   "test_method_recorded_name": "testIsFileSupported",
+   "assert_id": "testIsFileSupported@3",
+   "variant": "dev",
+   "parent": "testIsFileSupported@3",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(FileUtils.isFileSupported(virtualFile1));",
+   "expected": "",
+   "actual": "FileUtils.isFileSupported(virtualFile1)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "isFileSupported",
+    "signature": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "start_line": 313,
+    "end_line": 327,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Checks if the given virtual file instance is supported by this LS client library.",
+   "method_source": "    public static boolean isFileSupported(@Nullable VirtualFile file) {\n        if (file == null) {\n            return false;\n        }\n\n        if (file instanceof LightVirtualFileBase) {\n            return false;\n        }\n\n        if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\")) {\n            return false;\n        }\n\n        return IntellijLanguageClient.isExtensionSupported(file);\n    }",
+   "cfg": {
+    "method": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (file == null)",
+      "start_line": 314,
+      "end_line": 316,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (file instanceof LightVirtualFileBase)",
+      "start_line": 318,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\"))",
+      "start_line": 322,
+      "end_line": 324,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 323,
+      "end_line": 323,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return IntellijLanguageClient.isExtensionSupported(file);",
+      "start_line": 326,
+      "end_line": 326,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testIsFileSupported@4",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testIsFileSupported",
+   "test_method_recorded_name": "testIsFileSupported",
+   "assert_id": "testIsFileSupported@4",
+   "variant": "dev",
+   "parent": "testIsFileSupported@4",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(FileUtils.isFileSupported(virtualFile2));",
+   "expected": "",
+   "actual": "FileUtils.isFileSupported(virtualFile2)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "isFileSupported",
+    "signature": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "start_line": 313,
+    "end_line": 327,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Checks if the given virtual file instance is supported by this LS client library.",
+   "method_source": "    public static boolean isFileSupported(@Nullable VirtualFile file) {\n        if (file == null) {\n            return false;\n        }\n\n        if (file instanceof LightVirtualFileBase) {\n            return false;\n        }\n\n        if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\")) {\n            return false;\n        }\n\n        return IntellijLanguageClient.isExtensionSupported(file);\n    }",
+   "cfg": {
+    "method": "FileUtils.isFileSupported(@Nullable VirtualFile file)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (file == null)",
+      "start_line": 314,
+      "end_line": 316,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (file instanceof LightVirtualFileBase)",
+      "start_line": 318,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (file.getUrl().isEmpty() || file.getUrl().startsWith(\"jar:\"))",
+      "start_line": 322,
+      "end_line": 324,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 323,
+      "end_line": 323,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return IntellijLanguageClient.isExtensionSupported(file);",
+      "start_line": 326,
+      "end_line": 326,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testEditorFromVirtualFile@1",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testEditorFromVirtualFile",
+   "test_method_recorded_name": "testEditorFromVirtualFile",
+   "assert_id": "testEditorFromVirtualFile@1",
+   "variant": "dev",
+   "parent": "testEditorFromVirtualFile@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertEquals(editor, FileUtils.editorFromVirtualFile(file, project));",
+   "expected": "editor",
+   "actual": "FileUtils.editorFromVirtualFile(file, project)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "editorFromVirtualFile",
+    "signature": "FileUtils.editorFromVirtualFile(VirtualFile file, Project project)",
+    "start_line": 142,
+    "end_line": 149,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    public static Editor editorFromVirtualFile(VirtualFile file, Project project) {\n        FileEditor[] allEditors = FileEditorManager.getInstance(project).getAllEditors(file);\n        if (allEditors.length > 0 && allEditors[0] instanceof TextEditor) {\n            return ((TextEditor) allEditors[0]).getEditor();\n        }\n        return null;\n    }",
+   "cfg": {
+    "method": "FileUtils.editorFromVirtualFile(VirtualFile file, Project project)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "FileEditor[] allEditors = FileEditorManager.getInstance(project).getAllEditors(file);",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (allEditors.length > 0 && allEditors[0] instanceof TextEditor)",
+      "start_line": 145,
+      "end_line": 147,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ((TextEditor) allEditors[0]).getEditor();",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 148,
+      "end_line": 148,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 9,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testEditorFromVirtualFile@2",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testEditorFromVirtualFile",
+   "test_method_recorded_name": "testEditorFromVirtualFile",
+   "assert_id": "testEditorFromVirtualFile@2",
+   "variant": "dev",
+   "parent": "testEditorFromVirtualFile@2",
+   "assert_kind": "assertNull",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertNull(FileUtils.editorFromVirtualFile(file, project));",
+   "expected": "",
+   "actual": "FileUtils.editorFromVirtualFile(file, project)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "editorFromVirtualFile",
+    "signature": "FileUtils.editorFromVirtualFile(VirtualFile file, Project project)",
+    "start_line": 142,
+    "end_line": 149,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    public static Editor editorFromVirtualFile(VirtualFile file, Project project) {\n        FileEditor[] allEditors = FileEditorManager.getInstance(project).getAllEditors(file);\n        if (allEditors.length > 0 && allEditors[0] instanceof TextEditor) {\n            return ((TextEditor) allEditors[0]).getEditor();\n        }\n        return null;\n    }",
+   "cfg": {
+    "method": "FileUtils.editorFromVirtualFile(VirtualFile file, Project project)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "FileEditor[] allEditors = FileEditorManager.getInstance(project).getAllEditors(file);",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (allEditors.length > 0 && allEditors[0] instanceof TextEditor)",
+      "start_line": 145,
+      "end_line": 147,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ((TextEditor) allEditors[0]).getEditor();",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 148,
+      "end_line": 148,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 9,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testEditorToProjectFolderPath@1",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testEditorToProjectFolderPath",
+   "test_method_recorded_name": "testEditorToProjectFolderPath",
+   "assert_id": "testEditorToProjectFolderPath@1",
+   "variant": "dev",
+   "parent": "testEditorToProjectFolderPath@1",
+   "assert_kind": "assertNull",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertNull(FileUtils.editorToProjectFolderPath(null));",
+   "expected": "",
+   "actual": "FileUtils.editorToProjectFolderPath(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "editorToProjectFolderPath",
+    "signature": "FileUtils.editorToProjectFolderPath(Editor editor)",
+    "start_line": 275,
+    "end_line": 280,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String editorToProjectFolderPath(Editor editor) {\n        if (editor != null && editor.getProject() != null && editor.getProject().getBasePath() != null) {\n            return new File(editor.getProject().getBasePath()).getAbsolutePath();\n        }\n        return null;\n    }",
+   "cfg": {
+    "method": "FileUtils.editorToProjectFolderPath(Editor editor)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (editor != null && editor.getProject() != null && editor.getProject().getBasePath() ...",
+      "start_line": 276,
+      "end_line": 278,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return new File(editor.getProject().getBasePath()).getAbsolutePath();",
+      "start_line": 277,
+      "end_line": 277,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 279,
+      "end_line": 279,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testEditorToProjectFolderPath@2",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testEditorToProjectFolderPath",
+   "test_method_recorded_name": "testEditorToProjectFolderPath",
+   "assert_id": "testEditorToProjectFolderPath@2",
+   "variant": "dev",
+   "parent": "testEditorToProjectFolderPath@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertEquals(\"fooBar\", FileUtils.editorToProjectFolderPath(editor));",
+   "expected": "\"fooBar\"",
+   "actual": "FileUtils.editorToProjectFolderPath(editor)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "editorToProjectFolderPath",
+    "signature": "FileUtils.editorToProjectFolderPath(Editor editor)",
+    "start_line": 275,
+    "end_line": 280,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String editorToProjectFolderPath(Editor editor) {\n        if (editor != null && editor.getProject() != null && editor.getProject().getBasePath() != null) {\n            return new File(editor.getProject().getBasePath()).getAbsolutePath();\n        }\n        return null;\n    }",
+   "cfg": {
+    "method": "FileUtils.editorToProjectFolderPath(Editor editor)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (editor != null && editor.getProject() != null && editor.getProject().getBasePath() ...",
+      "start_line": 276,
+      "end_line": 278,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return new File(editor.getProject().getBasePath()).getAbsolutePath();",
+      "start_line": 277,
+      "end_line": 277,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 279,
+      "end_line": 279,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testProjectToUri@1",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testProjectToUri",
+   "test_method_recorded_name": "testProjectToUri",
+   "assert_id": "testProjectToUri@1",
+   "variant": "dev",
+   "parent": "testProjectToUri@1",
+   "assert_kind": "assertNull",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertNull(FileUtils.projectToUri(null));",
+   "expected": "",
+   "actual": "FileUtils.projectToUri(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "projectToUri",
+    "signature": "FileUtils.projectToUri(Project project)",
+    "start_line": 292,
+    "end_line": 297,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String projectToUri(Project project) {\n        if (project != null && project.getBasePath() != null) {\n            return pathToUri(new File(project.getBasePath()).getAbsolutePath());\n        }\n        return null;\n    }",
+   "cfg": {
+    "method": "FileUtils.projectToUri(Project project)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (project != null && project.getBasePath() != null)",
+      "start_line": 293,
+      "end_line": 295,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return pathToUri(new File(project.getBasePath()).getAbsolutePath());",
+      "start_line": 294,
+      "end_line": 294,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testProjectToUri@2",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testProjectToUri",
+   "test_method_recorded_name": "testProjectToUri",
+   "assert_id": "testProjectToUri@2",
+   "variant": "dev",
+   "parent": "testProjectToUri@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertEquals(\"fooBar\", FileUtils.projectToUri(project));",
+   "expected": "\"fooBar\"",
+   "actual": "FileUtils.projectToUri(project)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "projectToUri",
+    "signature": "FileUtils.projectToUri(Project project)",
+    "start_line": 292,
+    "end_line": 297,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String projectToUri(Project project) {\n        if (project != null && project.getBasePath() != null) {\n            return pathToUri(new File(project.getBasePath()).getAbsolutePath());\n        }\n        return null;\n    }",
+   "cfg": {
+    "method": "FileUtils.projectToUri(Project project)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (project != null && project.getBasePath() != null)",
+      "start_line": 293,
+      "end_line": 295,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return pathToUri(new File(project.getBasePath()).getAbsolutePath());",
+      "start_line": 294,
+      "end_line": 294,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:ballerina-platform__lsp4intellij@8b03edde:FileUtilsTest:testIsEditorSupported@1",
+   "project": "ballerina-platform/lsp4intellij",
+   "bug": "ballerina-platform__lsp4intellij@8b03edde",
+   "population": "E1",
+   "test_class": "org.wso2.lsp4intellij.utils.FileUtilsTest",
+   "test_method": "testIsEditorSupported",
+   "test_method_recorded_name": "testIsEditorSupported",
+   "assert_id": "testIsEditorSupported@1",
+   "variant": "dev",
+   "parent": "testIsEditorSupported@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "Assert.assertFalse(FileUtils.isEditorSupported(Mockito.mock(Editor.class)));",
+   "expected": "",
+   "actual": "FileUtils.isEditorSupported(Mockito.mock(Editor.class))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/wso2/lsp4intellij/utils/FileUtils.java",
+    "class": "FileUtils",
+    "method": "isEditorSupported",
+    "signature": "FileUtils.isEditorSupported(@NotNull Editor editor)",
+    "start_line": 352,
+    "end_line": 355,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Checks if the file in editor is supported by this LS client library.",
+   "method_source": "    public static boolean isEditorSupported(@NotNull Editor editor) {\n        return isFileSupported(virtualFileFromEditor(editor)) &&\n                isFileContentSupported(editor);\n    }",
+   "cfg": {
+    "method": "FileUtils.isEditorSupported(@NotNull Editor editor)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isFileSupported(virtualFileFromEditor(editor)) && isFileContentSupported(editor);",
+      "start_line": 353,
+      "end_line": 354,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

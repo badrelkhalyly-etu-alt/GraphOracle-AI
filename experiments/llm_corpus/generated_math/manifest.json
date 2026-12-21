@@ -1,0 +1,110 @@
+{
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+ "protocol": "prompts_math.json (buggy focal method + Javadoc only; no fixed code, developer tests, bug report or labels); pre-declared budget: Math-1..Math-20, all prompts the extractor produced (17), k=1",
+ "population": "E3b (genuine LLM-generated oracles, Commons Math, never used for training or model selection)",
+ "generated_at": "2026-12-21",
+ "tests": [
+  {
+   "bug": "Math-1",
+   "package": "org.apache.commons.math3.fraction",
+   "class": "BigFractionLLMTest",
+   "file": "Math-1/BigFractionLLMTest.java"
+  },
+  {
+   "bug": "Math-2",
+   "package": "org.apache.commons.math3.distribution",
+   "class": "HypergeometricDistributionLLMTest",
+   "file": "Math-2/HypergeometricDistributionLLMTest.java"
+  },
+  {
+   "bug": "Math-3",
+   "package": "org.apache.commons.math3.util",
+   "class": "MathArraysLLMTest",
+   "file": "Math-3/MathArraysLLMTest.java"
+  },
+  {
+   "bug": "Math-4",
+   "package": "org.apache.commons.math3.geometry.euclidean.threed",
+   "class": "SubLineLLMTest",
+   "file": "Math-4/SubLineLLMTest.java"
+  },
+  {
+   "bug": "Math-5",
+   "package": "org.apache.commons.math3.complex",
+   "class": "ComplexLLMTest",
+   "file": "Math-5/ComplexLLMTest.java"
+  },
+  {
+   "bug": "Math-6",
+   "package": "org.apache.commons.math3.optim",
+   "class": "BaseOptimizerLLMTest",
+   "file": "Math-6/BaseOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-7",
+   "package": "org.apache.commons.math3.ode",
+   "class": "AbstractIntegratorLLMTest",
+   "file": "Math-7/AbstractIntegratorLLMTest.java"
+  },
+  {
+   "bug": "Math-8",
+   "package": "org.apache.commons.math3.distribution",
+   "class": "DiscreteDistributionLLMTest",
+   "file": "Math-8/DiscreteDistributionLLMTest.java"
+  },
+  {
+   "bug": "Math-9",
+   "package": "org.apache.commons.math3.geometry.euclidean.threed",
+   "class": "LineLLMTest",
+   "file": "Math-9/LineLLMTest.java"
+  },
+  {
+   "bug": "Math-10",
+   "package": "org.apache.commons.math3.analysis.differentiation",
+   "class": "DSCompilerLLMTest",
+   "file": "Math-10/DSCompilerLLMTest.java"
+  },
+  {
+   "bug": "Math-11",
+   "package": "org.apache.commons.math3.distribution",
+   "class": "MultivariateNormalDistributionLLMTest",
+   "file": "Math-11/MultivariateNormalDistributionLLMTest.java"
+  },
+  {
+   "bug": "Math-13",
+   "package": "org.apache.commons.math3.optimization.general",
+   "class": "AbstractLeastSquaresOptimizerLLMTest",
+   "file": "Math-13/AbstractLeastSquaresOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-14",
+   "package": "org.apache.commons.math3.optim.nonlinear.vector",
+   "class": "WeightLLMTest",
+   "file": "Math-14/WeightLLMTest.java"
+  },
+  {
+   "bug": "Math-17",
+   "package": "org.apache.commons.math3.dfp",
+   "class": "DfpLLMTest",
+   "file": "Math-17/DfpLLMTest.java"
+  },
+  {
+   "bug": "Math-18",
+   "package": "org.apache.commons.math3.optimization.direct",
+   "class": "CMAESOptimizerLLMTest",
+   "file": "Math-18/CMAESOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-19",
+   "package": "org.apache.commons.math3.optimization.direct",
+   "class": "CMAESOptimizerLLMTest",
+   "file": "Math-19/CMAESOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-20",
+   "package": "org.apache.commons.math3.optimization.direct",
+   "class": "CMAESOptimizerLLMTest",
+   "file": "Math-20/CMAESOptimizerLLMTest.java"
+  }
+ ]
+}

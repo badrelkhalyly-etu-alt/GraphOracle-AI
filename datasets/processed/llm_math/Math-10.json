@@ -1,0 +1,18 @@
+{
+ "bug": "Math-10",
+ "class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 11,
+ "status": "ok",
+ "n_instances": 0,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 11
+ },
+ "instances": [],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

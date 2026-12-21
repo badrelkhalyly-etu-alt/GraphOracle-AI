@@ -1,0 +1,55 @@
+{
+ "candidate_F_simplex": {
+  "file": "candidate_F_simplex.pkl",
+  "sha256": "b48f4f1a45e759e935526f3ccec12fd90652f1e55ae48c838a7ae49b43c6053b",
+  "channels": [
+   "s",
+   "g",
+   "e"
+  ],
+  "weights": [
+   0.3738551877220119,
+   0.16915738755072893,
+   0.45698742472725923
+  ],
+  "tau_fixed": 0.7992857602223311,
+  "tau_crc": 0.7895,
+  "tau_cov40_dev": 0.7837367279013953,
+  "inner_n": 803,
+  "families": {
+   "s": "lr_text",
+   "g": "hgb",
+   "e": "lr_scalar"
+  }
+ },
+ "ablation_F_simplex_noGraph": {
+  "file": "ablation_F_simplex_noGraph.pkl",
+  "sha256": "3e1fed7f3a04bd6eed1f8c5ee96a97dc96b7376c62b92322cb2736ab00c8c184",
+  "channels": [
+   "s",
+   "e"
+  ],
+  "weights": [
+   0.4957486307355811,
+   0.5042513692644188
+  ],
+  "tau_fixed": 0.8290066566858788,
+  "tau_crc": 0.7895,
+  "tau_cov40_dev": 0.8084398840799016,
+  "inner_n": 803,
+  "families": {
+   "s": "lr_text",
+   "e": "lr_scalar"
+  }
+ },
+ "frozen_at": "2026-12-21 22:21:45",
+ "seed": 20261221,
+ "train": "GO-D4J Lang, all 803 oracles",
+ "selection_evidence": [
+  "EXP-S1-01",
+  "EXP-S1-02",
+  "EXP-S2-03"
+ ],
+ "seconds": 24.5,
+ "baseline_for_comparison": "models/tier1_b7_full.pkl (frozen v1, unchanged)"
+}

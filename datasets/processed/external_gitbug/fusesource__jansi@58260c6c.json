@@ -1,0 +1,2031 @@
+{
+ "bug": "fusesource__jansi@58260c6c",
+ "instances": [
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRenderInvalidMissingText@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRenderInvalidMissingText",
+   "test_method_recorded_name": "testRenderInvalidMissingText",
+   "assert_id": "testRenderInvalidMissingText@1",
+   "variant": "dev",
+   "parent": "testRenderInvalidMissingText@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"@|bold|@\", str);",
+   "expected": "\"@|bold|@\"",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRenderNothing@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRenderNothing",
+   "test_method_recorded_name": "testRenderNothing",
+   "assert_id": "testRenderNothing@1",
+   "variant": "dev",
+   "parent": "testRenderNothing@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"foo\", render(\"foo\"));",
+   "expected": "\"foo\"",
+   "actual": "render(\"foo\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testTest@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testTest",
+   "test_method_recorded_name": "testTest",
+   "assert_id": "testTest@1",
+   "variant": "dev",
+   "parent": "testTest@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(test(\"foo\"));",
+   "expected": "",
+   "actual": "test(\"foo\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "test",
+    "signature": "AnsiRenderer.test(final String text)",
+    "start_line": 155,
+    "end_line": 157,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static boolean test(final String text) {\n        return text != null && text.contains(BEGIN_TOKEN);\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.test(final String text)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return text != null && text.contains(BEGIN_TOKEN);",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testTest@2",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testTest",
+   "test_method_recorded_name": "testTest",
+   "assert_id": "testTest@2",
+   "variant": "dev",
+   "parent": "testTest@2",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(test(\"@|foo|\"));",
+   "expected": "",
+   "actual": "test(\"@|foo|\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "test",
+    "signature": "AnsiRenderer.test(final String text)",
+    "start_line": 155,
+    "end_line": 157,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static boolean test(final String text) {\n        return text != null && text.contains(BEGIN_TOKEN);\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.test(final String text)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return text != null && text.contains(BEGIN_TOKEN);",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testTest@3",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testTest",
+   "test_method_recorded_name": "testTest",
+   "assert_id": "testTest@3",
+   "variant": "dev",
+   "parent": "testTest@3",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(test(\"@|foo\"));",
+   "expected": "",
+   "actual": "test(\"@|foo\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "test",
+    "signature": "AnsiRenderer.test(final String text)",
+    "start_line": 155,
+    "end_line": 157,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static boolean test(final String text) {\n        return text != null && text.contains(BEGIN_TOKEN);\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.test(final String text)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return text != null && text.contains(BEGIN_TOKEN);",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRenderInvalidMissingEnd@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRenderInvalidMissingEnd",
+   "test_method_recorded_name": "testRenderInvalidMissingEnd",
+   "assert_id": "testRenderInvalidMissingEnd@1",
+   "variant": "dev",
+   "parent": "testRenderInvalidMissingEnd@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"@|bold foo\", str);",
+   "expected": "\"@|bold foo\"",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold foo\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender2@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender2",
+   "test_method_recorded_name": "testRender2",
+   "assert_id": "testRender2@1",
+   "variant": "dev",
+   "parent": "testRender2@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Ansi.ansi().a(INTENSITY_BOLD).fg(RED).a(\"foo\").reset().toString(), str);",
+   "expected": "Ansi.ansi().a(INTENSITY_BOLD).fg(RED).a(\"foo\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold,red foo|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender2@2",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender2",
+   "test_method_recorded_name": "testRender2",
+   "assert_id": "testRender2@2",
+   "variant": "dev",
+   "parent": "testRender2@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Ansi.ansi().bold().fgRed().a(\"foo\").reset().toString(), str);",
+   "expected": "Ansi.ansi().bold().fgRed().a(\"foo\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold,red foo|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender3@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender3",
+   "test_method_recorded_name": "testRender3",
+   "assert_id": "testRender3@1",
+   "variant": "dev",
+   "parent": "testRender3@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(ansi().a(INTENSITY_BOLD).fg(RED).a(\"foo bar baz\").reset().toString(), str);",
+   "expected": "ansi().a(INTENSITY_BOLD).fg(RED).a(\"foo bar baz\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold,red foo bar baz|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender3@2",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender3",
+   "test_method_recorded_name": "testRender3",
+   "assert_id": "testRender3@2",
+   "variant": "dev",
+   "parent": "testRender3@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(ansi().bold().fgRed().a(\"foo bar baz\").reset().toString(), str);",
+   "expected": "ansi().bold().fgRed().a(\"foo bar baz\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold,red foo bar baz|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender4@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender4",
+   "test_method_recorded_name": "testRender4",
+   "assert_id": "testRender4@1",
+   "variant": "dev",
+   "parent": "testRender4@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n                ansi().a(INTENSITY_BOLD)\n                        .fg(RED)\n                        .a(\"foo bar baz\")\n                        .reset()\n                        .a(\" ick \")\n                        .a(INTENSITY_BOLD)\n                        .fg(RED)\n                        .a(\"foo bar baz\")\n                        .reset()\n                        .toString(),\n                str);",
+   "expected": "ansi().a(INTENSITY_BOLD)\n                        .fg(RED)\n                        .a(\"foo bar baz\")\n                        .reset()\n                        .a(\" ick \")\n                        .a(INTENSITY_BOLD)\n                        .fg(RED)\n                        .a(\"foo bar baz\")\n                        .reset()\n                        .toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold,red foo bar baz|@ ick @|bold,red foo bar baz|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender5@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender5",
+   "test_method_recorded_name": "testRender5",
+   "assert_id": "testRender5@1",
+   "variant": "dev",
+   "parent": "testRender5@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(ansi().a(INTENSITY_BOLD).a(\"Hello\").reset().toString(), str);",
+   "expected": "ansi().a(INTENSITY_BOLD).a(\"Hello\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "ansi().render(\"@|bold Hello|@\").toString()",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender",
+   "test_method_recorded_name": "testRender",
+   "assert_id": "testRender@1",
+   "variant": "dev",
+   "parent": "testRender@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(ansi().a(INTENSITY_BOLD).a(\"foo\").reset().toString(), str);",
+   "expected": "ansi().a(INTENSITY_BOLD).a(\"foo\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold foo|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRender@2",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRender",
+   "test_method_recorded_name": "testRender",
+   "assert_id": "testRender@2",
+   "variant": "dev",
+   "parent": "testRender@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(ansi().bold().a(\"foo\").reset().toString(), str);",
+   "expected": "ansi().bold().a(\"foo\").reset().toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "render(\"@|bold foo|@\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "render",
+    "signature": "AnsiRenderer.render(final String input)",
+    "start_line": 59,
+    "end_line": 66,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public static String render(final String input) throws IllegalArgumentException {\n        try {\n            return render(input, new StringBuilder()).toString();\n        } catch (IOException e) {\n            // Cannot happen because StringBuilder does not throw IOException\n            throw new IllegalArgumentException(e);\n        }\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.render(final String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 62,
+      "end_line": 65,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return render(input, new StringBuilder()).toString();",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(e);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 5,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fusesource__jansi@58260c6c:AnsiRendererTest:testRenderCodes@1",
+   "project": "fusesource/jansi",
+   "bug": "fusesource__jansi@58260c6c",
+   "population": "E1",
+   "test_class": "org.fusesource.jansi.AnsiRendererTest",
+   "test_method": "testRenderCodes",
+   "test_method_recorded_name": "testRenderCodes",
+   "assert_id": "testRenderCodes@1",
+   "variant": "dev",
+   "parent": "testRenderCodes@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(ansi().bold().fg(Color.RED).toString(), str);",
+   "expected": "ansi().bold().fg(Color.RED).toString()",
+   "actual": "str",
+   "message": "",
+   "traced_from": "renderCodes(\"bold red\")",
+   "focal": {
+    "file": "src/main/java/org/fusesource/jansi/AnsiRenderer.java",
+    "class": "AnsiRenderer",
+    "method": "renderCodes",
+    "signature": "AnsiRenderer.renderCodes(final String... codes)",
+    "start_line": 126,
+    "end_line": 128,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Renders {@link Code} names as an ANSI escape string.\n@param codes The code names to render\n@return an ANSI escape string.",
+   "method_source": "    public static String renderCodes(final String... codes) {\n        return render(Ansi.ansi(), codes).toString();\n    }",
+   "cfg": {
+    "method": "AnsiRenderer.renderCodes(final String... codes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return render(Ansi.ansi(), codes).toString();",
+      "start_line": 127,
+      "end_line": 127,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

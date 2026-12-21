@@ -1,0 +1,2503 @@
+{
+ "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+ "instances": [
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testAcapFields@1",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testAcapFields",
+   "test_method_recorded_name": "testAcapFields",
+   "assert_id": "testAcapFields@1",
+   "variant": "dev",
+   "parent": "testAcapFields@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, parser.getNumWarnings());",
+   "expected": "0",
+   "actual": "parser.getNumWarnings()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "getNumWarnings",
+    "signature": "SimpleRobotRulesParser.getNumWarnings()",
+    "start_line": 931,
+    "end_line": 933,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the number of warnings due to invalid rules/lines in the latest\nprocessed robots.txt file (see\n{@link #parseContent(String, byte[], String, String)}.\nNote: an incorrect value may be returned if the processing of the\nrobots.txt happened in a different than the current thread.\n@return number of warnings",
+   "method_source": "    public int getNumWarnings() {\n        return _numWarningsDuringLastParse.get();\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.getNumWarnings()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _numWarningsDuringLastParse.get();",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testStatusCodeCreation@1",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testStatusCodeCreation",
+   "test_method_recorded_name": "testStatusCodeCreation",
+   "assert_id": "testStatusCodeCreation@1",
+   "variant": "dev",
+   "parent": "testStatusCodeCreation@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(rules.isDeferVisits());",
+   "expected": "",
+   "actual": "rules.isDeferVisits()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "failedFetch",
+    "signature": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "start_line": 403,
+    "end_line": 426,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public SimpleRobotRules failedFetch(int httpStatusCode) {\n        SimpleRobotRules result;\n\n        if ((httpStatusCode >= 200) && (httpStatusCode < 300)) {\n            throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");\n        } else if ((httpStatusCode >= 300) && (httpStatusCode < 400)) {\n            // Should only happen if we're getting endless redirects (more than\n            // our follow limit), so treat it as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        } else if ((httpStatusCode >= 400) && (httpStatusCode < 500)) {\n            // Some sites return 410 (gone) instead of 404 (not found), so treat\n            // as the same. Actually treat all (including forbidden) as \"no\n            // robots.txt\", as that's what Google and other search engines do.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);\n        } else {\n            // Treat all other status codes as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "SimpleRobotRules result;",
+      "start_line": 405,
+      "end_line": 405,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 200) && (httpStatusCode < 300))",
+      "start_line": 407,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");",
+      "start_line": 408,
+      "end_line": 408,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 300) && (httpStatusCode < 400))",
+      "start_line": 409,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 412,
+      "end_line": 412,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 400) && (httpStatusCode < 500))",
+      "start_line": 414,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);",
+      "start_line": 418,
+      "end_line": 418,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 421,
+      "end_line": 421,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 422,
+      "end_line": 422,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 425,
+      "end_line": 425,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 14,
+     "n_edges": 20,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testStatusCodeCreation@2",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testStatusCodeCreation",
+   "test_method_recorded_name": "testStatusCodeCreation",
+   "assert_id": "testStatusCodeCreation@2",
+   "variant": "dev",
+   "parent": "testStatusCodeCreation@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(rules.isAllowed(\"http://www.domain.com/index.html\"));",
+   "expected": "",
+   "actual": "rules.isAllowed(\"http://www.domain.com/index.html\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "failedFetch",
+    "signature": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "start_line": 403,
+    "end_line": 426,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public SimpleRobotRules failedFetch(int httpStatusCode) {\n        SimpleRobotRules result;\n\n        if ((httpStatusCode >= 200) && (httpStatusCode < 300)) {\n            throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");\n        } else if ((httpStatusCode >= 300) && (httpStatusCode < 400)) {\n            // Should only happen if we're getting endless redirects (more than\n            // our follow limit), so treat it as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        } else if ((httpStatusCode >= 400) && (httpStatusCode < 500)) {\n            // Some sites return 410 (gone) instead of 404 (not found), so treat\n            // as the same. Actually treat all (including forbidden) as \"no\n            // robots.txt\", as that's what Google and other search engines do.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);\n        } else {\n            // Treat all other status codes as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "SimpleRobotRules result;",
+      "start_line": 405,
+      "end_line": 405,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 200) && (httpStatusCode < 300))",
+      "start_line": 407,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");",
+      "start_line": 408,
+      "end_line": 408,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 300) && (httpStatusCode < 400))",
+      "start_line": 409,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 412,
+      "end_line": 412,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 400) && (httpStatusCode < 500))",
+      "start_line": 414,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);",
+      "start_line": 418,
+      "end_line": 418,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 421,
+      "end_line": 421,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 422,
+      "end_line": 422,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 425,
+      "end_line": 425,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 14,
+     "n_edges": 20,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testStatusCodeCreation@3",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testStatusCodeCreation",
+   "test_method_recorded_name": "testStatusCodeCreation",
+   "assert_id": "testStatusCodeCreation@3",
+   "variant": "dev",
+   "parent": "testStatusCodeCreation@3",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(rules.isDeferVisits());",
+   "expected": "",
+   "actual": "rules.isDeferVisits()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "failedFetch",
+    "signature": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "start_line": 403,
+    "end_line": 426,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public SimpleRobotRules failedFetch(int httpStatusCode) {\n        SimpleRobotRules result;\n\n        if ((httpStatusCode >= 200) && (httpStatusCode < 300)) {\n            throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");\n        } else if ((httpStatusCode >= 300) && (httpStatusCode < 400)) {\n            // Should only happen if we're getting endless redirects (more than\n            // our follow limit), so treat it as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        } else if ((httpStatusCode >= 400) && (httpStatusCode < 500)) {\n            // Some sites return 410 (gone) instead of 404 (not found), so treat\n            // as the same. Actually treat all (including forbidden) as \"no\n            // robots.txt\", as that's what Google and other search engines do.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);\n        } else {\n            // Treat all other status codes as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "SimpleRobotRules result;",
+      "start_line": 405,
+      "end_line": 405,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 200) && (httpStatusCode < 300))",
+      "start_line": 407,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");",
+      "start_line": 408,
+      "end_line": 408,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 300) && (httpStatusCode < 400))",
+      "start_line": 409,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 412,
+      "end_line": 412,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 400) && (httpStatusCode < 500))",
+      "start_line": 414,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);",
+      "start_line": 418,
+      "end_line": 418,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 421,
+      "end_line": 421,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 422,
+      "end_line": 422,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 425,
+      "end_line": 425,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 14,
+     "n_edges": 20,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testStatusCodeCreation@4",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testStatusCodeCreation",
+   "test_method_recorded_name": "testStatusCodeCreation",
+   "assert_id": "testStatusCodeCreation@4",
+   "variant": "dev",
+   "parent": "testStatusCodeCreation@4",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(rules.isAllowed(\"http://www.domain.com/index.html\"));",
+   "expected": "",
+   "actual": "rules.isAllowed(\"http://www.domain.com/index.html\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "failedFetch",
+    "signature": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "start_line": 403,
+    "end_line": 426,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public SimpleRobotRules failedFetch(int httpStatusCode) {\n        SimpleRobotRules result;\n\n        if ((httpStatusCode >= 200) && (httpStatusCode < 300)) {\n            throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");\n        } else if ((httpStatusCode >= 300) && (httpStatusCode < 400)) {\n            // Should only happen if we're getting endless redirects (more than\n            // our follow limit), so treat it as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        } else if ((httpStatusCode >= 400) && (httpStatusCode < 500)) {\n            // Some sites return 410 (gone) instead of 404 (not found), so treat\n            // as the same. Actually treat all (including forbidden) as \"no\n            // robots.txt\", as that's what Google and other search engines do.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);\n        } else {\n            // Treat all other status codes as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "SimpleRobotRules result;",
+      "start_line": 405,
+      "end_line": 405,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 200) && (httpStatusCode < 300))",
+      "start_line": 407,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");",
+      "start_line": 408,
+      "end_line": 408,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 300) && (httpStatusCode < 400))",
+      "start_line": 409,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 412,
+      "end_line": 412,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 400) && (httpStatusCode < 500))",
+      "start_line": 414,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);",
+      "start_line": 418,
+      "end_line": 418,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 421,
+      "end_line": 421,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 422,
+      "end_line": 422,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 425,
+      "end_line": 425,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 14,
+     "n_edges": 20,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testStatusCodeCreation@5",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testStatusCodeCreation",
+   "test_method_recorded_name": "testStatusCodeCreation",
+   "assert_id": "testStatusCodeCreation@5",
+   "variant": "dev",
+   "parent": "testStatusCodeCreation@5",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(rules.isDeferVisits());",
+   "expected": "",
+   "actual": "rules.isDeferVisits()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "failedFetch",
+    "signature": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "start_line": 403,
+    "end_line": 426,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public SimpleRobotRules failedFetch(int httpStatusCode) {\n        SimpleRobotRules result;\n\n        if ((httpStatusCode >= 200) && (httpStatusCode < 300)) {\n            throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");\n        } else if ((httpStatusCode >= 300) && (httpStatusCode < 400)) {\n            // Should only happen if we're getting endless redirects (more than\n            // our follow limit), so treat it as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        } else if ((httpStatusCode >= 400) && (httpStatusCode < 500)) {\n            // Some sites return 410 (gone) instead of 404 (not found), so treat\n            // as the same. Actually treat all (including forbidden) as \"no\n            // robots.txt\", as that's what Google and other search engines do.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);\n        } else {\n            // Treat all other status codes as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "SimpleRobotRules result;",
+      "start_line": 405,
+      "end_line": 405,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 200) && (httpStatusCode < 300))",
+      "start_line": 407,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");",
+      "start_line": 408,
+      "end_line": 408,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 300) && (httpStatusCode < 400))",
+      "start_line": 409,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 412,
+      "end_line": 412,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 400) && (httpStatusCode < 500))",
+      "start_line": 414,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);",
+      "start_line": 418,
+      "end_line": 418,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 421,
+      "end_line": 421,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 422,
+      "end_line": 422,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 425,
+      "end_line": 425,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 14,
+     "n_edges": 20,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testStatusCodeCreation@6",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testStatusCodeCreation",
+   "test_method_recorded_name": "testStatusCodeCreation",
+   "assert_id": "testStatusCodeCreation@6",
+   "variant": "dev",
+   "parent": "testStatusCodeCreation@6",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(rules.isAllowed(\"http://www.domain.com/index.html\"));",
+   "expected": "",
+   "actual": "rules.isAllowed(\"http://www.domain.com/index.html\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "failedFetch",
+    "signature": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "start_line": 403,
+    "end_line": 426,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public SimpleRobotRules failedFetch(int httpStatusCode) {\n        SimpleRobotRules result;\n\n        if ((httpStatusCode >= 200) && (httpStatusCode < 300)) {\n            throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");\n        } else if ((httpStatusCode >= 300) && (httpStatusCode < 400)) {\n            // Should only happen if we're getting endless redirects (more than\n            // our follow limit), so treat it as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        } else if ((httpStatusCode >= 400) && (httpStatusCode < 500)) {\n            // Some sites return 410 (gone) instead of 404 (not found), so treat\n            // as the same. Actually treat all (including forbidden) as \"no\n            // robots.txt\", as that's what Google and other search engines do.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);\n        } else {\n            // Treat all other status codes as a temporary failure.\n            result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);\n            result.setDeferVisits(true);\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.failedFetch(int httpStatusCode)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "SimpleRobotRules result;",
+      "start_line": 405,
+      "end_line": 405,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 200) && (httpStatusCode < 300))",
+      "start_line": 407,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(\"Can't use status code constructor with 2xx response\");",
+      "start_line": 408,
+      "end_line": 408,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 300) && (httpStatusCode < 400))",
+      "start_line": 409,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 412,
+      "end_line": 412,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if ((httpStatusCode >= 400) && (httpStatusCode < 500))",
+      "start_line": 414,
+      "end_line": 423,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_ALL);",
+      "start_line": 418,
+      "end_line": 418,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "result = new SimpleRobotRules(RobotRulesMode.ALLOW_NONE);",
+      "start_line": 421,
+      "end_line": 421,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "result.setDeferVisits(true);",
+      "start_line": 422,
+      "end_line": 422,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 425,
+      "end_line": 425,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 14,
+     "n_edges": 20,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 6,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testSitemapInvalidBaseUrl@1",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testSitemapInvalidBaseUrl",
+   "test_method_recorded_name": "testSitemapInvalidBaseUrl",
+   "assert_id": "testSitemapInvalidBaseUrl@1",
+   "variant": "dev",
+   "parent": "testSitemapInvalidBaseUrl@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(1, rules.getSitemaps().size());",
+   "expected": "1",
+   "actual": "rules.getSitemaps().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "parseContent",
+    "signature": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "start_line": 435,
+    "end_line": 439,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Deprecated\n    @Override\n    public SimpleRobotRules parseContent(String url, byte[] content, String contentType, String robotNames) {\n        return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitRobotNames(robotNames))), false);\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitR...",
+      "start_line": 438,
+      "end_line": 438,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testSitemapInvalidBaseUrl@2",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testSitemapInvalidBaseUrl",
+   "test_method_recorded_name": "testSitemapInvalidBaseUrl",
+   "assert_id": "testSitemapInvalidBaseUrl@2",
+   "variant": "dev",
+   "parent": "testSitemapInvalidBaseUrl@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"https://www.example.com/sitemap.xml\", rules.getSitemaps().get(0));",
+   "expected": "\"https://www.example.com/sitemap.xml\"",
+   "actual": "rules.getSitemaps().get(0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "parseContent",
+    "signature": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "start_line": 435,
+    "end_line": 439,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Deprecated\n    @Override\n    public SimpleRobotRules parseContent(String url, byte[] content, String contentType, String robotNames) {\n        return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitRobotNames(robotNames))), false);\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitR...",
+      "start_line": 438,
+      "end_line": 438,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testSitemapInvalidBaseUrl@3",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testSitemapInvalidBaseUrl",
+   "test_method_recorded_name": "testSitemapInvalidBaseUrl",
+   "assert_id": "testSitemapInvalidBaseUrl@3",
+   "variant": "dev",
+   "parent": "testSitemapInvalidBaseUrl@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(1, rules.getSitemaps().size(), \"Found sitemap\");",
+   "expected": "1",
+   "actual": "rules.getSitemaps().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "parseContent",
+    "signature": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "start_line": 435,
+    "end_line": 439,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Deprecated\n    @Override\n    public SimpleRobotRules parseContent(String url, byte[] content, String contentType, String robotNames) {\n        return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitRobotNames(robotNames))), false);\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitR...",
+      "start_line": 438,
+      "end_line": 438,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testExtendedStandard@1",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testExtendedStandard",
+   "test_method_recorded_name": "testExtendedStandard",
+   "assert_id": "testExtendedStandard@1",
+   "variant": "dev",
+   "parent": "testExtendedStandard@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, robotParser.getNumWarnings(), \"Zero warnings with expended directives\");",
+   "expected": "0",
+   "actual": "robotParser.getNumWarnings()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "getNumWarnings",
+    "signature": "SimpleRobotRulesParser.getNumWarnings()",
+    "start_line": 931,
+    "end_line": 933,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the number of warnings due to invalid rules/lines in the latest\nprocessed robots.txt file (see\n{@link #parseContent(String, byte[], String, String)}.\nNote: an incorrect value may be returned if the processing of the\nrobots.txt happened in a different than the current thread.\n@return number of warnings",
+   "method_source": "    public int getNumWarnings() {\n        return _numWarningsDuringLastParse.get();\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.getNumWarnings()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _numWarningsDuringLastParse.get();",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testOverrideUserAgentMatcher@1",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testOverrideUserAgentMatcher",
+   "test_method_recorded_name": "testOverrideUserAgentMatcher",
+   "assert_id": "testOverrideUserAgentMatcher@1",
+   "variant": "dev",
+   "parent": "testOverrideUserAgentMatcher@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(rules.isAllowed(\"https://example.org/gozilla/page.html\"));",
+   "expected": "",
+   "actual": "rules.isAllowed(\"https://example.org/gozilla/page.html\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "parseContent",
+    "signature": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "start_line": 435,
+    "end_line": 439,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Deprecated\n    @Override\n    public SimpleRobotRules parseContent(String url, byte[] content, String contentType, String robotNames) {\n        return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitRobotNames(robotNames))), false);\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitR...",
+      "start_line": 438,
+      "end_line": 438,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:crawler-commons__crawler-commons@2c2cb3bf:SimpleRobotRulesParserTest:testOverrideUserAgentMatcher@2",
+   "project": "crawler-commons/crawler-commons",
+   "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+   "population": "E1",
+   "test_class": "crawlercommons.robots.SimpleRobotRulesParserTest",
+   "test_method": "testOverrideUserAgentMatcher",
+   "test_method_recorded_name": "testOverrideUserAgentMatcher",
+   "assert_id": "testOverrideUserAgentMatcher@2",
+   "variant": "dev",
+   "parent": "testOverrideUserAgentMatcher@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(rules.isAllowed(\"https://example.org/other/page.html\"));",
+   "expected": "",
+   "actual": "rules.isAllowed(\"https://example.org/other/page.html\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/crawlercommons/robots/SimpleRobotRulesParser.java",
+    "class": "SimpleRobotRulesParser",
+    "method": "parseContent",
+    "signature": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "start_line": 435,
+    "end_line": 439,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Deprecated\n    @Override\n    public SimpleRobotRules parseContent(String url, byte[] content, String contentType, String robotNames) {\n        return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitRobotNames(robotNames))), false);\n    }",
+   "cfg": {
+    "method": "SimpleRobotRulesParser.parseContent(String url, byte[] content, String contentType, String robotNames)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parseContent(url, content, contentType, new LinkedHashSet<>(Arrays.asList(splitR...",
+      "start_line": 438,
+      "end_line": 438,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

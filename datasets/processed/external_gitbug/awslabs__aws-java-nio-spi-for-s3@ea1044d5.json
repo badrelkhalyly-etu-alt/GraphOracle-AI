@@ -1,0 +1,1287 @@
+{
+ "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+ "instances": [
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:getPathMatcher@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "getPathMatcher",
+   "test_method_recorded_name": "getPathMatcher",
+   "assert_id": "getPathMatcher@1",
+   "variant": "dev",
+   "parent": "getPathMatcher@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(FileSystems.getDefault().getPathMatcher(\"glob:*.*\").getClass(),\n                s3FileSystem.getPathMatcher(\"glob:*.*\").getClass());",
+   "expected": "FileSystems.getDefault().getPathMatcher(\"glob:*.*\").getClass()",
+   "actual": "s3FileSystem.getPathMatcher(\"glob:*.*\").getClass()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "getPathMatcher",
+    "signature": "S3FileSystem.getPathMatcher(String syntaxAndPattern)",
+    "start_line": 355,
+    "end_line": 359,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns a {@code PathMatcher} that performs match operations on the\n{@code String} representation of {@link Path} objects by interpreting a\ngiven pattern.\n<p>\nThe {@code syntaxAndPattern} parameter identifies the syntax and the\npattern and takes the form:\n<blockquote><pre>\n<i>syntax</i><b>:</b><i>pattern</i>\n</pre></blockquote>\nwhere {@code ':'} stands for itself.\n<p> A {@code FileSystem} implementation supports the \"{@code glob}\" and\n\"{@code regex}\" syntaxes. The value of the syntax\ncomponent is compared without regard to case.\n<p> When the syntax is \"{@code glob}\" then the {@code String}\nrepresentation of the path is matched using a limited pattern language\nthat resembles regular expressions but with a simpler syntax.\n<p> The following rules are used to interpret glob patterns:\n<ul>\n<li><p> The {@code *} character matches zero or more {@link Character\ncharacters} of a {@link Path#getName(int) name} component without\ncrossing directory boundaries. </p></li>\n<li><p> The {@code **} characters matches zero or more {@link Character\ncharacters} crossing directory boundaries. </p></li>\n<li><p> The {@code ?} character matches exactly one character of a\nname component.</p></li>\n<li><p> The backslash character ({@code \\}) is used to escape characters\nthat would otherwise be interpreted as special characters. The expression\n{@code \\\\} matches a single backslash and \"\\{\" matches a left brace\nfor example.  </p></li>\n<li><p> The {@code [ ]} characters are a <i>bracket expression</i> that\nmatch a single character of a name component out of a set of characters.\nFor example, {@code [abc]} matches {@code \"a\"}, {@code \"b\"}, or {@code \"c\"}.\nThe hyphen ({@code -}) may be used to specify a range so {@code [a-z]}\nspecifies a range that matches from {@code \"a\"} to {@code \"z\"} (inclusive).\nThese forms can be mixed so [abce-g] matches {@code \"a\"}, {@code \"b\"},\n{@code \"c\"}, {@code \"e\"}, {@code \"f\"} or {@code \"g\"}. If the character\nafter the {@code [} is a {@code !} then it is used for negation so {@code\n[!a-c]} matches any character except {@code \"a\"}, {@code \"b\"}, or {@code\n\"c\"}.\n<p> Within a bracket expression the {@code *}, {@code ?} and {@code \\}\ncharacters match themselves. The ({@code -}) character matches itself if\nit is the first character within the brackets, or the first character\nafter the {@code !} if negating.</p></li>\n<li><p> The {@code { }} characters are a group of subpatterns, where\nthe group matches if any subpattern in the group matches. The {@code \",\"}\ncharacter is used to separate the subpatterns. Groups cannot be nested.\n</p></li>\n<li><p> Leading period dot characters in file name are\ntreated as regular characters in match operations. For example,\nthe {@code \"*\"} glob pattern matches file name {@code \".login\"}.\nThe {@link Files#isHidden} method may be used to test whether a file\nis considered hidden.\n</p></li>\n<li><p> All other characters match themselves in an implementation\ndependent manner. This includes characters representing any {@link\nFileSystem#getSeparator name-separators}. </p></li>\n<li><p> The matching of {@link Path#getRoot root} components is highly\nimplementation-dependent and is not specified. </p></li>\n</ul>\n<p> When the syntax is \"{@code regex}\" then the pattern component is a\nregular expression as defined by the {@link Pattern}\nclass.\n<p>  For both the glob and regex syntaxes, the matching details, such as\nwhether the matching is case sensitive, are implementation-dependent\nand therefore not specified.\n@param syntaxAndPattern The syntax and pattern\n@return A path matcher that may be used to match paths against the pattern\n@throws IllegalArgumentException      If the parameter does not take the form: {@code syntax:pattern}\n@throws PatternSyntaxException        If the pattern is invalid\n@throws UnsupportedOperationException If the pattern syntax is not known to the implementation\n@see Files#newDirectoryStream(Path, String)",
+   "method_source": "    @Override\n    public PathMatcher getPathMatcher(String syntaxAndPattern) {\n        //todo this assumes the JDK will be on a system where path matching of the default filesystem is Posix like.\n        return FileSystems.getDefault().getPathMatcher(syntaxAndPattern);\n    }",
+   "cfg": {
+    "method": "S3FileSystem.getPathMatcher(String syntaxAndPattern)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return FileSystems.getDefault().getPathMatcher(syntaxAndPattern);",
+      "start_line": 358,
+      "end_line": 358,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:isReadOnly@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "isReadOnly",
+   "test_method_recorded_name": "isReadOnly",
+   "assert_id": "isReadOnly@1",
+   "variant": "dev",
+   "parent": "isReadOnly@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(s3FileSystem.isReadOnly());",
+   "expected": "",
+   "actual": "s3FileSystem.isReadOnly()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "isReadOnly",
+    "signature": "S3FileSystem.isReadOnly()",
+    "start_line": 137,
+    "end_line": 140,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Tells whether or not this file system allows only read-only access to\nits file stores.\n<br>\nThis is currently always false. The ability to write an individual object depend on the IAM role that is used by the principal\nand the ACL of the bucket, but S3 itself is not inherently read only.\n@return {@code false}",
+   "method_source": "    @Override\n    public boolean isReadOnly() {\n        return false;\n    }",
+   "cfg": {
+    "method": "S3FileSystem.isReadOnly()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:isOpen@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "isOpen",
+   "test_method_recorded_name": "isOpen",
+   "assert_id": "isOpen@1",
+   "variant": "dev",
+   "parent": "isOpen@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(\"File system should be open when newly created\", s3FileSystem.isOpen());",
+   "expected": "",
+   "actual": "s3FileSystem.isOpen()",
+   "message": "\"File system should be open when newly created\"",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "isOpen",
+    "signature": "S3FileSystem.isOpen()",
+    "start_line": 123,
+    "end_line": 126,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Tells whether or not this file system is open.\n<p> File systems created by the default provider are always open.\n@return {@code true} if, and only if, this file system is open",
+   "method_source": "    @Override\n    public boolean isOpen() {\n        return open;\n    }",
+   "cfg": {
+    "method": "S3FileSystem.isOpen()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return open;",
+      "start_line": 125,
+      "end_line": 125,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:getRootDirectories@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "getRootDirectories",
+   "test_method_recorded_name": "getRootDirectories",
+   "assert_id": "getRootDirectories@1",
+   "variant": "dev",
+   "parent": "getRootDirectories@1",
+   "assert_kind": "assertNotNull",
+   "assert_style": "junit",
+   "assert_text": "assertNotNull(rootDirectories);",
+   "expected": "",
+   "actual": "rootDirectories",
+   "message": "",
+   "traced_from": "s3FileSystem.getRootDirectories()",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "getRootDirectories",
+    "signature": "S3FileSystem.getRootDirectories()",
+    "start_line": 183,
+    "end_line": 186,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns an object to iterate over the paths of the root directories.\n<p> A file system provides access to a file store that may be composed\nof a number of distinct file hierarchies, each with its own top-level\nroot directory. Unless denied by the security manager, each element in\nthe returned iterator corresponds to the root directory of a distinct\nfile hierarchy. The order of the elements is not defined. The file\nhierarchies may change during the lifetime of the Java virtual machine.\nFor example, in some implementations, the insertion of removable media\nmay result in the creation of a new file hierarchy with its own\ntop-level directory.\n<p> When a security manager is installed, it is invoked to check access\nto the each root directory. If denied, the root directory is not returned\nby the iterator. In the case of the default provider, the {@link\nSecurityManager#checkRead(String)} method is invoked to check read access\nto each root directory. It is system dependent if the permission checks\nare done when the iterator is obtained or during iteration.\n@return An object to iterate over the root directories",
+   "method_source": "    @Override\n    public Iterable<Path> getRootDirectories() {\n        return S3Path.getPath(this, \"/\");\n    }",
+   "cfg": {
+    "method": "S3FileSystem.getRootDirectories()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return S3Path.getPath(this, \"/\");",
+      "start_line": 185,
+      "end_line": 185,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:supportedFileAttributeViews@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "supportedFileAttributeViews",
+   "test_method_recorded_name": "supportedFileAttributeViews",
+   "assert_id": "supportedFileAttributeViews@1",
+   "variant": "dev",
+   "parent": "supportedFileAttributeViews@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(s3FileSystem.supportedFileAttributeViews().contains(\"basic\"));",
+   "expected": "",
+   "actual": "s3FileSystem.supportedFileAttributeViews().contains(\"basic\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "supportedFileAttributeViews",
+    "signature": "S3FileSystem.supportedFileAttributeViews()",
+    "start_line": 207,
+    "end_line": 212,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the set of the file attribute views supported by this {@code FileSystem}.\n<br>\nThis FileSystem currently supports only the \"basic\" file attribute view.\n@return An unmodifiable set of the names of the supported file attribute\nviews",
+   "method_source": "    @Override\n    public Set<String> supportedFileAttributeViews() {\n        HashSet<String> views = new HashSet<>(2);\n        views.add(BASIC_FILE_ATTRIBUTE_VIEW);\n        return Collections.unmodifiableSet(views);\n    }",
+   "cfg": {
+    "method": "S3FileSystem.supportedFileAttributeViews()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "HashSet<String> views = new HashSet<>(2);",
+      "start_line": 209,
+      "end_line": 209,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "views.add(BASIC_FILE_ATTRIBUTE_VIEW);",
+      "start_line": 210,
+      "end_line": 210,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return Collections.unmodifiableSet(views);",
+      "start_line": 211,
+      "end_line": 211,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:getPath@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "getPath",
+   "test_method_recorded_name": "getPath",
+   "assert_id": "getPath@1",
+   "variant": "dev",
+   "parent": "getPath@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(s3FileSystem.getPath(\"/\"), S3Path.getPath(s3FileSystem, S3Path.PATH_SEPARATOR));",
+   "expected": "s3FileSystem.getPath(\"/\")",
+   "actual": "S3Path.getPath(s3FileSystem, S3Path.PATH_SEPARATOR)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3Path.java",
+    "class": "S3Path",
+    "method": "getPath",
+    "signature": "S3Path.getPath(S3FileSystem fs, S3Object s3Object)",
+    "start_line": 46,
+    "end_line": 48,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Construct a path from an S3 object in the bucket represented by the filesystem\n@param fs the filesystem that holds (or will hold) the object represented by {@code s3Object}\n@param s3Object the object\n@return a new {@code S3Path}",
+   "method_source": "    public static S3Path getPath(S3FileSystem fs, S3Object s3Object){\n        return getPath(fs, s3Object.key());\n    }",
+   "cfg": {
+    "method": "S3Path.getPath(S3FileSystem fs, S3Object s3Object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return getPath(fs, s3Object.key());",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:close@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "close",
+   "test_method_recorded_name": "close",
+   "assert_id": "close@1",
+   "variant": "dev",
+   "parent": "close@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, s3FileSystem.getOpenChannels().size());",
+   "expected": "0",
+   "actual": "s3FileSystem.getOpenChannels().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "getOpenChannels",
+    "signature": "S3FileSystem.getOpenChannels()",
+    "start_line": 389,
+    "end_line": 391,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The list of currently open channels. Exposed mainly for testing\n@return a read only view wrapping the set of currently open channels.",
+   "method_source": "    protected Set<Channel> getOpenChannels(){\n        return Collections.unmodifiableSet(openChannels);\n    }",
+   "cfg": {
+    "method": "S3FileSystem.getOpenChannels()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return Collections.unmodifiableSet(openChannels);",
+      "start_line": 390,
+      "end_line": 390,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:close@2",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "close",
+   "test_method_recorded_name": "close",
+   "assert_id": "close@2",
+   "variant": "dev",
+   "parent": "close@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(\"File system should return false from isOpen when closed has been called\", s3FileSystem.isOpen());",
+   "expected": "",
+   "actual": "s3FileSystem.isOpen()",
+   "message": "\"File system should return false from isOpen when closed has been called\"",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "isOpen",
+    "signature": "S3FileSystem.isOpen()",
+    "start_line": 123,
+    "end_line": 126,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Tells whether or not this file system is open.\n<p> File systems created by the default provider are always open.\n@return {@code true} if, and only if, this file system is open",
+   "method_source": "    @Override\n    public boolean isOpen() {\n        return open;\n    }",
+   "cfg": {
+    "method": "S3FileSystem.isOpen()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return open;",
+      "start_line": 125,
+      "end_line": 125,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:bucketName@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "bucketName",
+   "test_method_recorded_name": "bucketName",
+   "assert_id": "bucketName@1",
+   "variant": "dev",
+   "parent": "bucketName@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"mybucket\", s3FileSystem.bucketName());",
+   "expected": "\"mybucket\"",
+   "actual": "s3FileSystem.bucketName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "bucketName",
+    "signature": "S3FileSystem.bucketName()",
+    "start_line": 86,
+    "end_line": 88,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Obtain the name of the bucket represented by this FileSystem instance\n@return the bucket name",
+   "method_source": "    public String bucketName() {\n        return bucketName;\n    }",
+   "cfg": {
+    "method": "S3FileSystem.bucketName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return bucketName;",
+      "start_line": 87,
+      "end_line": 87,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:getFileStores@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "getFileStores",
+   "test_method_recorded_name": "getFileStores",
+   "assert_id": "getFileStores@1",
+   "variant": "dev",
+   "parent": "getFileStores@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Collections.EMPTY_SET, s3FileSystem.getFileStores());",
+   "expected": "Collections.EMPTY_SET",
+   "actual": "s3FileSystem.getFileStores()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "getFileStores",
+    "signature": "S3FileSystem.getFileStores()",
+    "start_line": 193,
+    "end_line": 197,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "An S3 bucket has no partitions, size limits or limits on the number of objects stored so there are no FileStores.\n@return An immutable empty set",
+   "method_source": "    @Override\n    @SuppressWarnings(\"unchecked\")\n    public Iterable<FileStore> getFileStores() {\n        return Collections.EMPTY_SET;\n    }",
+   "cfg": {
+    "method": "S3FileSystem.getFileStores()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return Collections.EMPTY_SET;",
+      "start_line": 196,
+      "end_line": 196,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:awslabs__aws-java-nio-spi-for-s3@ea1044d5:S3FileSystemTest:getSeparator@1",
+   "project": "awslabs/aws-java-nio-spi-for-s3",
+   "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+   "population": "E1",
+   "test_class": "software.amazon.nio.spi.s3.S3FileSystemTest",
+   "test_method": "getSeparator",
+   "test_method_recorded_name": "getSeparator",
+   "assert_id": "getSeparator@1",
+   "variant": "dev",
+   "parent": "getSeparator@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"/\", new S3FileSystem(s3Uri, provider).getSeparator());",
+   "expected": "\"/\"",
+   "actual": "new S3FileSystem(s3Uri, provider).getSeparator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/software/amazon/nio/spi/s3/S3FileSystem.java",
+    "class": "S3FileSystem",
+    "method": "getSeparator",
+    "signature": "S3FileSystem.getSeparator()",
+    "start_line": 156,
+    "end_line": 159,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the name separator '/', represented as a string.\n<p> The name separator is used to separate names in a path string. An\nimplementation may support multiple name separators in which case this\nmethod returns an implementation specific <em>default</em> name separator.\nThis separator is used when creating path strings by invoking the {@link\nPath#toString() toString()} method.\n<p> In the case of the default provider, this method returns the same\nseparator as {@link File#separator}.\n@return The name separator \"/\"",
+   "method_source": "    @Override\n    public String getSeparator() {\n        return S3Path.PATH_SEPARATOR;\n    }",
+   "cfg": {
+    "method": "S3FileSystem.getSeparator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return S3Path.PATH_SEPARATOR;",
+      "start_line": 158,
+      "end_line": 158,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

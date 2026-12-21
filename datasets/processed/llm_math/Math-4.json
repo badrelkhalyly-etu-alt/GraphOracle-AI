@@ -1,0 +1,1587 @@
+{
+ "bug": "Math-4",
+ "class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 8,
+ "status": "ok",
+ "n_instances": 7,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 1
+ },
+ "instances": [
+  {
+   "instance_id": "Math-4:LLM:testIntersectionInside@1",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testIntersectionInside",
+   "assert_id": "testIntersectionInside@1",
+   "variant": "llm",
+   "parent": "testIntersectionInside@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(p);",
+   "expected": "",
+   "actual": "p",
+   "message": "",
+   "traced_from": "s1.intersection(s2, true)",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "119": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "121": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "122": [
+     1,
+     9,
+     2,
+     2
+    ],
+    "124": [
+     1,
+     9,
+     2,
+     2
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-4:LLM:testIntersectionInside@3",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testIntersectionInside",
+   "assert_id": "testIntersectionInside@3",
+   "variant": "llm",
+   "parent": "testIntersectionInside@3",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(s1.intersection(s2, false));",
+   "expected": "",
+   "actual": "s1.intersection(s2, false)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "119": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "121": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "122": [
+     1,
+     9,
+     2,
+     2
+    ],
+    "124": [
+     1,
+     9,
+     2,
+     2
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-4:LLM:testIntersectionAtEndPoint@1",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testIntersectionAtEndPoint",
+   "assert_id": "testIntersectionAtEndPoint@1",
+   "variant": "llm",
+   "parent": "testIntersectionAtEndPoint@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(s1.intersection(s2, true));",
+   "expected": "",
+   "actual": "s1.intersection(s2, true)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "119": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "121": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "122": [
+     1,
+     9,
+     2,
+     2
+    ],
+    "124": [
+     5,
+     5,
+     3,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-4:LLM:testIntersectionAtEndPoint@2",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testIntersectionAtEndPoint",
+   "assert_id": "testIntersectionAtEndPoint@2",
+   "variant": "llm",
+   "parent": "testIntersectionAtEndPoint@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(s1.intersection(s2, false));",
+   "expected": "",
+   "actual": "s1.intersection(s2, false)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "119": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "121": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "122": [
+     1,
+     9,
+     2,
+     2
+    ],
+    "124": [
+     5,
+     5,
+     3,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-4:LLM:testNoIntersectionOutsideRange@1",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testNoIntersectionOutsideRange",
+   "assert_id": "testNoIntersectionOutsideRange@1",
+   "variant": "llm",
+   "parent": "testNoIntersectionOutsideRange@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(s1.intersection(s2, true));",
+   "expected": "",
+   "actual": "s1.intersection(s2, true)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "119": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "121": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "122": [
+     5,
+     5,
+     3,
+     1
+    ],
+    "124": [
+     5,
+     5,
+     3,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-4:LLM:testNoIntersectionOutsideRange@2",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testNoIntersectionOutsideRange",
+   "assert_id": "testNoIntersectionOutsideRange@2",
+   "variant": "llm",
+   "parent": "testNoIntersectionOutsideRange@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(s1.intersection(s2, false));",
+   "expected": "",
+   "actual": "s1.intersection(s2, false)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "119": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "121": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "122": [
+     5,
+     5,
+     3,
+     1
+    ],
+    "124": [
+     5,
+     5,
+     3,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-4:LLM:testSkewLinesDoNotIntersect@1",
+   "project": "Math",
+   "bug": "Math-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.SubLineLLMTest",
+   "test_method": "testSkewLinesDoNotIntersect",
+   "assert_id": "testSkewLinesDoNotIntersect@1",
+   "variant": "llm",
+   "parent": "testSkewLinesDoNotIntersect@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(s1.intersection(s2, true));",
+   "expected": "",
+   "actual": "s1.intersection(s2, true)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/SubLine.java",
+    "class": "SubLine",
+    "method": "intersection",
+    "signature": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "start_line": 110,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the intersection of the instance and another sub-line.\n<p>\nThis method is related to the {@link Line#intersection(Line)\nintersection} method in the {@link Line Line} class, but in addition\nto compute the point along infinite lines, it also checks the point\nlies on both sub-line ranges.\n</p>\n@param subLine other sub-line which may intersect instance\n@param includeEndPoints if true, endpoints are considered to belong to\ninstance (i.e. they are closed sets) and may be returned, otherwise endpoints\nare considered to not belong to instance (i.e. they are open sets) and intersection\noccurring on endpoints lead to null being returned\n@return the intersection point if there is one, null if the sub-lines don't intersect",
+   "method_source": "    public Vector3D intersection(final SubLine subLine, final boolean includeEndPoints) {\n\n        // compute the intersection on infinite line\n        Vector3D v1D = line.intersection(subLine.line);\n\n        // check location of point with respect to first sub-line\n        Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));\n\n        // check location of point with respect to second sub-line\n        Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));\n\n        if (includeEndPoints) {\n            return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;\n        } else {\n            return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;\n        }\n\n    }",
+   "cfg": {
+    "method": "SubLine.intersection(final SubLine subLine, final boolean includeEndPoints)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Vector3D v1D = line.intersection(subLine.line);",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Location loc2 = subLine.remainingRegion.checkPoint(subLine.line.toSubSpace(v1D));",
+      "start_line": 119,
+      "end_line": 119,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (includeEndPoints)",
+      "start_line": 121,
+      "end_line": 125,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return ((loc1 != Location.OUTSIDE) && (loc2 != Location.OUTSIDE)) ? v1D : null;",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ((loc1 == Location.INSIDE) && (loc2 == Location.INSIDE)) ? v1D : null;",
+      "start_line": 124,
+      "end_line": 124,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 11,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "116": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "119": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "121": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "122": [
+     10,
+     0,
+     4,
+     0
+    ],
+    "124": [
+     10,
+     0,
+     4,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

@@ -1,0 +1,227 @@
+{
+ "bug": "revelc__formatter-maven-plugin@3e9843d2",
+ "instances": [
+  {
+   "instance_id": "GB:revelc__formatter-maven-plugin@3e9843d2:CssFormatterTest:testIsIntialized@1",
+   "project": "revelc/formatter-maven-plugin",
+   "bug": "revelc__formatter-maven-plugin@3e9843d2",
+   "population": "E1",
+   "test_class": "net.revelc.code.formatter.css.CssFormatterTest",
+   "test_method": "testIsIntialized",
+   "test_method_recorded_name": "testIsIntialized",
+   "assert_id": "testIsIntialized@1",
+   "variant": "dev",
+   "parent": "testIsIntialized@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertFalse(cssFormatter.isInitialized());",
+   "expected": "",
+   "actual": "cssFormatter.isInitialized()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/revelc/code/formatter/css/CssFormatter.java",
+    "class": "CssFormatter",
+    "method": "isInitialized",
+    "signature": "CssFormatter.isInitialized()",
+    "start_line": 69,
+    "end_line": 72,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean isInitialized() {\n        return this.formatter != null;\n    }",
+   "cfg": {
+    "method": "CssFormatter.isInitialized()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.formatter != null;",
+      "start_line": 71,
+      "end_line": 71,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:revelc__formatter-maven-plugin@3e9843d2:CssFormatterTest:testIsIntialized@2",
+   "project": "revelc/formatter-maven-plugin",
+   "bug": "revelc__formatter-maven-plugin@3e9843d2",
+   "population": "E1",
+   "test_class": "net.revelc.code.formatter.css.CssFormatterTest",
+   "test_method": "testIsIntialized",
+   "test_method_recorded_name": "testIsIntialized",
+   "assert_id": "testIsIntialized@2",
+   "variant": "dev",
+   "parent": "testIsIntialized@2",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertTrue(cssFormatter.isInitialized());",
+   "expected": "",
+   "actual": "cssFormatter.isInitialized()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/revelc/code/formatter/css/CssFormatter.java",
+    "class": "CssFormatter",
+    "method": "isInitialized",
+    "signature": "CssFormatter.isInitialized()",
+    "start_line": 69,
+    "end_line": 72,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean isInitialized() {\n        return this.formatter != null;\n    }",
+   "cfg": {
+    "method": "CssFormatter.isInitialized()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.formatter != null;",
+      "start_line": 71,
+      "end_line": 71,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

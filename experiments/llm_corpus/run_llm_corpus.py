@@ -34,16 +34,17 @@ WORK = Path("/tmp/go-llm")
 
 def run_one(entry, rows, provenance):
     bug = entry["bug"]
+    project = bug.split("-")[0]
     bid = int(bug.split("-")[1])
-    _, rb, rf = rows[str(bid)][:3]
+    _, rb, rf = rows[project][str(bid)][:3]
     work = WORK / bug
     if work.exists():
         shutil.rmtree(work)
     fixed, buggy = work / "fixed", work / "buggy"
-    materialise(REPOS["Lang"], rf, fixed)
+    materialise(REPOS[project], rf, fixed)
     shutil.copytree(fixed, buggy)
-    sh(f"patch -p1 -s --no-backup-if-mismatch -d {buggy} < {D4J / 'Lang/patches' / f'{bid}.src.patch'}")
-    src_dir, test_dir = layout("Lang", rf, rb)
+    sh(f"patch -p1 -s --no-backup-if-mismatch -d {buggy} < {D4J / project / 'patches' / f'{bid}.src.patch'}")
+    src_dir, test_dir = layout(project, rf, rb)
     runtime = ex.runtime_classes(WORK)
     fqn = entry["package"] + "." + entry["class"]
     rel = fqn.replace(".", "/") + ".java"
@@ -113,7 +114,7 @@ def run_one(entry, rows, provenance):
         cov = coverage.get(a.test_method, {}).get(relp, {})
         msrc, _ = index.methods(path)
         insts.append({
-            "instance_id": f"{bug}:LLM:{a.id}", "project": "Lang", "bug": bug, "bug_num": bid,
+            "instance_id": f"{bug}:LLM:{a.id}", "project": project, "bug": bug, "bug_num": bid,
             "test_class": fqn, "test_method": a.test_method, "assert_id": a.id,
             "variant": "llm", "parent": a.id, "generator": provenance,
             "assert_kind": a.kind, "assert_text": a.text, "expected": a.expected, "actual": a.actual,
@@ -135,7 +136,8 @@ def run_one(entry, rows, provenance):
 
 def main():
     man = json.loads((GEN / "manifest.json").read_text())
-    rows = {r.split(",")[0]: r.split(",") for r in (D4J / "Lang/active-bugs.csv").read_text().splitlines()[1:]}
+    rows = {pj: {r.split(",")[0]: r.split(",") for r in (D4J / pj / "active-bugs.csv").read_text().splitlines()[1:]}
+            for pj in ("Lang", "Math")}
     OUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     for e in man["tests"]:

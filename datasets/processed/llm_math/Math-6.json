@@ -1,0 +1,514 @@
+{
+ "bug": "Math-6",
+ "class": "org.apache.commons.math3.optim.BaseOptimizerLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 3,
+ "n_assertions": 7,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 2
+ },
+ "instances": [
+  {
+   "instance_id": "Math-6:LLM:testCountersStartAtZero@1",
+   "project": "Math",
+   "bug": "Math-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.math3.optim.BaseOptimizerLLMTest",
+   "test_method": "testCountersStartAtZero",
+   "assert_id": "testCountersStartAtZero@1",
+   "variant": "llm",
+   "parent": "testCountersStartAtZero@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, opt.getEvaluations());",
+   "expected": "0",
+   "actual": "opt.getEvaluations()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/BaseOptimizer.java",
+    "class": "BaseOptimizer",
+    "method": "getEvaluations",
+    "signature": "BaseOptimizer.getEvaluations()",
+    "start_line": 54,
+    "end_line": 54,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the number of evaluations of the objective function.\nThe number of evaluations corresponds to the last call to the\n{@code optimize} method. It is 0 if the method has not been\ncalled yet.\n@return the number of evaluations of the objective function.",
+   "method_source": "    int getEvaluations();",
+   "cfg": {
+    "method": "BaseOptimizer.getEvaluations()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-6:LLM:testCountersStartAtZero@2",
+   "project": "Math",
+   "bug": "Math-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.math3.optim.BaseOptimizerLLMTest",
+   "test_method": "testCountersStartAtZero",
+   "assert_id": "testCountersStartAtZero@2",
+   "variant": "llm",
+   "parent": "testCountersStartAtZero@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, opt.getIterations());",
+   "expected": "0",
+   "actual": "opt.getIterations()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optim/BaseOptimizer.java",
+    "class": "BaseOptimizer",
+    "method": "getIterations",
+    "signature": "BaseOptimizer.getIterations()",
+    "start_line": 92,
+    "end_line": 94,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the number of iterations performed by the algorithm.\nThe number iterations corresponds to the last call to the\n{@code optimize} method. It is 0 if the method has not been\ncalled yet.\n@return the number of evaluations of the objective function.",
+   "method_source": "    public int getIterations() {\n        return iterations.getCount();\n    }",
+   "cfg": {
+    "method": "BaseOptimizer.getIterations()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return iterations.getCount();",
+      "start_line": 93,
+      "end_line": 93,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "93": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-6:LLM:testCountersAfterOptimization@3",
+   "project": "Math",
+   "bug": "Math-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.math3.optim.BaseOptimizerLLMTest",
+   "test_method": "testCountersAfterOptimization",
+   "assert_id": "testCountersAfterOptimization@3",
+   "variant": "llm",
+   "parent": "testCountersAfterOptimization@3",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(opt.getEvaluations() > 0);",
+   "expected": "",
+   "actual": "opt.getEvaluations() > 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/BaseOptimizer.java",
+    "class": "BaseOptimizer",
+    "method": "getEvaluations",
+    "signature": "BaseOptimizer.getEvaluations()",
+    "start_line": 54,
+    "end_line": 54,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the number of evaluations of the objective function.\nThe number of evaluations corresponds to the last call to the\n{@code optimize} method. It is 0 if the method has not been\ncalled yet.\n@return the number of evaluations of the objective function.",
+   "method_source": "    int getEvaluations();",
+   "cfg": {
+    "method": "BaseOptimizer.getEvaluations()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-6:LLM:testCountersAfterOptimization@4",
+   "project": "Math",
+   "bug": "Math-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.math3.optim.BaseOptimizerLLMTest",
+   "test_method": "testCountersAfterOptimization",
+   "assert_id": "testCountersAfterOptimization@4",
+   "variant": "llm",
+   "parent": "testCountersAfterOptimization@4",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(opt.getIterations() > 0);",
+   "expected": "",
+   "actual": "opt.getIterations() > 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optim/BaseOptimizer.java",
+    "class": "BaseOptimizer",
+    "method": "getIterations",
+    "signature": "BaseOptimizer.getIterations()",
+    "start_line": 92,
+    "end_line": 94,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the number of iterations performed by the algorithm.\nThe number iterations corresponds to the last call to the\n{@code optimize} method. It is 0 if the method has not been\ncalled yet.\n@return the number of evaluations of the objective function.",
+   "method_source": "    public int getIterations() {\n        return iterations.getCount();\n    }",
+   "cfg": {
+    "method": "BaseOptimizer.getIterations()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return iterations.getCount();",
+      "start_line": 93,
+      "end_line": 93,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "93": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-6:LLM:testConvergenceCheckerIsKept@1",
+   "project": "Math",
+   "bug": "Math-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.math3.optim.BaseOptimizerLLMTest",
+   "test_method": "testConvergenceCheckerIsKept",
+   "assert_id": "testConvergenceCheckerIsKept@1",
+   "variant": "llm",
+   "parent": "testConvergenceCheckerIsKept@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(opt.getConvergenceChecker());",
+   "expected": "",
+   "actual": "opt.getConvergenceChecker()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/BaseOptimizer.java",
+    "class": "BaseOptimizer",
+    "method": "getConvergenceChecker",
+    "signature": "BaseOptimizer.getConvergenceChecker()",
+    "start_line": 61,
+    "end_line": 61,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the convergence checker.\n@return the object used to check for convergence.",
+   "method_source": "    ConvergenceChecker<PAIR> getConvergenceChecker();",
+   "cfg": {
+    "method": "BaseOptimizer.getConvergenceChecker()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

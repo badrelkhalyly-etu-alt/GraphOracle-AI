@@ -1,0 +1,1281 @@
+{
+ "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+ "instances": [
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrieveMessageTemplate1@1",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrieveMessageTemplate1",
+   "test_method_recorded_name": "testRetrieveMessageTemplate1",
+   "assert_id": "testRetrieveMessageTemplate1@1",
+   "variant": "dev",
+   "parent": "testRetrieveMessageTemplate1@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(7, templates.data().size());",
+   "expected": "7",
+   "actual": "templates.data().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrieveTemplates",
+    "signature": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "start_line": 84,
+    "end_line": 86,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "When a message template is returned, the response will include all its translations (if any).\nMessage templates are grouped by the name field. You can use the limit parameter to define the number of items\nreturned. This limit applies to the maximum number of message template names that may be returned,\nnot the maximum number of objects.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@return {@link MessageTemplates} List of templates\n@see <a href=\"https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates\">Message templates</a>",
+   "method_source": "    public MessageTemplates retrieveTemplates(String whatsappBusinessAccountId) {\n        return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusinessAccountId));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusin...",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrieveMessageTemplate1@2",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrieveMessageTemplate1",
+   "test_method_recorded_name": "testRetrieveMessageTemplate1",
+   "assert_id": "testRetrieveMessageTemplate1@2",
+   "variant": "dev",
+   "parent": "testRetrieveMessageTemplate1@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"welcome_template3\", templates.data().get(0).name());",
+   "expected": "\"welcome_template3\"",
+   "actual": "templates.data().get(0).name()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrieveTemplates",
+    "signature": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "start_line": 84,
+    "end_line": 86,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "When a message template is returned, the response will include all its translations (if any).\nMessage templates are grouped by the name field. You can use the limit parameter to define the number of items\nreturned. This limit applies to the maximum number of message template names that may be returned,\nnot the maximum number of objects.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@return {@link MessageTemplates} List of templates\n@see <a href=\"https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates\">Message templates</a>",
+   "method_source": "    public MessageTemplates retrieveTemplates(String whatsappBusinessAccountId) {\n        return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusinessAccountId));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusin...",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrieveMessageTemplate1@3",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrieveMessageTemplate1",
+   "test_method_recorded_name": "testRetrieveMessageTemplate1",
+   "assert_id": "testRetrieveMessageTemplate1@3",
+   "variant": "dev",
+   "parent": "testRetrieveMessageTemplate1@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"Hello {{1}}, welcome to our {{2}} test.\", templates.data().get(0).components().get(1).getText());",
+   "expected": "\"Hello {{1}}, welcome to our {{2}} test.\"",
+   "actual": "templates.data().get(0).components().get(1).getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrieveTemplates",
+    "signature": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "start_line": 84,
+    "end_line": 86,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "When a message template is returned, the response will include all its translations (if any).\nMessage templates are grouped by the name field. You can use the limit parameter to define the number of items\nreturned. This limit applies to the maximum number of message template names that may be returned,\nnot the maximum number of objects.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@return {@link MessageTemplates} List of templates\n@see <a href=\"https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates\">Message templates</a>",
+   "method_source": "    public MessageTemplates retrieveTemplates(String whatsappBusinessAccountId) {\n        return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusinessAccountId));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusin...",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrieveMessageTemplate1@4",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrieveMessageTemplate1",
+   "test_method_recorded_name": "testRetrieveMessageTemplate1",
+   "assert_id": "testRetrieveMessageTemplate1@4",
+   "variant": "dev",
+   "parent": "testRetrieveMessageTemplate1@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"1772832833109192\", templates.data().get(6).id());",
+   "expected": "\"1772832833109192\"",
+   "actual": "templates.data().get(6).id()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrieveTemplates",
+    "signature": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "start_line": 84,
+    "end_line": 86,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "When a message template is returned, the response will include all its translations (if any).\nMessage templates are grouped by the name field. You can use the limit parameter to define the number of items\nreturned. This limit applies to the maximum number of message template names that may be returned,\nnot the maximum number of objects.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@return {@link MessageTemplates} List of templates\n@see <a href=\"https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates\">Message templates</a>",
+   "method_source": "    public MessageTemplates retrieveTemplates(String whatsappBusinessAccountId) {\n        return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusinessAccountId));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrieveTemplates(String whatsappBusinessAccountId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrieveTemplates(whatsappBusin...",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrievePhoneNumberWithSpecificFields@6",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrievePhoneNumberWithSpecificFields",
+   "test_method_recorded_name": "testRetrievePhoneNumberWithSpecificFields",
+   "assert_id": "testRetrievePhoneNumberWithSpecificFields@6",
+   "variant": "dev",
+   "parent": "testRetrievePhoneNumberWithSpecificFields@6",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"109219645287979\", phoneNumber.id());",
+   "expected": "\"109219645287979\"",
+   "actual": "phoneNumber.id()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrievePhoneNumber",
+    "signature": "WhatsappBusinessManagementApi.retrievePhoneNumber(String phoneNumberId)",
+    "start_line": 131,
+    "end_line": 134,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Retrieve a phone number by ID\n@param phoneNumberId the phone number id\n@return the phone number\n@see <a href=\"https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/phone_numbers/\">api docs</a>",
+   "method_source": "    public PhoneNumber retrievePhoneNumber(String phoneNumberId) {\n\n        return executeSync(whatsappBusinessManagementApiService.retrievePhoneNumber(phoneNumberId, new HashMap<>()));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrievePhoneNumber(String phoneNumberId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrievePhoneNumber(phoneNumber...",
+      "start_line": 133,
+      "end_line": 133,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrievePhoneNumber@6",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrievePhoneNumber",
+   "test_method_recorded_name": "testRetrievePhoneNumber",
+   "assert_id": "testRetrievePhoneNumber@6",
+   "variant": "dev",
+   "parent": "testRetrievePhoneNumber@6",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"NOT_VERIFIED\", phoneNumber.codeVerificationStatus());",
+   "expected": "\"NOT_VERIFIED\"",
+   "actual": "phoneNumber.codeVerificationStatus()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrievePhoneNumber",
+    "signature": "WhatsappBusinessManagementApi.retrievePhoneNumber(String phoneNumberId)",
+    "start_line": 131,
+    "end_line": 134,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Retrieve a phone number by ID\n@param phoneNumberId the phone number id\n@return the phone number\n@see <a href=\"https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/phone_numbers/\">api docs</a>",
+   "method_source": "    public PhoneNumber retrievePhoneNumber(String phoneNumberId) {\n\n        return executeSync(whatsappBusinessManagementApiService.retrievePhoneNumber(phoneNumberId, new HashMap<>()));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrievePhoneNumber(String phoneNumberId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrievePhoneNumber(phoneNumber...",
+      "start_line": 133,
+      "end_line": 133,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testRetrievePhoneNumber@7",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testRetrievePhoneNumber",
+   "test_method_recorded_name": "testRetrievePhoneNumber",
+   "assert_id": "testRetrievePhoneNumber@7",
+   "variant": "dev",
+   "parent": "testRetrievePhoneNumber@7",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"109219645287979\", phoneNumber.id());",
+   "expected": "\"109219645287979\"",
+   "actual": "phoneNumber.id()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "retrievePhoneNumber",
+    "signature": "WhatsappBusinessManagementApi.retrievePhoneNumber(String phoneNumberId)",
+    "start_line": 131,
+    "end_line": 134,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Retrieve a phone number by ID\n@param phoneNumberId the phone number id\n@return the phone number\n@see <a href=\"https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/phone_numbers/\">api docs</a>",
+   "method_source": "    public PhoneNumber retrievePhoneNumber(String phoneNumberId) {\n\n        return executeSync(whatsappBusinessManagementApiService.retrievePhoneNumber(phoneNumberId, new HashMap<>()));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.retrievePhoneNumber(String phoneNumberId)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.retrievePhoneNumber(phoneNumber...",
+      "start_line": 133,
+      "end_line": 133,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testCreateMessageTemplate@3",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testCreateMessageTemplate",
+   "test_method_recorded_name": "testCreateMessageTemplate",
+   "assert_id": "testCreateMessageTemplate@3",
+   "variant": "dev",
+   "parent": "testCreateMessageTemplate@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"952305634123456\", response.id());",
+   "expected": "\"952305634123456\"",
+   "actual": "response.id()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "createMessageTemplate",
+    "signature": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "start_line": 44,
+    "end_line": 47,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Use the WhatsApp Business Management API to create new message templates,\nmedia message templates, or interactive message templates.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@param messageTemplate           {@link MessageTemplate} object\n@return {@link Template} template",
+   "method_source": "    public Template createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate) {\n\n        return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappBusinessAccountId, messageTemplate));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappB...",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testCreateMessageTemplate@4",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testCreateMessageTemplate",
+   "test_method_recorded_name": "testCreateMessageTemplate",
+   "assert_id": "testCreateMessageTemplate@4",
+   "variant": "dev",
+   "parent": "testCreateMessageTemplate@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(\"REJECTED\", response.status());",
+   "expected": "\"REJECTED\"",
+   "actual": "response.status()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "createMessageTemplate",
+    "signature": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "start_line": 44,
+    "end_line": 47,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Use the WhatsApp Business Management API to create new message templates,\nmedia message templates, or interactive message templates.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@param messageTemplate           {@link MessageTemplate} object\n@return {@link Template} template",
+   "method_source": "    public Template createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate) {\n\n        return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappBusinessAccountId, messageTemplate));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappB...",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testCreateMessageTemplate@5",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testCreateMessageTemplate",
+   "test_method_recorded_name": "testCreateMessageTemplate",
+   "assert_id": "testCreateMessageTemplate@5",
+   "variant": "dev",
+   "parent": "testCreateMessageTemplate@5",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertEquals(Category.UTILITY, response.category());",
+   "expected": "Category.UTILITY",
+   "actual": "response.category()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "createMessageTemplate",
+    "signature": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "start_line": 44,
+    "end_line": 47,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Use the WhatsApp Business Management API to create new message templates,\nmedia message templates, or interactive message templates.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@param messageTemplate           {@link MessageTemplate} object\n@return {@link Template} template",
+   "method_source": "    public Template createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate) {\n\n        return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappBusinessAccountId, messageTemplate));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappB...",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:Bindambc__whatsapp-business-java-api@fd321cb6:WhatsappBusinessManagementApiTest:testCreateMessageTemplate3@1",
+   "project": "Bindambc/whatsapp-business-java-api",
+   "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+   "population": "E1",
+   "test_class": "com.whatsapp.api.impl.WhatsappBusinessManagementApiTest",
+   "test_method": "testCreateMessageTemplate3",
+   "test_method_recorded_name": "testCreateMessageTemplate3",
+   "assert_id": "testCreateMessageTemplate3@1",
+   "variant": "dev",
+   "parent": "testCreateMessageTemplate3@1",
+   "assert_kind": "assertNotNull",
+   "assert_style": "junit5-qualified",
+   "assert_text": "assertNotNull(response);",
+   "expected": "",
+   "actual": "response",
+   "message": "",
+   "traced_from": "whatsappBusinessCloudApi.createMessageTemplate(WABA_ID, template)",
+   "focal": {
+    "file": "src/main/java/com/whatsapp/api/impl/WhatsappBusinessManagementApi.java",
+    "class": "WhatsappBusinessManagementApi",
+    "method": "createMessageTemplate",
+    "signature": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "start_line": 44,
+    "end_line": 47,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Use the WhatsApp Business Management API to create new message templates,\nmedia message templates, or interactive message templates.\n@param whatsappBusinessAccountId Represents a specific WhatsApp Business Account (WABA). Make the API call to the WABA ID.\n@param messageTemplate           {@link MessageTemplate} object\n@return {@link Template} template",
+   "method_source": "    public Template createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate) {\n\n        return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappBusinessAccountId, messageTemplate));\n    }",
+   "cfg": {
+    "method": "WhatsappBusinessManagementApi.createMessageTemplate(String whatsappBusinessAccountId, MessageTemplate messageTemplate)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return executeSync(whatsappBusinessManagementApiService.createMessageTemplate(whatsappB...",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

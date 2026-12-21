@@ -1,0 +1,233 @@
+{
+ "bug": "Math-14",
+ "class": "org.apache.commons.math3.optim.nonlinear.vector.WeightLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 3,
+ "n_assertions": 9,
+ "status": "ok",
+ "n_instances": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 7
+ },
+ "instances": [
+  {
+   "instance_id": "Math-14:LLM:testLargeDimension@1",
+   "project": "Math",
+   "bug": "Math-14",
+   "bug_num": 14,
+   "test_class": "org.apache.commons.math3.optim.nonlinear.vector.WeightLLMTest",
+   "test_method": "testLargeDimension",
+   "assert_id": "testLargeDimension@1",
+   "variant": "llm",
+   "parent": "testLargeDimension@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(5000, w.getWeight().getRowDimension());",
+   "expected": "5000",
+   "actual": "w.getWeight().getRowDimension()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/Weight.java",
+    "class": "Weight",
+    "method": "getWeight",
+    "signature": "Weight.getWeight()",
+    "start_line": 70,
+    "end_line": 72,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the initial guess.\n@return the initial guess.",
+   "method_source": "    public RealMatrix getWeight() {\n        return weightMatrix.copy();\n    }",
+   "cfg": {
+    "method": "Weight.getWeight()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return weightMatrix.copy();",
+      "start_line": 71,
+      "end_line": 71,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-14:LLM:testLargeDimension@2",
+   "project": "Math",
+   "bug": "Math-14",
+   "bug_num": 14,
+   "test_class": "org.apache.commons.math3.optim.nonlinear.vector.WeightLLMTest",
+   "test_method": "testLargeDimension",
+   "assert_id": "testLargeDimension@2",
+   "variant": "llm",
+   "parent": "testLargeDimension@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1.0, w.getWeight().getEntry(4999, 4999), 0);",
+   "expected": "1.0",
+   "actual": "w.getWeight().getEntry(4999, 4999)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/Weight.java",
+    "class": "Weight",
+    "method": "getWeight",
+    "signature": "Weight.getWeight()",
+    "start_line": 70,
+    "end_line": 72,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the initial guess.\n@return the initial guess.",
+   "method_source": "    public RealMatrix getWeight() {\n        return weightMatrix.copy();\n    }",
+   "cfg": {
+    "method": "Weight.getWeight()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return weightMatrix.copy();",
+      "start_line": 71,
+      "end_line": 71,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

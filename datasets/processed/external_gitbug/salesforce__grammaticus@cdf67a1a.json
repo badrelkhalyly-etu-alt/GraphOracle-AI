@@ -1,0 +1,575 @@
+{
+ "bug": "salesforce__grammaticus@cdf67a1a",
+ "instances": [
+  {
+   "instance_id": "GB:salesforce__grammaticus@cdf67a1a:GrammaticalTermMapImplTest:testSerialization@1",
+   "project": "salesforce/grammaticus",
+   "bug": "salesforce__grammaticus@cdf67a1a",
+   "population": "E1",
+   "test_class": "com.force.i18n.grammar.impl.GrammaticalTermMapImplTest",
+   "test_method": "testSerialization",
+   "test_method_recorded_name": "testSerialization",
+   "assert_id": "testSerialization@1",
+   "variant": "dev",
+   "parent": "testSerialization@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(serialized.get(\"n1\") == serialized.get(\"n1_a\"));",
+   "expected": "",
+   "actual": "serialized.get(\"n1\") == serialized.get(\"n1_a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/force/i18n/grammar/impl/GrammaticalTermMapImpl.java",
+    "class": "GrammaticalTermMapImpl",
+    "method": "get",
+    "signature": "GrammaticalTermMapImpl.get(String name)",
+    "start_line": 123,
+    "end_line": 126,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public T get(String name) {\n        return map.get(name);\n    }",
+   "cfg": {
+    "method": "GrammaticalTermMapImpl.get(String name)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return map.get(name);",
+      "start_line": 125,
+      "end_line": 125,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "junit.framework.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:salesforce__grammaticus@cdf67a1a:GrammaticalTermMapImplTest:testMakeSkinny@1",
+   "project": "salesforce/grammaticus",
+   "bug": "salesforce__grammaticus@cdf67a1a",
+   "population": "E1",
+   "test_class": "com.force.i18n.grammar.impl.GrammaticalTermMapImplTest",
+   "test_method": "testMakeSkinny",
+   "test_method_recorded_name": "testMakeSkinny",
+   "assert_id": "testMakeSkinny@1",
+   "variant": "dev",
+   "parent": "testMakeSkinny@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(\"Initially false\", map.isSkinny());",
+   "expected": "",
+   "actual": "map.isSkinny()",
+   "message": "\"Initially false\"",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/force/i18n/grammar/impl/GrammaticalTermMapImpl.java",
+    "class": "GrammaticalTermMapImpl",
+    "method": "isSkinny",
+    "signature": "GrammaticalTermMapImpl.isSkinny()",
+    "start_line": 61,
+    "end_line": 64,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean isSkinny() {\n        return isSkinny;\n    }",
+   "cfg": {
+    "method": "GrammaticalTermMapImpl.isSkinny()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isSkinny;",
+      "start_line": 63,
+      "end_line": 63,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:salesforce__grammaticus@cdf67a1a:GrammaticalTermMapImplTest:testMakeSkinny@2",
+   "project": "salesforce/grammaticus",
+   "bug": "salesforce__grammaticus@cdf67a1a",
+   "population": "E1",
+   "test_class": "com.force.i18n.grammar.impl.GrammaticalTermMapImplTest",
+   "test_method": "testMakeSkinny",
+   "test_method_recorded_name": "testMakeSkinny",
+   "assert_id": "testMakeSkinny@2",
+   "variant": "dev",
+   "parent": "testMakeSkinny@2",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(\"Now it's true.\", map.isSkinny());",
+   "expected": "",
+   "actual": "map.isSkinny()",
+   "message": "\"Now it's true.\"",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/force/i18n/grammar/impl/GrammaticalTermMapImpl.java",
+    "class": "GrammaticalTermMapImpl",
+    "method": "isSkinny",
+    "signature": "GrammaticalTermMapImpl.isSkinny()",
+    "start_line": 61,
+    "end_line": 64,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean isSkinny() {\n        return isSkinny;\n    }",
+   "cfg": {
+    "method": "GrammaticalTermMapImpl.isSkinny()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isSkinny;",
+      "start_line": 63,
+      "end_line": 63,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:salesforce__grammaticus@cdf67a1a:GrammaticalTermMapImplTest:testSimpleUpdate@1",
+   "project": "salesforce/grammaticus",
+   "bug": "salesforce__grammaticus@cdf67a1a",
+   "population": "E1",
+   "test_class": "com.force.i18n.grammar.impl.GrammaticalTermMapImplTest",
+   "test_method": "testSimpleUpdate",
+   "test_method_recorded_name": "testSimpleUpdate",
+   "assert_id": "testSimpleUpdate@1",
+   "variant": "dev",
+   "parent": "testSimpleUpdate@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(map.isEmpty());",
+   "expected": "",
+   "actual": "map.isEmpty()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/force/i18n/grammar/impl/GrammaticalTermMapImpl.java",
+    "class": "GrammaticalTermMapImpl",
+    "method": "isEmpty",
+    "signature": "GrammaticalTermMapImpl.isEmpty()",
+    "start_line": 159,
+    "end_line": 162,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean isEmpty() {\n        return map.isEmpty();\n    }",
+   "cfg": {
+    "method": "GrammaticalTermMapImpl.isEmpty()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return map.isEmpty();",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:salesforce__grammaticus@cdf67a1a:GrammaticalTermMapImplTest:testSimpleUpdate@2",
+   "project": "salesforce/grammaticus",
+   "bug": "salesforce__grammaticus@cdf67a1a",
+   "population": "E1",
+   "test_class": "com.force.i18n.grammar.impl.GrammaticalTermMapImplTest",
+   "test_method": "testSimpleUpdate",
+   "test_method_recorded_name": "testSimpleUpdate",
+   "assert_id": "testSimpleUpdate@2",
+   "variant": "dev",
+   "parent": "testSimpleUpdate@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(map.isEmpty());",
+   "expected": "",
+   "actual": "map.isEmpty()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/force/i18n/grammar/impl/GrammaticalTermMapImpl.java",
+    "class": "GrammaticalTermMapImpl",
+    "method": "isEmpty",
+    "signature": "GrammaticalTermMapImpl.isEmpty()",
+    "start_line": 159,
+    "end_line": 162,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean isEmpty() {\n        return map.isEmpty();\n    }",
+   "cfg": {
+    "method": "GrammaticalTermMapImpl.isEmpty()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return map.isEmpty();",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

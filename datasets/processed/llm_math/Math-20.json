@@ -1,0 +1,18 @@
+{
+ "bug": "Math-20",
+ "class": "org.apache.commons.math3.optimization.direct.CMAESOptimizerLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 2,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 0,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 6
+ },
+ "instances": [],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

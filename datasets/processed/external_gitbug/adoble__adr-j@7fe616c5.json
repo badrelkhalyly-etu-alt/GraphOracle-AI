@@ -1,0 +1,1289 @@
+{
+ "bug": "adoble__adr-j@7fe616c5",
+ "instances": [
+  {
+   "instance_id": "GB:adoble__adr-j@7fe616c5:CommandNewTest:testOtherFilesInADRDirectory@1",
+   "project": "adoble/adr-j",
+   "bug": "adoble__adr-j@7fe616c5",
+   "population": "E1",
+   "test_class": "org.doble.adr.CommandNewTest",
+   "test_method": "testOtherFilesInADRDirectory",
+   "test_method_recorded_name": "testOtherFilesInADRDirectory()",
+   "assert_id": "testOtherFilesInADRDirectory@1",
+   "variant": "dev",
+   "parent": "testOtherFilesInADRDirectory@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, exitCode);",
+   "expected": "0",
+   "actual": "exitCode",
+   "message": "",
+   "traced_from": "ADR.run(args, env)",
+   "focal": {
+    "file": "src/main/java/org/doble/adr/ADR.java",
+    "class": "ADR",
+    "method": "run",
+    "signature": "ADR.run(String[] args, Environment env)",
+    "start_line": 82,
+    "end_line": 104,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "\t static public Integer run(String[] args, Environment env) {\n\t\tInteger exitCode = 0;\n\t\t\n\t\t// Set up the command line processing and instantiate the main class using the default file system\t\n\t\t// TODO use PrintWriters in the environment instead of PrintStreams\n\t\t\n\t\tCommandLine cmd = new CommandLine(new CommandADR(env))\n\t\t\t\t.setOut(new PrintWriter(env.out))\n\t\t\t\t.setErr(new PrintWriter(env.err));\n\n\t\tinstallEnvironmentVariablesRender(cmd);\n\n\t\t// If there are arguments then execute the subcommand\n\t\tif (args.length == 0) \n\t\t{ \n\t\t\tcmd.usage(env.out); \n\t\t} else {\n\t\t\texitCode = cmd.execute(args);\n\t\t}\t\n\t\t\n\t\treturn exitCode;\n\n\t}",
+   "cfg": {
+    "method": "ADR.run(String[] args, Environment env)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Integer exitCode = 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "CommandLine cmd = new CommandLine(new CommandADR(env)) .setOut(new PrintWriter(env.out)...",
+      "start_line": 88,
+      "end_line": 90,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "installEnvironmentVariablesRender(cmd);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (args.length == 0)",
+      "start_line": 95,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "cmd.usage(env.out);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "exitCode = cmd.execute(args);",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return exitCode;",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 4 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:adoble__adr-j@7fe616c5:CommandNewTest:testOtherFilesInADRDirectory@2",
+   "project": "adoble/adr-j",
+   "bug": "adoble__adr-j@7fe616c5",
+   "population": "E1",
+   "test_class": "org.doble.adr.CommandNewTest",
+   "test_method": "testOtherFilesInADRDirectory",
+   "test_method_recorded_name": "testOtherFilesInADRDirectory()",
+   "assert_id": "testOtherFilesInADRDirectory@2",
+   "variant": "dev",
+   "parent": "testOtherFilesInADRDirectory@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, exitCode);",
+   "expected": "0",
+   "actual": "exitCode",
+   "message": "",
+   "traced_from": "ADR.run(args, env)",
+   "focal": {
+    "file": "src/main/java/org/doble/adr/ADR.java",
+    "class": "ADR",
+    "method": "run",
+    "signature": "ADR.run(String[] args, Environment env)",
+    "start_line": 82,
+    "end_line": 104,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "\t static public Integer run(String[] args, Environment env) {\n\t\tInteger exitCode = 0;\n\t\t\n\t\t// Set up the command line processing and instantiate the main class using the default file system\t\n\t\t// TODO use PrintWriters in the environment instead of PrintStreams\n\t\t\n\t\tCommandLine cmd = new CommandLine(new CommandADR(env))\n\t\t\t\t.setOut(new PrintWriter(env.out))\n\t\t\t\t.setErr(new PrintWriter(env.err));\n\n\t\tinstallEnvironmentVariablesRender(cmd);\n\n\t\t// If there are arguments then execute the subcommand\n\t\tif (args.length == 0) \n\t\t{ \n\t\t\tcmd.usage(env.out); \n\t\t} else {\n\t\t\texitCode = cmd.execute(args);\n\t\t}\t\n\t\t\n\t\treturn exitCode;\n\n\t}",
+   "cfg": {
+    "method": "ADR.run(String[] args, Environment env)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Integer exitCode = 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "CommandLine cmd = new CommandLine(new CommandADR(env)) .setOut(new PrintWriter(env.out)...",
+      "start_line": 88,
+      "end_line": 90,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "installEnvironmentVariablesRender(cmd);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (args.length == 0)",
+      "start_line": 95,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "cmd.usage(env.out);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "exitCode = cmd.execute(args);",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return exitCode;",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 4 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:adoble__adr-j@7fe616c5:CommandNewTest:testOtherFilesInADRDirectory@3",
+   "project": "adoble/adr-j",
+   "bug": "adoble__adr-j@7fe616c5",
+   "population": "E1",
+   "test_class": "org.doble.adr.CommandNewTest",
+   "test_method": "testOtherFilesInADRDirectory",
+   "test_method_recorded_name": "testOtherFilesInADRDirectory()",
+   "assert_id": "testOtherFilesInADRDirectory@3",
+   "variant": "dev",
+   "parent": "testOtherFilesInADRDirectory@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, exitCode);",
+   "expected": "0",
+   "actual": "exitCode",
+   "message": "",
+   "traced_from": "ADR.run(args, env)",
+   "focal": {
+    "file": "src/main/java/org/doble/adr/ADR.java",
+    "class": "ADR",
+    "method": "run",
+    "signature": "ADR.run(String[] args, Environment env)",
+    "start_line": 82,
+    "end_line": 104,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "\t static public Integer run(String[] args, Environment env) {\n\t\tInteger exitCode = 0;\n\t\t\n\t\t// Set up the command line processing and instantiate the main class using the default file system\t\n\t\t// TODO use PrintWriters in the environment instead of PrintStreams\n\t\t\n\t\tCommandLine cmd = new CommandLine(new CommandADR(env))\n\t\t\t\t.setOut(new PrintWriter(env.out))\n\t\t\t\t.setErr(new PrintWriter(env.err));\n\n\t\tinstallEnvironmentVariablesRender(cmd);\n\n\t\t// If there are arguments then execute the subcommand\n\t\tif (args.length == 0) \n\t\t{ \n\t\t\tcmd.usage(env.out); \n\t\t} else {\n\t\t\texitCode = cmd.execute(args);\n\t\t}\t\n\t\t\n\t\treturn exitCode;\n\n\t}",
+   "cfg": {
+    "method": "ADR.run(String[] args, Environment env)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Integer exitCode = 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "CommandLine cmd = new CommandLine(new CommandADR(env)) .setOut(new PrintWriter(env.out)...",
+      "start_line": 88,
+      "end_line": 90,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "installEnvironmentVariablesRender(cmd);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (args.length == 0)",
+      "start_line": 95,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "cmd.usage(env.out);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "exitCode = cmd.execute(args);",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return exitCode;",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 4 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:adoble__adr-j@7fe616c5:CommandNewTest:testOtherFilesInADRDirectory@4",
+   "project": "adoble/adr-j",
+   "bug": "adoble__adr-j@7fe616c5",
+   "population": "E1",
+   "test_class": "org.doble.adr.CommandNewTest",
+   "test_method": "testOtherFilesInADRDirectory",
+   "test_method_recorded_name": "testOtherFilesInADRDirectory()",
+   "assert_id": "testOtherFilesInADRDirectory@4",
+   "variant": "dev",
+   "parent": "testOtherFilesInADRDirectory@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, exitCode);",
+   "expected": "0",
+   "actual": "exitCode",
+   "message": "",
+   "traced_from": "ADR.run(args, env)",
+   "focal": {
+    "file": "src/main/java/org/doble/adr/ADR.java",
+    "class": "ADR",
+    "method": "run",
+    "signature": "ADR.run(String[] args, Environment env)",
+    "start_line": 82,
+    "end_line": 104,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "\t static public Integer run(String[] args, Environment env) {\n\t\tInteger exitCode = 0;\n\t\t\n\t\t// Set up the command line processing and instantiate the main class using the default file system\t\n\t\t// TODO use PrintWriters in the environment instead of PrintStreams\n\t\t\n\t\tCommandLine cmd = new CommandLine(new CommandADR(env))\n\t\t\t\t.setOut(new PrintWriter(env.out))\n\t\t\t\t.setErr(new PrintWriter(env.err));\n\n\t\tinstallEnvironmentVariablesRender(cmd);\n\n\t\t// If there are arguments then execute the subcommand\n\t\tif (args.length == 0) \n\t\t{ \n\t\t\tcmd.usage(env.out); \n\t\t} else {\n\t\t\texitCode = cmd.execute(args);\n\t\t}\t\n\t\t\n\t\treturn exitCode;\n\n\t}",
+   "cfg": {
+    "method": "ADR.run(String[] args, Environment env)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Integer exitCode = 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "CommandLine cmd = new CommandLine(new CommandADR(env)) .setOut(new PrintWriter(env.out)...",
+      "start_line": 88,
+      "end_line": 90,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "installEnvironmentVariablesRender(cmd);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (args.length == 0)",
+      "start_line": 95,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "cmd.usage(env.out);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "exitCode = cmd.execute(args);",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return exitCode;",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 4 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:adoble__adr-j@7fe616c5:CommandNewTest:testWithoutTitle@1",
+   "project": "adoble/adr-j",
+   "bug": "adoble__adr-j@7fe616c5",
+   "population": "E1",
+   "test_class": "org.doble.adr.CommandNewTest",
+   "test_method": "testWithoutTitle",
+   "test_method_recorded_name": "testWithoutTitle()",
+   "assert_id": "testWithoutTitle@1",
+   "variant": "dev",
+   "parent": "testWithoutTitle@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(exitCode == CommandLine.ExitCode.USAGE);",
+   "expected": "",
+   "actual": "exitCode == CommandLine.ExitCode.USAGE",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/doble/adr/ADR.java",
+    "class": "ADR",
+    "method": "run",
+    "signature": "ADR.run(String[] args, Environment env)",
+    "start_line": 82,
+    "end_line": 104,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "",
+   "method_source": "\t static public Integer run(String[] args, Environment env) {\n\t\tInteger exitCode = 0;\n\t\t\n\t\t// Set up the command line processing and instantiate the main class using the default file system\t\n\t\t// TODO use PrintWriters in the environment instead of PrintStreams\n\t\t\n\t\tCommandLine cmd = new CommandLine(new CommandADR(env))\n\t\t\t\t.setOut(new PrintWriter(env.out))\n\t\t\t\t.setErr(new PrintWriter(env.err));\n\n\t\tinstallEnvironmentVariablesRender(cmd);\n\n\t\t// If there are arguments then execute the subcommand\n\t\tif (args.length == 0) \n\t\t{ \n\t\t\tcmd.usage(env.out); \n\t\t} else {\n\t\t\texitCode = cmd.execute(args);\n\t\t}\t\n\t\t\n\t\treturn exitCode;\n\n\t}",
+   "cfg": {
+    "method": "ADR.run(String[] args, Environment env)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Integer exitCode = 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "CommandLine cmd = new CommandLine(new CommandADR(env)) .setOut(new PrintWriter(env.out)...",
+      "start_line": 88,
+      "end_line": 90,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "installEnvironmentVariablesRender(cmd);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (args.length == 0)",
+      "start_line": 95,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "cmd.usage(env.out);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "exitCode = cmd.execute(args);",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return exitCode;",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:adoble__adr-j@7fe616c5:CommandNewTest:testSimpleCommand@1",
+   "project": "adoble/adr-j",
+   "bug": "adoble__adr-j@7fe616c5",
+   "population": "E1",
+   "test_class": "org.doble.adr.CommandNewTest",
+   "test_method": "testSimpleCommand",
+   "test_method_recorded_name": "testSimpleCommand()",
+   "assert_id": "testSimpleCommand@1",
+   "variant": "dev",
+   "parent": "testSimpleCommand@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(0, exitCode);",
+   "expected": "0",
+   "actual": "exitCode",
+   "message": "",
+   "traced_from": "ADR.run(args, env)",
+   "focal": {
+    "file": "src/main/java/org/doble/adr/ADR.java",
+    "class": "ADR",
+    "method": "run",
+    "signature": "ADR.run(String[] args, Environment env)",
+    "start_line": 82,
+    "end_line": 104,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "\t static public Integer run(String[] args, Environment env) {\n\t\tInteger exitCode = 0;\n\t\t\n\t\t// Set up the command line processing and instantiate the main class using the default file system\t\n\t\t// TODO use PrintWriters in the environment instead of PrintStreams\n\t\t\n\t\tCommandLine cmd = new CommandLine(new CommandADR(env))\n\t\t\t\t.setOut(new PrintWriter(env.out))\n\t\t\t\t.setErr(new PrintWriter(env.err));\n\n\t\tinstallEnvironmentVariablesRender(cmd);\n\n\t\t// If there are arguments then execute the subcommand\n\t\tif (args.length == 0) \n\t\t{ \n\t\t\tcmd.usage(env.out); \n\t\t} else {\n\t\t\texitCode = cmd.execute(args);\n\t\t}\t\n\t\t\n\t\treturn exitCode;\n\n\t}",
+   "cfg": {
+    "method": "ADR.run(String[] args, Environment env)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Integer exitCode = 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "CommandLine cmd = new CommandLine(new CommandADR(env)) .setOut(new PrintWriter(env.out)...",
+      "start_line": 88,
+      "end_line": 90,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "installEnvironmentVariablesRender(cmd);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (args.length == 0)",
+      "start_line": 95,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "cmd.usage(env.out);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "exitCode = cmd.execute(args);",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return exitCode;",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

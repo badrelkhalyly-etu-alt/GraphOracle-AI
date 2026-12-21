@@ -1,0 +1,585 @@
+{
+ "bug": "cdimascio__dotenv-java@bbfbcfa6",
+ "instances": [
+  {
+   "instance_id": "GB:cdimascio__dotenv-java@bbfbcfa6:BasicTests:systemProperties@1",
+   "project": "cdimascio/dotenv-java",
+   "bug": "cdimascio__dotenv-java@bbfbcfa6",
+   "population": "E1",
+   "test_class": "tests.BasicTests",
+   "test_method": "systemProperties",
+   "test_method_recorded_name": "systemProperties",
+   "assert_id": "systemProperties@1",
+   "variant": "dev",
+   "parent": "systemProperties@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"my test ev 1\", dotenv.get(\"MY_TEST_EV1\"));",
+   "expected": "\"my test ev 1\"",
+   "actual": "dotenv.get(\"MY_TEST_EV1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/io/github/cdimascio/dotenv/Dotenv.java",
+    "class": "Dotenv",
+    "method": "configure",
+    "signature": "Dotenv.configure()",
+    "start_line": 29,
+    "end_line": 31,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Configures a new {@link Dotenv} instance\n@return a new {@link Dotenv} instance",
+   "method_source": "    static DotenvBuilder configure() {\n        return new DotenvBuilder();\n    }",
+   "cfg": {
+    "method": "Dotenv.configure()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new DotenvBuilder();",
+      "start_line": 30,
+      "end_line": 30,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:cdimascio__dotenv-java@bbfbcfa6:BasicTests:noSystemProperties@1",
+   "project": "cdimascio/dotenv-java",
+   "bug": "cdimascio__dotenv-java@bbfbcfa6",
+   "population": "E1",
+   "test_class": "tests.BasicTests",
+   "test_method": "noSystemProperties",
+   "test_method_recorded_name": "noSystemProperties",
+   "assert_id": "noSystemProperties@1",
+   "variant": "dev",
+   "parent": "noSystemProperties@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"my test ev 1\", dotenv.get(\"MY_TEST_EV1\"));",
+   "expected": "\"my test ev 1\"",
+   "actual": "dotenv.get(\"MY_TEST_EV1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/io/github/cdimascio/dotenv/Dotenv.java",
+    "class": "Dotenv",
+    "method": "configure",
+    "signature": "Dotenv.configure()",
+    "start_line": 29,
+    "end_line": 31,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Configures a new {@link Dotenv} instance\n@return a new {@link Dotenv} instance",
+   "method_source": "    static DotenvBuilder configure() {\n        return new DotenvBuilder();\n    }",
+   "cfg": {
+    "method": "Dotenv.configure()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new DotenvBuilder();",
+      "start_line": 30,
+      "end_line": 30,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:cdimascio__dotenv-java@bbfbcfa6:BasicTests:resourceCurrent@1",
+   "project": "cdimascio/dotenv-java",
+   "bug": "cdimascio__dotenv-java@bbfbcfa6",
+   "population": "E1",
+   "test_class": "tests.BasicTests",
+   "test_method": "resourceCurrent",
+   "test_method_recorded_name": "resourceCurrent",
+   "assert_id": "resourceCurrent@1",
+   "variant": "dev",
+   "parent": "resourceCurrent@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"my test ev 1\", dotenv.get(\"MY_TEST_EV1\"));",
+   "expected": "\"my test ev 1\"",
+   "actual": "dotenv.get(\"MY_TEST_EV1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/io/github/cdimascio/dotenv/Dotenv.java",
+    "class": "Dotenv",
+    "method": "configure",
+    "signature": "Dotenv.configure()",
+    "start_line": 29,
+    "end_line": 31,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Configures a new {@link Dotenv} instance\n@return a new {@link Dotenv} instance",
+   "method_source": "    static DotenvBuilder configure() {\n        return new DotenvBuilder();\n    }",
+   "cfg": {
+    "method": "Dotenv.configure()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new DotenvBuilder();",
+      "start_line": 30,
+      "end_line": 30,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:cdimascio__dotenv-java@bbfbcfa6:BasicTests:resourceRelative@1",
+   "project": "cdimascio/dotenv-java",
+   "bug": "cdimascio__dotenv-java@bbfbcfa6",
+   "population": "E1",
+   "test_class": "tests.BasicTests",
+   "test_method": "resourceRelative",
+   "test_method_recorded_name": "resourceRelative",
+   "assert_id": "resourceRelative@1",
+   "variant": "dev",
+   "parent": "resourceRelative@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"my test ev 1\", dotenv.get(\"MY_TEST_EV1\"));",
+   "expected": "\"my test ev 1\"",
+   "actual": "dotenv.get(\"MY_TEST_EV1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/io/github/cdimascio/dotenv/Dotenv.java",
+    "class": "Dotenv",
+    "method": "configure",
+    "signature": "Dotenv.configure()",
+    "start_line": 29,
+    "end_line": 31,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Configures a new {@link Dotenv} instance\n@return a new {@link Dotenv} instance",
+   "method_source": "    static DotenvBuilder configure() {\n        return new DotenvBuilder();\n    }",
+   "cfg": {
+    "method": "Dotenv.configure()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new DotenvBuilder();",
+      "start_line": 30,
+      "end_line": 30,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:cdimascio__dotenv-java@bbfbcfa6:BasicTests:dotenvIgnoreMissing@1",
+   "project": "cdimascio/dotenv-java",
+   "bug": "cdimascio__dotenv-java@bbfbcfa6",
+   "population": "E1",
+   "test_class": "tests.BasicTests",
+   "test_method": "dotenvIgnoreMissing",
+   "test_method_recorded_name": "dotenvIgnoreMissing",
+   "assert_id": "dotenvIgnoreMissing@1",
+   "variant": "dev",
+   "parent": "dotenvIgnoreMissing@1",
+   "assert_kind": "assertNull",
+   "assert_style": "junit",
+   "assert_text": "assertNull(dotenv.get(\"MY_TEST_EV1\"));",
+   "expected": "",
+   "actual": "dotenv.get(\"MY_TEST_EV1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/io/github/cdimascio/dotenv/Dotenv.java",
+    "class": "Dotenv",
+    "method": "configure",
+    "signature": "Dotenv.configure()",
+    "start_line": 29,
+    "end_line": 31,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Configures a new {@link Dotenv} instance\n@return a new {@link Dotenv} instance",
+   "method_source": "    static DotenvBuilder configure() {\n        return new DotenvBuilder();\n    }",
+   "cfg": {
+    "method": "Dotenv.configure()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new DotenvBuilder();",
+      "start_line": 30,
+      "end_line": 30,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}
