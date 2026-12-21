@@ -1,0 +1,9 @@
+a,b,condition_a_cheaper,dFA,dFR,dHR
+SEV-tau,PF,15*c_FA + 52*c_FR > 148*c_HR,15,52,148
+CV-tau,PF,18*c_FA + 52*c_FR > 201*c_HR,18,52,201
+LFV-tau,PF,17*c_FA + 51*c_FR > 189*c_HR,17,51,189
+SEV-tau,RR,-3*c_FA + 0*c_FR > -62*c_HR,-3,0,-62
+SEV-tau,PF+R,15*c_FA + 0*c_FR > 25*c_HR,15,0,25
+SEV-tau,CV-tau,-3*c_FA + 0*c_FR > -53*c_HR,-3,0,-53
+SEV-b148,CV-b148,4*c_FA + -7*c_FR > 0*c_HR,4,-7,0
+CV-b148,PF+R,14*c_FA + -1*c_FR > 25*c_HR,14,-1,25

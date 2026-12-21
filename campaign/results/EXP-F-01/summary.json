@@ -1,0 +1,28 @@
+{
+ "status": {
+  "PF": "executed (local, frozen)",
+  "COV": "executed (local, frozen)",
+  "CV": "executed (local, frozen)",
+  "LFV": "executed (local, frozen)",
+  "SEV": "executed (local, frozen)",
+  "RR": "executed (local, frozen)",
+  "PF+R": "executed (local, frozen)",
+  "B5_encoder_frozen_head": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B5_encoder_finetuned": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B6_nli": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B7_judge_qwen": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B7_judge_deepseek": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B7_judge_granite": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)"
+ },
+ "tau_coverage_fit_on_dev": 0.0,
+ "n": 210,
+ "n_invalid": 89,
+ "n_bugs": 26,
+ "bootstrap": 2000,
+ "latency_ms": {
+  "CV": 0.09198590476151887,
+  "LFV": 0.10384481904782747,
+  "SEV": 0.22515826190480462
+ },
+ "note": "B2 mutation scores were not computed for E5 (GO_MUTANTS=0 at build; documented in protocol)."
+}

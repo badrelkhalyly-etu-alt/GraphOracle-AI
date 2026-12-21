@@ -70,7 +70,7 @@ print(json.dumps(rec["developer_tests"], indent=1))'''),
 print(rec["excluded_oracles"])
 pd.DataFrame([{k: i[k] for k in ("test_method", "assert_text", "variant", "exec_buggy", "label_cell", "label")} for i in rec["instances"]])''')])
 
-nb("03_cfg_extraction_and_feature_engineering.ipynb", "03 — CFG extraction and feature engineering",
+nb("03_cfg_and_semantic_graph_extraction.ipynb", "03 — CFG extraction and feature engineering",
    "Extract the statement-level CFG of a focal method, export it (JSON/GraphML) and compute the evidence features X = Phi(R, T, A, G, E).",
    "None beyond requirements.txt.",
    [("code", '''from goanalyzer.cfg import cfg_from_source, bounded_paths
@@ -87,7 +87,7 @@ print(graph_features(Evidence(inst)))
 print(requirement_alignment(Evidence(inst)))
 names, X, groups = scalar_features(rec["instances"]); print(X.shape, groups.keys())''')])
 
-nb("04_model_training_and_calibration.ipynb", "04 — Model training and calibration (Tier 1)",
+nb("04_baseline_training.ipynb", "04 — Model training and calibration (Tier 1)",
    "Train the deployable verifier with nested grouped validation (model family, C, Platt scaling and abstention threshold chosen on inner out-of-fold predictions) and inspect calibration.",
    "Stored dataset. Tier 2/3 (pretrained encoder, QLoRA) cells are provided for a GPU Colab runtime and are skipped automatically elsewhere.",
    [("code", '''import subprocess, sys, json
@@ -105,7 +105,7 @@ except ImportError:
     HAS_GPU = False
 print("Tier 2/3 skipped (no GPU / transformers)" if not HAS_GPU else "GPU found: see experiments/tier2_encoder.py")''')])
 
-nb("05_baseline_comparison.ipynb", "05 — Baseline comparison (RQ1–RQ3)",
+nb("05_comparative_evaluation.ipynb", "05 — Baseline comparison (RQ1–RQ3)",
    "Compare operational filters (pass/fail, coverage, mutation), deterministic rules and probabilistic verifiers on identical bug-grouped folds.",
    "`results/` produced by `make experiments` (set RERUN to recompute, ~30 min CPU).",
    [("code", '''RERUN = False
@@ -131,7 +131,7 @@ Image("results/figures/risk_coverage.png")'''),
 c.set_index(["view", "calib", "rule"])[["decision_coverage", "selective_risk", "false_acceptance_rate", "aurc", "brier", "ece"]].round(3)'''),
 ])
 
-nb("07_external_validation.ipynb", "07 — External validation",
+nb("07_external_validation_and_adapters.ipynb", "07 — External validation",
    "Apply models trained on GO-D4J/Lang, unchanged, to (E1) GO-D4J/Math, (E2) the Molinelli et al. (ASE 2025) oracle dataset through a schema adapter, and (E3) genuinely LLM-generated tests.",
    "`datasets/processed/math`, `datasets/processed/llm_lang`; E2 is not redistributed (no licence): rebuild it with `scripts/fetch_third_party.sh` and `datasets/adapters/molinelli_ase2025.py` before setting RERUN.",
    [("code", '''RERUN = False
@@ -143,7 +143,7 @@ e[["dataset", "method", "n", "decision_coverage", "selective_risk", "macro_f1", 
     ("md", "### E3 — LLM-generated tests (never used for training)"),
     ("code", '''pd.read_csv("results/consolidation/llm_corpus_eval.csv").set_index(["method", "calib", "rule"])[["n", "decision_coverage", "selective_risk", "false_rejection_rate", "full_cov_accuracy"]].round(3)''')])
 
-nb("08_defense_demo.ipynb", "08 — Defense demonstration",
+nb("08_interactive_demonstration.ipynb", "08 — Defense demonstration",
    "Walk through three oracles: a green test that is wrong (sent to human review rather than accepted), a red test that is right (reported as a bug finding), and an uncertain case, with typed Boolean/Choice/Score decisions.",
    "`results/raw/heldout_verifications_B7_r0.jsonl` (held-out fold models).",
    [("code", '''import json, glob

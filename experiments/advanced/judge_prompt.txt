@@ -1,0 +1,21 @@
+You are reviewing one assertion (a test oracle) written for a Java method.
+Decide whether the assertion states the INTENDED behaviour described by the documentation.
+The implementation shown may contain a bug; do not assume it is correct.
+
+### Documentation (requirement)
+{requirement}
+
+### Method under test (current version, may be buggy)
+```java
+{method_source}
+```
+
+### Assertion
+```java
+{assert_text}
+```
+Outcome of this assertion on the current version: {exec_outcome}
+
+Answer with one JSON object only, no other text:
+{{"verdict": "VALID" | "INVALID" | "UNSURE", "confidence": <number between 0 and 1>, "reason": "<at most 40 words>"}}
+VALID means the assertion is correct with respect to the documentation; INVALID means it is wrong.

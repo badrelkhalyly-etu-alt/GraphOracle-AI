@@ -1,0 +1,3 @@
+population,instance_id,cell,assert,focal,p_CV,p_LFV,p_SEV,dec_PF,dec_PF+R,dec_CV,dec_LFV,dec_SEV
+E3_Lang_genuine,Lang-42:LLM:supplementaryCharacterAsSingleEntity@1,FF,"assertEquals(""&#119650;"", StringEscapeUtils.escapeHtml(""\uD835\uDF62""));",StringEscapeUtils.escapeHtml(String str),0.395,0.448,0.211,REJECT,REVIEW,REVIEW,REVIEW,REVIEW
+E3b_Math_genuine,Math-18:LLM:testBoundedOptimumSmallBox@2,PF,assertTrue(r.getValue() < 1e-3);,Pair.getValue(),0.701,0.658,0.697,ACCEPT,ACCEPT,REVIEW,REVIEW,ACCEPT
