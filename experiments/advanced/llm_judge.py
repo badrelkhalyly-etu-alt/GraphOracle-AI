@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "java-analyzer"), str(ROOT / "decision-engine"), str(ROOT / "experiments")]
 PROMPT = (ROOT / "experiments/advanced/judge_prompt.txt").read_text()
 MODELS = {"qwen": "Qwen/Qwen2.5-Coder-7B-Instruct", "deepseek": "deepseek-ai/deepseek-coder-6.7b-instruct",
-          "granite": "ibm-granite/granite-8b-code-instruct-4k"}
+          "granite": "ibm-granite/granite-8b-code-instruct-4k",
+          "qwen_small_cpu": "Qwen/Qwen2.5-Coder-1.5B-Instruct"}   # amendment A1 (CPU, no quantisation)
 GEN = {"do_sample": False, "max_new_tokens": 256}
 OUTCOME = {"P": "the assertion passes", "F": "the assertion fails", "E": "an exception is raised"}
 JSON_RE = re.compile(r"\{[^{}]*\}", re.S)
@@ -64,12 +65,17 @@ def decision(v, c, cstar):
 
 
 class HFBackend:
-    def __init__(self, model_id):
+    def __init__(self, model_id, cpu=False):
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
+        from transformers import AutoModelForCausalLM, AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=q, device_map="auto")
+        if cpu:
+            torch.manual_seed(20261221)
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float32)
+        else:
+            from transformers import BitsAndBytesConfig
+            q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=q, device_map="auto")
         self.model.eval(); self.torch = torch
         self.revision = getattr(self.model.config, "_commit_hash", None)
 
@@ -128,11 +134,16 @@ def main():
         be = MockBackend()
     else:
         out = ROOT / f"results/advanced_comparisons/B7_judge_{a.family}"
-        be = HFBackend(MODELS[a.family])
+        be = HFBackend(MODELS[a.family], cpu=a.family.endswith("_cpu"))
     dev, _ = load([ROOT / "datasets/processed/lang"]); dev, _ = dedupe(dev)
     e5, _ = load([ROOT / "datasets/processed_e5" / p for p in ("cli", "csv", "codec")]); e5, _ = dedupe(e5)
     if a.limit:
         dev, e5 = dev[:a.limit], e5[:a.limit]
+    elif a.family.endswith("_cpu"):   # amendment A1: c* selected on a fixed stratified dev subsample of 200
+        rng = np.random.default_rng(20261221)
+        yy = np.array([i["label"] == "VALID" for i in dev])
+        pick = np.concatenate([rng.choice(np.where(yy == v)[0], round(200 * (yy == v).mean()), replace=False) for v in (True, False)])
+        dev = [dev[k] for k in sorted(pick)]
     D = run(dev, be, out, "dev"); D.to_csv(out / "dev_predictions.csv", index=False)
     cstar = select_cstar(D)
     E = run(e5, be, out, "e5")
@@ -140,7 +151,8 @@ def main():
     E.drop(columns="y").to_csv(out / "e5_predictions.csv", index=False)
     info = {"model_id": MODELS[a.family], "revision": be.revision, "generation": GEN, "c_star_dev": cstar,
             "unparsable_dev": int((D.verdict == "UNPARSABLE").sum()), "unparsable_e5": int((E.verdict == "UNPARSABLE").sum()),
-            "n_dev": len(D), "n_e5": len(E), "limited_debug_run": bool(a.limit), "backend": a.backend}
+            "n_dev": len(D), "n_e5": len(E), "limited_debug_run": bool(a.limit), "backend": a.backend,
+            "cpu_amendment_A1": a.family.endswith("_cpu")}
     try:
         import torch
         info["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None

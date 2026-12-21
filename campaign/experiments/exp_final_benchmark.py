@@ -84,7 +84,7 @@ STATUS = {k: "executed (local, frozen)" for k in H}
 
 # ---------------- competitor predictions produced by notebooks (read-only)
 for tag in ("B5_encoder_frozen_head", "B5_encoder_finetuned", "B6_nli", "B7_judge_qwen", "B7_judge_deepseek",
-            "B7_judge_granite"):
+            "B7_judge_granite", "B7_judge_qwen_small_cpu"):
     f = ADV / tag / "e5_predictions.csv"
     if not f.exists():
         STATUS[tag] = "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)"

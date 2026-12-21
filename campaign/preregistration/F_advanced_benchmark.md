@@ -75,3 +75,13 @@ competitor, as in EXP-S4-01. Costs are never presented as industrial measurement
 B1–B4, B8 executable locally. B5–B7 prepared (notebooks 09, 11); not executable in the build environment because
 huggingface.co and its CDN are refused by the network proxy (verified 2026-12-21, HTTP 403). Exact remaining
 dependency: a machine with access to the Hugging Face Hub (Colab Pro, one T4/L4 GPU, ≈ 2 h for B5–B7 on E5 + dev).
+
+## Amendment A1 (2026-12-21, before any competitor has produced a prediction)
+
+The author offered to allow the Hugging Face Hub in the build environment, which has 2 CPU cores and no GPU. To use
+it without departing from the frozen GPU protocol, the following CPU variants are added; they are reported under their
+own names and never substituted for the GPU entries:
+* B5 frozen head and B6 NLI: unchanged (they are CPU-feasible); the fine-tuned B5 variant stays on Colab.
+* `B7_judge_qwen_small_cpu`: `Qwen/Qwen2.5-Coder-1.5B-Instruct`, float32 on CPU, same prompt, greedy decoding,
+  256 new tokens; c* selected on a fixed stratified subsample of 200 development oracles (seed 20261221) instead
+  of all 803, for runtime. The 7B judges and E6 generation remain on Colab (4-bit loading requires a GPU).
