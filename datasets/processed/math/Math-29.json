@@ -1,0 +1,36 @@
+{
+ "project": "Math",
+ "bug": 29,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeDivideMixedTypes": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplyMixedTypes": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplySameType": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeDivideMixedTypes": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplyMixedTypes": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplySameType": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeDivideMixedTypes": "PASS",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplyMixedTypes": "PASS",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplySameType": "PASS"
+   },
+   {
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeDivideMixedTypes": "PASS",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplyMixedTypes": "PASS",
+    "org.apache.commons.math3.linear.SparseRealVectorTest::testEbeMultiplySameType": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-803",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-803",
+ "revision_buggy": "6ffc68337fb475d9423ba028e5b4caf78dd805ce",
+ "revision_fixed": "069590396c90a47773dce88316d3eca2c7862a14"
+}

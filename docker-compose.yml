@@ -1,0 +1,41 @@
+# GraphOracle-AI — complete platform. `docker compose up --build`, then open http://localhost:5173
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: graphoracle, POSTGRES_PASSWORD: graphoracle, POSTGRES_DB: graphoracle }
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U graphoracle"], interval: 5s, retries: 10 }
+
+  engine:            # Python AI & analysis layer (FastAPI). Never executes Java.
+    build: { context: ., dockerfile: decision-engine/Dockerfile }
+    environment: { GO_MODEL: /app/models/tier1_b7_full.pkl, GO_DATA: /app/datasets/processed }
+    ports: [ "8000:8000" ]
+
+  backend:           # Node REST API, experiment records & provenance
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://graphoracle:graphoracle@postgres:5432/graphoracle
+      ENGINE_URL: http://engine:8000
+    depends_on: { postgres: { condition: service_healthy }, engine: { condition: service_started } }
+    ports: [ "4000:4000" ]
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    environment: { API_URL: http://backend:4000 }
+    depends_on: [ backend ]
+    ports: [ "5173:5173" ]
+
+  java-runner:       # disposable sandbox for compiling/executing untrusted Java (dataset building)
+    build: { context: ., dockerfile: java-analyzer/Dockerfile }
+    profiles: [ "experiments" ]
+    network_mode: none
+    read_only: true
+    tmpfs: [ "/tmp:size=2g", "/work:size=4g" ]
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    security_opt: [ "no-new-privileges:true" ]
+    cap_drop: [ "ALL" ]
+    volumes: [ "./datasets:/app/datasets", "./third_party:/data:ro" ]
+
+volumes: { pgdata: {} }

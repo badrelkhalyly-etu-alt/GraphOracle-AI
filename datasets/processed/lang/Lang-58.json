@@ -1,0 +1,28 @@
+{
+ "project": "Lang",
+ "bug": 58,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.math.NumberUtilsTest::testLang300": "ERROR:java.lang.NumberFormatException"
+   },
+   {
+    "org.apache.commons.lang.math.NumberUtilsTest::testLang300": "ERROR:java.lang.NumberFormatException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.math.NumberUtilsTest::testLang300": "PASS"
+   },
+   {
+    "org.apache.commons.lang.math.NumberUtilsTest::testLang300": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "LANG-300",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-300",
+ "revision_buggy": "868dd284443b6f950a2f360b0422dbf09a599ae9",
+ "revision_fixed": "15360774099b2a7230e020751acdf6979b6e3f58"
+}

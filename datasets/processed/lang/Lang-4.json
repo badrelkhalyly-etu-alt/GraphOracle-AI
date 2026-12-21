@@ -1,0 +1,1124 @@
+{
+ "project": "Lang",
+ "bug": 4,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+   "mutant": ">->>= @L71",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+   "mutant": "+->- @L71",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+   "mutant": "negate condition @L78",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+   "mutant": "!=->== @L78",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+   "mutant": "0->1 @L83",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+   "mutant": "+->- @L76",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 3
+  }
+ ],
+ "n_instances": 3,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 19.2,
+ "instances": [
+  {
+   "instance_id": "Lang-4:LookupTranslatorTest:testLang882@1",
+   "project": "Lang",
+   "bug": "Lang-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.lang3.text.translate.LookupTranslatorTest",
+   "test_method": "testLang882",
+   "assert_id": "testLang882@1",
+   "variant": "dev",
+   "parent": "testLang882@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Incorrect codepoint consumption\", 3, result);",
+   "expected": "3",
+   "actual": "result",
+   "message": "\"Incorrect codepoint consumption\"",
+   "traced_from": "lt.translate(new StringBuffer(\"one\"), 0, out)",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+    "class": "LookupTranslator",
+    "method": "translate",
+    "signature": "LookupTranslator.translate(final CharSequence input, final int index, final Writer out)",
+    "start_line": 68,
+    "end_line": 84,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(final CharSequence input, final int index, final Writer out) throws IOException {\n        int max = longest;\n        if (index + longest > input.length()) {\n            max = input.length() - index;\n        }\n        // descend so as to get a greedy algorithm\n        for (int i = max; i >= shortest; i--) {\n            final CharSequence subSeq = input.subSequence(index, index + i);\n            final CharSequence result = lookupMap.get(subSeq);\n            if (result != null) {\n                out.write(result.toString());\n                return i;\n            }\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "LookupTranslator.translate(final CharSequence input, final int index, final Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int max = longest;",
+      "start_line": 70,
+      "end_line": 70,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (index + longest > input.length())",
+      "start_line": 71,
+      "end_line": 73,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "max = input.length() - index;",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "init: int i = max;",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "LOOP",
+      "label": "for (i >= shortest)",
+      "start_line": 75,
+      "end_line": 82,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "final CharSequence subSeq = input.subSequence(index, index + i);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "final CharSequence result = lookupMap.get(subSeq);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (result != null)",
+      "start_line": 78,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "out.write(result.toString());",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return i;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "BACK"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 15,
+     "n_edges": 21,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "70": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "72": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "76": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "77": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "79": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "83": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-4:LookupTranslatorTest:testLang882@1#obs",
+   "project": "Lang",
+   "bug": "Lang-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.lang3.text.translate.LookupTranslatorTest",
+   "test_method": "testLang882",
+   "assert_id": "testLang882@1#obs",
+   "variant": "obs",
+   "parent": "testLang882@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Incorrect codepoint consumption\", 0, result);",
+   "expected": "0",
+   "actual": "result",
+   "message": "\"Incorrect codepoint consumption\"",
+   "traced_from": "lt.translate(new StringBuffer(\"one\"), 0, out)",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+    "class": "LookupTranslator",
+    "method": "translate",
+    "signature": "LookupTranslator.translate(final CharSequence input, final int index, final Writer out)",
+    "start_line": 68,
+    "end_line": 84,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(final CharSequence input, final int index, final Writer out) throws IOException {\n        int max = longest;\n        if (index + longest > input.length()) {\n            max = input.length() - index;\n        }\n        // descend so as to get a greedy algorithm\n        for (int i = max; i >= shortest; i--) {\n            final CharSequence subSeq = input.subSequence(index, index + i);\n            final CharSequence result = lookupMap.get(subSeq);\n            if (result != null) {\n                out.write(result.toString());\n                return i;\n            }\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "LookupTranslator.translate(final CharSequence input, final int index, final Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int max = longest;",
+      "start_line": 70,
+      "end_line": 70,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (index + longest > input.length())",
+      "start_line": 71,
+      "end_line": 73,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "max = input.length() - index;",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "init: int i = max;",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "LOOP",
+      "label": "for (i >= shortest)",
+      "start_line": 75,
+      "end_line": 82,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "final CharSequence subSeq = input.subSequence(index, index + i);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "final CharSequence result = lookupMap.get(subSeq);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (result != null)",
+      "start_line": 78,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "out.write(result.toString());",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return i;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "BACK"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 15,
+     "n_edges": 21,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "70": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "72": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "76": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "77": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "79": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "83": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-4:LookupTranslatorTest:testLang882@1#off1",
+   "project": "Lang",
+   "bug": "Lang-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.lang3.text.translate.LookupTranslatorTest",
+   "test_method": "testLang882",
+   "assert_id": "testLang882@1#off1",
+   "variant": "off1",
+   "parent": "testLang882@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Incorrect codepoint consumption\", 2, result);",
+   "expected": "2",
+   "actual": "result",
+   "message": "\"Incorrect codepoint consumption\"",
+   "traced_from": "lt.translate(new StringBuffer(\"one\"), 0, out)",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/LookupTranslator.java",
+    "class": "LookupTranslator",
+    "method": "translate",
+    "signature": "LookupTranslator.translate(final CharSequence input, final int index, final Writer out)",
+    "start_line": 68,
+    "end_line": 84,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(final CharSequence input, final int index, final Writer out) throws IOException {\n        int max = longest;\n        if (index + longest > input.length()) {\n            max = input.length() - index;\n        }\n        // descend so as to get a greedy algorithm\n        for (int i = max; i >= shortest; i--) {\n            final CharSequence subSeq = input.subSequence(index, index + i);\n            final CharSequence result = lookupMap.get(subSeq);\n            if (result != null) {\n                out.write(result.toString());\n                return i;\n            }\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "LookupTranslator.translate(final CharSequence input, final int index, final Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int max = longest;",
+      "start_line": 70,
+      "end_line": 70,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (index + longest > input.length())",
+      "start_line": 71,
+      "end_line": 73,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "max = input.length() - index;",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "init: int i = max;",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "LOOP",
+      "label": "for (i >= shortest)",
+      "start_line": 75,
+      "end_line": 82,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "final CharSequence subSeq = input.subSequence(index, index + i);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "final CharSequence result = lookupMap.get(subSeq);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (result != null)",
+      "start_line": 78,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "out.write(result.toString());",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return i;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 83,
+      "end_line": 83,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "BACK"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 15,
+     "n_edges": 21,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "70": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "72": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "76": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "77": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "79": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "83": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "LANG-882",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-882",
+ "revision_buggy": "cd91a4f2cd0ced1178e8fd1f49229196eb88094c",
+ "revision_fixed": "0cdc976684efcf478397b68c1d54cefc87bb92c9"
+}

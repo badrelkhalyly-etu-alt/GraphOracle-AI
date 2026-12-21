@@ -1,0 +1,41 @@
+{
+ "n_instances": 803,
+ "n_duplicates_removed": 202,
+ "n_bugs_included": 41,
+ "n_components": 31,
+ "n_valid": 495,
+ "n_invalid": 308,
+ "by_variant_and_cell": {
+  "FF": {
+   "dev": 0,
+   "flip": 115,
+   "obs": 1,
+   "off1": 3,
+   "swap": 128
+  },
+  "FP": {
+   "dev": 118,
+   "flip": 0,
+   "obs": 0,
+   "off1": 0,
+   "swap": 0
+  },
+  "PF": {
+   "dev": 0,
+   "flip": 0,
+   "obs": 61,
+   "off1": 0,
+   "swap": 0
+  },
+  "PP": {
+   "dev": 377,
+   "flip": 0,
+   "obs": 0,
+   "off1": 0,
+   "swap": 0
+  }
+ },
+ "mutation_available": true,
+ "bugs_considered": 61,
+ "bugs_excluded": 11
+}

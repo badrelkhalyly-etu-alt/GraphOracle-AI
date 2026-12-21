@@ -1,0 +1,5309 @@
+{
+ "project": "Lang",
+ "bug": 31,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyCharArrayWithSupplementaryChars": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyStringWithSupplementaryChars": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyCharArrayWithSupplementaryChars": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyStringWithSupplementaryChars": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyCharArrayWithSupplementaryChars": "PASS",
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyStringWithSupplementaryChars": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyCharArrayWithSupplementaryChars": "PASS",
+    "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyStringWithSupplementaryChars": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "0->1 @L1448",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "<-><= @L1448",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "0->1 @L1446",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "||->&& @L1441",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "negate condition @L1449",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "==->!= @L1449",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 4
+  }
+ ],
+ "n_instances": 14,
+ "n_dev_assertions": 16,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 12
+ },
+ "seconds": 23.3,
+ "instances": [
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@1",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@1",
+   "variant": "dev",
+   "parent": "testContainsAnyStringWithSupplementaryChars@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000 + CharU20001, CharU20000));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000 + CharU20001, CharU20000)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@2",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@2",
+   "variant": "dev",
+   "parent": "testContainsAnyStringWithSupplementaryChars@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000 + CharU20001, CharU20001));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000 + CharU20001, CharU20001)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@3",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@3",
+   "variant": "dev",
+   "parent": "testContainsAnyStringWithSupplementaryChars@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000, CharU20000));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000, CharU20000)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@7",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@7",
+   "variant": "dev",
+   "parent": "testContainsAnyStringWithSupplementaryChars@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, StringUtils.containsAny(CharU20000, CharU20001));",
+   "expected": "false",
+   "actual": "StringUtils.containsAny(CharU20000, CharU20001)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@8",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@8",
+   "variant": "dev",
+   "parent": "testContainsAnyStringWithSupplementaryChars@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, StringUtils.containsAny(CharU20001, CharU20000));",
+   "expected": "false",
+   "actual": "StringUtils.containsAny(CharU20001, CharU20000)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@1",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@1",
+   "variant": "dev",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000 + CharU20001, CharU20000.toCharArray()));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000 + CharU20001, CharU20000.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@2",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@2",
+   "variant": "dev",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000 + CharU20001, CharU20001.toCharArray()));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000 + CharU20001, CharU20001.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@3",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@3",
+   "variant": "dev",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000, CharU20000.toCharArray()));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000, CharU20000.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@7",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@7",
+   "variant": "dev",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, StringUtils.containsAny(CharU20000, CharU20001.toCharArray()));",
+   "expected": "false",
+   "actual": "StringUtils.containsAny(CharU20000, CharU20001.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@8",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@8",
+   "variant": "dev",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, StringUtils.containsAny(CharU20001, CharU20000.toCharArray()));",
+   "expected": "false",
+   "actual": "StringUtils.containsAny(CharU20001, CharU20000.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@7#obs",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@7#obs",
+   "variant": "obs",
+   "parent": "testContainsAnyStringWithSupplementaryChars@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000, CharU20001));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000, CharU20001)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.3333333333333333,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyStringWithSupplementaryChars@8#obs",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyStringWithSupplementaryChars",
+   "assert_id": "testContainsAnyStringWithSupplementaryChars@8#obs",
+   "variant": "obs",
+   "parent": "testContainsAnyStringWithSupplementaryChars@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20001, CharU20000));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20001, CharU20000)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.3333333333333333,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@7#obs",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@7#obs",
+   "variant": "obs",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20000, CharU20001.toCharArray()));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20000, CharU20001.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.3333333333333333,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Lang-31:StringUtilsEqualsIndexOfTest:testContainsAnyCharArrayWithSupplementaryChars@8#obs",
+   "project": "Lang",
+   "bug": "Lang-31",
+   "bug_num": 31,
+   "test_class": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest",
+   "test_method": "testContainsAnyCharArrayWithSupplementaryChars",
+   "assert_id": "testContainsAnyCharArrayWithSupplementaryChars@8#obs",
+   "variant": "obs",
+   "parent": "testContainsAnyCharArrayWithSupplementaryChars@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, StringUtils.containsAny(CharU20001, CharU20000.toCharArray()));",
+   "expected": "true",
+   "actual": "StringUtils.containsAny(CharU20001, CharU20000.toCharArray())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsAny",
+    "signature": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "start_line": 1440,
+    "end_line": 1457,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if the CharSequence contains any character in the given\nset of characters.</p>\n<p>A <code>null</code> CharSequence will return <code>false</code>.\nA <code>null</code> or zero length search array will return <code>false</code>.</p>\n<pre>\nStringUtils.containsAny(null, *)                = false\nStringUtils.containsAny(\"\", *)                  = false\nStringUtils.containsAny(*, null)                = false\nStringUtils.containsAny(*, [])                  = false\nStringUtils.containsAny(\"zzabyycdxx\",['z','a']) = true\nStringUtils.containsAny(\"zzabyycdxx\",['b','y']) = true\nStringUtils.containsAny(\"aba\", ['z'])           = false\n</pre>\n@param cs  the CharSequence to check, may be null\n@param searchChars  the chars to search for, may be null\n@return the <code>true</code> if any of the chars are found,\n<code>false</code> if no match or null input\n@since 2.4",
+   "method_source": "\tpublic static boolean containsAny(CharSequence cs, char[] searchChars) {\n\t\tif (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n\t\t\treturn false;\n\t\t}\n\t\tint csLength = cs.length();\n\t\tint searchLength = searchChars.length;\n\t\tfor (int i = 0; i < csLength; i++) {\n\t\t\tchar ch = cs.charAt(i);\n\t\t\tfor (int j = 0; j < searchLength; j++) {\n\t\t\t\tif (searchChars[j] == ch) {\n\t\t\t\t\t\t// ch is a supplementary character\n\t\t\t\t\t\t// ch is in the Basic Multilingual Plane\n\t\t\t\t\t\treturn true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t}",
+   "cfg": {
+    "method": "StringUtils.containsAny(CharSequence cs, char[] searchChars)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars))",
+      "start_line": 1441,
+      "end_line": 1443,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int csLength = cs.length();",
+      "start_line": 1444,
+      "end_line": 1444,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "int searchLength = searchChars.length;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "LOOP",
+      "label": "for (i < csLength)",
+      "start_line": 1446,
+      "end_line": 1455,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1446,
+      "end_line": 1446,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "char ch = cs.charAt(i);",
+      "start_line": 1447,
+      "end_line": 1447,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "init: int j = 0;",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "for (j < searchLength)",
+      "start_line": 1448,
+      "end_line": 1454,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1448,
+      "end_line": 1448,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (searchChars[j] == ch)",
+      "start_line": 1449,
+      "end_line": 1453,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1452,
+      "end_line": 1452,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1456,
+      "end_line": 1456,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 8,
+      "kind": "BACK"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 23,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 2,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 2,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1441": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1442": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1445": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1446": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1447": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1448": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "1449": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1452": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1456": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.3333333333333333,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "LANG-607",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-607",
+ "revision_buggy": "8a8859cb88a49a8b967217bfc1daafe0805e7c86",
+ "revision_fixed": "1ced894df70d66f3a786c2c8cd6e23e0d4263d91"
+}

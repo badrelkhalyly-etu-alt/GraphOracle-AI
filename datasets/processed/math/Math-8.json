@@ -1,0 +1,270 @@
+{
+ "project": "Math",
+ "bug": 8,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.distribution.DiscreteRealDistributionTest::testIssue942": "ERROR:java.lang.ArrayStoreException"
+   },
+   {
+    "org.apache.commons.math3.distribution.DiscreteRealDistributionTest::testIssue942": "ERROR:java.lang.ArrayStoreException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.distribution.DiscreteRealDistributionTest::testIssue942": "PASS"
+   },
+   {
+    "org.apache.commons.math3.distribution.DiscreteRealDistributionTest::testIssue942": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 2,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 10.6,
+ "instances": [
+  {
+   "instance_id": "Math-8:DiscreteRealDistributionTest:testIssue942@1",
+   "project": "Math",
+   "bug": "Math-8",
+   "bug_num": 8,
+   "test_class": "org.apache.commons.math3.distribution.DiscreteRealDistributionTest",
+   "test_method": "testIssue942",
+   "assert_id": "testIssue942@1",
+   "variant": "dev",
+   "parent": "testIssue942@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(1, new DiscreteDistribution<Object>(list).sample(1).length);",
+   "expected": "1",
+   "actual": "new DiscreteDistribution<Object>(list).sample(1).length",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/DiscreteRealDistribution.java",
+    "class": "DiscreteRealDistribution",
+    "method": "sample",
+    "signature": "DiscreteRealDistribution.sample()",
+    "start_line": 241,
+    "end_line": 244,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public double sample() {\n        return innerDistribution.sample();\n    }",
+   "cfg": {
+    "method": "DiscreteRealDistribution.sample()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return innerDistribution.sample();",
+      "start_line": 243,
+      "end_line": 243,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "243": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Math-8:DiscreteRealDistributionTest:testIssue942@1#off1",
+   "project": "Math",
+   "bug": "Math-8",
+   "bug_num": 8,
+   "test_class": "org.apache.commons.math3.distribution.DiscreteRealDistributionTest",
+   "test_method": "testIssue942",
+   "assert_id": "testIssue942@1#off1",
+   "variant": "off1",
+   "parent": "testIssue942@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(2, new DiscreteDistribution<Object>(list).sample(1).length);",
+   "expected": "2",
+   "actual": "new DiscreteDistribution<Object>(list).sample(1).length",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/DiscreteRealDistribution.java",
+    "class": "DiscreteRealDistribution",
+    "method": "sample",
+    "signature": "DiscreteRealDistribution.sample()",
+    "start_line": 241,
+    "end_line": 244,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public double sample() {\n        return innerDistribution.sample();\n    }",
+   "cfg": {
+    "method": "DiscreteRealDistribution.sample()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return innerDistribution.sample();",
+      "start_line": 243,
+      "end_line": 243,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "243": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "MATH-942",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-942",
+ "revision_buggy": "f00bd95151792341002bf4e987f403f0124bb323",
+ "revision_fixed": "0d057fc6dc9fac9e16c01e3647c2201281310a6a"
+}

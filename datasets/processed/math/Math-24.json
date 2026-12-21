@@ -1,0 +1,38 @@
+{
+ "project": "Math",
+ "bug": 24,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.optimization.univariate.BrentOptimizerTest::testMath855": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.optimization.univariate.BrentOptimizerTest::testMath855": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.optimization.univariate.BrentOptimizerTest::testMath855": "PASS"
+   },
+   {
+    "org.apache.commons.math3.optimization.univariate.BrentOptimizerTest::testMath855": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 19.2,
+ "instances": [],
+ "report_id": "MATH-855",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-855",
+ "revision_buggy": "04b34cc1a560fd334c5602c62fc6efdcb8f90581",
+ "revision_fixed": "350f726ce591004a795c3a241540887e79c3c7bc"
+}

@@ -1,0 +1,127 @@
+{
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+ "protocol": "prompts.json; buggy focal method + Javadoc only; no fixed code, developer tests, bug report or labels",
+ "generated_at": "2026-12-21",
+ "tests": [
+  {
+   "bug": "Lang-1",
+   "package": "org.apache.commons.lang3.math",
+   "class": "NumberUtilsLLMTest",
+   "file": "Lang-1/NumberUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-6",
+   "package": "org.apache.commons.lang3.text.translate",
+   "class": "CharSequenceTranslatorLLMTest",
+   "file": "Lang-6/CharSequenceTranslatorLLMTest.java"
+  },
+  {
+   "bug": "Lang-12",
+   "package": "org.apache.commons.lang3",
+   "class": "RandomStringUtilsLLMTest",
+   "file": "Lang-12/RandomStringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-14",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsEqualsLLMTest",
+   "file": "Lang-14/StringUtilsEqualsLLMTest.java"
+  },
+  {
+   "bug": "Lang-21",
+   "package": "org.apache.commons.lang3.time",
+   "class": "DateUtilsSameLocalTimeLLMTest",
+   "file": "Lang-21/DateUtilsSameLocalTimeLLMTest.java"
+  },
+  {
+   "bug": "Lang-22",
+   "package": "org.apache.commons.lang3.math",
+   "class": "FractionGcdLLMTest",
+   "file": "Lang-22/FractionGcdLLMTest.java"
+  },
+  {
+   "bug": "Lang-26",
+   "package": "org.apache.commons.lang3.time",
+   "class": "FastDateFormatLLMTest",
+   "file": "Lang-26/FastDateFormatLLMTest.java"
+  },
+  {
+   "bug": "Lang-29",
+   "package": "org.apache.commons.lang3",
+   "class": "SystemUtilsVersionLLMTest",
+   "file": "Lang-29/SystemUtilsVersionLLMTest.java"
+  },
+  {
+   "bug": "Lang-33",
+   "package": "org.apache.commons.lang3",
+   "class": "ClassUtilsToClassLLMTest",
+   "file": "Lang-33/ClassUtilsToClassLLMTest.java"
+  },
+  {
+   "bug": "Lang-40",
+   "package": "org.apache.commons.lang",
+   "class": "StringUtilsContainsIgnoreCaseLLMTest",
+   "file": "Lang-40/StringUtilsContainsIgnoreCaseLLMTest.java"
+  },
+  {
+   "bug": "Lang-41",
+   "package": "org.apache.commons.lang",
+   "class": "ClassUtilsShortNameLLMTest",
+   "file": "Lang-41/ClassUtilsShortNameLLMTest.java"
+  },
+  {
+   "bug": "Lang-49",
+   "package": "org.apache.commons.lang.math",
+   "class": "FractionReduceLLMTest",
+   "file": "Lang-49/FractionReduceLLMTest.java"
+  },
+  {
+   "bug": "Lang-60",
+   "package": "org.apache.commons.lang.text",
+   "class": "StrBuilderContainsLLMTest",
+   "file": "Lang-60/StrBuilderContainsLLMTest.java"
+  },
+  {
+   "bug": "Lang-19",
+   "package": "org.apache.commons.lang3.text.translate",
+   "class": "NumericEntityUnescaperLLMTest",
+   "file": "Lang-19/NumericEntityUnescaperLLMTest.java"
+  },
+  {
+   "bug": "Lang-20",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsJoinLLMTest",
+   "file": "Lang-20/StringUtilsJoinLLMTest.java"
+  },
+  {
+   "bug": "Lang-30",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsIndexOfAnyLLMTest",
+   "file": "Lang-30/StringUtilsIndexOfAnyLLMTest.java"
+  },
+  {
+   "bug": "Lang-31",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsContainsAnyLLMTest",
+   "file": "Lang-31/StringUtilsContainsAnyLLMTest.java"
+  },
+  {
+   "bug": "Lang-42",
+   "package": "org.apache.commons.lang",
+   "class": "StringEscapeUtilsHtmlLLMTest",
+   "file": "Lang-42/StringEscapeUtilsHtmlLLMTest.java"
+  },
+  {
+   "bug": "Lang-51",
+   "package": "org.apache.commons.lang",
+   "class": "BooleanUtilsToBooleanLLMTest",
+   "file": "Lang-51/BooleanUtilsToBooleanLLMTest.java"
+  },
+  {
+   "bug": "Lang-61",
+   "package": "org.apache.commons.lang.text",
+   "class": "StrBuilderIndexOfLLMTest",
+   "file": "Lang-61/StrBuilderIndexOfLLMTest.java"
+  }
+ ]
+}

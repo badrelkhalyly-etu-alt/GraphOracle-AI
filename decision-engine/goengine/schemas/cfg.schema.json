@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://graphoracle-ai/schemas/cfg.schema.json",
+  "title": "ControlFlowGraph",
+  "type": "object",
+  "required": ["method", "entry", "exit", "exc_exit", "nodes", "edges"],
+  "properties": {
+    "method": {"type": "string"},
+    "entry": {"type": "integer"}, "exit": {"type": "integer"}, "exc_exit": {"type": "integer"},
+    "nodes": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "label"],
+      "properties": {"id": {"type": "integer"},
+        "kind": {"enum": ["ENTRY", "EXIT", "EXC_EXIT", "STMT", "COND", "LOOP", "SWITCH", "RETURN", "THROW", "CATCH", "FINALLY"]},
+        "label": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}, "stmt_type": {"type": "string"}}}},
+    "edges": {"type": "array", "items": {"type": "object", "required": ["src", "dst", "kind"],
+      "properties": {"src": {"type": "integer"}, "dst": {"type": "integer"},
+        "kind": {"enum": ["SEQ", "TRUE", "FALSE", "CASE", "DEFAULT", "BACK", "BREAK", "CONTINUE", "RETURN", "THROW", "EXC"]}}}},
+    "metrics": {"type": "object"},
+    "unsupported": {"type": "array", "items": {"type": "string"}}
+  }
+}

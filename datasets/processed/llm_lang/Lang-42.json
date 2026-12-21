@@ -1,0 +1,1477 @@
+{
+ "bug": "Lang-42",
+ "class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 6,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-42:LLM:ampersand@1",
+   "project": "Lang",
+   "bug": "Lang-42",
+   "bug_num": 42,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+   "test_method": "ampersand",
+   "assert_id": "ampersand@1",
+   "variant": "llm",
+   "parent": "ampersand@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"a &amp; b\", StringEscapeUtils.escapeHtml(\"a & b\"));",
+   "expected": "\"a &amp; b\"",
+   "actual": "StringEscapeUtils.escapeHtml(\"a & b\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeHtml",
+    "signature": "StringEscapeUtils.escapeHtml(String str)",
+    "start_line": 454,
+    "end_line": 466,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using HTML entities.</p>\n<p>\nFor example:\n</p>\n<p><code>\"bread\" & \"butter\"</code></p>\nbecomes:\n<p>\n<code>&amp;quot;bread&amp;quot; &amp;amp; &amp;quot;butter&amp;quot;</code>.\n</p>\n<p>Supports all known HTML 4.0 entities, including funky accents.\nNote that the commonly used apostrophe escape character (&amp;apos;)\nis not a legal entity and so is not supported). </p>\n@param str  the <code>String</code> to escape, may be null\n@return a new escaped <code>String</code>, <code>null</code> if null string input\n@see #unescapeHtml(String)\n@see <a href=\"http://hotwired.lycos.com/webmonkey/reference/special_characters/\">ISO Entities</a>\n@see <a href=\"http://www.w3.org/TR/REC-html32#latin1\">HTML 3.2 Character Entities for ISO Latin-1</a>\n@see <a href=\"http://www.w3.org/TR/REC-html40/sgml/entities.html\">HTML 4.0 Character entity references</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#h-5.3\">HTML 4.01 Character References</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#code-position\">HTML 4.01 Code positions</a>",
+   "method_source": "    public static String escapeHtml(String str) {\n        if (str == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));\n            escapeHtml(writer, str);\n            return writer.toString();\n        } catch (IOException ioe) {\n            //should be impossible\n            throw new UnhandledException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeHtml(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null)",
+      "start_line": 455,
+      "end_line": 457,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 456,
+      "end_line": 456,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 462,
+      "end_line": 465,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter ((int)(str.length() * 1.5));",
+      "start_line": 459,
+      "end_line": 459,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "escapeHtml(writer, str);",
+      "start_line": 460,
+      "end_line": 460,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 461,
+      "end_line": 461,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new UnhandledException(ioe);",
+      "start_line": 464,
+      "end_line": 464,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "455": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "456": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "459": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "460": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "461": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "462": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "464": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-42:LLM:lessThan@1",
+   "project": "Lang",
+   "bug": "Lang-42",
+   "bug_num": 42,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+   "test_method": "lessThan",
+   "assert_id": "lessThan@1",
+   "variant": "llm",
+   "parent": "lessThan@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"&lt;p&gt;\", StringEscapeUtils.escapeHtml(\"<p>\"));",
+   "expected": "\"&lt;p&gt;\"",
+   "actual": "StringEscapeUtils.escapeHtml(\"<p>\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeHtml",
+    "signature": "StringEscapeUtils.escapeHtml(String str)",
+    "start_line": 454,
+    "end_line": 466,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using HTML entities.</p>\n<p>\nFor example:\n</p>\n<p><code>\"bread\" & \"butter\"</code></p>\nbecomes:\n<p>\n<code>&amp;quot;bread&amp;quot; &amp;amp; &amp;quot;butter&amp;quot;</code>.\n</p>\n<p>Supports all known HTML 4.0 entities, including funky accents.\nNote that the commonly used apostrophe escape character (&amp;apos;)\nis not a legal entity and so is not supported). </p>\n@param str  the <code>String</code> to escape, may be null\n@return a new escaped <code>String</code>, <code>null</code> if null string input\n@see #unescapeHtml(String)\n@see <a href=\"http://hotwired.lycos.com/webmonkey/reference/special_characters/\">ISO Entities</a>\n@see <a href=\"http://www.w3.org/TR/REC-html32#latin1\">HTML 3.2 Character Entities for ISO Latin-1</a>\n@see <a href=\"http://www.w3.org/TR/REC-html40/sgml/entities.html\">HTML 4.0 Character entity references</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#h-5.3\">HTML 4.01 Character References</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#code-position\">HTML 4.01 Code positions</a>",
+   "method_source": "    public static String escapeHtml(String str) {\n        if (str == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));\n            escapeHtml(writer, str);\n            return writer.toString();\n        } catch (IOException ioe) {\n            //should be impossible\n            throw new UnhandledException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeHtml(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null)",
+      "start_line": 455,
+      "end_line": 457,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 456,
+      "end_line": 456,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 462,
+      "end_line": 465,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter ((int)(str.length() * 1.5));",
+      "start_line": 459,
+      "end_line": 459,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "escapeHtml(writer, str);",
+      "start_line": 460,
+      "end_line": 460,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 461,
+      "end_line": 461,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new UnhandledException(ioe);",
+      "start_line": 464,
+      "end_line": 464,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "455": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "456": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "459": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "460": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "461": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "462": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "464": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-42:LLM:latin1Entity@1",
+   "project": "Lang",
+   "bug": "Lang-42",
+   "bug_num": 42,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+   "test_method": "latin1Entity",
+   "assert_id": "latin1Entity@1",
+   "variant": "llm",
+   "parent": "latin1Entity@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"&eacute;\", StringEscapeUtils.escapeHtml(\"\\u00E9\"));",
+   "expected": "\"&eacute;\"",
+   "actual": "StringEscapeUtils.escapeHtml(\"\\u00E9\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeHtml",
+    "signature": "StringEscapeUtils.escapeHtml(String str)",
+    "start_line": 454,
+    "end_line": 466,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using HTML entities.</p>\n<p>\nFor example:\n</p>\n<p><code>\"bread\" & \"butter\"</code></p>\nbecomes:\n<p>\n<code>&amp;quot;bread&amp;quot; &amp;amp; &amp;quot;butter&amp;quot;</code>.\n</p>\n<p>Supports all known HTML 4.0 entities, including funky accents.\nNote that the commonly used apostrophe escape character (&amp;apos;)\nis not a legal entity and so is not supported). </p>\n@param str  the <code>String</code> to escape, may be null\n@return a new escaped <code>String</code>, <code>null</code> if null string input\n@see #unescapeHtml(String)\n@see <a href=\"http://hotwired.lycos.com/webmonkey/reference/special_characters/\">ISO Entities</a>\n@see <a href=\"http://www.w3.org/TR/REC-html32#latin1\">HTML 3.2 Character Entities for ISO Latin-1</a>\n@see <a href=\"http://www.w3.org/TR/REC-html40/sgml/entities.html\">HTML 4.0 Character entity references</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#h-5.3\">HTML 4.01 Character References</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#code-position\">HTML 4.01 Code positions</a>",
+   "method_source": "    public static String escapeHtml(String str) {\n        if (str == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));\n            escapeHtml(writer, str);\n            return writer.toString();\n        } catch (IOException ioe) {\n            //should be impossible\n            throw new UnhandledException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeHtml(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null)",
+      "start_line": 455,
+      "end_line": 457,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 456,
+      "end_line": 456,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 462,
+      "end_line": 465,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter ((int)(str.length() * 1.5));",
+      "start_line": 459,
+      "end_line": 459,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "escapeHtml(writer, str);",
+      "start_line": 460,
+      "end_line": 460,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 461,
+      "end_line": 461,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new UnhandledException(ioe);",
+      "start_line": 464,
+      "end_line": 464,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "455": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "456": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "459": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "460": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "461": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "462": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "464": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-42:LLM:nonLatinNumeric@1",
+   "project": "Lang",
+   "bug": "Lang-42",
+   "bug_num": 42,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+   "test_method": "nonLatinNumeric",
+   "assert_id": "nonLatinNumeric@1",
+   "variant": "llm",
+   "parent": "nonLatinNumeric@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"&#8364;\", StringEscapeUtils.escapeHtml(\"\\u20AC\").replace(\"&euro;\", \"&#8364;\"));",
+   "expected": "\"&#8364;\"",
+   "actual": "StringEscapeUtils.escapeHtml(\"\\u20AC\").replace(\"&euro;\", \"&#8364;\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeHtml",
+    "signature": "StringEscapeUtils.escapeHtml(String str)",
+    "start_line": 454,
+    "end_line": 466,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using HTML entities.</p>\n<p>\nFor example:\n</p>\n<p><code>\"bread\" & \"butter\"</code></p>\nbecomes:\n<p>\n<code>&amp;quot;bread&amp;quot; &amp;amp; &amp;quot;butter&amp;quot;</code>.\n</p>\n<p>Supports all known HTML 4.0 entities, including funky accents.\nNote that the commonly used apostrophe escape character (&amp;apos;)\nis not a legal entity and so is not supported). </p>\n@param str  the <code>String</code> to escape, may be null\n@return a new escaped <code>String</code>, <code>null</code> if null string input\n@see #unescapeHtml(String)\n@see <a href=\"http://hotwired.lycos.com/webmonkey/reference/special_characters/\">ISO Entities</a>\n@see <a href=\"http://www.w3.org/TR/REC-html32#latin1\">HTML 3.2 Character Entities for ISO Latin-1</a>\n@see <a href=\"http://www.w3.org/TR/REC-html40/sgml/entities.html\">HTML 4.0 Character entity references</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#h-5.3\">HTML 4.01 Character References</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#code-position\">HTML 4.01 Code positions</a>",
+   "method_source": "    public static String escapeHtml(String str) {\n        if (str == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));\n            escapeHtml(writer, str);\n            return writer.toString();\n        } catch (IOException ioe) {\n            //should be impossible\n            throw new UnhandledException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeHtml(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null)",
+      "start_line": 455,
+      "end_line": 457,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 456,
+      "end_line": 456,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 462,
+      "end_line": 465,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter ((int)(str.length() * 1.5));",
+      "start_line": 459,
+      "end_line": 459,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "escapeHtml(writer, str);",
+      "start_line": 460,
+      "end_line": 460,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 461,
+      "end_line": 461,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new UnhandledException(ioe);",
+      "start_line": 464,
+      "end_line": 464,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "455": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "456": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "459": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "460": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "461": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "462": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "464": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-42:LLM:supplementaryCharacterAsSingleEntity@1",
+   "project": "Lang",
+   "bug": "Lang-42",
+   "bug_num": 42,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+   "test_method": "supplementaryCharacterAsSingleEntity",
+   "assert_id": "supplementaryCharacterAsSingleEntity@1",
+   "variant": "llm",
+   "parent": "supplementaryCharacterAsSingleEntity@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"&#119650;\", StringEscapeUtils.escapeHtml(\"\\uD835\\uDF62\"));",
+   "expected": "\"&#119650;\"",
+   "actual": "StringEscapeUtils.escapeHtml(\"\\uD835\\uDF62\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeHtml",
+    "signature": "StringEscapeUtils.escapeHtml(String str)",
+    "start_line": 454,
+    "end_line": 466,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using HTML entities.</p>\n<p>\nFor example:\n</p>\n<p><code>\"bread\" & \"butter\"</code></p>\nbecomes:\n<p>\n<code>&amp;quot;bread&amp;quot; &amp;amp; &amp;quot;butter&amp;quot;</code>.\n</p>\n<p>Supports all known HTML 4.0 entities, including funky accents.\nNote that the commonly used apostrophe escape character (&amp;apos;)\nis not a legal entity and so is not supported). </p>\n@param str  the <code>String</code> to escape, may be null\n@return a new escaped <code>String</code>, <code>null</code> if null string input\n@see #unescapeHtml(String)\n@see <a href=\"http://hotwired.lycos.com/webmonkey/reference/special_characters/\">ISO Entities</a>\n@see <a href=\"http://www.w3.org/TR/REC-html32#latin1\">HTML 3.2 Character Entities for ISO Latin-1</a>\n@see <a href=\"http://www.w3.org/TR/REC-html40/sgml/entities.html\">HTML 4.0 Character entity references</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#h-5.3\">HTML 4.01 Character References</a>\n@see <a href=\"http://www.w3.org/TR/html401/charset.html#code-position\">HTML 4.01 Code positions</a>",
+   "method_source": "    public static String escapeHtml(String str) {\n        if (str == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));\n            escapeHtml(writer, str);\n            return writer.toString();\n        } catch (IOException ioe) {\n            //should be impossible\n            throw new UnhandledException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeHtml(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null)",
+      "start_line": 455,
+      "end_line": 457,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 456,
+      "end_line": 456,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 462,
+      "end_line": 465,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter ((int)(str.length() * 1.5));",
+      "start_line": 459,
+      "end_line": 459,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "escapeHtml(writer, str);",
+      "start_line": 460,
+      "end_line": 460,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 461,
+      "end_line": 461,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new UnhandledException(ioe);",
+      "start_line": 464,
+      "end_line": 464,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "455": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "456": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "459": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "460": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "461": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "462": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "464": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Lang-42:LLM:roundTrip@1",
+   "project": "Lang",
+   "bug": "Lang-42",
+   "bug_num": 42,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsHtmlLLMTest",
+   "test_method": "roundTrip",
+   "assert_id": "roundTrip@1",
+   "variant": "llm",
+   "parent": "roundTrip@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"x<y\", StringEscapeUtils.unescapeHtml(StringEscapeUtils.escapeHtml(\"x<y\")));",
+   "expected": "\"x<y\"",
+   "actual": "StringEscapeUtils.unescapeHtml(StringEscapeUtils.escapeHtml(\"x<y\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "unescapeHtml",
+    "signature": "StringEscapeUtils.unescapeHtml(String str)",
+    "start_line": 524,
+    "end_line": 536,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Unescapes a string containing entity escapes to a string\ncontaining the actual Unicode characters corresponding to the\nescapes. Supports HTML 4.0 entities.</p>\n<p>For example, the string \"&amp;lt;Fran&amp;ccedil;ais&amp;gt;\"\nwill become \"&lt;Fran&ccedil;ais&gt;\"</p>\n<p>If an entity is unrecognized, it is left alone, and inserted\nverbatim into the result string. e.g. \"&amp;gt;&amp;zzzz;x\" will\nbecome \"&gt;&amp;zzzz;x\".</p>\n@param str  the <code>String</code> to unescape, may be null\n@return a new unescaped <code>String</code>, <code>null</code> if null string input\n@see #escapeHtml(Writer, String)",
+   "method_source": "    public static String unescapeHtml(String str) {\n        if (str == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));\n            unescapeHtml(writer, str);\n            return writer.toString();\n        } catch (IOException ioe) {\n            //should be impossible\n            throw new UnhandledException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.unescapeHtml(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null)",
+      "start_line": 525,
+      "end_line": 527,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 526,
+      "end_line": 526,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 532,
+      "end_line": 535,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter ((int)(str.length() * 1.5));",
+      "start_line": 529,
+      "end_line": 529,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "unescapeHtml(writer, str);",
+      "start_line": 530,
+      "end_line": 530,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 531,
+      "end_line": 531,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new UnhandledException(ioe);",
+      "start_line": 534,
+      "end_line": 534,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "525": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "526": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "529": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "530": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "531": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "532": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "534": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

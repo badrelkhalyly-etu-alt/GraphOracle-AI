@@ -1,0 +1,42 @@
+{
+ "project": "Math",
+ "bug": 31,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.distribution.BinomialDistributionTest::testMath718": "ERROR:org.apache.commons.math3.exception.ConvergenceException",
+    "org.apache.commons.math3.distribution.FDistributionTest::testMath785": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.distribution.BinomialDistributionTest::testMath718": "ERROR:org.apache.commons.math3.exception.ConvergenceException",
+    "org.apache.commons.math3.distribution.FDistributionTest::testMath785": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.distribution.BinomialDistributionTest::testMath718": "PASS",
+    "org.apache.commons.math3.distribution.FDistributionTest::testMath785": "PASS"
+   },
+   {
+    "org.apache.commons.math3.distribution.BinomialDistributionTest::testMath718": "PASS",
+    "org.apache.commons.math3.distribution.FDistributionTest::testMath785": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 3,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 21.5,
+ "instances": [],
+ "report_id": "MATH-718",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-718",
+ "revision_buggy": "282f7175a4d8944e4744cdc8307e58b1efd19e72",
+ "revision_fixed": "3a08bfa6d8f4260c133d2b0054c0e4cad592b03c"
+}

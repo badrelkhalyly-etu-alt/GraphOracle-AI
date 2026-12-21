@@ -1,0 +1,730 @@
+{
+ "project": "Lang",
+ "bug": 52,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript": "FAIL:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript": "FAIL:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript": "PASS"
+   },
+   {
+    "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 6,
+ "n_dev_assertions": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 23.1,
+ "instances": [
+  {
+   "instance_id": "Lang-52:StringEscapeUtilsTest:testEscapeJavaScript@1",
+   "project": "Lang",
+   "bug": "Lang-52",
+   "bug_num": 52,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+   "test_method": "testEscapeJavaScript",
+   "assert_id": "testEscapeJavaScript@1",
+   "variant": "dev",
+   "parent": "testEscapeJavaScript@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(null, StringEscapeUtils.escapeJavaScript(null));",
+   "expected": "null",
+   "actual": "StringEscapeUtils.escapeJavaScript(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeJavaScript",
+    "signature": "StringEscapeUtils.escapeJavaScript(String str)",
+    "start_line": 121,
+    "end_line": 123,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using JavaScript String rules.</p>\n<p>Escapes any values it finds into their JavaScript String form.\nDeals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>\n<p>So a tab becomes the characters <code>'\\\\'</code> and\n<code>'t'</code>.</p>\n<p>The only difference between Java strings and JavaScript strings\nis that in JavaScript, a single quote must be escaped.</p>\n<p>Example:\n<pre>\ninput string: He didn't say, \"Stop!\"\noutput string: He didn\\'t say, \\\"Stop!\\\"\n</pre>\n</p>\n@param str  String to escape values in, may be null\n@return String with escaped values, <code>null</code> if null string input",
+   "method_source": "    public static String escapeJavaScript(String str) {\n        return escapeJavaStyleString(str, true);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeJavaScript(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return escapeJavaStyleString(str, true);",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "122": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-52:StringEscapeUtilsTest:testEscapeJavaScript@2",
+   "project": "Lang",
+   "bug": "Lang-52",
+   "bug_num": 52,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+   "test_method": "testEscapeJavaScript",
+   "assert_id": "testEscapeJavaScript@2",
+   "variant": "dev",
+   "parent": "testEscapeJavaScript@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"He didn\\\\'t say, \\\\\\\"stop!\\\\\\\"\", StringEscapeUtils.escapeJavaScript(\"He didn't say, \\\"stop!\\\"\"));",
+   "expected": "\"He didn\\\\'t say, \\\\\\\"stop!\\\\\\\"\"",
+   "actual": "StringEscapeUtils.escapeJavaScript(\"He didn't say, \\\"stop!\\\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeJavaScript",
+    "signature": "StringEscapeUtils.escapeJavaScript(String str)",
+    "start_line": 121,
+    "end_line": 123,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using JavaScript String rules.</p>\n<p>Escapes any values it finds into their JavaScript String form.\nDeals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>\n<p>So a tab becomes the characters <code>'\\\\'</code> and\n<code>'t'</code>.</p>\n<p>The only difference between Java strings and JavaScript strings\nis that in JavaScript, a single quote must be escaped.</p>\n<p>Example:\n<pre>\ninput string: He didn't say, \"Stop!\"\noutput string: He didn\\'t say, \\\"Stop!\\\"\n</pre>\n</p>\n@param str  String to escape values in, may be null\n@return String with escaped values, <code>null</code> if null string input",
+   "method_source": "    public static String escapeJavaScript(String str) {\n        return escapeJavaStyleString(str, true);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeJavaScript(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return escapeJavaStyleString(str, true);",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "122": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-52:StringEscapeUtilsTest:testEscapeJavaScript@3",
+   "project": "Lang",
+   "bug": "Lang-52",
+   "bug_num": 52,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+   "test_method": "testEscapeJavaScript",
+   "assert_id": "testEscapeJavaScript@3",
+   "variant": "dev",
+   "parent": "testEscapeJavaScript@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"document.getElementById(\\\\\\\"test\\\\\\\").value = \\\\'<script>alert(\\\\'aaa\\\\');<\\\\/script>\\\\';\", \n                StringEscapeUtils.escapeJavaScript(\"document.getElementById(\\\"test\\\").value = '<script>alert('aaa');</script>';\"));",
+   "expected": "\"document.getElementById(\\\\\\\"test\\\\\\\").value = \\\\'<script>alert(\\\\'aaa\\\\');<\\\\/script>\\\\';\"",
+   "actual": "StringEscapeUtils.escapeJavaScript(\"document.getElementById(\\\"test\\\").value = '<script>alert('aaa');</script>';\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeJavaScript",
+    "signature": "StringEscapeUtils.escapeJavaScript(String str)",
+    "start_line": 121,
+    "end_line": 123,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using JavaScript String rules.</p>\n<p>Escapes any values it finds into their JavaScript String form.\nDeals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>\n<p>So a tab becomes the characters <code>'\\\\'</code> and\n<code>'t'</code>.</p>\n<p>The only difference between Java strings and JavaScript strings\nis that in JavaScript, a single quote must be escaped.</p>\n<p>Example:\n<pre>\ninput string: He didn't say, \"Stop!\"\noutput string: He didn\\'t say, \\\"Stop!\\\"\n</pre>\n</p>\n@param str  String to escape values in, may be null\n@return String with escaped values, <code>null</code> if null string input",
+   "method_source": "    public static String escapeJavaScript(String str) {\n        return escapeJavaStyleString(str, true);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeJavaScript(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return escapeJavaStyleString(str, true);",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "122": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-52:StringEscapeUtilsTest:testEscapeJavaScript@2#swap",
+   "project": "Lang",
+   "bug": "Lang-52",
+   "bug_num": 52,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+   "test_method": "testEscapeJavaScript",
+   "assert_id": "testEscapeJavaScript@2#swap",
+   "variant": "swap",
+   "parent": "testEscapeJavaScript@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"document.getElementById(\\\\\\\"test\\\\\\\").value = \\\\'<script>alert(\\\\'aaa\\\\');<\\\\/script>\\\\';\", StringEscapeUtils.escapeJavaScript(\"He didn't say, \\\"stop!\\\"\"));",
+   "expected": "\"document.getElementById(\\\\\\\"test\\\\\\\").value = \\\\'<script>alert(\\\\'aaa\\\\');<\\\\/script>\\\\';\"",
+   "actual": "StringEscapeUtils.escapeJavaScript(\"He didn't say, \\\"stop!\\\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeJavaScript",
+    "signature": "StringEscapeUtils.escapeJavaScript(String str)",
+    "start_line": 121,
+    "end_line": 123,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using JavaScript String rules.</p>\n<p>Escapes any values it finds into their JavaScript String form.\nDeals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>\n<p>So a tab becomes the characters <code>'\\\\'</code> and\n<code>'t'</code>.</p>\n<p>The only difference between Java strings and JavaScript strings\nis that in JavaScript, a single quote must be escaped.</p>\n<p>Example:\n<pre>\ninput string: He didn't say, \"Stop!\"\noutput string: He didn\\'t say, \\\"Stop!\\\"\n</pre>\n</p>\n@param str  String to escape values in, may be null\n@return String with escaped values, <code>null</code> if null string input",
+   "method_source": "    public static String escapeJavaScript(String str) {\n        return escapeJavaStyleString(str, true);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeJavaScript(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return escapeJavaStyleString(str, true);",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "122": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-52:StringEscapeUtilsTest:testEscapeJavaScript@3#obs",
+   "project": "Lang",
+   "bug": "Lang-52",
+   "bug_num": 52,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+   "test_method": "testEscapeJavaScript",
+   "assert_id": "testEscapeJavaScript@3#obs",
+   "variant": "obs",
+   "parent": "testEscapeJavaScript@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"document.getElementById(\\\\\\\"test\\\\\\\").value = \\\\'<script>alert(\\\\'aaa\\\\');</script>\\\\';\", StringEscapeUtils.escapeJavaScript(\"document.getElementById(\\\"test\\\").value = '<script>alert('aaa');</script>';\"));",
+   "expected": "\"document.getElementById(\\\\\\\"test\\\\\\\").value = \\\\'<script>alert(\\\\'aaa\\\\');</script>\\\\';\"",
+   "actual": "StringEscapeUtils.escapeJavaScript(\"document.getElementById(\\\"test\\\").value = '<script>alert('aaa');</script>';\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeJavaScript",
+    "signature": "StringEscapeUtils.escapeJavaScript(String str)",
+    "start_line": 121,
+    "end_line": 123,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using JavaScript String rules.</p>\n<p>Escapes any values it finds into their JavaScript String form.\nDeals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>\n<p>So a tab becomes the characters <code>'\\\\'</code> and\n<code>'t'</code>.</p>\n<p>The only difference between Java strings and JavaScript strings\nis that in JavaScript, a single quote must be escaped.</p>\n<p>Example:\n<pre>\ninput string: He didn't say, \"Stop!\"\noutput string: He didn\\'t say, \\\"Stop!\\\"\n</pre>\n</p>\n@param str  String to escape values in, may be null\n@return String with escaped values, <code>null</code> if null string input",
+   "method_source": "    public static String escapeJavaScript(String str) {\n        return escapeJavaStyleString(str, true);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeJavaScript(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return escapeJavaStyleString(str, true);",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "122": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-52:StringEscapeUtilsTest:testEscapeJavaScript@3#swap",
+   "project": "Lang",
+   "bug": "Lang-52",
+   "bug_num": 52,
+   "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+   "test_method": "testEscapeJavaScript",
+   "assert_id": "testEscapeJavaScript@3#swap",
+   "variant": "swap",
+   "parent": "testEscapeJavaScript@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"He didn\\\\'t say, \\\\\\\"stop!\\\\\\\"\", StringEscapeUtils.escapeJavaScript(\"document.getElementById(\\\"test\\\").value = '<script>alert('aaa');</script>';\"));",
+   "expected": "\"He didn\\\\'t say, \\\\\\\"stop!\\\\\\\"\"",
+   "actual": "StringEscapeUtils.escapeJavaScript(\"document.getElementById(\\\"test\\\").value = '<script>alert('aaa');</script>';\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeJavaScript",
+    "signature": "StringEscapeUtils.escapeJavaScript(String str)",
+    "start_line": 121,
+    "end_line": 123,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Escapes the characters in a <code>String</code> using JavaScript String rules.</p>\n<p>Escapes any values it finds into their JavaScript String form.\nDeals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>\n<p>So a tab becomes the characters <code>'\\\\'</code> and\n<code>'t'</code>.</p>\n<p>The only difference between Java strings and JavaScript strings\nis that in JavaScript, a single quote must be escaped.</p>\n<p>Example:\n<pre>\ninput string: He didn't say, \"Stop!\"\noutput string: He didn\\'t say, \\\"Stop!\\\"\n</pre>\n</p>\n@param str  String to escape values in, may be null\n@return String with escaped values, <code>null</code> if null string input",
+   "method_source": "    public static String escapeJavaScript(String str) {\n        return escapeJavaStyleString(str, true);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeJavaScript(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return escapeJavaStyleString(str, true);",
+      "start_line": 122,
+      "end_line": 122,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "122": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-363",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-363",
+ "revision_buggy": "ed7e9b43494e490a51c25c410b2950005fd685ea",
+ "revision_fixed": "c22d9d59e5b86c33f91d7fa93d71cdc514c2edd9"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://graphoracle-ai/schemas/verification_input.schema.json",
+  "title": "OracleVerificationInput",
+  "description": "Inference-time evidence X = Phi(R,T,A,G,E) for one test assertion. Ground-truth fields (label*, variant, parent) are forbidden.",
+  "type": "object",
+  "required": ["assert_text", "assert_kind", "actual", "focal", "requirement", "cfg", "exec_buggy"],
+  "properties": {
+    "instance_id": {"type": "string"},
+    "test_class": {"type": "string"},
+    "test_method": {"type": "string"},
+    "assert_text": {"type": "string", "description": "A: source text of the assertion statement"},
+    "assert_kind": {"enum": ["assertEquals", "assertNotEquals", "assertTrue", "assertFalse", "assertNull", "assertNotNull", "assertSame", "assertNotSame", "assertArrayEquals"]},
+    "expected": {"type": "string"},
+    "actual": {"type": "string"},
+    "message": {"type": "string"},
+    "traced_from": {"type": "string"},
+    "focal": {
+      "type": "object",
+      "required": ["file", "method", "signature", "start_line", "end_line"],
+      "properties": {
+        "file": {"type": "string"}, "class": {"type": "string"}, "method": {"type": "string"},
+        "signature": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"},
+        "resolution": {"enum": ["receiver-class", "test-name-convention", "unresolved"]}
+      }
+    },
+    "requirement": {"type": "string", "description": "R: trusted requirement text (Javadoc of the focal method in the version under test)"},
+    "method_source": {"type": "string", "description": "C: focal method source of the implementation under test"},
+    "cfg": {"$ref": "cfg.schema.json"},
+    "coverage": {
+      "type": "object",
+      "description": "E: JaCoCo line coverage of the focal method by the test on the implementation under test; line -> [missed_instr, covered_instr, missed_branches, covered_branches]",
+      "additionalProperties": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4}
+    },
+    "exec_buggy": {"enum": ["P", "F", "E", "NA"], "description": "E: outcome of this oracle on the implementation under test (NA: channel unavailable, e.g. external data without build)"},
+    "mutation_score": {"type": ["number", "null"]}
+  },
+  "not": {"anyOf": [{"required": ["label"]}, {"required": ["label_cell"]}, {"required": ["label_exec_fixed"]}, {"required": ["variant"]}]}
+}

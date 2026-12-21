@@ -1,0 +1,1459 @@
+{
+ "bug": "Lang-33",
+ "class": "org.apache.commons.lang3.ClassUtilsToClassLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-33:LLM:nullArray@1",
+   "project": "Lang",
+   "bug": "Lang-33",
+   "bug_num": 33,
+   "test_class": "org.apache.commons.lang3.ClassUtilsToClassLLMTest",
+   "test_method": "nullArray",
+   "assert_id": "nullArray@1",
+   "variant": "llm",
+   "parent": "nullArray@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(ClassUtils.toClass((Object[]) null));",
+   "expected": "",
+   "actual": "ClassUtils.toClass((Object[]) null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "toClass",
+    "signature": "ClassUtils.toClass(Object[] array)",
+    "start_line": 902,
+    "end_line": 913,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts an array of <code>Object</code> in to an array of <code>Class</code> objects.\nIf any of these objects is null, a null element will be inserted into the array.</p>\n<p>This method returns <code>null</code> for a <code>null</code> input array.</p>\n@param array an <code>Object</code> array\n@return a <code>Class</code> array, <code>null</code> if null array input\n@since 2.4",
+   "method_source": "    public static Class<?>[] toClass(Object[] array) {\n        if (array == null) {\n            return null;\n        } else if (array.length == 0) {\n            return ArrayUtils.EMPTY_CLASS_ARRAY;\n        }\n        Class<?>[] classes = new Class[array.length];\n        for (int i = 0; i < array.length; i++) {\n            classes[i] = array[i].getClass();\n        }\n        return classes;\n    }",
+   "cfg": {
+    "method": "ClassUtils.toClass(Object[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 903,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (array.length == 0)",
+      "start_line": 905,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return ArrayUtils.EMPTY_CLASS_ARRAY;",
+      "start_line": 906,
+      "end_line": 906,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "Class<?>[] classes = new Class[array.length];",
+      "start_line": 908,
+      "end_line": 908,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 909,
+      "end_line": 911,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "classes[i] = array[i].getClass();",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return classes;",
+      "start_line": 912,
+      "end_line": 912,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 9,
+      "kind": "BACK"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 13,
+     "n_edges": 15,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "903": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "904": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "905": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "906": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "908": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "909": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "910": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-33:LLM:emptyArray@1",
+   "project": "Lang",
+   "bug": "Lang-33",
+   "bug_num": 33,
+   "test_class": "org.apache.commons.lang3.ClassUtilsToClassLLMTest",
+   "test_method": "emptyArray",
+   "assert_id": "emptyArray@1",
+   "variant": "llm",
+   "parent": "emptyArray@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, ClassUtils.toClass(new Object[0]).length);",
+   "expected": "0",
+   "actual": "ClassUtils.toClass(new Object[0]).length",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "toClass",
+    "signature": "ClassUtils.toClass(Object[] array)",
+    "start_line": 902,
+    "end_line": 913,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts an array of <code>Object</code> in to an array of <code>Class</code> objects.\nIf any of these objects is null, a null element will be inserted into the array.</p>\n<p>This method returns <code>null</code> for a <code>null</code> input array.</p>\n@param array an <code>Object</code> array\n@return a <code>Class</code> array, <code>null</code> if null array input\n@since 2.4",
+   "method_source": "    public static Class<?>[] toClass(Object[] array) {\n        if (array == null) {\n            return null;\n        } else if (array.length == 0) {\n            return ArrayUtils.EMPTY_CLASS_ARRAY;\n        }\n        Class<?>[] classes = new Class[array.length];\n        for (int i = 0; i < array.length; i++) {\n            classes[i] = array[i].getClass();\n        }\n        return classes;\n    }",
+   "cfg": {
+    "method": "ClassUtils.toClass(Object[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 903,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (array.length == 0)",
+      "start_line": 905,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return ArrayUtils.EMPTY_CLASS_ARRAY;",
+      "start_line": 906,
+      "end_line": 906,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "Class<?>[] classes = new Class[array.length];",
+      "start_line": 908,
+      "end_line": 908,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 909,
+      "end_line": 911,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "classes[i] = array[i].getClass();",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return classes;",
+      "start_line": 912,
+      "end_line": 912,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 9,
+      "kind": "BACK"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 13,
+     "n_edges": 15,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "903": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "904": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "905": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "906": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "908": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "909": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "910": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-33:LLM:stringElement@1",
+   "project": "Lang",
+   "bug": "Lang-33",
+   "bug_num": 33,
+   "test_class": "org.apache.commons.lang3.ClassUtilsToClassLLMTest",
+   "test_method": "stringElement",
+   "assert_id": "stringElement@1",
+   "variant": "llm",
+   "parent": "stringElement@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(String.class, ClassUtils.toClass(new Object[] {\"a\", 1})[0]);",
+   "expected": "String.class",
+   "actual": "ClassUtils.toClass(new Object[] {\"a\", 1})[0]",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "toClass",
+    "signature": "ClassUtils.toClass(Object[] array)",
+    "start_line": 902,
+    "end_line": 913,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts an array of <code>Object</code> in to an array of <code>Class</code> objects.\nIf any of these objects is null, a null element will be inserted into the array.</p>\n<p>This method returns <code>null</code> for a <code>null</code> input array.</p>\n@param array an <code>Object</code> array\n@return a <code>Class</code> array, <code>null</code> if null array input\n@since 2.4",
+   "method_source": "    public static Class<?>[] toClass(Object[] array) {\n        if (array == null) {\n            return null;\n        } else if (array.length == 0) {\n            return ArrayUtils.EMPTY_CLASS_ARRAY;\n        }\n        Class<?>[] classes = new Class[array.length];\n        for (int i = 0; i < array.length; i++) {\n            classes[i] = array[i].getClass();\n        }\n        return classes;\n    }",
+   "cfg": {
+    "method": "ClassUtils.toClass(Object[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 903,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (array.length == 0)",
+      "start_line": 905,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return ArrayUtils.EMPTY_CLASS_ARRAY;",
+      "start_line": 906,
+      "end_line": 906,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "Class<?>[] classes = new Class[array.length];",
+      "start_line": 908,
+      "end_line": 908,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 909,
+      "end_line": 911,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "classes[i] = array[i].getClass();",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return classes;",
+      "start_line": 912,
+      "end_line": 912,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 9,
+      "kind": "BACK"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 13,
+     "n_edges": 15,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "903": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "904": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "905": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "906": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "908": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "909": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "910": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-33:LLM:integerElement@1",
+   "project": "Lang",
+   "bug": "Lang-33",
+   "bug_num": 33,
+   "test_class": "org.apache.commons.lang3.ClassUtilsToClassLLMTest",
+   "test_method": "integerElement",
+   "assert_id": "integerElement@1",
+   "variant": "llm",
+   "parent": "integerElement@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(Integer.class, ClassUtils.toClass(new Object[] {\"a\", 1})[1]);",
+   "expected": "Integer.class",
+   "actual": "ClassUtils.toClass(new Object[] {\"a\", 1})[1]",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "toClass",
+    "signature": "ClassUtils.toClass(Object[] array)",
+    "start_line": 902,
+    "end_line": 913,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts an array of <code>Object</code> in to an array of <code>Class</code> objects.\nIf any of these objects is null, a null element will be inserted into the array.</p>\n<p>This method returns <code>null</code> for a <code>null</code> input array.</p>\n@param array an <code>Object</code> array\n@return a <code>Class</code> array, <code>null</code> if null array input\n@since 2.4",
+   "method_source": "    public static Class<?>[] toClass(Object[] array) {\n        if (array == null) {\n            return null;\n        } else if (array.length == 0) {\n            return ArrayUtils.EMPTY_CLASS_ARRAY;\n        }\n        Class<?>[] classes = new Class[array.length];\n        for (int i = 0; i < array.length; i++) {\n            classes[i] = array[i].getClass();\n        }\n        return classes;\n    }",
+   "cfg": {
+    "method": "ClassUtils.toClass(Object[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 903,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (array.length == 0)",
+      "start_line": 905,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return ArrayUtils.EMPTY_CLASS_ARRAY;",
+      "start_line": 906,
+      "end_line": 906,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "Class<?>[] classes = new Class[array.length];",
+      "start_line": 908,
+      "end_line": 908,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 909,
+      "end_line": 911,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "classes[i] = array[i].getClass();",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return classes;",
+      "start_line": 912,
+      "end_line": 912,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 9,
+      "kind": "BACK"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 13,
+     "n_edges": 15,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "903": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "904": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "905": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "906": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "908": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "909": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "910": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-33:LLM:nullElementGivesNullClass@1",
+   "project": "Lang",
+   "bug": "Lang-33",
+   "bug_num": 33,
+   "test_class": "org.apache.commons.lang3.ClassUtilsToClassLLMTest",
+   "test_method": "nullElementGivesNullClass",
+   "assert_id": "nullElementGivesNullClass@1",
+   "variant": "llm",
+   "parent": "nullElementGivesNullClass@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(ClassUtils.toClass(new Object[] {\"a\", null})[1]);",
+   "expected": "",
+   "actual": "ClassUtils.toClass(new Object[] {\"a\", null})[1]",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "toClass",
+    "signature": "ClassUtils.toClass(Object[] array)",
+    "start_line": 902,
+    "end_line": 913,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts an array of <code>Object</code> in to an array of <code>Class</code> objects.\nIf any of these objects is null, a null element will be inserted into the array.</p>\n<p>This method returns <code>null</code> for a <code>null</code> input array.</p>\n@param array an <code>Object</code> array\n@return a <code>Class</code> array, <code>null</code> if null array input\n@since 2.4",
+   "method_source": "    public static Class<?>[] toClass(Object[] array) {\n        if (array == null) {\n            return null;\n        } else if (array.length == 0) {\n            return ArrayUtils.EMPTY_CLASS_ARRAY;\n        }\n        Class<?>[] classes = new Class[array.length];\n        for (int i = 0; i < array.length; i++) {\n            classes[i] = array[i].getClass();\n        }\n        return classes;\n    }",
+   "cfg": {
+    "method": "ClassUtils.toClass(Object[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 903,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (array.length == 0)",
+      "start_line": 905,
+      "end_line": 907,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return ArrayUtils.EMPTY_CLASS_ARRAY;",
+      "start_line": 906,
+      "end_line": 906,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "Class<?>[] classes = new Class[array.length];",
+      "start_line": 908,
+      "end_line": 908,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 909,
+      "end_line": 911,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 909,
+      "end_line": 909,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "classes[i] = array[i].getClass();",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return classes;",
+      "start_line": 912,
+      "end_line": 912,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 9,
+      "kind": "BACK"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 13,
+     "n_edges": 15,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "903": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "904": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "905": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "906": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "908": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "909": [
+     0,
+     8,
+     1,
+     1
+    ],
+    "910": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "912": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

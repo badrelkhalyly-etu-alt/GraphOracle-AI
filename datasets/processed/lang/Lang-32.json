@@ -1,0 +1,500 @@
+{
+ "project": "Lang",
+ "bug": 32,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 4,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 9.2,
+ "instances": [
+  {
+   "instance_id": "Lang-32:HashCodeBuilderTest:testReflectionObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.lang3.builder.HashCodeBuilderTest",
+   "test_method": "testReflectionObjectCycle",
+   "assert_id": "testReflectionObjectCycle@1",
+   "variant": "dev",
+   "parent": "testReflectionObjectCycle@1",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(HashCodeBuilder.getRegistry());",
+   "expected": "",
+   "actual": "HashCodeBuilder.getRegistry()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/HashCodeBuilder.java",
+    "class": "HashCodeBuilder",
+    "method": "getRegistry",
+    "signature": "HashCodeBuilder.getRegistry()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReturns the registry of objects being traversed by the reflection methods in the current thread.\n</p>\n@return Set the registry of objects being traversed\n@since 2.3",
+   "method_source": "    static Set<IDKey> getRegistry() {\n        return REGISTRY.get();\n    }",
+   "cfg": {
+    "method": "HashCodeBuilder.getRegistry()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return REGISTRY.get();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "137": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-32:HashCodeBuilderTest:testReflectionObjectCycle@2",
+   "project": "Lang",
+   "bug": "Lang-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.lang3.builder.HashCodeBuilderTest",
+   "test_method": "testReflectionObjectCycle",
+   "assert_id": "testReflectionObjectCycle@2",
+   "variant": "dev",
+   "parent": "testReflectionObjectCycle@2",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(HashCodeBuilder.getRegistry());",
+   "expected": "",
+   "actual": "HashCodeBuilder.getRegistry()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/HashCodeBuilder.java",
+    "class": "HashCodeBuilder",
+    "method": "getRegistry",
+    "signature": "HashCodeBuilder.getRegistry()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReturns the registry of objects being traversed by the reflection methods in the current thread.\n</p>\n@return Set the registry of objects being traversed\n@since 2.3",
+   "method_source": "    static Set<IDKey> getRegistry() {\n        return REGISTRY.get();\n    }",
+   "cfg": {
+    "method": "HashCodeBuilder.getRegistry()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return REGISTRY.get();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "137": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-32:HashCodeBuilderTest:testReflectionObjectCycle@1#obs",
+   "project": "Lang",
+   "bug": "Lang-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.lang3.builder.HashCodeBuilderTest",
+   "test_method": "testReflectionObjectCycle",
+   "assert_id": "testReflectionObjectCycle@1#obs",
+   "variant": "obs",
+   "parent": "testReflectionObjectCycle@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(HashCodeBuilder.getRegistry());",
+   "expected": "",
+   "actual": "HashCodeBuilder.getRegistry()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/HashCodeBuilder.java",
+    "class": "HashCodeBuilder",
+    "method": "getRegistry",
+    "signature": "HashCodeBuilder.getRegistry()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReturns the registry of objects being traversed by the reflection methods in the current thread.\n</p>\n@return Set the registry of objects being traversed\n@since 2.3",
+   "method_source": "    static Set<IDKey> getRegistry() {\n        return REGISTRY.get();\n    }",
+   "cfg": {
+    "method": "HashCodeBuilder.getRegistry()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return REGISTRY.get();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "137": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-32:HashCodeBuilderTest:testReflectionObjectCycle@2#obs",
+   "project": "Lang",
+   "bug": "Lang-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.lang3.builder.HashCodeBuilderTest",
+   "test_method": "testReflectionObjectCycle",
+   "assert_id": "testReflectionObjectCycle@2#obs",
+   "variant": "obs",
+   "parent": "testReflectionObjectCycle@2",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(HashCodeBuilder.getRegistry());",
+   "expected": "",
+   "actual": "HashCodeBuilder.getRegistry()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/HashCodeBuilder.java",
+    "class": "HashCodeBuilder",
+    "method": "getRegistry",
+    "signature": "HashCodeBuilder.getRegistry()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReturns the registry of objects being traversed by the reflection methods in the current thread.\n</p>\n@return Set the registry of objects being traversed\n@since 2.3",
+   "method_source": "    static Set<IDKey> getRegistry() {\n        return REGISTRY.get();\n    }",
+   "cfg": {
+    "method": "HashCodeBuilder.getRegistry()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return REGISTRY.get();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "137": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-586",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-586",
+ "revision_buggy": "2fb9e71da695f4ffc1d390209944399b12c53a5d",
+ "revision_fixed": "1f35e7c99b66b8d46c4ad96558e694a10aa38062"
+}

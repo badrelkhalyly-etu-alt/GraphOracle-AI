@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://graphoracle-ai/schemas/verification_output.schema.json",
+  "title": "OracleVerificationOutput",
+  "type": "object",
+  "required": ["provider", "booleans", "verdict", "action", "scores", "threshold", "model_version"],
+  "$defs": {
+    "boolean": {"type": "object", "required": ["question", "value", "kind"],
+      "properties": {"question": {"type": "string"}, "value": {"type": "boolean"},
+        "probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "kind": {"enum": ["deterministic", "calibrated_probability"]},
+        "evidence": {"type": "array", "items": {"type": "string"}}}},
+    "choice": {"type": "object", "required": ["question", "options", "choice"],
+      "properties": {"question": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}},
+        "choice": {"type": "string"}, "probabilities": {"type": "object", "additionalProperties": {"type": "number"}},
+        "evidence": {"type": "array", "items": {"type": "string"}}}},
+    "score": {"type": "object", "required": ["name", "value", "kind"],
+      "properties": {"name": {"enum": ["oracle_validity", "probability_of_oracle_invalidity", "confidence", "requirement_alignment", "evidence_sufficiency"]},
+        "value": {"type": "number"},
+        "kind": {"enum": ["calibrated_probability", "uncalibrated_score", "derived_from_calibrated_probability", "heuristic_score"]},
+        "evidence": {"type": "array", "items": {"type": "string"}}}}
+  },
+  "properties": {
+    "instance_id": {"type": "string"},
+    "provider": {"enum": ["local", "external"]},
+    "booleans": {"type": "array", "items": {"$ref": "#/$defs/boolean"}},
+    "verdict": {"allOf": [{"$ref": "#/$defs/choice"}, {"properties": {"choice": {"enum": ["VALID", "INVALID", "UNKNOWN"]}}}]},
+    "action": {"allOf": [{"$ref": "#/$defs/choice"}, {"properties": {"choice": {"enum": ["ACCEPT", "REJECT", "BUG_FINDING", "HUMAN_REVIEW"]}}}]},
+    "scores": {"type": "array", "items": {"$ref": "#/$defs/score"}},
+    "explanation": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "number"}]}},
+    "threshold": {"type": "number"},
+    "latency_ms": {"type": "number"},
+    "model_version": {"type": "string"}
+  }
+}

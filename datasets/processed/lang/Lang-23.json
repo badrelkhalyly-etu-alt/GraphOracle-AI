@@ -1,0 +1,38 @@
+{
+ "project": "Lang",
+ "bug": 23,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 12,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 24
+ },
+ "seconds": 9.0,
+ "instances": [],
+ "report_id": "LANG-636",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-636",
+ "revision_buggy": "66e42dc8b43d37ff011de69586f8e6764c4b3164",
+ "revision_fixed": "249788d799ca1c3964062bdc5c19a51ecc05c2f7"
+}

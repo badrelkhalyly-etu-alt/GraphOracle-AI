@@ -1,0 +1,738 @@
+{
+ "project": "Lang",
+ "bug": 39,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.StringUtilsTest::testReplace_StringStringArrayStringArray": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.lang3.StringUtilsTest::testReplace_StringStringArrayStringArray": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.StringUtilsTest::testReplace_StringStringArrayStringArray": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.StringUtilsTest::testReplace_StringStringArrayStringArray": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang3/StringUtils.java",
+   "mutant": "0->1 @L3502",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 3
+  }
+ ],
+ "n_instances": 6,
+ "n_dev_assertions": 14,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 11
+ },
+ "seconds": 9.9,
+ "instances": [
+  {
+   "instance_id": "Lang-39:StringUtilsTest:testReplace_StringStringArrayStringArray@1",
+   "project": "Lang",
+   "bug": "Lang-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.lang3.StringUtilsTest",
+   "test_method": "testReplace_StringStringArrayStringArray",
+   "assert_id": "testReplace_StringStringArrayStringArray@1",
+   "variant": "dev",
+   "parent": "testReplace_StringStringArrayStringArray@1",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(StringUtils.replaceEach(null, new String[]{\"a\"}, new String[]{\"b\"}));",
+   "expected": "",
+   "actual": "StringUtils.replaceEach(null, new String[]{\"a\"}, new String[]{\"b\"})",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "replaceEach",
+    "signature": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "start_line": 3501,
+    "end_line": 3503,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReplaces all occurrences of Strings within another String.\n</p>\n<p>\nA <code>null</code> reference passed to this method is a no-op, or if\nany \"search string\" or \"string to replace\" is null, that replace will be\nignored. This will not repeat. For repeating replaces, call the\noverloaded method.\n</p>\n<pre>\nStringUtils.replaceEach(null, *, *)        = null\nStringUtils.replaceEach(\"\", *, *)          = \"\"\nStringUtils.replaceEach(\"aba\", null, null) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[0], null) = \"aba\"\nStringUtils.replaceEach(\"aba\", null, new String[0]) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, null)  = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, new String[]{\"\"})  = \"b\"\nStringUtils.replaceEach(\"aba\", new String[]{null}, new String[]{\"a\"})  = \"aba\"\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"w\", \"t\"})  = \"wcte\"\n(example of how it does not repeat)\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"d\", \"t\"})  = \"dcte\"\n</pre>\n@param text\ntext to search and replace in, no-op if null\n@param searchList\nthe Strings to search for, no-op if null\n@param replacementList\nthe Strings to replace them with, no-op if null\n@return the text with any replacements processed, <code>null</code> if\nnull String input\n@throws IndexOutOfBoundsException\nif the lengths of the arrays are not the same (null is ok,\nand/or size 0)\n@since 2.4",
+   "method_source": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }",
+   "cfg": {
+    "method": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return replaceEach(text, searchList, replacementList, false, 0);",
+      "start_line": 3502,
+      "end_line": 3502,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3502": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-39:StringUtilsTest:testReplace_StringStringArrayStringArray@11",
+   "project": "Lang",
+   "bug": "Lang-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.lang3.StringUtilsTest",
+   "test_method": "testReplace_StringStringArrayStringArray",
+   "assert_id": "testReplace_StringStringArrayStringArray@11",
+   "variant": "dev",
+   "parent": "testReplace_StringStringArrayStringArray@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"bcc\", StringUtils.replaceEach(\"abc\", new String[]{\"a\", \"b\"}, new String[]{\"b\", \"c\"}));",
+   "expected": "\"bcc\"",
+   "actual": "StringUtils.replaceEach(\"abc\", new String[]{\"a\", \"b\"}, new String[]{\"b\", \"c\"})",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "replaceEach",
+    "signature": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "start_line": 3501,
+    "end_line": 3503,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReplaces all occurrences of Strings within another String.\n</p>\n<p>\nA <code>null</code> reference passed to this method is a no-op, or if\nany \"search string\" or \"string to replace\" is null, that replace will be\nignored. This will not repeat. For repeating replaces, call the\noverloaded method.\n</p>\n<pre>\nStringUtils.replaceEach(null, *, *)        = null\nStringUtils.replaceEach(\"\", *, *)          = \"\"\nStringUtils.replaceEach(\"aba\", null, null) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[0], null) = \"aba\"\nStringUtils.replaceEach(\"aba\", null, new String[0]) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, null)  = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, new String[]{\"\"})  = \"b\"\nStringUtils.replaceEach(\"aba\", new String[]{null}, new String[]{\"a\"})  = \"aba\"\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"w\", \"t\"})  = \"wcte\"\n(example of how it does not repeat)\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"d\", \"t\"})  = \"dcte\"\n</pre>\n@param text\ntext to search and replace in, no-op if null\n@param searchList\nthe Strings to search for, no-op if null\n@param replacementList\nthe Strings to replace them with, no-op if null\n@return the text with any replacements processed, <code>null</code> if\nnull String input\n@throws IndexOutOfBoundsException\nif the lengths of the arrays are not the same (null is ok,\nand/or size 0)\n@since 2.4",
+   "method_source": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }",
+   "cfg": {
+    "method": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return replaceEach(text, searchList, replacementList, false, 0);",
+      "start_line": 3502,
+      "end_line": 3502,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3502": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-39:StringUtilsTest:testReplace_StringStringArrayStringArray@12",
+   "project": "Lang",
+   "bug": "Lang-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.lang3.StringUtilsTest",
+   "test_method": "testReplace_StringStringArrayStringArray",
+   "assert_id": "testReplace_StringStringArrayStringArray@12",
+   "variant": "dev",
+   "parent": "testReplace_StringStringArrayStringArray@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"q651.506bera\", StringUtils.replaceEach(\"d216.102oren\",\n            new String[]{\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\", \n                \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"A\", \"B\", \"C\", \"D\", \n                \"E\", \"F\", \"G\", \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"N\", \"O\", \"P\", \"Q\", \"R\", \"S\", \"T\", \n                \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"},\n            new String[]{\"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"a\", \n                \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"N\", \"O\", \"P\", \"Q\", \n                \"R\", \"S\", \"T\", \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \n                \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"5\", \"6\", \"7\", \"8\", \"9\", \"1\", \"2\", \"3\", \"4\"}));",
+   "expected": "\"q651.506bera\"",
+   "actual": "StringUtils.replaceEach(\"d216.102oren\",\n            new String[]{\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\", \n                \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"A\", \"B\", \"C\", \"D\", \n                \"E\", \"F\", \"G\", \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"N\", \"O\", \"P\", \"Q\", \"R\", \"S\", \"T\", \n                \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"},\n            new String[]{\"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"a\", \n                \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"N\", \"O\", \"P\", \"Q\", \n                \"R\", \"S\", \"T\", \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \n                \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"5\", \"6\", \"7\", \"8\", \"9\", \"1\", \"2\", \"3\", \"4\"})",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "replaceEach",
+    "signature": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "start_line": 3501,
+    "end_line": 3503,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReplaces all occurrences of Strings within another String.\n</p>\n<p>\nA <code>null</code> reference passed to this method is a no-op, or if\nany \"search string\" or \"string to replace\" is null, that replace will be\nignored. This will not repeat. For repeating replaces, call the\noverloaded method.\n</p>\n<pre>\nStringUtils.replaceEach(null, *, *)        = null\nStringUtils.replaceEach(\"\", *, *)          = \"\"\nStringUtils.replaceEach(\"aba\", null, null) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[0], null) = \"aba\"\nStringUtils.replaceEach(\"aba\", null, new String[0]) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, null)  = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, new String[]{\"\"})  = \"b\"\nStringUtils.replaceEach(\"aba\", new String[]{null}, new String[]{\"a\"})  = \"aba\"\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"w\", \"t\"})  = \"wcte\"\n(example of how it does not repeat)\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"d\", \"t\"})  = \"dcte\"\n</pre>\n@param text\ntext to search and replace in, no-op if null\n@param searchList\nthe Strings to search for, no-op if null\n@param replacementList\nthe Strings to replace them with, no-op if null\n@return the text with any replacements processed, <code>null</code> if\nnull String input\n@throws IndexOutOfBoundsException\nif the lengths of the arrays are not the same (null is ok,\nand/or size 0)\n@since 2.4",
+   "method_source": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }",
+   "cfg": {
+    "method": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return replaceEach(text, searchList, replacementList, false, 0);",
+      "start_line": 3502,
+      "end_line": 3502,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3502": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-39:StringUtilsTest:testReplace_StringStringArrayStringArray@1#flip",
+   "project": "Lang",
+   "bug": "Lang-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.lang3.StringUtilsTest",
+   "test_method": "testReplace_StringStringArrayStringArray",
+   "assert_id": "testReplace_StringStringArrayStringArray@1#flip",
+   "variant": "flip",
+   "parent": "testReplace_StringStringArrayStringArray@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.replaceEach(null, new String[]{\"a\"}, new String[]{\"b\"}));",
+   "expected": "",
+   "actual": "StringUtils.replaceEach(null, new String[]{\"a\"}, new String[]{\"b\"})",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "replaceEach",
+    "signature": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "start_line": 3501,
+    "end_line": 3503,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReplaces all occurrences of Strings within another String.\n</p>\n<p>\nA <code>null</code> reference passed to this method is a no-op, or if\nany \"search string\" or \"string to replace\" is null, that replace will be\nignored. This will not repeat. For repeating replaces, call the\noverloaded method.\n</p>\n<pre>\nStringUtils.replaceEach(null, *, *)        = null\nStringUtils.replaceEach(\"\", *, *)          = \"\"\nStringUtils.replaceEach(\"aba\", null, null) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[0], null) = \"aba\"\nStringUtils.replaceEach(\"aba\", null, new String[0]) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, null)  = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, new String[]{\"\"})  = \"b\"\nStringUtils.replaceEach(\"aba\", new String[]{null}, new String[]{\"a\"})  = \"aba\"\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"w\", \"t\"})  = \"wcte\"\n(example of how it does not repeat)\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"d\", \"t\"})  = \"dcte\"\n</pre>\n@param text\ntext to search and replace in, no-op if null\n@param searchList\nthe Strings to search for, no-op if null\n@param replacementList\nthe Strings to replace them with, no-op if null\n@return the text with any replacements processed, <code>null</code> if\nnull String input\n@throws IndexOutOfBoundsException\nif the lengths of the arrays are not the same (null is ok,\nand/or size 0)\n@since 2.4",
+   "method_source": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }",
+   "cfg": {
+    "method": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return replaceEach(text, searchList, replacementList, false, 0);",
+      "start_line": 3502,
+      "end_line": 3502,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3502": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-39:StringUtilsTest:testReplace_StringStringArrayStringArray@11#swap",
+   "project": "Lang",
+   "bug": "Lang-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.lang3.StringUtilsTest",
+   "test_method": "testReplace_StringStringArrayStringArray",
+   "assert_id": "testReplace_StringStringArrayStringArray@11#swap",
+   "variant": "swap",
+   "parent": "testReplace_StringStringArrayStringArray@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"q651.506bera\", StringUtils.replaceEach(\"abc\", new String[]{\"a\", \"b\"}, new String[]{\"b\", \"c\"}));",
+   "expected": "\"q651.506bera\"",
+   "actual": "StringUtils.replaceEach(\"abc\", new String[]{\"a\", \"b\"}, new String[]{\"b\", \"c\"})",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "replaceEach",
+    "signature": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "start_line": 3501,
+    "end_line": 3503,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReplaces all occurrences of Strings within another String.\n</p>\n<p>\nA <code>null</code> reference passed to this method is a no-op, or if\nany \"search string\" or \"string to replace\" is null, that replace will be\nignored. This will not repeat. For repeating replaces, call the\noverloaded method.\n</p>\n<pre>\nStringUtils.replaceEach(null, *, *)        = null\nStringUtils.replaceEach(\"\", *, *)          = \"\"\nStringUtils.replaceEach(\"aba\", null, null) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[0], null) = \"aba\"\nStringUtils.replaceEach(\"aba\", null, new String[0]) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, null)  = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, new String[]{\"\"})  = \"b\"\nStringUtils.replaceEach(\"aba\", new String[]{null}, new String[]{\"a\"})  = \"aba\"\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"w\", \"t\"})  = \"wcte\"\n(example of how it does not repeat)\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"d\", \"t\"})  = \"dcte\"\n</pre>\n@param text\ntext to search and replace in, no-op if null\n@param searchList\nthe Strings to search for, no-op if null\n@param replacementList\nthe Strings to replace them with, no-op if null\n@return the text with any replacements processed, <code>null</code> if\nnull String input\n@throws IndexOutOfBoundsException\nif the lengths of the arrays are not the same (null is ok,\nand/or size 0)\n@since 2.4",
+   "method_source": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }",
+   "cfg": {
+    "method": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return replaceEach(text, searchList, replacementList, false, 0);",
+      "start_line": 3502,
+      "end_line": 3502,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3502": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-39:StringUtilsTest:testReplace_StringStringArrayStringArray@12#swap",
+   "project": "Lang",
+   "bug": "Lang-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.lang3.StringUtilsTest",
+   "test_method": "testReplace_StringStringArrayStringArray",
+   "assert_id": "testReplace_StringStringArrayStringArray@12#swap",
+   "variant": "swap",
+   "parent": "testReplace_StringStringArrayStringArray@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"bcc\", StringUtils.replaceEach(\"d216.102oren\",\n            new String[]{\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\", \n                \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"A\", \"B\", \"C\", \"D\", \n                \"E\", \"F\", \"G\", \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"N\", \"O\", \"P\", \"Q\", \"R\", \"S\", \"T\", \n                \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"},\n            new String[]{\"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"a\", \n                \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"N\", \"O\", \"P\", \"Q\", \n                \"R\", \"S\", \"T\", \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \n                \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"5\", \"6\", \"7\", \"8\", \"9\", \"1\", \"2\", \"3\", \"4\"}));",
+   "expected": "\"bcc\"",
+   "actual": "StringUtils.replaceEach(\"d216.102oren\",\n            new String[]{\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\", \n                \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"A\", \"B\", \"C\", \"D\", \n                \"E\", \"F\", \"G\", \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"N\", \"O\", \"P\", \"Q\", \"R\", \"S\", \"T\", \n                \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"},\n            new String[]{\"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\", \"a\", \n                \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"N\", \"O\", \"P\", \"Q\", \n                \"R\", \"S\", \"T\", \"U\", \"V\", \"W\", \"X\", \"Y\", \"Z\", \"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \n                \"H\", \"I\", \"J\", \"K\", \"L\", \"M\", \"5\", \"6\", \"7\", \"8\", \"9\", \"1\", \"2\", \"3\", \"4\"})",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "replaceEach",
+    "signature": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "start_line": 3501,
+    "end_line": 3503,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReplaces all occurrences of Strings within another String.\n</p>\n<p>\nA <code>null</code> reference passed to this method is a no-op, or if\nany \"search string\" or \"string to replace\" is null, that replace will be\nignored. This will not repeat. For repeating replaces, call the\noverloaded method.\n</p>\n<pre>\nStringUtils.replaceEach(null, *, *)        = null\nStringUtils.replaceEach(\"\", *, *)          = \"\"\nStringUtils.replaceEach(\"aba\", null, null) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[0], null) = \"aba\"\nStringUtils.replaceEach(\"aba\", null, new String[0]) = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, null)  = \"aba\"\nStringUtils.replaceEach(\"aba\", new String[]{\"a\"}, new String[]{\"\"})  = \"b\"\nStringUtils.replaceEach(\"aba\", new String[]{null}, new String[]{\"a\"})  = \"aba\"\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"w\", \"t\"})  = \"wcte\"\n(example of how it does not repeat)\nStringUtils.replaceEach(\"abcde\", new String[]{\"ab\", \"d\"}, new String[]{\"d\", \"t\"})  = \"dcte\"\n</pre>\n@param text\ntext to search and replace in, no-op if null\n@param searchList\nthe Strings to search for, no-op if null\n@param replacementList\nthe Strings to replace them with, no-op if null\n@return the text with any replacements processed, <code>null</code> if\nnull String input\n@throws IndexOutOfBoundsException\nif the lengths of the arrays are not the same (null is ok,\nand/or size 0)\n@since 2.4",
+   "method_source": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }",
+   "cfg": {
+    "method": "StringUtils.replaceEach(String text, String[] searchList, String[] replacementList)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return replaceEach(text, searchList, replacementList, false, 0);",
+      "start_line": 3502,
+      "end_line": 3502,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3502": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  }
+ ],
+ "report_id": "LANG-552",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-552",
+ "revision_buggy": "dafb8e85dcb76a299c6add11ecb62acf702d6c2a",
+ "revision_fixed": "56550bf2779990da78d2bac1d8287c8a693c6e4b"
+}

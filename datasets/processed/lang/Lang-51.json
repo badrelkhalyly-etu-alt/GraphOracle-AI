@@ -1,0 +1,6217 @@
+{
+ "project": "Lang",
+ "bug": 51,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.BooleanUtilsTest::test_toBoolean_String": "ERROR:java.lang.StringIndexOutOfBoundsException"
+   },
+   {
+    "org.apache.commons.lang.BooleanUtilsTest::test_toBoolean_String": "ERROR:java.lang.StringIndexOutOfBoundsException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.BooleanUtilsTest::test_toBoolean_String": "PASS"
+   },
+   {
+    "org.apache.commons.lang.BooleanUtilsTest::test_toBoolean_String": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang/BooleanUtils.java",
+   "mutant": "==->!= @L183",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/lang/BooleanUtils.java",
+   "mutant": "negate condition @L183",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 39,
+ "n_dev_assertions": 39,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 35.0,
+ "instances": [
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@1",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean((String) null));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean((String) null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@2",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@2",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@3",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@3",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"off\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"off\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@4",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@4",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"oof\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"oof\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@5",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@5",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"yep\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"yep\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@6",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@6",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"trux\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"trux\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@7",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@7",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"false\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"false\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@8",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@8",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"a\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@9",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@9",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"true\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"true\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@10",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@10",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(new StringBuffer(\"tr\").append(\"ue\").toString()));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(new StringBuffer(\"tr\").append(\"ue\").toString())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@11",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@11",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"truE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"truE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@12",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@12",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"trUe\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"trUe\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@13",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@13",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"trUE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"trUE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@14",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@14",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"tRue\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"tRue\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@15",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@15",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@15",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"tRuE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"tRuE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@16",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@16",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@16",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"tRUe\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"tRUe\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@17",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@17",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@17",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"tRUE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"tRUE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@18",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@18",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@18",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TRUE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TRUE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@19",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@19",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@19",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TRUe\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TRUe\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@20",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@20",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@20",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TRuE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TRuE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@21",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@21",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@21",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TRue\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TRue\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@22",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@22",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@22",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TrUE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TrUE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@23",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@23",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@23",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TrUe\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TrUe\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@24",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@24",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@24",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"TruE\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"TruE\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@25",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@25",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@25",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"True\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"True\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@26",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@26",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@26",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"on\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"on\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@27",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@27",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@27",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"oN\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"oN\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@28",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@28",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@28",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"On\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"On\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@29",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@29",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@29",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"ON\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"ON\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@30",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@30",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@30",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"yes\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"yes\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@31",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@31",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@31",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"yeS\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"yeS\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@32",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@32",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@32",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"yEs\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"yEs\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@33",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@33",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@33",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"yES\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"yES\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@34",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@34",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@34",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"Yes\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"Yes\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@35",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@35",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@35",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"YeS\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"YeS\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@36",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@36",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@36",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"YEs\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"YEs\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@37",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@37",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@37",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(true, BooleanUtils.toBoolean(\"YES\"));",
+   "expected": "true",
+   "actual": "BooleanUtils.toBoolean(\"YES\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@38",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@38",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@38",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"yes?\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"yes?\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-51:BooleanUtilsTest:test_toBoolean_String@39",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+   "test_method": "test_toBoolean_String",
+   "assert_id": "test_toBoolean_String@39",
+   "variant": "dev",
+   "parent": "test_toBoolean_String@39",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(false, BooleanUtils.toBoolean(\"tru\"));",
+   "expected": "false",
+   "actual": "BooleanUtils.toBoolean(\"tru\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  }
+ ],
+ "report_id": "LANG-365",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-365",
+ "revision_buggy": "9da40ba6b5bcc7b6071fa7fe11eaeb1b97e53d81",
+ "revision_fixed": "796b898281af571a510d96487dcd95699ac1e435"
+}

@@ -1,0 +1,704 @@
+{
+ "project": "Lang",
+ "bug": 50,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateInstance": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateTimeInstance": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateInstance": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateTimeInstance": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateInstance": "PASS",
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateTimeInstance": "PASS"
+   },
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateInstance": "PASS",
+    "org.apache.commons.lang.time.FastDateFormatTest::test_changeDefault_Locale_DateTimeInstance": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 6,
+ "n_dev_assertions": 10,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 8
+ },
+ "seconds": 28.9,
+ "instances": [
+  {
+   "instance_id": "Lang-50:FastDateFormatTest:test_changeDefault_Locale_DateInstance@1",
+   "project": "Lang",
+   "bug": "Lang-50",
+   "bug_num": 50,
+   "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+   "test_method": "test_changeDefault_Locale_DateInstance",
+   "assert_id": "test_changeDefault_Locale_DateInstance@1",
+   "variant": "dev",
+   "parent": "test_changeDefault_Locale_DateInstance@1",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(Locale.GERMANY, format1.getLocale());",
+   "expected": "Locale.GERMANY",
+   "actual": "format1.getLocale()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "getLocale",
+    "signature": "FastDateFormat.getLocale()",
+    "start_line": 953,
+    "end_line": 955,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the locale used by this formatter.</p>\n@return the locale",
+   "method_source": "    public Locale getLocale() {\n        return mLocale;\n    }",
+   "cfg": {
+    "method": "FastDateFormat.getLocale()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mLocale;",
+      "start_line": 954,
+      "end_line": 954,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "954": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-50:FastDateFormatTest:test_changeDefault_Locale_DateInstance@2",
+   "project": "Lang",
+   "bug": "Lang-50",
+   "bug_num": 50,
+   "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+   "test_method": "test_changeDefault_Locale_DateInstance",
+   "assert_id": "test_changeDefault_Locale_DateInstance@2",
+   "variant": "dev",
+   "parent": "test_changeDefault_Locale_DateInstance@2",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(Locale.US, format2.getLocale());",
+   "expected": "Locale.US",
+   "actual": "format2.getLocale()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "getLocale",
+    "signature": "FastDateFormat.getLocale()",
+    "start_line": 953,
+    "end_line": 955,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the locale used by this formatter.</p>\n@return the locale",
+   "method_source": "    public Locale getLocale() {\n        return mLocale;\n    }",
+   "cfg": {
+    "method": "FastDateFormat.getLocale()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mLocale;",
+      "start_line": 954,
+      "end_line": 954,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "954": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-50:FastDateFormatTest:test_changeDefault_Locale_DateInstance@3",
+   "project": "Lang",
+   "bug": "Lang-50",
+   "bug_num": 50,
+   "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+   "test_method": "test_changeDefault_Locale_DateInstance",
+   "assert_id": "test_changeDefault_Locale_DateInstance@3",
+   "variant": "dev",
+   "parent": "test_changeDefault_Locale_DateInstance@3",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(Locale.GERMANY, format3.getLocale());",
+   "expected": "Locale.GERMANY",
+   "actual": "format3.getLocale()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "getLocale",
+    "signature": "FastDateFormat.getLocale()",
+    "start_line": 953,
+    "end_line": 955,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the locale used by this formatter.</p>\n@return the locale",
+   "method_source": "    public Locale getLocale() {\n        return mLocale;\n    }",
+   "cfg": {
+    "method": "FastDateFormat.getLocale()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mLocale;",
+      "start_line": 954,
+      "end_line": 954,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "954": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-50:FastDateFormatTest:test_changeDefault_Locale_DateTimeInstance@1",
+   "project": "Lang",
+   "bug": "Lang-50",
+   "bug_num": 50,
+   "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+   "test_method": "test_changeDefault_Locale_DateTimeInstance",
+   "assert_id": "test_changeDefault_Locale_DateTimeInstance@1",
+   "variant": "dev",
+   "parent": "test_changeDefault_Locale_DateTimeInstance@1",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(Locale.GERMANY, format1.getLocale());",
+   "expected": "Locale.GERMANY",
+   "actual": "format1.getLocale()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "getLocale",
+    "signature": "FastDateFormat.getLocale()",
+    "start_line": 953,
+    "end_line": 955,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the locale used by this formatter.</p>\n@return the locale",
+   "method_source": "    public Locale getLocale() {\n        return mLocale;\n    }",
+   "cfg": {
+    "method": "FastDateFormat.getLocale()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mLocale;",
+      "start_line": 954,
+      "end_line": 954,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "954": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-50:FastDateFormatTest:test_changeDefault_Locale_DateTimeInstance@2",
+   "project": "Lang",
+   "bug": "Lang-50",
+   "bug_num": 50,
+   "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+   "test_method": "test_changeDefault_Locale_DateTimeInstance",
+   "assert_id": "test_changeDefault_Locale_DateTimeInstance@2",
+   "variant": "dev",
+   "parent": "test_changeDefault_Locale_DateTimeInstance@2",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(Locale.US, format2.getLocale());",
+   "expected": "Locale.US",
+   "actual": "format2.getLocale()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "getLocale",
+    "signature": "FastDateFormat.getLocale()",
+    "start_line": 953,
+    "end_line": 955,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the locale used by this formatter.</p>\n@return the locale",
+   "method_source": "    public Locale getLocale() {\n        return mLocale;\n    }",
+   "cfg": {
+    "method": "FastDateFormat.getLocale()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mLocale;",
+      "start_line": 954,
+      "end_line": 954,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "954": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-50:FastDateFormatTest:test_changeDefault_Locale_DateTimeInstance@3",
+   "project": "Lang",
+   "bug": "Lang-50",
+   "bug_num": 50,
+   "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+   "test_method": "test_changeDefault_Locale_DateTimeInstance",
+   "assert_id": "test_changeDefault_Locale_DateTimeInstance@3",
+   "variant": "dev",
+   "parent": "test_changeDefault_Locale_DateTimeInstance@3",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(Locale.GERMANY, format3.getLocale());",
+   "expected": "Locale.GERMANY",
+   "actual": "format3.getLocale()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "getLocale",
+    "signature": "FastDateFormat.getLocale()",
+    "start_line": 953,
+    "end_line": 955,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the locale used by this formatter.</p>\n@return the locale",
+   "method_source": "    public Locale getLocale() {\n        return mLocale;\n    }",
+   "cfg": {
+    "method": "FastDateFormat.getLocale()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return mLocale;",
+      "start_line": 954,
+      "end_line": 954,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "954": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-368",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-368",
+ "revision_buggy": "43cf3f491e7b9b42dc4a5fa4d7bc00cef1d38f7e",
+ "revision_fixed": "127e6e338f088b82eea1967d31c1abf8d51a364f"
+}

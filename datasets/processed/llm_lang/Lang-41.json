@@ -1,0 +1,961 @@
+{
+ "bug": "Lang-41",
+ "class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 6,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-41:LLM:simpleName@1",
+   "project": "Lang",
+   "bug": "Lang-41",
+   "bug_num": 41,
+   "test_class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+   "test_method": "simpleName",
+   "assert_id": "simpleName@1",
+   "variant": "llm",
+   "parent": "simpleName@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"String\", ClassUtils.getShortClassName(\"java.lang.String\"));",
+   "expected": "\"String\"",
+   "actual": "ClassUtils.getShortClassName(\"java.lang.String\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "getShortClassName",
+    "signature": "ClassUtils.getShortClassName(Class<?> cls)",
+    "start_line": 168,
+    "end_line": 173,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Gets the class name minus the package name from a <code>Class</code>.</p>\n@param cls  the class to get the short name for.\n@return the class name without the package name or an empty string",
+   "method_source": "    public static String getShortClassName(Class<?> cls) {\n        if (cls == null) {\n            return StringUtils.EMPTY;\n        }\n        return getShortClassName(cls.getName());\n    }",
+   "cfg": {
+    "method": "ClassUtils.getShortClassName(Class<?> cls)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cls == null)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return StringUtils.EMPTY;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return getShortClassName(cls.getName());",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "169": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "170": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-41:LLM:innerClass@1",
+   "project": "Lang",
+   "bug": "Lang-41",
+   "bug_num": 41,
+   "test_class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+   "test_method": "innerClass",
+   "assert_id": "innerClass@1",
+   "variant": "llm",
+   "parent": "innerClass@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Map.Entry\", ClassUtils.getShortClassName(\"java.util.Map$Entry\"));",
+   "expected": "\"Map.Entry\"",
+   "actual": "ClassUtils.getShortClassName(\"java.util.Map$Entry\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "getShortClassName",
+    "signature": "ClassUtils.getShortClassName(Class<?> cls)",
+    "start_line": 168,
+    "end_line": 173,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Gets the class name minus the package name from a <code>Class</code>.</p>\n@param cls  the class to get the short name for.\n@return the class name without the package name or an empty string",
+   "method_source": "    public static String getShortClassName(Class<?> cls) {\n        if (cls == null) {\n            return StringUtils.EMPTY;\n        }\n        return getShortClassName(cls.getName());\n    }",
+   "cfg": {
+    "method": "ClassUtils.getShortClassName(Class<?> cls)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cls == null)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return StringUtils.EMPTY;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return getShortClassName(cls.getName());",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "169": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "170": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-41:LLM:emptyName@1",
+   "project": "Lang",
+   "bug": "Lang-41",
+   "bug_num": 41,
+   "test_class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+   "test_method": "emptyName",
+   "assert_id": "emptyName@1",
+   "variant": "llm",
+   "parent": "emptyName@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", ClassUtils.getShortClassName(\"\"));",
+   "expected": "\"\"",
+   "actual": "ClassUtils.getShortClassName(\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "getShortClassName",
+    "signature": "ClassUtils.getShortClassName(Class<?> cls)",
+    "start_line": 168,
+    "end_line": 173,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Gets the class name minus the package name from a <code>Class</code>.</p>\n@param cls  the class to get the short name for.\n@return the class name without the package name or an empty string",
+   "method_source": "    public static String getShortClassName(Class<?> cls) {\n        if (cls == null) {\n            return StringUtils.EMPTY;\n        }\n        return getShortClassName(cls.getName());\n    }",
+   "cfg": {
+    "method": "ClassUtils.getShortClassName(Class<?> cls)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cls == null)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return StringUtils.EMPTY;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return getShortClassName(cls.getName());",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "169": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "170": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-41:LLM:nullName@1",
+   "project": "Lang",
+   "bug": "Lang-41",
+   "bug_num": 41,
+   "test_class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+   "test_method": "nullName",
+   "assert_id": "nullName@1",
+   "variant": "llm",
+   "parent": "nullName@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", ClassUtils.getShortClassName((String) null));",
+   "expected": "\"\"",
+   "actual": "ClassUtils.getShortClassName((String) null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "getShortClassName",
+    "signature": "ClassUtils.getShortClassName(Class<?> cls)",
+    "start_line": 168,
+    "end_line": 173,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Gets the class name minus the package name from a <code>Class</code>.</p>\n@param cls  the class to get the short name for.\n@return the class name without the package name or an empty string",
+   "method_source": "    public static String getShortClassName(Class<?> cls) {\n        if (cls == null) {\n            return StringUtils.EMPTY;\n        }\n        return getShortClassName(cls.getName());\n    }",
+   "cfg": {
+    "method": "ClassUtils.getShortClassName(Class<?> cls)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cls == null)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return StringUtils.EMPTY;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return getShortClassName(cls.getName());",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "169": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "170": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-41:LLM:noPackage@1",
+   "project": "Lang",
+   "bug": "Lang-41",
+   "bug_num": 41,
+   "test_class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+   "test_method": "noPackage",
+   "assert_id": "noPackage@1",
+   "variant": "llm",
+   "parent": "noPackage@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Foo\", ClassUtils.getShortClassName(\"Foo\"));",
+   "expected": "\"Foo\"",
+   "actual": "ClassUtils.getShortClassName(\"Foo\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "getShortClassName",
+    "signature": "ClassUtils.getShortClassName(Class<?> cls)",
+    "start_line": 168,
+    "end_line": 173,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Gets the class name minus the package name from a <code>Class</code>.</p>\n@param cls  the class to get the short name for.\n@return the class name without the package name or an empty string",
+   "method_source": "    public static String getShortClassName(Class<?> cls) {\n        if (cls == null) {\n            return StringUtils.EMPTY;\n        }\n        return getShortClassName(cls.getName());\n    }",
+   "cfg": {
+    "method": "ClassUtils.getShortClassName(Class<?> cls)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cls == null)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return StringUtils.EMPTY;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return getShortClassName(cls.getName());",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "169": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "170": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-41:LLM:objectArrayEncoding@1",
+   "project": "Lang",
+   "bug": "Lang-41",
+   "bug_num": 41,
+   "test_class": "org.apache.commons.lang.ClassUtilsShortNameLLMTest",
+   "test_method": "objectArrayEncoding",
+   "assert_id": "objectArrayEncoding@1",
+   "variant": "llm",
+   "parent": "objectArrayEncoding@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"String[]\", ClassUtils.getShortClassName(\"[Ljava.lang.String;\"));",
+   "expected": "\"String[]\"",
+   "actual": "ClassUtils.getShortClassName(\"[Ljava.lang.String;\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/ClassUtils.java",
+    "class": "ClassUtils",
+    "method": "getShortClassName",
+    "signature": "ClassUtils.getShortClassName(Class<?> cls)",
+    "start_line": 168,
+    "end_line": 173,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Gets the class name minus the package name from a <code>Class</code>.</p>\n@param cls  the class to get the short name for.\n@return the class name without the package name or an empty string",
+   "method_source": "    public static String getShortClassName(Class<?> cls) {\n        if (cls == null) {\n            return StringUtils.EMPTY;\n        }\n        return getShortClassName(cls.getName());\n    }",
+   "cfg": {
+    "method": "ClassUtils.getShortClassName(Class<?> cls)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cls == null)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return StringUtils.EMPTY;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return getShortClassName(cls.getName());",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "169": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "170": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

@@ -1,0 +1,38 @@
+{
+ "project": "Lang",
+ "bug": 5,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.LocaleUtilsTest::testLang865": "ERROR:java.lang.IllegalArgumentException"
+   },
+   {
+    "org.apache.commons.lang3.LocaleUtilsTest::testLang865": "ERROR:java.lang.IllegalArgumentException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.LocaleUtilsTest::testLang865": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.LocaleUtilsTest::testLang865": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 12,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 18,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 4.8,
+ "instances": [],
+ "report_id": "LANG-865",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-865",
+ "revision_buggy": "bc255ccf5c239666ab54e5a31720d3f482ae78eb",
+ "revision_fixed": "4d46f014fb8ee44386feb5fec52509f35d0e36ea"
+}

@@ -1,0 +1,5942 @@
+{
+ "project": "Lang",
+ "bug": 34,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionHierarchy": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceTwoVarsReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayArrayCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionyteArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionhortArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSimpleReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionByteArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycleLevel2": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayAndObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionShortArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceVarReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArrayArray": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionHierarchy": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceTwoVarsReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayArrayCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionyteArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionhortArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSimpleReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionByteArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycleLevel2": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayAndObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArrayArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionShortArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceVarReflectionObjectCycle": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArray": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArrayArray": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionHierarchy": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceTwoVarsReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayArrayCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionyteArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionhortArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSimpleReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionByteArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycleLevel2": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayAndObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionShortArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceVarReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArrayArray": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionHierarchy": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceTwoVarsReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayArrayCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionyteArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionDoubleArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionLongArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionhortArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionBooleanArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSimpleReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionByteArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayCycleLevel2": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionArrayAndObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArrayArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionShortArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testSelfInstanceVarReflectionObjectCycle": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionIntArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionCharArray": "PASS",
+    "org.apache.commons.lang3.builder.ToStringBuilderTest::testReflectionFloatArrayArray": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+   "mutant": "negate condition @L1060",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 5
+  },
+  {
+   "method": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+   "mutant": "==->!= @L1060",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 5
+  },
+  {
+   "method": "org/apache/commons/lang3/builder/ToStringStyle.java",
+   "mutant": "!=->== @L148",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 47,
+ "n_dev_assertions": 50,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 4,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 41.2,
+ "instances": [
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionObjectArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionObjectArray",
+   "assert_id": "testReflectionObjectArray@1",
+   "variant": "dev",
+   "parent": "testReflectionObjectArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{<null>,5,{3,6}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{<null>,5,{3,6}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionLongArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionLongArray",
+   "assert_id": "testReflectionLongArray@1",
+   "variant": "dev",
+   "parent": "testReflectionLongArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{1,2,-3,4}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{1,2,-3,4}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionIntArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionIntArray",
+   "assert_id": "testReflectionIntArray@1",
+   "variant": "dev",
+   "parent": "testReflectionIntArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{1,2,-3,4}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{1,2,-3,4}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionShortArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionShortArray",
+   "assert_id": "testReflectionShortArray@1",
+   "variant": "dev",
+   "parent": "testReflectionShortArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{1,2,-3,4}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{1,2,-3,4}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionyteArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionyteArray",
+   "assert_id": "testReflectionyteArray@1",
+   "variant": "dev",
+   "parent": "testReflectionyteArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{1,2,-3,4}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{1,2,-3,4}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionCharArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionCharArray",
+   "assert_id": "testReflectionCharArray@1",
+   "variant": "dev",
+   "parent": "testReflectionCharArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{A,2,_,D}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{A,2,_,D}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionDoubleArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionDoubleArray",
+   "assert_id": "testReflectionDoubleArray@1",
+   "variant": "dev",
+   "parent": "testReflectionDoubleArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{1.0,2.9876,-3.00001,4.3}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{1.0,2.9876,-3.00001,4.3}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionFloatArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionFloatArray",
+   "assert_id": "testReflectionFloatArray@1",
+   "variant": "dev",
+   "parent": "testReflectionFloatArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{1.0,2.9876,-3.00001,4.3}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{1.0,2.9876,-3.00001,4.3}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionBooleanArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionBooleanArray",
+   "assert_id": "testReflectionBooleanArray@1",
+   "variant": "dev",
+   "parent": "testReflectionBooleanArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{true,false,false}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{true,false,false}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionFloatArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionFloatArrayArray",
+   "assert_id": "testReflectionFloatArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionFloatArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{1.0,2.29686},<null>,{NaN}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{1.0,2.29686},<null>,{NaN}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionLongArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionLongArrayArray",
+   "assert_id": "testReflectionLongArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionLongArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{1,2},<null>,{5}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{1,2},<null>,{5}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionIntArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionIntArrayArray",
+   "assert_id": "testReflectionIntArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionIntArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{1,2},<null>,{5}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{1,2},<null>,{5}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionhortArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionhortArrayArray",
+   "assert_id": "testReflectionhortArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionhortArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{1,2},<null>,{5}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{1,2},<null>,{5}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionByteArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionByteArrayArray",
+   "assert_id": "testReflectionByteArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionByteArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{1,2},<null>,{5}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{1,2},<null>,{5}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionCharArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionCharArrayArray",
+   "assert_id": "testReflectionCharArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionCharArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{A,B},<null>,{p}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{A,B},<null>,{p}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionDoubleArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionDoubleArrayArray",
+   "assert_id": "testReflectionDoubleArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionDoubleArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{1.0,2.29686},<null>,{NaN}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{1.0,2.29686},<null>,{NaN}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionBooleanArrayArray@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionBooleanArrayArray",
+   "assert_id": "testReflectionBooleanArrayArray@1",
+   "variant": "dev",
+   "parent": "testReflectionBooleanArrayArray@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{true,false},<null>,{false}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{true,false},<null>,{false}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionBooleanArrayArray@2",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionBooleanArrayArray",
+   "assert_id": "testReflectionBooleanArrayArray@2",
+   "variant": "dev",
+   "parent": "testReflectionBooleanArrayArray@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[{{true,false},<null>,{false}}]\", ToStringBuilder.reflectionToString(array));",
+   "expected": "baseStr + \"[{{true,false},<null>,{false}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(array)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@1",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a]\", ToStringBuilder.reflectionToString(baseA));",
+   "expected": "baseStr + \"[a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@2",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@2",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a]\", ToStringBuilder.reflectionToString(baseA, null));",
+   "expected": "baseStr + \"[a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA, null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style)",
+    "start_line": 167,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle)",
+   "method_source": "    public static String reflectionToString(Object object, ToStringStyle style) {\n        return ReflectionToStringBuilder.toString(object, style);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style);",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "168": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@3",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@3",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a]\", ToStringBuilder.reflectionToString(baseA, null, false));",
+   "expected": "baseStr + \"[a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA, null, false)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "start_line": 181,
+    "end_line": 183,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean)",
+   "method_source": "    public static String reflectionToString(Object object, ToStringStyle style, boolean outputTransients) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);",
+      "start_line": 182,
+      "end_line": 182,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "182": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@4",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@4",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a,transientA=t]\", ToStringBuilder.reflectionToString(baseA, null, true));",
+   "expected": "baseStr + \"[a=a,transientA=t]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA, null, true)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "start_line": 181,
+    "end_line": 183,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean)",
+   "method_source": "    public static String reflectionToString(Object object, ToStringStyle style, boolean outputTransients) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);",
+      "start_line": 182,
+      "end_line": 182,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "182": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@5",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@5",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a]\", ToStringBuilder.reflectionToString(baseA, null, false, null));",
+   "expected": "baseStr + \"[a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA, null, false, null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@6",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@6",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a]\", ToStringBuilder.reflectionToString(baseA, null, false, Object.class));",
+   "expected": "baseStr + \"[a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA, null, false, Object.class)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@7",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@7",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[a=a]\", ToStringBuilder.reflectionToString(baseA, null, false, ReflectionTestFixtureA.class));",
+   "expected": "baseStr + \"[a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseA, null, false, ReflectionTestFixtureA.class)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@8",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@8",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@9",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@9",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@10",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@10",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB, null));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style)",
+    "start_line": 167,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle)",
+   "method_source": "    public static String reflectionToString(Object object, ToStringStyle style) {\n        return ReflectionToStringBuilder.toString(object, style);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style);",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "168": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@11",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@11",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB, null, false));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null, false)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "start_line": 181,
+    "end_line": 183,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean)",
+   "method_source": "    public static String reflectionToString(Object object, ToStringStyle style, boolean outputTransients) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);",
+      "start_line": 182,
+      "end_line": 182,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "182": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@12",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@12",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,transientB=t,a=a,transientA=t]\", ToStringBuilder.reflectionToString(baseB, null, true));",
+   "expected": "baseStr + \"[b=b,transientB=t,a=a,transientA=t]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null, true)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "start_line": 181,
+    "end_line": 183,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean)",
+   "method_source": "    public static String reflectionToString(Object object, ToStringStyle style, boolean outputTransients) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object, ToStringStyle style, boolean outputTransients)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);",
+      "start_line": 182,
+      "end_line": 182,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "182": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@13",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@13",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB, null, false, null));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null, false, null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@14",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@14",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB, null, false, Object.class));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null, false, Object.class)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@15",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@15",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@15",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b,a=a]\", ToStringBuilder.reflectionToString(baseB, null, false, ReflectionTestFixtureA.class));",
+   "expected": "baseStr + \"[b=b,a=a]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null, false, ReflectionTestFixtureA.class)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionHierarchy@16",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionHierarchy",
+   "assert_id": "testReflectionHierarchy@16",
+   "variant": "dev",
+   "parent": "testReflectionHierarchy@16",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(baseStr + \"[b=b]\", ToStringBuilder.reflectionToString(baseB, null, false, ReflectionTestFixtureB.class));",
+   "expected": "baseStr + \"[b=b]\"",
+   "actual": "ToStringBuilder.reflectionToString(baseB, null, false, ReflectionTestFixtureB.class)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "start_line": 197,
+    "end_line": 203,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@param style  the style of the <code>toString</code> to create, may be <code>null</code>\n@param outputTransients  whether to include transient fields\n@param reflectUpToClass  the superclass to reflect up to (inclusive), may be <code>null</code>\n@return the String result\n@see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)\n@since 2.0",
+   "method_source": "    public static <T> String reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass) {\n        return ReflectionToStringBuilder.toString(object, style, outputTransients, false, reflectUpToClass);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(\n        T object,\n        ToStringStyle style,\n        boolean outputTransients,\n        Class<? super T> reflectUpToClass)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object, style, outputTransients, false, refle...",
+      "start_line": 202,
+      "end_line": 202,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "202": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionArrayCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionArrayCycle",
+   "assert_id": "testReflectionArrayCycle@1",
+   "variant": "dev",
+   "parent": "testReflectionArrayCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            this.toBaseString(objects) + \"[{\" + this.toBaseString(objects) + \"}]\",\n            ToStringBuilder.reflectionToString(objects));",
+   "expected": "this.toBaseString(objects) + \"[{\" + this.toBaseString(objects) + \"}]\"",
+   "actual": "ToStringBuilder.reflectionToString(objects)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionArrayCycleLevel2@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionArrayCycleLevel2",
+   "assert_id": "testReflectionArrayCycleLevel2@1",
+   "variant": "dev",
+   "parent": "testReflectionArrayCycleLevel2@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            this.toBaseString(objects) + \"[{{\" + this.toBaseString(objects) + \"}}]\",\n            ToStringBuilder.reflectionToString(objects));",
+   "expected": "this.toBaseString(objects) + \"[{{\" + this.toBaseString(objects) + \"}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(objects)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionArrayCycleLevel2@2",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionArrayCycleLevel2",
+   "assert_id": "testReflectionArrayCycleLevel2@2",
+   "variant": "dev",
+   "parent": "testReflectionArrayCycleLevel2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            this.toBaseString(objectsLevel2) + \"[{{\" + this.toBaseString(objectsLevel2) + \"}}]\",\n            ToStringBuilder.reflectionToString(objectsLevel2));",
+   "expected": "this.toBaseString(objectsLevel2) + \"[{{\" + this.toBaseString(objectsLevel2) + \"}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(objectsLevel2)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionArrayArrayCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionArrayArrayCycle",
+   "assert_id": "testReflectionArrayArrayCycle@1",
+   "variant": "dev",
+   "parent": "testReflectionArrayArrayCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            basicToString\n                + \"[{{\"\n                + basicToString\n                + \",\"\n                + basicToString\n                + \"},{\"\n                + basicToString\n                + \",\"\n                + basicToString\n                + \"}}]\",\n            ToStringBuilder.reflectionToString(objects));",
+   "expected": "basicToString\n                + \"[{{\"\n                + basicToString\n                + \",\"\n                + basicToString\n                + \"},{\"\n                + basicToString\n                + \",\"\n                + basicToString\n                + \"}}]\"",
+   "actual": "ToStringBuilder.reflectionToString(objects)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testSimpleReflectionObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testSimpleReflectionObjectCycle",
+   "assert_id": "testSimpleReflectionObjectCycle@1",
+   "variant": "dev",
+   "parent": "testSimpleReflectionObjectCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(this.toBaseString(simple) + \"[o=\" + this.toBaseString(simple) + \"]\", simple.toString());",
+   "expected": "this.toBaseString(simple) + \"[o=\" + this.toBaseString(simple) + \"]\"",
+   "actual": "simple.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "toString",
+    "signature": "ToStringBuilder.toString()",
+    "start_line": 1058,
+    "end_line": 1066,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Returns the built <code>toString</code>.</p>\n<p>This method appends the end of data indicator, and can only be called once.\nUse {@link #getStringBuffer} to get the current string state.</p>\n<p>If the object is <code>null</code>, return the style's <code>nullText</code></p>\n@return the String <code>toString</code>",
+   "method_source": "    @Override\n    public String toString() {\n        if (this.getObject() == null) {\n            this.getStringBuffer().append(this.getStyle().getNullText());\n        } else {\n            style.appendEnd(this.getStringBuffer(), this.getObject());\n        }\n        return this.getStringBuffer().toString();\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.getObject() == null)",
+      "start_line": 1060,
+      "end_line": 1064,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "this.getStringBuffer().append(this.getStyle().getNullText());",
+      "start_line": 1061,
+      "end_line": 1061,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "style.appendEnd(this.getStringBuffer(), this.getObject());",
+      "start_line": 1063,
+      "end_line": 1063,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return this.getStringBuffer().toString();",
+      "start_line": 1065,
+      "end_line": 1065,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 10,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1060": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1061": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1063": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1065": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testSelfInstanceVarReflectionObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testSelfInstanceVarReflectionObjectCycle",
+   "assert_id": "testSelfInstanceVarReflectionObjectCycle@1",
+   "variant": "dev",
+   "parent": "testSelfInstanceVarReflectionObjectCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(this.toBaseString(test) + \"[typeIsSelf=\" + this.toBaseString(test) + \"]\", test.toString());",
+   "expected": "this.toBaseString(test) + \"[typeIsSelf=\" + this.toBaseString(test) + \"]\"",
+   "actual": "test.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "toString",
+    "signature": "ToStringBuilder.toString()",
+    "start_line": 1058,
+    "end_line": 1066,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Returns the built <code>toString</code>.</p>\n<p>This method appends the end of data indicator, and can only be called once.\nUse {@link #getStringBuffer} to get the current string state.</p>\n<p>If the object is <code>null</code>, return the style's <code>nullText</code></p>\n@return the String <code>toString</code>",
+   "method_source": "    @Override\n    public String toString() {\n        if (this.getObject() == null) {\n            this.getStringBuffer().append(this.getStyle().getNullText());\n        } else {\n            style.appendEnd(this.getStringBuffer(), this.getObject());\n        }\n        return this.getStringBuffer().toString();\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.getObject() == null)",
+      "start_line": 1060,
+      "end_line": 1064,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "this.getStringBuffer().append(this.getStyle().getNullText());",
+      "start_line": 1061,
+      "end_line": 1061,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "style.appendEnd(this.getStringBuffer(), this.getObject());",
+      "start_line": 1063,
+      "end_line": 1063,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return this.getStringBuffer().toString();",
+      "start_line": 1065,
+      "end_line": 1065,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 10,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1060": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1061": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1063": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1065": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testSelfInstanceTwoVarsReflectionObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testSelfInstanceTwoVarsReflectionObjectCycle",
+   "assert_id": "testSelfInstanceTwoVarsReflectionObjectCycle@1",
+   "variant": "dev",
+   "parent": "testSelfInstanceTwoVarsReflectionObjectCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(this.toBaseString(test) + \"[typeIsSelf=\" + this.toBaseString(test) + \",otherType=\" + test.getOtherType().toString() + \"]\", test.toString());",
+   "expected": "this.toBaseString(test) + \"[typeIsSelf=\" + this.toBaseString(test) + \",otherType=\" + test.getOtherType().toString() + \"]\"",
+   "actual": "test.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "toString",
+    "signature": "ToStringBuilder.toString()",
+    "start_line": 1058,
+    "end_line": 1066,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Returns the built <code>toString</code>.</p>\n<p>This method appends the end of data indicator, and can only be called once.\nUse {@link #getStringBuffer} to get the current string state.</p>\n<p>If the object is <code>null</code>, return the style's <code>nullText</code></p>\n@return the String <code>toString</code>",
+   "method_source": "    @Override\n    public String toString() {\n        if (this.getObject() == null) {\n            this.getStringBuffer().append(this.getStyle().getNullText());\n        } else {\n            style.appendEnd(this.getStringBuffer(), this.getObject());\n        }\n        return this.getStringBuffer().toString();\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.getObject() == null)",
+      "start_line": 1060,
+      "end_line": 1064,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "this.getStringBuffer().append(this.getStyle().getNullText());",
+      "start_line": 1061,
+      "end_line": 1061,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "style.appendEnd(this.getStringBuffer(), this.getObject());",
+      "start_line": 1063,
+      "end_line": 1063,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return this.getStringBuffer().toString();",
+      "start_line": 1065,
+      "end_line": 1065,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 10,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1060": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1061": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1063": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1065": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionObjectCycle",
+   "assert_id": "testReflectionObjectCycle@1",
+   "variant": "dev",
+   "parent": "testReflectionObjectCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            this.toBaseString(a) + \"[b=\" + this.toBaseString(b) + \"[a=\" + this.toBaseString(a) + \"]]\",\n            a.toString());",
+   "expected": "this.toBaseString(a) + \"[b=\" + this.toBaseString(b) + \"[a=\" + this.toBaseString(a) + \"]]\"",
+   "actual": "a.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "toString",
+    "signature": "ToStringBuilder.toString()",
+    "start_line": 1058,
+    "end_line": 1066,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Returns the built <code>toString</code>.</p>\n<p>This method appends the end of data indicator, and can only be called once.\nUse {@link #getStringBuffer} to get the current string state.</p>\n<p>If the object is <code>null</code>, return the style's <code>nullText</code></p>\n@return the String <code>toString</code>",
+   "method_source": "    @Override\n    public String toString() {\n        if (this.getObject() == null) {\n            this.getStringBuffer().append(this.getStyle().getNullText());\n        } else {\n            style.appendEnd(this.getStringBuffer(), this.getObject());\n        }\n        return this.getStringBuffer().toString();\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.getObject() == null)",
+      "start_line": 1060,
+      "end_line": 1064,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "this.getStringBuffer().append(this.getStyle().getNullText());",
+      "start_line": 1061,
+      "end_line": 1061,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "style.appendEnd(this.getStringBuffer(), this.getObject());",
+      "start_line": 1063,
+      "end_line": 1063,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return this.getStringBuffer().toString();",
+      "start_line": 1065,
+      "end_line": 1065,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 10,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1060": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1061": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1063": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1065": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionArrayAndObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionArrayAndObjectCycle",
+   "assert_id": "testReflectionArrayAndObjectCycle@1",
+   "variant": "dev",
+   "parent": "testReflectionArrayAndObjectCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            this.toBaseString(objects)\n                + \"[{\"\n                + this.toBaseString(simple)\n                + \"[o=\"\n                + this.toBaseString(objects)\n                + \"]\"\n                + \"}]\",\n            ToStringBuilder.reflectionToString(objects));",
+   "expected": "this.toBaseString(objects)\n                + \"[{\"\n                + this.toBaseString(simple)\n                + \"[o=\"\n                + this.toBaseString(objects)\n                + \"]\"\n                + \"}]\"",
+   "actual": "ToStringBuilder.reflectionToString(objects)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testReflectionArrayAndObjectCycle@2",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testReflectionArrayAndObjectCycle",
+   "assert_id": "testReflectionArrayAndObjectCycle@2",
+   "variant": "dev",
+   "parent": "testReflectionArrayAndObjectCycle@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\n            this.toBaseString(simple)\n                + \"[o={\"\n                + this.toBaseString(simple)\n                + \"}]\",\n            ToStringBuilder.reflectionToString(simple));",
+   "expected": "this.toBaseString(simple)\n                + \"[o={\"\n                + this.toBaseString(simple)\n                + \"}]\"",
+   "actual": "ToStringBuilder.reflectionToString(simple)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "reflectionToString",
+    "signature": "ToStringBuilder.reflectionToString(Object object)",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Uses <code>ReflectionToStringBuilder</code> to generate a\n<code>toString</code> for the specified object.</p>\n@param object  the Object to be output\n@return the String result\n@see ReflectionToStringBuilder#toString(Object)",
+   "method_source": "    public static String reflectionToString(Object object) {\n        return ReflectionToStringBuilder.toString(object);\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.reflectionToString(Object object)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ReflectionToStringBuilder.toString(object);",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:validateNullToStringStyleRegistry@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "validateNullToStringStyleRegistry",
+   "assert_id": "validateNullToStringStyleRegistry@1",
+   "variant": "dev",
+   "parent": "validateNullToStringStyleRegistry@1",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(ToStringStyle.getRegistry());",
+   "expected": "",
+   "actual": "ToStringStyle.getRegistry()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringStyle.java",
+    "class": "ToStringStyle",
+    "method": "getRegistry",
+    "signature": "ToStringStyle.getRegistry()",
+    "start_line": 147,
+    "end_line": 149,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReturns the registry of objects being traversed by the <code>reflectionToString</code>\nmethods in the current thread.\n</p>\n@return Set the registry of objects being traversed",
+   "method_source": "    static Map<Object, Object> getRegistry() {\n        return REGISTRY.get() != null ? REGISTRY.get() : Collections.<Object, Object>emptyMap();\n    }",
+   "cfg": {
+    "method": "ToStringStyle.getRegistry()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return REGISTRY.get() != null ? REGISTRY.get() : Collections.<Object, Object>emptyMap();",
+      "start_line": 148,
+      "end_line": 148,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:testObjectCycle@1",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "testObjectCycle",
+   "assert_id": "testObjectCycle@1",
+   "variant": "dev",
+   "parent": "testObjectCycle@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, a.toString());",
+   "expected": "expected",
+   "actual": "a.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringBuilder.java",
+    "class": "ToStringBuilder",
+    "method": "toString",
+    "signature": "ToStringBuilder.toString()",
+    "start_line": 1058,
+    "end_line": 1066,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Returns the built <code>toString</code>.</p>\n<p>This method appends the end of data indicator, and can only be called once.\nUse {@link #getStringBuffer} to get the current string state.</p>\n<p>If the object is <code>null</code>, return the style's <code>nullText</code></p>\n@return the String <code>toString</code>",
+   "method_source": "    @Override\n    public String toString() {\n        if (this.getObject() == null) {\n            this.getStringBuffer().append(this.getStyle().getNullText());\n        } else {\n            style.appendEnd(this.getStringBuffer(), this.getObject());\n        }\n        return this.getStringBuffer().toString();\n    }",
+   "cfg": {
+    "method": "ToStringBuilder.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.getObject() == null)",
+      "start_line": 1060,
+      "end_line": 1064,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "this.getStringBuffer().append(this.getStyle().getNullText());",
+      "start_line": 1061,
+      "end_line": 1061,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "style.appendEnd(this.getStringBuffer(), this.getObject());",
+      "start_line": 1063,
+      "end_line": 1063,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return this.getStringBuffer().toString();",
+      "start_line": 1065,
+      "end_line": 1065,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 10,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1060": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1061": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1063": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1065": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Lang-34:ToStringBuilderTest:validateNullToStringStyleRegistry@1#obs",
+   "project": "Lang",
+   "bug": "Lang-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.lang3.builder.ToStringBuilderTest",
+   "test_method": "validateNullToStringStyleRegistry",
+   "assert_id": "validateNullToStringStyleRegistry@1#obs",
+   "variant": "obs",
+   "parent": "validateNullToStringStyleRegistry@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(ToStringStyle.getRegistry());",
+   "expected": "",
+   "actual": "ToStringStyle.getRegistry()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/builder/ToStringStyle.java",
+    "class": "ToStringStyle",
+    "method": "getRegistry",
+    "signature": "ToStringStyle.getRegistry()",
+    "start_line": 147,
+    "end_line": 149,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nReturns the registry of objects being traversed by the <code>reflectionToString</code>\nmethods in the current thread.\n</p>\n@return Set the registry of objects being traversed",
+   "method_source": "    static Map<Object, Object> getRegistry() {\n        return REGISTRY.get() != null ? REGISTRY.get() : Collections.<Object, Object>emptyMap();\n    }",
+   "cfg": {
+    "method": "ToStringStyle.getRegistry()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return REGISTRY.get() != null ? REGISTRY.get() : Collections.<Object, Object>emptyMap();",
+      "start_line": 148,
+      "end_line": 148,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  }
+ ],
+ "report_id": "LANG-586",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-586",
+ "revision_buggy": "5c3ec55e15922c58bb2f39145de9fe641840bb50",
+ "revision_fixed": "a2bb711aee6621b21cdd22e6d7e4bff2f7236235"
+}

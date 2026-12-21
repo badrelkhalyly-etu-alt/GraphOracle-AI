@@ -1,0 +1,270 @@
+{
+ "project": "Lang",
+ "bug": 63,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281": "FAIL:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281": "FAIL:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281": "PASS"
+   },
+   {
+    "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 2,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 28.1,
+ "instances": [
+  {
+   "instance_id": "Lang-63:DurationFormatUtilsTest:testJiraLang281@1",
+   "project": "Lang",
+   "bug": "Lang-63",
+   "bug_num": 63,
+   "test_class": "org.apache.commons.lang.time.DurationFormatUtilsTest",
+   "test_method": "testJiraLang281",
+   "assert_id": "testJiraLang281@1",
+   "variant": "dev",
+   "parent": "testJiraLang281@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"09\", result);",
+   "expected": "\"09\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "DurationFormatUtils.formatPeriod(cal.getTime().getTime(), cal2.getTime().getTime(), \"MM\")",
+   "focal": {
+    "file": "org/apache/commons/lang/time/DurationFormatUtils.java",
+    "class": "DurationFormatUtils",
+    "method": "formatPeriod",
+    "signature": "DurationFormatUtils.formatPeriod(long startMillis, long endMillis, String format)",
+    "start_line": 246,
+    "end_line": 248,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Formats the time gap as a string, using the specified format.\nPadding the left hand side of numbers with zeroes is optional.\n@param startMillis  the start of the duration\n@param endMillis  the end of the duration\n@param format  the way in which to format the duration\n@return the time as a String",
+   "method_source": "    public static String formatPeriod(long startMillis, long endMillis, String format) {\n        return formatPeriod(startMillis, endMillis, format, true, TimeZone.getDefault());\n    }",
+   "cfg": {
+    "method": "DurationFormatUtils.formatPeriod(long startMillis, long endMillis, String format)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return formatPeriod(startMillis, endMillis, format, true, TimeZone.getDefault());",
+      "start_line": 247,
+      "end_line": 247,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "247": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-63:DurationFormatUtilsTest:testJiraLang281@1#obs",
+   "project": "Lang",
+   "bug": "Lang-63",
+   "bug_num": 63,
+   "test_class": "org.apache.commons.lang.time.DurationFormatUtilsTest",
+   "test_method": "testJiraLang281",
+   "assert_id": "testJiraLang281@1#obs",
+   "variant": "obs",
+   "parent": "testJiraLang281@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"-2\", result);",
+   "expected": "\"-2\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "DurationFormatUtils.formatPeriod(cal.getTime().getTime(), cal2.getTime().getTime(), \"MM\")",
+   "focal": {
+    "file": "org/apache/commons/lang/time/DurationFormatUtils.java",
+    "class": "DurationFormatUtils",
+    "method": "formatPeriod",
+    "signature": "DurationFormatUtils.formatPeriod(long startMillis, long endMillis, String format)",
+    "start_line": 246,
+    "end_line": 248,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Formats the time gap as a string, using the specified format.\nPadding the left hand side of numbers with zeroes is optional.\n@param startMillis  the start of the duration\n@param endMillis  the end of the duration\n@param format  the way in which to format the duration\n@return the time as a String",
+   "method_source": "    public static String formatPeriod(long startMillis, long endMillis, String format) {\n        return formatPeriod(startMillis, endMillis, format, true, TimeZone.getDefault());\n    }",
+   "cfg": {
+    "method": "DurationFormatUtils.formatPeriod(long startMillis, long endMillis, String format)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return formatPeriod(startMillis, endMillis, format, true, TimeZone.getDefault());",
+      "start_line": 247,
+      "end_line": 247,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "247": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-281",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-281",
+ "revision_buggy": "e91541fcbd89dc0567281127c950a8d9ead7189b",
+ "revision_fixed": "1d5c03fac601d6ce291c3fe3e5e51a11881e2fc0"
+}

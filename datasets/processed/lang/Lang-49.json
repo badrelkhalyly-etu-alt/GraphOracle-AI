@@ -1,0 +1,3812 @@
+{
+ "project": "Lang",
+ "bug": 49,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.math.FractionTest::testReduce": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang.math.FractionTest::testReduce": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.math.FractionTest::testReduce": "PASS"
+   },
+   {
+    "org.apache.commons.lang.math.FractionTest::testReduce": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang/math/Fraction.java",
+   "mutant": "/->* @L470",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "org/apache/commons/lang/math/Fraction.java",
+   "mutant": "/->* @L470",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "org/apache/commons/lang/math/Fraction.java",
+   "mutant": "==->!= @L467",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/lang/math/Fraction.java",
+   "mutant": "1->2 @L467",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/lang/math/Fraction.java",
+   "mutant": "negate condition @L467",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  }
+ ],
+ "n_instances": 32,
+ "n_dev_assertions": 18,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 14.9,
+ "instances": [
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@1",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@1",
+   "variant": "dev",
+   "parent": "testReduce@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getNumerator());",
+   "expected": "2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@2",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@2",
+   "variant": "dev",
+   "parent": "testReduce@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getDenominator());",
+   "expected": "3",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@3",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@3",
+   "variant": "dev",
+   "parent": "testReduce@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getNumerator());",
+   "expected": "2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@4",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@4",
+   "variant": "dev",
+   "parent": "testReduce@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getDenominator());",
+   "expected": "3",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@5",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@5",
+   "variant": "dev",
+   "parent": "testReduce@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-2, result.getNumerator());",
+   "expected": "-2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@6",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@6",
+   "variant": "dev",
+   "parent": "testReduce@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getDenominator());",
+   "expected": "3",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@7",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@7",
+   "variant": "dev",
+   "parent": "testReduce@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-2, result.getNumerator());",
+   "expected": "-2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@8",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@8",
+   "variant": "dev",
+   "parent": "testReduce@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getDenominator());",
+   "expected": "3",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@9",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@9",
+   "variant": "dev",
+   "parent": "testReduce@9",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(f, result);",
+   "expected": "f",
+   "actual": "result",
+   "message": "",
+   "traced_from": "f.reduce()",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "reduce",
+    "signature": "Fraction.reduce()",
+    "start_line": 465,
+    "end_line": 471,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Reduce the fraction to the smallest values for the numerator and\ndenominator, returning the result.</p>\n<p>For example, if this fraction represents 2/4, then the result\nwill be 1/2.</p>\n@return a new reduced fraction instance, or this if no simplification possible",
+   "method_source": "    public Fraction reduce() {\n        int gcd = greatestCommonDivisor(Math.abs(numerator), denominator);\n        if (gcd == 1) {\n            return this;\n        }\n        return Fraction.getFraction(numerator / gcd, denominator / gcd);\n    }",
+   "cfg": {
+    "method": "Fraction.reduce()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int gcd = greatestCommonDivisor(Math.abs(numerator), denominator);",
+      "start_line": 466,
+      "end_line": 466,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (gcd == 1)",
+      "start_line": 467,
+      "end_line": 469,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 468,
+      "end_line": 468,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return Fraction.getFraction(numerator / gcd, denominator / gcd);",
+      "start_line": 470,
+      "end_line": 470,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "466": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "467": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "468": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "470": [
+     0,
+     10,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.6,
+   "n_mutants": 5
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@10",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@10",
+   "variant": "dev",
+   "parent": "testReduce@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getNumerator());",
+   "expected": "2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@11",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@11",
+   "variant": "dev",
+   "parent": "testReduce@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getDenominator());",
+   "expected": "3",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@12",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@12",
+   "variant": "dev",
+   "parent": "testReduce@12",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(f, result);",
+   "expected": "f",
+   "actual": "result",
+   "message": "",
+   "traced_from": "f.reduce()",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "reduce",
+    "signature": "Fraction.reduce()",
+    "start_line": 465,
+    "end_line": 471,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Reduce the fraction to the smallest values for the numerator and\ndenominator, returning the result.</p>\n<p>For example, if this fraction represents 2/4, then the result\nwill be 1/2.</p>\n@return a new reduced fraction instance, or this if no simplification possible",
+   "method_source": "    public Fraction reduce() {\n        int gcd = greatestCommonDivisor(Math.abs(numerator), denominator);\n        if (gcd == 1) {\n            return this;\n        }\n        return Fraction.getFraction(numerator / gcd, denominator / gcd);\n    }",
+   "cfg": {
+    "method": "Fraction.reduce()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int gcd = greatestCommonDivisor(Math.abs(numerator), denominator);",
+      "start_line": 466,
+      "end_line": 466,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (gcd == 1)",
+      "start_line": 467,
+      "end_line": 469,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 468,
+      "end_line": 468,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return Fraction.getFraction(numerator / gcd, denominator / gcd);",
+      "start_line": 470,
+      "end_line": 470,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "466": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "467": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "468": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "470": [
+     0,
+     10,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.6,
+   "n_mutants": 5
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@13",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@13",
+   "variant": "dev",
+   "parent": "testReduce@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getNumerator());",
+   "expected": "0",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@14",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@14",
+   "variant": "dev",
+   "parent": "testReduce@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, result.getDenominator());",
+   "expected": "1",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@15",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@15",
+   "variant": "dev",
+   "parent": "testReduce@15",
+   "assert_kind": "assertSame",
+   "assert_text": "assertSame(f, result);",
+   "expected": "f",
+   "actual": "result",
+   "message": "",
+   "traced_from": "f.reduce()",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "reduce",
+    "signature": "Fraction.reduce()",
+    "start_line": 465,
+    "end_line": 471,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Reduce the fraction to the smallest values for the numerator and\ndenominator, returning the result.</p>\n<p>For example, if this fraction represents 2/4, then the result\nwill be 1/2.</p>\n@return a new reduced fraction instance, or this if no simplification possible",
+   "method_source": "    public Fraction reduce() {\n        int gcd = greatestCommonDivisor(Math.abs(numerator), denominator);\n        if (gcd == 1) {\n            return this;\n        }\n        return Fraction.getFraction(numerator / gcd, denominator / gcd);\n    }",
+   "cfg": {
+    "method": "Fraction.reduce()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int gcd = greatestCommonDivisor(Math.abs(numerator), denominator);",
+      "start_line": 466,
+      "end_line": 466,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (gcd == 1)",
+      "start_line": 467,
+      "end_line": 469,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 468,
+      "end_line": 468,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return Fraction.getFraction(numerator / gcd, denominator / gcd);",
+      "start_line": 470,
+      "end_line": 470,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "466": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "467": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "468": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "470": [
+     0,
+     10,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.6,
+   "n_mutants": 5
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@16",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@16",
+   "variant": "dev",
+   "parent": "testReduce@16",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getNumerator());",
+   "expected": "0",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@17",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@17",
+   "variant": "dev",
+   "parent": "testReduce@17",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, result.getDenominator());",
+   "expected": "1",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@1#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@1#swap",
+   "variant": "swap",
+   "parent": "testReduce@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getNumerator());",
+   "expected": "0",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@2#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@2#swap",
+   "variant": "swap",
+   "parent": "testReduce@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-2, result.getDenominator());",
+   "expected": "-2",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@3#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@3#swap",
+   "variant": "swap",
+   "parent": "testReduce@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, result.getNumerator());",
+   "expected": "1",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@4#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@4#swap",
+   "variant": "swap",
+   "parent": "testReduce@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getDenominator());",
+   "expected": "0",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@5#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@5#swap",
+   "variant": "swap",
+   "parent": "testReduce@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getNumerator());",
+   "expected": "2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@6#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@6#swap",
+   "variant": "swap",
+   "parent": "testReduce@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, result.getDenominator());",
+   "expected": "1",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@7#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@7#swap",
+   "variant": "swap",
+   "parent": "testReduce@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getNumerator());",
+   "expected": "2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@8#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@8#swap",
+   "variant": "swap",
+   "parent": "testReduce@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, result.getDenominator());",
+   "expected": "1",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@10#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@10#swap",
+   "variant": "swap",
+   "parent": "testReduce@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getNumerator());",
+   "expected": "0",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@11#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@11#swap",
+   "variant": "swap",
+   "parent": "testReduce@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getDenominator());",
+   "expected": "0",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@13#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@13#swap",
+   "variant": "swap",
+   "parent": "testReduce@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getNumerator());",
+   "expected": "3",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@14#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@14#swap",
+   "variant": "swap",
+   "parent": "testReduce@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, result.getDenominator());",
+   "expected": "3",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@16#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@16#swap",
+   "variant": "swap",
+   "parent": "testReduce@16",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getNumerator());",
+   "expected": "2",
+   "actual": "result.getNumerator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getNumerator",
+    "signature": "Fraction.getNumerator()",
+    "start_line": 367,
+    "end_line": 369,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the numerator part of the fraction.</p>\n<p>This method may return a value greater than the denominator, an\nimproper fraction, such as the seven in 7/4.</p>\n@return the numerator fraction part",
+   "method_source": "    public int getNumerator() {\n        return numerator;\n    }",
+   "cfg": {
+    "method": "Fraction.getNumerator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return numerator;",
+      "start_line": 368,
+      "end_line": 368,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "368": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@17#obs",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@17#obs",
+   "variant": "obs",
+   "parent": "testReduce@17",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(100, result.getDenominator());",
+   "expected": "100",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-49:FractionTest:testReduce@17#swap",
+   "project": "Lang",
+   "bug": "Lang-49",
+   "bug_num": 49,
+   "test_class": "org.apache.commons.lang.math.FractionTest",
+   "test_method": "testReduce",
+   "assert_id": "testReduce@17#swap",
+   "variant": "swap",
+   "parent": "testReduce@17",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, result.getDenominator());",
+   "expected": "2",
+   "actual": "result.getDenominator()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/math/Fraction.java",
+    "class": "Fraction",
+    "method": "getDenominator",
+    "signature": "Fraction.getDenominator()",
+    "start_line": 376,
+    "end_line": 378,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Gets the denominator part of the fraction.</p>\n@return the denominator fraction part",
+   "method_source": "    public int getDenominator() {\n        return denominator;\n    }",
+   "cfg": {
+    "method": "Fraction.getDenominator()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return denominator;",
+      "start_line": 377,
+      "end_line": 377,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "377": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-380",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-380",
+ "revision_buggy": "dab1bdfc0fec1d45def7d4e4870dc207bd954686",
+ "revision_fixed": "673385b43d0d5783039242460ba1c12b3f1f4e92"
+}

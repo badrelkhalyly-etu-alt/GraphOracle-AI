@@ -1,0 +1,40 @@
+{
+ "project": "Math",
+ "bug": 37,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math.complex.ComplexTest::testTanhInf": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.complex.ComplexTest::testTan": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.complex.ComplexTest::testTanh": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.complex.ComplexTest::testTanInf": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math.complex.ComplexTest::testTanhInf": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.complex.ComplexTest::testTan": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.complex.ComplexTest::testTanh": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.complex.ComplexTest::testTanInf": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math.complex.ComplexTest::testTanhInf": "PASS",
+    "org.apache.commons.math.complex.ComplexTest::testTan": "PASS",
+    "org.apache.commons.math.complex.ComplexTest::testTanh": "PASS",
+    "org.apache.commons.math.complex.ComplexTest::testTanInf": "PASS"
+   },
+   {
+    "org.apache.commons.math.complex.ComplexTest::testTanhInf": "PASS",
+    "org.apache.commons.math.complex.ComplexTest::testTan": "PASS",
+    "org.apache.commons.math.complex.ComplexTest::testTanh": "PASS",
+    "org.apache.commons.math.complex.ComplexTest::testTanInf": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-722",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-722",
+ "revision_buggy": "7dc0c33e7c50bbfe160f72cdc71ea18ae731eaea",
+ "revision_fixed": "95d15eff45cfcf40871d950c8ffecba2d95d63f9"
+}

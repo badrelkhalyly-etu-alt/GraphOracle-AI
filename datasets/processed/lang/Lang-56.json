@@ -1,0 +1,28 @@
+{
+ "project": "Lang",
+ "bug": 56,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::testLang303": "ERROR:org.apache.commons.lang.SerializationException"
+   },
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::testLang303": "ERROR:org.apache.commons.lang.SerializationException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::testLang303": "PASS"
+   },
+   {
+    "org.apache.commons.lang.time.FastDateFormatTest::testLang303": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "LANG-303",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-303",
+ "revision_buggy": "c47d6ce5343fbe1807c2c927bfb10a4792a43ff9",
+ "revision_fixed": "e9e167f9ebc7a73c5847745688ae127ecff6e2b1"
+}

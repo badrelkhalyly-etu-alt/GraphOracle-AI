@@ -1,0 +1,28 @@
+{
+ "project": "Math",
+ "bug": 7,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.ode.nonstiff.DormandPrince853IntegratorTest::testEventsScheduling": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.ode.nonstiff.DormandPrince853IntegratorTest::testEventsScheduling": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.ode.nonstiff.DormandPrince853IntegratorTest::testEventsScheduling": "PASS"
+   },
+   {
+    "org.apache.commons.math3.ode.nonstiff.DormandPrince853IntegratorTest::testEventsScheduling": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-950",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-950",
+ "revision_buggy": "d18a6b851035818e38637a7b2f60e6f5c6367480",
+ "revision_fixed": "424cbd201ca5969181d68cff99d8b9b77a41cefe"
+}

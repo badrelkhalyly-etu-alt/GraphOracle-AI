@@ -1,0 +1,38 @@
+{
+ "project": "Math",
+ "bug": 32,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.PolyhedronsSetTest::testIssue780": "ERROR:java.lang.ClassCastException"
+   },
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.PolyhedronsSetTest::testIssue780": "ERROR:java.lang.ClassCastException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.PolyhedronsSetTest::testIssue780": "PASS"
+   },
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.PolyhedronsSetTest::testIssue780": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 4
+ },
+ "seconds": 16.1,
+ "instances": [],
+ "report_id": "MATH-780",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-780",
+ "revision_buggy": "8f423828e0d9f34896f87d803c559adf2d953f30",
+ "revision_fixed": "dd6cefb0ccb596d0597e2a9991766e109153ab25"
+}

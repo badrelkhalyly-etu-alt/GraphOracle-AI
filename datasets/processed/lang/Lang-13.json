@@ -1,0 +1,38 @@
+{
+ "project": "Lang",
+ "bug": 13,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization": "ERROR:org.apache.commons.lang3.SerializationException"
+   },
+   {
+    "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization": "ERROR:org.apache.commons.lang3.SerializationException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 4.2,
+ "instances": [],
+ "report_id": "LANG-788",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-788",
+ "revision_buggy": "81797ed4402a982f90bd903c7437aeea4e3933f5",
+ "revision_fixed": "e9429c05e1a4797383fb405928088d2f8563ff97"
+}

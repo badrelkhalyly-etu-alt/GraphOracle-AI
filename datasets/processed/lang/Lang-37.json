@@ -1,0 +1,38 @@
+{
+ "project": "Lang",
+ "bug": 37,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.ArrayUtilsAddTest::testJira567": "ERROR:java.lang.ArrayStoreException"
+   },
+   {
+    "org.apache.commons.lang3.ArrayUtilsAddTest::testJira567": "ERROR:java.lang.ArrayStoreException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.ArrayUtilsAddTest::testJira567": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.ArrayUtilsAddTest::testJira567": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 3
+ },
+ "seconds": 7.9,
+ "instances": [],
+ "report_id": "LANG-567",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-567",
+ "revision_buggy": "eb2b517b466efb38d591be80728924fb22745333",
+ "revision_fixed": "2f8f67ab2939f1c23f09c8764e04ea2da0479332"
+}

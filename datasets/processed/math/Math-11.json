@@ -1,0 +1,277 @@
+{
+ "project": "Math",
+ "bug": 11,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.distribution.MultivariateNormalDistributionTest::testUnivariateDistribution": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.distribution.MultivariateNormalDistributionTest::testUnivariateDistribution": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.distribution.MultivariateNormalDistributionTest::testUnivariateDistribution": "PASS"
+   },
+   {
+    "org.apache.commons.math3.distribution.MultivariateNormalDistributionTest::testUnivariateDistribution": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+   "mutant": "!=->== @L179",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+   "mutant": "negate condition @L179",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+   "mutant": "*->/ @L183",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+   "mutant": "2->3 @L183",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+   "mutant": "*->/ @L183",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+   "mutant": "*->/ @L183",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 1,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 52.1,
+ "instances": [
+  {
+   "instance_id": "Math-11:MultivariateNormalDistributionTest:testUnivariateDistribution@1",
+   "project": "Math",
+   "bug": "Math-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.math3.distribution.MultivariateNormalDistributionTest",
+   "test_method": "testUnivariateDistribution",
+   "assert_id": "testUnivariateDistribution@1",
+   "variant": "dev",
+   "parent": "testUnivariateDistribution@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(uni.density(v), multi.density(new double[] { v }), tol);",
+   "expected": "uni.density(v)",
+   "actual": "multi.density(new double[] { v })",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/MultivariateNormalDistribution.java",
+    "class": "MultivariateNormalDistribution",
+    "method": "density",
+    "signature": "MultivariateNormalDistribution.density(final double[] vals)",
+    "start_line": 177,
+    "end_line": 186,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    public double density(final double[] vals) throws DimensionMismatchException {\n        final int dim = getDimension();\n        if (vals.length != dim) {\n            throw new DimensionMismatchException(vals.length, dim);\n        }\n\n        return FastMath.pow(2 * FastMath.PI, -dim / 2) *\n            FastMath.pow(covarianceMatrixDeterminant, -0.5) *\n            getExponentTerm(vals);\n    }",
+   "cfg": {
+    "method": "MultivariateNormalDistribution.density(final double[] vals)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final int dim = getDimension();",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (vals.length != dim)",
+      "start_line": 179,
+      "end_line": 181,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new DimensionMismatchException(vals.length, dim);",
+      "start_line": 180,
+      "end_line": 180,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return FastMath.pow(2 * FastMath.PI, -dim / 2) * FastMath.pow(covarianceMatrixDetermina...",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "178": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "179": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "180": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "183": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "184": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "185": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "MATH-929",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-929",
+ "revision_buggy": "fea4dd914bebc7eb4f2b4ec8086f4241a9bd28e6",
+ "revision_fixed": "cedf0d27f9e9341a9e9fa8a192735a0c2e11be40"
+}

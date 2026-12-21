@@ -1,0 +1,150 @@
+{
+ "project": "Math",
+ "bug": 9,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert": "FAIL:org.junit.internal.ArrayComparisonFailure"
+   },
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert": "FAIL:org.junit.internal.ArrayComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert": "PASS"
+   },
+   {
+    "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 1,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 10.5,
+ "instances": [
+  {
+   "instance_id": "Math-9:LineTest:testRevert@1",
+   "project": "Math",
+   "bug": "Math-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.math3.geometry.euclidean.threed.LineTest",
+   "test_method": "testRevert",
+   "assert_id": "testRevert@1",
+   "variant": "dev",
+   "parent": "testRevert@1",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "Assert.assertArrayEquals(expected.toArray(), reverted.getDirection().toArray(), 0);",
+   "expected": "expected.toArray()",
+   "actual": "reverted.getDirection().toArray()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+    "class": "Line",
+    "method": "getDirection",
+    "signature": "Line.getDirection()",
+    "start_line": 94,
+    "end_line": 96,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Get the normalized direction vector.\n@return normalized direction vector",
+   "method_source": "    public Vector3D getDirection() {\n        return direction;\n    }",
+   "cfg": {
+    "method": "Line.getDirection()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return direction;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "MATH-938",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-938",
+ "revision_buggy": "43a6f15a1af977d6bf950dca17ab248e72ad8e95",
+ "revision_fixed": "73605560b9f0205ac641ec602145756305a41f79"
+}

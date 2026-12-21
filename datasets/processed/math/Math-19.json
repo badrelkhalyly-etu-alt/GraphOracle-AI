@@ -1,0 +1,28 @@
+{
+ "project": "Math",
+ "bug": 19,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testBoundaryRangeTooLarge": "ERROR:java.lang.Exception"
+   },
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testBoundaryRangeTooLarge": "ERROR:java.lang.Exception"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testBoundaryRangeTooLarge": "PASS"
+   },
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testBoundaryRangeTooLarge": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-865",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-865",
+ "revision_buggy": "abe53a537b4d19a878e8de3735393e0c4e85aa7e",
+ "revision_fixed": "b55e020684e54bd3d339572f1ef3543be360b6eb"
+}

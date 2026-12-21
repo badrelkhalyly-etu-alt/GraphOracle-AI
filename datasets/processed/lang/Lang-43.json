@@ -1,0 +1,38 @@
+{
+ "project": "Lang",
+ "bug": 43,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477": "ERROR:java.lang.OutOfMemoryError"
+   },
+   {
+    "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477": "ERROR:java.lang.OutOfMemoryError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477": "PASS"
+   },
+   {
+    "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 21.9,
+ "instances": [],
+ "report_id": "LANG-477",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-477",
+ "revision_buggy": "eb8b39b145d863e8fca833c13479e466ad405c61",
+ "revision_fixed": "a38e2e942d622c1a84ed35bedb9aba045db7ab79"
+}

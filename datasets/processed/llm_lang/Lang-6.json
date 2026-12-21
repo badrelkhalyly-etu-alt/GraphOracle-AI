@@ -1,0 +1,490 @@
+{
+ "bug": "Lang-6",
+ "class": "org.apache.commons.lang3.text.translate.CharSequenceTranslatorLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 2
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-6:LLM:quotesEscaped@1",
+   "project": "Lang",
+   "bug": "Lang-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.lang3.text.translate.CharSequenceTranslatorLLMTest",
+   "test_method": "quotesEscaped",
+   "assert_id": "quotesEscaped@1",
+   "variant": "llm",
+   "parent": "quotesEscaped@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"say \\\\\\\"hi\\\\\\\"\", StringEscapeUtils.ESCAPE_JAVA.translate(\"say \\\"hi\\\"\"));",
+   "expected": "\"say \\\\\\\"hi\\\\\\\"\"",
+   "actual": "StringEscapeUtils.ESCAPE_JAVA.translate(\"say \\\"hi\\\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/CharSequenceTranslator.java",
+    "class": "CharSequenceTranslator",
+    "method": "translate",
+    "signature": "CharSequenceTranslator.translate(CharSequence input)",
+    "start_line": 53,
+    "end_line": 65,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Helper for non-Writer usage.\n@param input CharSequence to be translated\n@return String output of translation",
+   "method_source": "    public final String translate(CharSequence input) {\n        if (input == null) {\n            return null;\n        }\n        try {\n            StringWriter writer = new StringWriter(input.length() * 2);\n            translate(input, writer);\n            return writer.toString();\n        } catch (IOException ioe) {\n            // this should never ever happen while writing to a StringWriter\n            throw new RuntimeException(ioe);\n        }\n    }",
+   "cfg": {
+    "method": "CharSequenceTranslator.translate(CharSequence input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (input == null)",
+      "start_line": 54,
+      "end_line": 56,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 55,
+      "end_line": 55,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "CATCH",
+      "label": "catch IOException ioe",
+      "start_line": 61,
+      "end_line": 64,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "StringWriter writer = new StringWriter(input.length() * 2);",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "translate(input, writer);",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return writer.toString();",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "THROW",
+      "label": "throw new RuntimeException(ioe);",
+      "start_line": 63,
+      "end_line": 63,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 12,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "55": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "59": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "60": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "61": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "63": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-6:LLM:csvKeepsSurrogatePair@1",
+   "project": "Lang",
+   "bug": "Lang-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.lang3.text.translate.CharSequenceTranslatorLLMTest",
+   "test_method": "csvKeepsSurrogatePair",
+   "assert_id": "csvKeepsSurrogatePair@1",
+   "variant": "llm",
+   "parent": "csvKeepsSurrogatePair@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\\uD842\\uDFB7A\", StringEscapeUtils.escapeCsv(\"\\uD842\\uDFB7A\"));",
+   "expected": "\"\\uD842\\uDFB7A\"",
+   "actual": "StringEscapeUtils.escapeCsv(\"\\uD842\\uDFB7A\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeCsv",
+    "signature": "StringEscapeUtils.escapeCsv(String input)",
+    "start_line": 555,
+    "end_line": 557,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Returns a {@code String} value for a CSV column enclosed in double quotes,\nif required.</p>\n<p>If the value contains a comma, newline or double quote, then the\nString value is returned enclosed in double quotes.</p>\n</p>\n<p>Any double quote characters in the value are escaped with another double quote.</p>\n<p>If the value does not contain a comma, newline or double quote, then the\nString value is returned unchanged.</p>\n</p>\nsee <a href=\"http://en.wikipedia.org/wiki/Comma-separated_values\">Wikipedia</a> and\n<a href=\"http://tools.ietf.org/html/rfc4180\">RFC 4180</a>.\n@param input the input CSV column String, may be null\n@return the input String, enclosed in double quotes if the value contains a comma,\nnewline or double quote, {@code null} if null string input\n@since 2.4",
+   "method_source": "    public static final String escapeCsv(String input) {\n        return ESCAPE_CSV.translate(input);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeCsv(String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ESCAPE_CSV.translate(input);",
+      "start_line": 556,
+      "end_line": 556,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "556": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Lang-6:LLM:csvQuotesComma@1",
+   "project": "Lang",
+   "bug": "Lang-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.lang3.text.translate.CharSequenceTranslatorLLMTest",
+   "test_method": "csvQuotesComma",
+   "assert_id": "csvQuotesComma@1",
+   "variant": "llm",
+   "parent": "csvQuotesComma@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\\\"a,b\\\"\", StringEscapeUtils.escapeCsv(\"a,b\"));",
+   "expected": "\"\\\"a,b\\\"\"",
+   "actual": "StringEscapeUtils.escapeCsv(\"a,b\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringEscapeUtils.java",
+    "class": "StringEscapeUtils",
+    "method": "escapeCsv",
+    "signature": "StringEscapeUtils.escapeCsv(String input)",
+    "start_line": 555,
+    "end_line": 557,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Returns a {@code String} value for a CSV column enclosed in double quotes,\nif required.</p>\n<p>If the value contains a comma, newline or double quote, then the\nString value is returned enclosed in double quotes.</p>\n</p>\n<p>Any double quote characters in the value are escaped with another double quote.</p>\n<p>If the value does not contain a comma, newline or double quote, then the\nString value is returned unchanged.</p>\n</p>\nsee <a href=\"http://en.wikipedia.org/wiki/Comma-separated_values\">Wikipedia</a> and\n<a href=\"http://tools.ietf.org/html/rfc4180\">RFC 4180</a>.\n@param input the input CSV column String, may be null\n@return the input String, enclosed in double quotes if the value contains a comma,\nnewline or double quote, {@code null} if null string input\n@since 2.4",
+   "method_source": "    public static final String escapeCsv(String input) {\n        return ESCAPE_CSV.translate(input);\n    }",
+   "cfg": {
+    "method": "StringEscapeUtils.escapeCsv(String input)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ESCAPE_CSV.translate(input);",
+      "start_line": 556,
+      "end_line": 556,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "556": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

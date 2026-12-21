@@ -1,0 +1,32 @@
+{
+ "project": "Lang",
+ "bug": 9,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832": "PASS",
+    "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832": "PASS",
+    "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "LANG-832",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-832",
+ "revision_buggy": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+ "revision_fixed": "65a6458eaa2e1f88278e4bb5753a68bd825e3a80"
+}

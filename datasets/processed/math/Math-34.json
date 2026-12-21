@@ -1,0 +1,28 @@
+{
+ "project": "Math",
+ "bug": 34,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.genetics.ListPopulationTest::testIterator": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.genetics.ListPopulationTest::testIterator": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.genetics.ListPopulationTest::testIterator": "PASS"
+   },
+   {
+    "org.apache.commons.math3.genetics.ListPopulationTest::testIterator": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-779",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-779",
+ "revision_buggy": "0d61a96330afa923801c585c7d60be48b26e99b2",
+ "revision_fixed": "ebadb558aaac32dd82e1355a915d42c521a3e740"
+}

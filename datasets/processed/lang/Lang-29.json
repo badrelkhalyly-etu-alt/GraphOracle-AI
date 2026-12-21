@@ -1,0 +1,3490 @@
+{
+ "project": "Lang",
+ "bug": 29,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.SystemUtilsTest::testJavaVersionAsInt": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.lang3.SystemUtilsTest::testJavaVersionAsInt": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.SystemUtilsTest::testJavaVersionAsInt": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.SystemUtilsTest::testJavaVersionAsInt": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 30,
+ "n_dev_assertions": 15,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 8.2,
+ "instances": [
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@1",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@1",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, SystemUtils.toJavaVersionInt(null));",
+   "expected": "0",
+   "actual": "SystemUtils.toJavaVersionInt(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@2",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@2",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, SystemUtils.toJavaVersionInt(\"\"));",
+   "expected": "0",
+   "actual": "SystemUtils.toJavaVersionInt(\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@3",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@3",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, SystemUtils.toJavaVersionInt(\"0\"));",
+   "expected": "0",
+   "actual": "SystemUtils.toJavaVersionInt(\"0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@4",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@4",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(110, SystemUtils.toJavaVersionInt(\"1.1\"));",
+   "expected": "110",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@5",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@5",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(120, SystemUtils.toJavaVersionInt(\"1.2\"));",
+   "expected": "120",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.2\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@6",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@6",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(130, SystemUtils.toJavaVersionInt(\"1.3.0\"));",
+   "expected": "130",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.3.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@7",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@7",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(131, SystemUtils.toJavaVersionInt(\"1.3.1\"));",
+   "expected": "131",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.3.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@8",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@8",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(140, SystemUtils.toJavaVersionInt(\"1.4.0\"));",
+   "expected": "140",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.4.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@9",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@9",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(141, SystemUtils.toJavaVersionInt(\"1.4.1\"));",
+   "expected": "141",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.4.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@10",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@10",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(142, SystemUtils.toJavaVersionInt(\"1.4.2\"));",
+   "expected": "142",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.4.2\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@11",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@11",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(150, SystemUtils.toJavaVersionInt(\"1.5.0\"));",
+   "expected": "150",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.5.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@12",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@12",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(160, SystemUtils.toJavaVersionInt(\"1.6.0\"));",
+   "expected": "160",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.6.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@13",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@13",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(131, SystemUtils.toJavaVersionInt(\"JavaVM-1.3.1\"));",
+   "expected": "131",
+   "actual": "SystemUtils.toJavaVersionInt(\"JavaVM-1.3.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@14",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@14",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(131, SystemUtils.toJavaVersionInt(\"1.3.1 subset\"));",
+   "expected": "131",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.3.1 subset\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@15",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@15",
+   "variant": "dev",
+   "parent": "testJavaVersionAsInt@15",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(130, SystemUtils.toJavaVersionInt(\"XXX-1.3.x\"));",
+   "expected": "130",
+   "actual": "SystemUtils.toJavaVersionInt(\"XXX-1.3.x\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@1#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@1#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(140, SystemUtils.toJavaVersionInt(null));",
+   "expected": "140",
+   "actual": "SystemUtils.toJavaVersionInt(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@2#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@2#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(142, SystemUtils.toJavaVersionInt(\"\"));",
+   "expected": "142",
+   "actual": "SystemUtils.toJavaVersionInt(\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@3#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@3#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(160, SystemUtils.toJavaVersionInt(\"0\"));",
+   "expected": "160",
+   "actual": "SystemUtils.toJavaVersionInt(\"0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@4#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@4#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, SystemUtils.toJavaVersionInt(\"1.1\"));",
+   "expected": "0",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@5#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@5#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(130, SystemUtils.toJavaVersionInt(\"1.2\"));",
+   "expected": "130",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.2\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@6#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@6#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(140, SystemUtils.toJavaVersionInt(\"1.3.0\"));",
+   "expected": "140",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.3.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@7#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@7#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(130, SystemUtils.toJavaVersionInt(\"1.3.1\"));",
+   "expected": "130",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.3.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@8#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@8#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(131, SystemUtils.toJavaVersionInt(\"1.4.0\"));",
+   "expected": "131",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.4.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@9#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@9#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(110, SystemUtils.toJavaVersionInt(\"1.4.1\"));",
+   "expected": "110",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.4.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@10#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@10#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(140, SystemUtils.toJavaVersionInt(\"1.4.2\"));",
+   "expected": "140",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.4.2\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@11#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@11#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(110, SystemUtils.toJavaVersionInt(\"1.5.0\"));",
+   "expected": "110",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.5.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@12#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@12#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(141, SystemUtils.toJavaVersionInt(\"1.6.0\"));",
+   "expected": "141",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.6.0\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@13#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@13#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(120, SystemUtils.toJavaVersionInt(\"JavaVM-1.3.1\"));",
+   "expected": "120",
+   "actual": "SystemUtils.toJavaVersionInt(\"JavaVM-1.3.1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@14#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@14#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, SystemUtils.toJavaVersionInt(\"1.3.1 subset\"));",
+   "expected": "0",
+   "actual": "SystemUtils.toJavaVersionInt(\"1.3.1 subset\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-29:SystemUtilsTest:testJavaVersionAsInt@15#swap",
+   "project": "Lang",
+   "bug": "Lang-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.lang3.SystemUtilsTest",
+   "test_method": "testJavaVersionAsInt",
+   "assert_id": "testJavaVersionAsInt@15#swap",
+   "variant": "swap",
+   "parent": "testJavaVersionAsInt@15",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(141, SystemUtils.toJavaVersionInt(\"XXX-1.3.x\"));",
+   "expected": "141",
+   "actual": "SystemUtils.toJavaVersionInt(\"XXX-1.3.x\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/SystemUtils.java",
+    "class": "SystemUtils",
+    "method": "toJavaVersionInt",
+    "signature": "SystemUtils.toJavaVersionInt(String version)",
+    "start_line": 1672,
+    "end_line": 1674,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nConverts the given Java version string to an <code>int</code>.\n</p>\n<p>\nExample return values:\n</p>\n<ul>\n<li><code>120</code> for Java 1.2</li>\n<li><code>131</code> for Java 1.3.1</li>\n<li><code>160</code> for Java 1.6.0_20</li>\n</ul>\n<p>\nPatch releases are not reported.\n</p>\n<p>\nThis method is package private instead of private to support unit test invocation.\n</p>\n@return the version, for example 131 for Java 1.3.1",
+   "method_source": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }",
+   "cfg": {
+    "method": "SystemUtils.toJavaVersionInt(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1673": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-624",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-624",
+ "revision_buggy": "2d9a9ae59fd3b753e05903f63641eff1203f1bd1",
+ "revision_fixed": "eb79f7c6f37d0d9c4d9252b1020bc19a617a4d23"
+}

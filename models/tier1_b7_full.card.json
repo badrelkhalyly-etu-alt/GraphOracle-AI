@@ -1,0 +1,18 @@
+{
+ "model": "tier1_b7_full.pkl",
+ "view": "B7_full",
+ "C": 0.1,
+ "platt": [
+  0.8113522649926083,
+  0.31287424089195376
+ ],
+ "tau": 0.821168784505357,
+ "n_train": 803,
+ "validation": "inner grouped 4-fold OOF",
+ "oof_logloss": 0.5173731201027364,
+ "n_scalar_features": 35,
+ "n_text_features": 2663,
+ "fit_seconds": 4.253003835678101,
+ "trained_at": "2026-12-21T18:56:09Z",
+ "note": "deployment model; evaluation numbers come from held-out folds (results/)"
+}

@@ -1,0 +1,397 @@
+{
+ "project": "Lang",
+ "bug": 61,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.text.StrBuilderTest::testIndexOfLang294": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang.text.StrBuilderTest::testLang294": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   },
+   {
+    "org.apache.commons.lang.text.StrBuilderTest::testIndexOfLang294": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang.text.StrBuilderTest::testLang294": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.text.StrBuilderTest::testIndexOfLang294": "PASS",
+    "org.apache.commons.lang.text.StrBuilderTest::testLang294": "PASS"
+   },
+   {
+    "org.apache.commons.lang.text.StrBuilderTest::testIndexOfLang294": "PASS",
+    "org.apache.commons.lang.text.StrBuilderTest::testLang294": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/lang/text/StrBuilder.java",
+   "mutant": "0->1 @L1714",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 2
+  }
+ ],
+ "n_instances": 3,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 40.4,
+ "instances": [
+  {
+   "instance_id": "Lang-61:StrBuilderTest:testIndexOfLang294@1",
+   "project": "Lang",
+   "bug": "Lang-61",
+   "bug_num": 61,
+   "test_class": "org.apache.commons.lang.text.StrBuilderTest",
+   "test_method": "testIndexOfLang294",
+   "assert_id": "testIndexOfLang294@1",
+   "variant": "dev",
+   "parent": "testIndexOfLang294@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, sb.indexOf(\"three\"));",
+   "expected": "-1",
+   "actual": "sb.indexOf(\"three\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "indexOf",
+    "signature": "StrBuilder.indexOf(char ch)",
+    "start_line": 1713,
+    "end_line": 1715,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Searches the string builder to find the first reference to the specified char.\n@param ch  the character to find\n@return the first index of the character, or -1 if not found",
+   "method_source": "    public int indexOf(char ch) {\n        return indexOf(ch, 0);\n    }",
+   "cfg": {
+    "method": "StrBuilder.indexOf(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return indexOf(ch, 0);",
+      "start_line": 1714,
+      "end_line": 1714,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1714": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-61:StrBuilderTest:testIndexOfLang294@1#obs",
+   "project": "Lang",
+   "bug": "Lang-61",
+   "bug_num": 61,
+   "test_class": "org.apache.commons.lang.text.StrBuilderTest",
+   "test_method": "testIndexOfLang294",
+   "assert_id": "testIndexOfLang294@1#obs",
+   "variant": "obs",
+   "parent": "testIndexOfLang294@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(6, sb.indexOf(\"three\"));",
+   "expected": "6",
+   "actual": "sb.indexOf(\"three\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "indexOf",
+    "signature": "StrBuilder.indexOf(char ch)",
+    "start_line": 1713,
+    "end_line": 1715,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Searches the string builder to find the first reference to the specified char.\n@param ch  the character to find\n@return the first index of the character, or -1 if not found",
+   "method_source": "    public int indexOf(char ch) {\n        return indexOf(ch, 0);\n    }",
+   "cfg": {
+    "method": "StrBuilder.indexOf(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return indexOf(ch, 0);",
+      "start_line": 1714,
+      "end_line": 1714,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1714": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Lang-61:StrBuilderTest:testIndexOfLang294@1#off1",
+   "project": "Lang",
+   "bug": "Lang-61",
+   "bug_num": 61,
+   "test_class": "org.apache.commons.lang.text.StrBuilderTest",
+   "test_method": "testIndexOfLang294",
+   "assert_id": "testIndexOfLang294@1#off1",
+   "variant": "off1",
+   "parent": "testIndexOfLang294@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, sb.indexOf(\"three\"));",
+   "expected": "0",
+   "actual": "sb.indexOf(\"three\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "indexOf",
+    "signature": "StrBuilder.indexOf(char ch)",
+    "start_line": 1713,
+    "end_line": 1715,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Searches the string builder to find the first reference to the specified char.\n@param ch  the character to find\n@return the first index of the character, or -1 if not found",
+   "method_source": "    public int indexOf(char ch) {\n        return indexOf(ch, 0);\n    }",
+   "cfg": {
+    "method": "StrBuilder.indexOf(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return indexOf(ch, 0);",
+      "start_line": 1714,
+      "end_line": 1714,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1714": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  }
+ ],
+ "report_id": "LANG-294",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-294",
+ "revision_buggy": "d8b6f5b5c6b92adff8965ab634b672e7b333f583",
+ "revision_fixed": "8e52e2169b20f7bc3c6c520d4f0c98e5bf06b076"
+}

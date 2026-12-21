@@ -1,0 +1,38 @@
+{
+ "project": "Math",
+ "bug": 20,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testMath864": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testMath864": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testMath864": "PASS"
+   },
+   {
+    "org.apache.commons.math3.optimization.direct.CMAESOptimizerTest::testMath864": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 24.7,
+ "instances": [],
+ "report_id": "MATH-864",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-864",
+ "revision_buggy": "ce118ef14a28d06f69b571186fdef6670c6d9bb5",
+ "revision_fixed": "abe53a537b4d19a878e8de3735393e0c4e85aa7e"
+}

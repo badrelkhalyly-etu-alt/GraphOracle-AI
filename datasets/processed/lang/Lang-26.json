@@ -1,0 +1,270 @@
+{
+ "project": "Lang",
+ "bug": 26,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang3.time.FastDateFormatTest::testLang645": "FAIL:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.lang3.time.FastDateFormatTest::testLang645": "FAIL:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang3.time.FastDateFormatTest::testLang645": "PASS"
+   },
+   {
+    "org.apache.commons.lang3.time.FastDateFormatTest::testLang645": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 2,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 8.8,
+ "instances": [
+  {
+   "instance_id": "Lang-26:FastDateFormatTest:testLang645@1",
+   "project": "Lang",
+   "bug": "Lang-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.lang3.time.FastDateFormatTest",
+   "test_method": "testLang645",
+   "assert_id": "testLang645@1",
+   "variant": "dev",
+   "parent": "testLang645@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"fredag, week 53\", fdf.format(d));",
+   "expected": "\"fredag, week 53\"",
+   "actual": "fdf.format(d)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "format",
+    "signature": "FastDateFormat.format(long millis)",
+    "start_line": 809,
+    "end_line": 811,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Formats a millisecond <code>long</code> value.</p>\n@param millis  the millisecond value to format\n@return the formatted string\n@since 2.1",
+   "method_source": "    public String format(long millis) {\n        return format(new Date(millis));\n    }",
+   "cfg": {
+    "method": "FastDateFormat.format(long millis)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return format(new Date(millis));",
+      "start_line": 810,
+      "end_line": 810,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "810": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Lang-26:FastDateFormatTest:testLang645@1#obs",
+   "project": "Lang",
+   "bug": "Lang-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.lang3.time.FastDateFormatTest",
+   "test_method": "testLang645",
+   "assert_id": "testLang645@1#obs",
+   "variant": "obs",
+   "parent": "testLang645@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"fredag, week 01\", fdf.format(d));",
+   "expected": "\"fredag, week 01\"",
+   "actual": "fdf.format(d)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "format",
+    "signature": "FastDateFormat.format(long millis)",
+    "start_line": 809,
+    "end_line": 811,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Formats a millisecond <code>long</code> value.</p>\n@param millis  the millisecond value to format\n@return the formatted string\n@since 2.1",
+   "method_source": "    public String format(long millis) {\n        return format(new Date(millis));\n    }",
+   "cfg": {
+    "method": "FastDateFormat.format(long millis)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return format(new Date(millis));",
+      "start_line": 810,
+      "end_line": 810,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "810": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "LANG-645",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-645",
+ "revision_buggy": "f7f19a3d2f98f48924d38fec2308dc3db83445d8",
+ "revision_fixed": "14a0cc2a9baf84a97348263975082ef3857daf97"
+}

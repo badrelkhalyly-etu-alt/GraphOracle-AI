@@ -1,0 +1,595 @@
+{
+ "project": "Math",
+ "bug": 36,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator": "PASS",
+    "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator": "PASS"
+   },
+   {
+    "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator": "PASS",
+    "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/math/fraction/BigFraction.java",
+   "mutant": "/->* @L685",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/math/fraction/BigFraction.java",
+   "mutant": "/->* @L732",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 2
+  }
+ ],
+ "n_instances": 4,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 30.5,
+ "instances": [
+  {
+   "instance_id": "Math-36:BigFractionTest:testDoubleValueForLargeNumeratorAndDenominator@1",
+   "project": "Math",
+   "bug": "Math-36",
+   "bug_num": 36,
+   "test_class": "org.apache.commons.math.fraction.BigFractionTest",
+   "test_method": "testDoubleValueForLargeNumeratorAndDenominator",
+   "assert_id": "testDoubleValueForLargeNumeratorAndDenominator@1",
+   "variant": "dev",
+   "parent": "testDoubleValueForLargeNumeratorAndDenominator@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(5, large.doubleValue(), 1e-15);",
+   "expected": "5",
+   "actual": "large.doubleValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "doubleValue",
+    "signature": "BigFraction.doubleValue()",
+    "start_line": 683,
+    "end_line": 689,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nGets the fraction as a <tt>double</tt>. This calculates the fraction as\nthe numerator divided by denominator.\n</p>\n@return the fraction as a <tt>double</tt>\n@see java.lang.Number#doubleValue()",
+   "method_source": "    @Override\n    public double doubleValue() {\n        double result = numerator.doubleValue() / denominator.doubleValue();\n            // Numerator and/or denominator must be out of range:\n            // Calculate how far to shift them to put them in range.\n        return result;\n    }",
+   "cfg": {
+    "method": "BigFraction.doubleValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "double result = numerator.doubleValue() / denominator.doubleValue();",
+      "start_line": 685,
+      "end_line": 685,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 688,
+      "end_line": 688,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 4,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "685": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "688": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Math-36:BigFractionTest:testFloatValueForLargeNumeratorAndDenominator@1",
+   "project": "Math",
+   "bug": "Math-36",
+   "bug_num": 36,
+   "test_class": "org.apache.commons.math.fraction.BigFractionTest",
+   "test_method": "testFloatValueForLargeNumeratorAndDenominator",
+   "assert_id": "testFloatValueForLargeNumeratorAndDenominator@1",
+   "variant": "dev",
+   "parent": "testFloatValueForLargeNumeratorAndDenominator@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(5, large.floatValue(), 1e-15);",
+   "expected": "5",
+   "actual": "large.floatValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "floatValue",
+    "signature": "BigFraction.floatValue()",
+    "start_line": 730,
+    "end_line": 736,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nGets the fraction as a <tt>float</tt>. This calculates the fraction as\nthe numerator divided by denominator.\n</p>\n@return the fraction as a <tt>float</tt>.\n@see java.lang.Number#floatValue()",
+   "method_source": "    @Override\n    public float floatValue() {\n        float result = numerator.floatValue() / denominator.floatValue();\n            // Numerator and/or denominator must be out of range:\n            // Calculate how far to shift them to put them in range.\n        return result;\n    }",
+   "cfg": {
+    "method": "BigFraction.floatValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "float result = numerator.floatValue() / denominator.floatValue();",
+      "start_line": 732,
+      "end_line": 732,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 735,
+      "end_line": 735,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 4,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "732": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "735": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Math-36:BigFractionTest:testDoubleValueForLargeNumeratorAndDenominator@1#off1",
+   "project": "Math",
+   "bug": "Math-36",
+   "bug_num": 36,
+   "test_class": "org.apache.commons.math.fraction.BigFractionTest",
+   "test_method": "testDoubleValueForLargeNumeratorAndDenominator",
+   "assert_id": "testDoubleValueForLargeNumeratorAndDenominator@1#off1",
+   "variant": "off1",
+   "parent": "testDoubleValueForLargeNumeratorAndDenominator@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(6, large.doubleValue(), 1e-15);",
+   "expected": "6",
+   "actual": "large.doubleValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "doubleValue",
+    "signature": "BigFraction.doubleValue()",
+    "start_line": 683,
+    "end_line": 689,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nGets the fraction as a <tt>double</tt>. This calculates the fraction as\nthe numerator divided by denominator.\n</p>\n@return the fraction as a <tt>double</tt>\n@see java.lang.Number#doubleValue()",
+   "method_source": "    @Override\n    public double doubleValue() {\n        double result = numerator.doubleValue() / denominator.doubleValue();\n            // Numerator and/or denominator must be out of range:\n            // Calculate how far to shift them to put them in range.\n        return result;\n    }",
+   "cfg": {
+    "method": "BigFraction.doubleValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "double result = numerator.doubleValue() / denominator.doubleValue();",
+      "start_line": 685,
+      "end_line": 685,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 688,
+      "end_line": 688,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 4,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "685": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "688": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Math-36:BigFractionTest:testFloatValueForLargeNumeratorAndDenominator@1#off1",
+   "project": "Math",
+   "bug": "Math-36",
+   "bug_num": 36,
+   "test_class": "org.apache.commons.math.fraction.BigFractionTest",
+   "test_method": "testFloatValueForLargeNumeratorAndDenominator",
+   "assert_id": "testFloatValueForLargeNumeratorAndDenominator@1#off1",
+   "variant": "off1",
+   "parent": "testFloatValueForLargeNumeratorAndDenominator@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(6, large.floatValue(), 1e-15);",
+   "expected": "6",
+   "actual": "large.floatValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math/fraction/BigFraction.java",
+    "class": "BigFraction",
+    "method": "floatValue",
+    "signature": "BigFraction.floatValue()",
+    "start_line": 730,
+    "end_line": 736,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>\nGets the fraction as a <tt>float</tt>. This calculates the fraction as\nthe numerator divided by denominator.\n</p>\n@return the fraction as a <tt>float</tt>.\n@see java.lang.Number#floatValue()",
+   "method_source": "    @Override\n    public float floatValue() {\n        float result = numerator.floatValue() / denominator.floatValue();\n            // Numerator and/or denominator must be out of range:\n            // Calculate how far to shift them to put them in range.\n        return result;\n    }",
+   "cfg": {
+    "method": "BigFraction.floatValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "float result = numerator.floatValue() / denominator.floatValue();",
+      "start_line": 732,
+      "end_line": 732,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 735,
+      "end_line": 735,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 4,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "732": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "735": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  }
+ ],
+ "report_id": "MATH-744",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-744",
+ "revision_buggy": "57a0248da2129e0a2244385a4574d7434682f3f0",
+ "revision_fixed": "8a83581eaf0fb46000ffe3093b8b4152dcc18b91"
+}

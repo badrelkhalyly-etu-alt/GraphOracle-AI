@@ -1,0 +1,38 @@
+{
+ "project": "Math",
+ "bug": 13,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.optimization.fitting.PolynomialFitterTest::testLargeSample": "ERROR:java.lang.OutOfMemoryError"
+   },
+   {
+    "org.apache.commons.math3.optimization.fitting.PolynomialFitterTest::testLargeSample": "ERROR:java.lang.OutOfMemoryError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.optimization.fitting.PolynomialFitterTest::testLargeSample": "PASS"
+   },
+   {
+    "org.apache.commons.math3.optimization.fitting.PolynomialFitterTest::testLargeSample": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 4,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 69.0,
+ "instances": [],
+ "report_id": "MATH-924",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-924",
+ "revision_buggy": "b07ecae3d60c4f0233f1a1d97eb35d4a678f39aa",
+ "revision_fixed": "2836a6f9efcd30effe2f1125d47c38f62f96ed09"
+}

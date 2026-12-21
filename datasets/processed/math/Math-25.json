@@ -1,0 +1,28 @@
+{
+ "project": "Math",
+ "bug": 25,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.optimization.fitting.HarmonicFitterTest::testMath844": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.optimization.fitting.HarmonicFitterTest::testMath844": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.optimization.fitting.HarmonicFitterTest::testMath844": "PASS"
+   },
+   {
+    "org.apache.commons.math3.optimization.fitting.HarmonicFitterTest::testMath844": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-844",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-844",
+ "revision_buggy": "91d24dcb6f558fdbd0e75875ade025ce81f26c90",
+ "revision_fixed": "7994d3ee9d49098dcffb0c5470714076305e38cf"
+}

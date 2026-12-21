@@ -1,0 +1,36 @@
+{
+ "project": "Math",
+ "bug": 12,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.distribution.GammaDistributionTest::testDistributionClone": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.distribution.LogNormalDistributionTest::testDistributionClone": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.distribution.NormalDistributionTest::testDistributionClone": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.distribution.GammaDistributionTest::testDistributionClone": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.distribution.LogNormalDistributionTest::testDistributionClone": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.math3.distribution.NormalDistributionTest::testDistributionClone": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.distribution.GammaDistributionTest::testDistributionClone": "PASS",
+    "org.apache.commons.math3.distribution.LogNormalDistributionTest::testDistributionClone": "PASS",
+    "org.apache.commons.math3.distribution.NormalDistributionTest::testDistributionClone": "PASS"
+   },
+   {
+    "org.apache.commons.math3.distribution.GammaDistributionTest::testDistributionClone": "PASS",
+    "org.apache.commons.math3.distribution.LogNormalDistributionTest::testDistributionClone": "PASS",
+    "org.apache.commons.math3.distribution.NormalDistributionTest::testDistributionClone": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "MATH-927",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-927",
+ "revision_buggy": "42673df5b72ca93fa4dbac6fdb0dec19e0ed6992",
+ "revision_fixed": "185e3033ef43527a729c9dda5d57ed0537921a27"
+}

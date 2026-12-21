@@ -1,0 +1,38 @@
+{
+ "project": "Lang",
+ "bug": 59,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.text.StrBuilderAppendInsertTest::testLang299": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   },
+   {
+    "org.apache.commons.lang.text.StrBuilderAppendInsertTest::testLang299": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.text.StrBuilderAppendInsertTest::testLang299": "PASS"
+   },
+   {
+    "org.apache.commons.lang.text.StrBuilderAppendInsertTest::testLang299": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 23.7,
+ "instances": [],
+ "report_id": "LANG-299",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-299",
+ "revision_buggy": "aaaa779108e445c028e91372a8c8709c7746cf72",
+ "revision_fixed": "9b0b19a9162ae8d217b06716962b982703ab4d1b"
+}

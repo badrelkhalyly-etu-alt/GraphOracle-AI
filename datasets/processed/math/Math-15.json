@@ -1,0 +1,3951 @@
+{
+ "project": "Math",
+ "bug": 15,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.util.FastMathTest::testMath904": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.math3.util.FastMathTest::testMath904": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.util.FastMathTest::testMath904": "PASS"
+   },
+   {
+    "org.apache.commons.math3.util.FastMathTest::testMath904": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/math3/util/FastMath.java",
+   "mutant": "1->2 @L1517",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/math3/util/FastMath.java",
+   "mutant": "||->&& @L1541",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "org/apache/commons/math3/util/FastMath.java",
+   "mutant": "&&->|| @L1459",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/math3/util/FastMath.java",
+   "mutant": "-->+ @L1558",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/math3/util/FastMath.java",
+   "mutant": "negate condition @L1448",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "org/apache/commons/math3/util/FastMath.java",
+   "mutant": "1->2 @L1463",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 2
+  }
+ ],
+ "n_instances": 2,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 55.4,
+ "instances": [
+  {
+   "instance_id": "Math-15:FastMathTest:testMath904@1",
+   "project": "Math",
+   "bug": "Math-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.math3.util.FastMathTest",
+   "test_method": "testMath904",
+   "assert_id": "testMath904@1",
+   "variant": "dev",
+   "parent": "testMath904@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(Math.pow(x, y),\n                            FastMath.pow(x, y), 0);",
+   "expected": "Math.pow(x, y)",
+   "actual": "FastMath.pow(x, y)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/util/FastMath.java",
+    "class": "FastMath",
+    "method": "pow",
+    "signature": "FastMath.pow(double x, double y)",
+    "start_line": 1441,
+    "end_line": 1599,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Power function.  Compute x^y.\n@param x   a double\n@param y   a double\n@return double",
+   "method_source": "    public static double pow(double x, double y) {\n        final double lns[] = new double[2];\n\n        if (y == 0.0) {\n            return 1.0;\n        }\n\n        if (x != x) { // X is NaN\n            return x;\n        }\n\n\n        if (x == 0) {\n            long bits = Double.doubleToLongBits(x);\n            if ((bits & 0x8000000000000000L) != 0) {\n                // -zero\n                long yi = (long) y;\n\n                if (y < 0 && y == yi && (yi & 1) == 1) {\n                    return Double.NEGATIVE_INFINITY;\n                }\n\n                if (y > 0 && y == yi && (yi & 1) == 1) {\n                    return -0.0;\n                }\n            }\n\n            if (y < 0) {\n                return Double.POSITIVE_INFINITY;\n            }\n            if (y > 0) {\n                return 0.0;\n            }\n\n            return Double.NaN;\n        }\n\n        if (x == Double.POSITIVE_INFINITY) {\n            if (y != y) { // y is NaN\n                return y;\n            }\n            if (y < 0.0) {\n                return 0.0;\n            } else {\n                return Double.POSITIVE_INFINITY;\n            }\n        }\n\n        if (y == Double.POSITIVE_INFINITY) {\n            if (x * x == 1.0) {\n                return Double.NaN;\n            }\n\n            if (x * x > 1.0) {\n                return Double.POSITIVE_INFINITY;\n            } else {\n                return 0.0;\n            }\n        }\n\n        if (x == Double.NEGATIVE_INFINITY) {\n            if (y != y) { // y is NaN\n                return y;\n            }\n\n            if (y < 0) {\n                long yi = (long) y;\n                if (y == yi && (yi & 1) == 1) {\n                    return -0.0;\n                }\n\n                return 0.0;\n            }\n\n            if (y > 0)  {\n                long yi = (long) y;\n                if (y == yi && (yi & 1) == 1) {\n                    return Double.NEGATIVE_INFINITY;\n                }\n\n                return Double.POSITIVE_INFINITY;\n            }\n        }\n\n        if (y == Double.NEGATIVE_INFINITY) {\n\n            if (x * x == 1.0) {\n                return Double.NaN;\n            }\n\n            if (x * x < 1.0) {\n                return Double.POSITIVE_INFINITY;\n            } else {\n                return 0.0;\n            }\n        }\n\n        /* Handle special case x<0 */\n        if (x < 0) {\n            // y is an even integer in this case\n            if (y >= TWO_POWER_52 || y <= -TWO_POWER_52) {\n                return pow(-x, y);\n            }\n\n            if (y == (long) y) {\n                // If y is an integer\n                return ((long)y & 1) == 0 ? pow(-x, y) : -pow(-x, y);\n            } else {\n                return Double.NaN;\n            }\n        }\n\n        /* Split y into ya and yb such that y = ya+yb */\n        double ya;\n        double yb;\n        if (y < 8e298 && y > -8e298) {\n            double tmp1 = y * HEX_40000000;\n            ya = y + tmp1 - tmp1;\n            yb = y - ya;\n        } else {\n            double tmp1 = y * 9.31322574615478515625E-10;\n            double tmp2 = tmp1 * 9.31322574615478515625E-10;\n            ya = (tmp1 + tmp2 - tmp1) * HEX_40000000 * HEX_40000000;\n            yb = y - ya;\n        }\n\n        /* Compute ln(x) */\n        final double lores = log(x, lns);\n        if (Double.isInfinite(lores)){ // don't allow this to be converted to NaN\n            return lores;\n        }\n\n        double lna = lns[0];\n        double lnb = lns[1];\n\n        /* resplit lns */\n        double tmp1 = lna * HEX_40000000;\n        double tmp2 = lna + tmp1 - tmp1;\n        lnb += lna - tmp2;\n        lna = tmp2;\n\n        // y*ln(x) = (aa+ab)\n        final double aa = lna * ya;\n        final double ab = lna * yb + lnb * ya + lnb * yb;\n\n        lna = aa+ab;\n        lnb = -(lna - aa - ab);\n\n        double z = 1.0 / 120.0;\n        z = z * lnb + (1.0 / 24.0);\n        z = z * lnb + (1.0 / 6.0);\n        z = z * lnb + 0.5;\n        z = z * lnb + 1.0;\n        z = z * lnb;\n\n        final double result = exp(lna, z, null);\n        //result = result + result * z;\n        return result;\n    }",
+   "cfg": {
+    "method": "FastMath.pow(double x, double y)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final double lns[] = new double[2];",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (y == 0.0)",
+      "start_line": 1444,
+      "end_line": 1446,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return 1.0;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (x != x)",
+      "start_line": 1448,
+      "end_line": 1450,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1449,
+      "end_line": 1449,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (x == 0)",
+      "start_line": 1453,
+      "end_line": 1476,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "long bits = Double.doubleToLongBits(x);",
+      "start_line": 1454,
+      "end_line": 1454,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if ((bits & 0x8000000000000000L) != 0)",
+      "start_line": 1455,
+      "end_line": 1466,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "long yi = (long) y;",
+      "start_line": 1457,
+      "end_line": 1457,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (y < 0 && y == yi && (yi & 1) == 1)",
+      "start_line": 1459,
+      "end_line": 1461,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return Double.NEGATIVE_INFINITY;",
+      "start_line": 1460,
+      "end_line": 1460,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (y > 0 && y == yi && (yi & 1) == 1)",
+      "start_line": 1463,
+      "end_line": 1465,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return -0.0;",
+      "start_line": 1464,
+      "end_line": 1464,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (y < 0)",
+      "start_line": 1468,
+      "end_line": 1470,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1469,
+      "end_line": 1469,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (y > 0)",
+      "start_line": 1471,
+      "end_line": 1473,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1472,
+      "end_line": 1472,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1475,
+      "end_line": 1475,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (x == Double.POSITIVE_INFINITY)",
+      "start_line": 1478,
+      "end_line": 1487,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (y != y)",
+      "start_line": 1479,
+      "end_line": 1481,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "RETURN",
+      "label": "return y;",
+      "start_line": 1480,
+      "end_line": 1480,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 24,
+      "kind": "COND",
+      "label": "if (y < 0.0)",
+      "start_line": 1482,
+      "end_line": 1486,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1483,
+      "end_line": 1483,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1485,
+      "end_line": 1485,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "COND",
+      "label": "if (y == Double.POSITIVE_INFINITY)",
+      "start_line": 1489,
+      "end_line": 1499,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 28,
+      "kind": "COND",
+      "label": "if (x * x == 1.0)",
+      "start_line": 1490,
+      "end_line": 1492,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 29,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1491,
+      "end_line": 1491,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 30,
+      "kind": "COND",
+      "label": "if (x * x > 1.0)",
+      "start_line": 1494,
+      "end_line": 1498,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1495,
+      "end_line": 1495,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1497,
+      "end_line": 1497,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 33,
+      "kind": "COND",
+      "label": "if (x == Double.NEGATIVE_INFINITY)",
+      "start_line": 1501,
+      "end_line": 1523,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 34,
+      "kind": "COND",
+      "label": "if (y != y)",
+      "start_line": 1502,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 35,
+      "kind": "RETURN",
+      "label": "return y;",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 36,
+      "kind": "COND",
+      "label": "if (y < 0)",
+      "start_line": 1506,
+      "end_line": 1513,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "long yi = (long) y;",
+      "start_line": 1507,
+      "end_line": 1507,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "COND",
+      "label": "if (y == yi && (yi & 1) == 1)",
+      "start_line": 1508,
+      "end_line": 1510,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 39,
+      "kind": "RETURN",
+      "label": "return -0.0;",
+      "start_line": 1509,
+      "end_line": 1509,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 40,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1512,
+      "end_line": 1512,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 41,
+      "kind": "COND",
+      "label": "if (y > 0)",
+      "start_line": 1515,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "long yi = (long) y;",
+      "start_line": 1516,
+      "end_line": 1516,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 43,
+      "kind": "COND",
+      "label": "if (y == yi && (yi & 1) == 1)",
+      "start_line": 1517,
+      "end_line": 1519,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 44,
+      "kind": "RETURN",
+      "label": "return Double.NEGATIVE_INFINITY;",
+      "start_line": 1518,
+      "end_line": 1518,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 45,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 46,
+      "kind": "COND",
+      "label": "if (y == Double.NEGATIVE_INFINITY)",
+      "start_line": 1525,
+      "end_line": 1536,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 47,
+      "kind": "COND",
+      "label": "if (x * x == 1.0)",
+      "start_line": 1527,
+      "end_line": 1529,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 48,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1528,
+      "end_line": 1528,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (x * x < 1.0)",
+      "start_line": 1531,
+      "end_line": 1535,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 51,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1534,
+      "end_line": 1534,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 52,
+      "kind": "COND",
+      "label": "if (x < 0)",
+      "start_line": 1539,
+      "end_line": 1551,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 53,
+      "kind": "COND",
+      "label": "if (y >= TWO_POWER_52 || y <= -TWO_POWER_52)",
+      "start_line": 1541,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 54,
+      "kind": "RETURN",
+      "label": "return pow(-x, y);",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 55,
+      "kind": "COND",
+      "label": "if (y == (long) y)",
+      "start_line": 1545,
+      "end_line": 1550,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 56,
+      "kind": "RETURN",
+      "label": "return ((long)y & 1) == 0 ? pow(-x, y) : -pow(-x, y);",
+      "start_line": 1547,
+      "end_line": 1547,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 57,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 58,
+      "kind": "STMT",
+      "label": "double ya;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "double yb;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 60,
+      "kind": "COND",
+      "label": "if (y < 8e298 && y > -8e298)",
+      "start_line": 1556,
+      "end_line": 1565,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 61,
+      "kind": "STMT",
+      "label": "double tmp1 = y * HEX_40000000;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "ya = y + tmp1 - tmp1;",
+      "start_line": 1558,
+      "end_line": 1558,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "yb = y - ya;",
+      "start_line": 1559,
+      "end_line": 1559,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "STMT",
+      "label": "double tmp1 = y * 9.31322574615478515625E-10;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "double tmp2 = tmp1 * 9.31322574615478515625E-10;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 66,
+      "kind": "STMT",
+      "label": "ya = (tmp1 + tmp2 - tmp1) * HEX_40000000 * HEX_40000000;",
+      "start_line": 1563,
+      "end_line": 1563,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 67,
+      "kind": "STMT",
+      "label": "yb = y - ya;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 68,
+      "kind": "STMT",
+      "label": "final double lores = log(x, lns);",
+      "start_line": 1568,
+      "end_line": 1568,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 69,
+      "kind": "COND",
+      "label": "if (Double.isInfinite(lores))",
+      "start_line": 1569,
+      "end_line": 1571,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 70,
+      "kind": "RETURN",
+      "label": "return lores;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 71,
+      "kind": "STMT",
+      "label": "double lna = lns[0];",
+      "start_line": 1573,
+      "end_line": 1573,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 72,
+      "kind": "STMT",
+      "label": "double lnb = lns[1];",
+      "start_line": 1574,
+      "end_line": 1574,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 73,
+      "kind": "STMT",
+      "label": "double tmp1 = lna * HEX_40000000;",
+      "start_line": 1577,
+      "end_line": 1577,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 74,
+      "kind": "STMT",
+      "label": "double tmp2 = lna + tmp1 - tmp1;",
+      "start_line": 1578,
+      "end_line": 1578,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 75,
+      "kind": "STMT",
+      "label": "lnb += lna - tmp2;",
+      "start_line": 1579,
+      "end_line": 1579,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 76,
+      "kind": "STMT",
+      "label": "lna = tmp2;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 77,
+      "kind": "STMT",
+      "label": "final double aa = lna * ya;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 78,
+      "kind": "STMT",
+      "label": "final double ab = lna * yb + lnb * ya + lnb * yb;",
+      "start_line": 1584,
+      "end_line": 1584,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 79,
+      "kind": "STMT",
+      "label": "lna = aa+ab;",
+      "start_line": 1586,
+      "end_line": 1586,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 80,
+      "kind": "STMT",
+      "label": "lnb = -(lna - aa - ab);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 81,
+      "kind": "STMT",
+      "label": "double z = 1.0 / 120.0;",
+      "start_line": 1589,
+      "end_line": 1589,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 82,
+      "kind": "STMT",
+      "label": "z = z * lnb + (1.0 / 24.0);",
+      "start_line": 1590,
+      "end_line": 1590,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 83,
+      "kind": "STMT",
+      "label": "z = z * lnb + (1.0 / 6.0);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 84,
+      "kind": "STMT",
+      "label": "z = z * lnb + 0.5;",
+      "start_line": 1592,
+      "end_line": 1592,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 85,
+      "kind": "STMT",
+      "label": "z = z * lnb + 1.0;",
+      "start_line": 1593,
+      "end_line": 1593,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 86,
+      "kind": "STMT",
+      "label": "z = z * lnb;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 87,
+      "kind": "STMT",
+      "label": "final double result = exp(lna, z, null);",
+      "start_line": 1596,
+      "end_line": 1596,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 88,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1598,
+      "end_line": 1598,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 21,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 24,
+      "kind": "FALSE"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "TRUE"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 21,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "TRUE"
+     },
+     {
+      "src": 29,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 28,
+      "dst": 30,
+      "kind": "FALSE"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "TRUE"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 30,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 27,
+      "dst": 33,
+      "kind": "FALSE"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "TRUE"
+     },
+     {
+      "src": 34,
+      "dst": 35,
+      "kind": "TRUE"
+     },
+     {
+      "src": 35,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "FALSE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "TRUE"
+     },
+     {
+      "src": 37,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 39,
+      "kind": "TRUE"
+     },
+     {
+      "src": 39,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "FALSE"
+     },
+     {
+      "src": 40,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 36,
+      "dst": 41,
+      "kind": "FALSE"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "TRUE"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 44,
+      "kind": "TRUE"
+     },
+     {
+      "src": 44,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 43,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 41,
+      "dst": 46,
+      "kind": "FALSE"
+     },
+     {
+      "src": 33,
+      "dst": 46,
+      "kind": "FALSE"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "TRUE"
+     },
+     {
+      "src": 47,
+      "dst": 48,
+      "kind": "TRUE"
+     },
+     {
+      "src": 48,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "FALSE"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 49,
+      "dst": 51,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 46,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "TRUE"
+     },
+     {
+      "src": 53,
+      "dst": 54,
+      "kind": "TRUE"
+     },
+     {
+      "src": 54,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 54,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "FALSE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 56,
+      "kind": "TRUE"
+     },
+     {
+      "src": 56,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 56,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 55,
+      "dst": 57,
+      "kind": "FALSE"
+     },
+     {
+      "src": 57,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 52,
+      "dst": 58,
+      "kind": "FALSE"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "SEQ"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "TRUE"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "SEQ"
+     },
+     {
+      "src": 62,
+      "dst": 63,
+      "kind": "SEQ"
+     },
+     {
+      "src": 60,
+      "dst": 64,
+      "kind": "FALSE"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "SEQ"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 66,
+      "dst": 67,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 68,
+      "kind": "SEQ"
+     },
+     {
+      "src": 67,
+      "dst": 68,
+      "kind": "SEQ"
+     },
+     {
+      "src": 68,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 68,
+      "dst": 69,
+      "kind": "SEQ"
+     },
+     {
+      "src": 69,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 69,
+      "dst": 70,
+      "kind": "TRUE"
+     },
+     {
+      "src": 70,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 69,
+      "dst": 71,
+      "kind": "FALSE"
+     },
+     {
+      "src": 71,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 71,
+      "dst": 72,
+      "kind": "SEQ"
+     },
+     {
+      "src": 72,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 72,
+      "dst": 73,
+      "kind": "SEQ"
+     },
+     {
+      "src": 73,
+      "dst": 74,
+      "kind": "SEQ"
+     },
+     {
+      "src": 74,
+      "dst": 75,
+      "kind": "SEQ"
+     },
+     {
+      "src": 75,
+      "dst": 76,
+      "kind": "SEQ"
+     },
+     {
+      "src": 76,
+      "dst": 77,
+      "kind": "SEQ"
+     },
+     {
+      "src": 77,
+      "dst": 78,
+      "kind": "SEQ"
+     },
+     {
+      "src": 78,
+      "dst": 79,
+      "kind": "SEQ"
+     },
+     {
+      "src": 79,
+      "dst": 80,
+      "kind": "SEQ"
+     },
+     {
+      "src": 80,
+      "dst": 81,
+      "kind": "SEQ"
+     },
+     {
+      "src": 81,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 81,
+      "dst": 82,
+      "kind": "SEQ"
+     },
+     {
+      "src": 82,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 82,
+      "dst": 83,
+      "kind": "SEQ"
+     },
+     {
+      "src": 83,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 83,
+      "dst": 84,
+      "kind": "SEQ"
+     },
+     {
+      "src": 84,
+      "dst": 85,
+      "kind": "SEQ"
+     },
+     {
+      "src": 85,
+      "dst": 86,
+      "kind": "SEQ"
+     },
+     {
+      "src": 86,
+      "dst": 87,
+      "kind": "SEQ"
+     },
+     {
+      "src": 87,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 87,
+      "dst": 88,
+      "kind": "SEQ"
+     },
+     {
+      "src": 88,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 89,
+     "n_edges": 130,
+     "cyclomatic_graph": 43,
+     "cyclomatic_decisions": 38,
+     "n_predicates": 28,
+     "n_loops": 0,
+     "n_returns": 26,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 15,
+     "n_back_edges": 0,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1442": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1445": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1448": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1449": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1453": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1454": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1455": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1457": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1459": [
+     15,
+     0,
+     6,
+     0
+    ],
+    "1460": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1463": [
+     15,
+     0,
+     6,
+     0
+    ],
+    "1464": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1468": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1469": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1471": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1472": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1475": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1478": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1479": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1480": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1482": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1483": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1485": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1489": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1490": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1491": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1494": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1495": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1497": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1502": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1503": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1507": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1508": [
+     11,
+     0,
+     4,
+     0
+    ],
+    "1509": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1512": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1515": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1516": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1517": [
+     11,
+     0,
+     4,
+     0
+    ],
+    "1518": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1525": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1527": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1528": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1531": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1532": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1534": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1541": [
+     0,
+     8,
+     1,
+     3
+    ],
+    "1542": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1545": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1547": [
+     18,
+     0,
+     2,
+     0
+    ],
+    "1549": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1556": [
+     0,
+     8,
+     2,
+     2
+    ],
+    "1557": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1558": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1559": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1560": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1561": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1562": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1563": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "1564": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1568": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1569": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1570": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1573": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1574": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1577": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1578": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1579": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1580": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1583": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     12,
+     0,
+     0
+    ],
+    "1586": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1587": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1589": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1591": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1592": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1593": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1596": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1598": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Math-15:FastMathTest:testMath904@2",
+   "project": "Math",
+   "bug": "Math-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.math3.util.FastMathTest",
+   "test_method": "testMath904",
+   "assert_id": "testMath904@2",
+   "variant": "dev",
+   "parent": "testMath904@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(Math.pow(x, -y),\n                            FastMath.pow(x, -y), 0);",
+   "expected": "Math.pow(x, -y)",
+   "actual": "FastMath.pow(x, -y)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/util/FastMath.java",
+    "class": "FastMath",
+    "method": "pow",
+    "signature": "FastMath.pow(double x, double y)",
+    "start_line": 1441,
+    "end_line": 1599,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Power function.  Compute x^y.\n@param x   a double\n@param y   a double\n@return double",
+   "method_source": "    public static double pow(double x, double y) {\n        final double lns[] = new double[2];\n\n        if (y == 0.0) {\n            return 1.0;\n        }\n\n        if (x != x) { // X is NaN\n            return x;\n        }\n\n\n        if (x == 0) {\n            long bits = Double.doubleToLongBits(x);\n            if ((bits & 0x8000000000000000L) != 0) {\n                // -zero\n                long yi = (long) y;\n\n                if (y < 0 && y == yi && (yi & 1) == 1) {\n                    return Double.NEGATIVE_INFINITY;\n                }\n\n                if (y > 0 && y == yi && (yi & 1) == 1) {\n                    return -0.0;\n                }\n            }\n\n            if (y < 0) {\n                return Double.POSITIVE_INFINITY;\n            }\n            if (y > 0) {\n                return 0.0;\n            }\n\n            return Double.NaN;\n        }\n\n        if (x == Double.POSITIVE_INFINITY) {\n            if (y != y) { // y is NaN\n                return y;\n            }\n            if (y < 0.0) {\n                return 0.0;\n            } else {\n                return Double.POSITIVE_INFINITY;\n            }\n        }\n\n        if (y == Double.POSITIVE_INFINITY) {\n            if (x * x == 1.0) {\n                return Double.NaN;\n            }\n\n            if (x * x > 1.0) {\n                return Double.POSITIVE_INFINITY;\n            } else {\n                return 0.0;\n            }\n        }\n\n        if (x == Double.NEGATIVE_INFINITY) {\n            if (y != y) { // y is NaN\n                return y;\n            }\n\n            if (y < 0) {\n                long yi = (long) y;\n                if (y == yi && (yi & 1) == 1) {\n                    return -0.0;\n                }\n\n                return 0.0;\n            }\n\n            if (y > 0)  {\n                long yi = (long) y;\n                if (y == yi && (yi & 1) == 1) {\n                    return Double.NEGATIVE_INFINITY;\n                }\n\n                return Double.POSITIVE_INFINITY;\n            }\n        }\n\n        if (y == Double.NEGATIVE_INFINITY) {\n\n            if (x * x == 1.0) {\n                return Double.NaN;\n            }\n\n            if (x * x < 1.0) {\n                return Double.POSITIVE_INFINITY;\n            } else {\n                return 0.0;\n            }\n        }\n\n        /* Handle special case x<0 */\n        if (x < 0) {\n            // y is an even integer in this case\n            if (y >= TWO_POWER_52 || y <= -TWO_POWER_52) {\n                return pow(-x, y);\n            }\n\n            if (y == (long) y) {\n                // If y is an integer\n                return ((long)y & 1) == 0 ? pow(-x, y) : -pow(-x, y);\n            } else {\n                return Double.NaN;\n            }\n        }\n\n        /* Split y into ya and yb such that y = ya+yb */\n        double ya;\n        double yb;\n        if (y < 8e298 && y > -8e298) {\n            double tmp1 = y * HEX_40000000;\n            ya = y + tmp1 - tmp1;\n            yb = y - ya;\n        } else {\n            double tmp1 = y * 9.31322574615478515625E-10;\n            double tmp2 = tmp1 * 9.31322574615478515625E-10;\n            ya = (tmp1 + tmp2 - tmp1) * HEX_40000000 * HEX_40000000;\n            yb = y - ya;\n        }\n\n        /* Compute ln(x) */\n        final double lores = log(x, lns);\n        if (Double.isInfinite(lores)){ // don't allow this to be converted to NaN\n            return lores;\n        }\n\n        double lna = lns[0];\n        double lnb = lns[1];\n\n        /* resplit lns */\n        double tmp1 = lna * HEX_40000000;\n        double tmp2 = lna + tmp1 - tmp1;\n        lnb += lna - tmp2;\n        lna = tmp2;\n\n        // y*ln(x) = (aa+ab)\n        final double aa = lna * ya;\n        final double ab = lna * yb + lnb * ya + lnb * yb;\n\n        lna = aa+ab;\n        lnb = -(lna - aa - ab);\n\n        double z = 1.0 / 120.0;\n        z = z * lnb + (1.0 / 24.0);\n        z = z * lnb + (1.0 / 6.0);\n        z = z * lnb + 0.5;\n        z = z * lnb + 1.0;\n        z = z * lnb;\n\n        final double result = exp(lna, z, null);\n        //result = result + result * z;\n        return result;\n    }",
+   "cfg": {
+    "method": "FastMath.pow(double x, double y)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final double lns[] = new double[2];",
+      "start_line": 1442,
+      "end_line": 1442,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (y == 0.0)",
+      "start_line": 1444,
+      "end_line": 1446,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return 1.0;",
+      "start_line": 1445,
+      "end_line": 1445,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (x != x)",
+      "start_line": 1448,
+      "end_line": 1450,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1449,
+      "end_line": 1449,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (x == 0)",
+      "start_line": 1453,
+      "end_line": 1476,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "long bits = Double.doubleToLongBits(x);",
+      "start_line": 1454,
+      "end_line": 1454,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if ((bits & 0x8000000000000000L) != 0)",
+      "start_line": 1455,
+      "end_line": 1466,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "long yi = (long) y;",
+      "start_line": 1457,
+      "end_line": 1457,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (y < 0 && y == yi && (yi & 1) == 1)",
+      "start_line": 1459,
+      "end_line": 1461,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return Double.NEGATIVE_INFINITY;",
+      "start_line": 1460,
+      "end_line": 1460,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (y > 0 && y == yi && (yi & 1) == 1)",
+      "start_line": 1463,
+      "end_line": 1465,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return -0.0;",
+      "start_line": 1464,
+      "end_line": 1464,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (y < 0)",
+      "start_line": 1468,
+      "end_line": 1470,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1469,
+      "end_line": 1469,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (y > 0)",
+      "start_line": 1471,
+      "end_line": 1473,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1472,
+      "end_line": 1472,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1475,
+      "end_line": 1475,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (x == Double.POSITIVE_INFINITY)",
+      "start_line": 1478,
+      "end_line": 1487,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (y != y)",
+      "start_line": 1479,
+      "end_line": 1481,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "RETURN",
+      "label": "return y;",
+      "start_line": 1480,
+      "end_line": 1480,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 24,
+      "kind": "COND",
+      "label": "if (y < 0.0)",
+      "start_line": 1482,
+      "end_line": 1486,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1483,
+      "end_line": 1483,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1485,
+      "end_line": 1485,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "COND",
+      "label": "if (y == Double.POSITIVE_INFINITY)",
+      "start_line": 1489,
+      "end_line": 1499,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 28,
+      "kind": "COND",
+      "label": "if (x * x == 1.0)",
+      "start_line": 1490,
+      "end_line": 1492,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 29,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1491,
+      "end_line": 1491,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 30,
+      "kind": "COND",
+      "label": "if (x * x > 1.0)",
+      "start_line": 1494,
+      "end_line": 1498,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1495,
+      "end_line": 1495,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1497,
+      "end_line": 1497,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 33,
+      "kind": "COND",
+      "label": "if (x == Double.NEGATIVE_INFINITY)",
+      "start_line": 1501,
+      "end_line": 1523,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 34,
+      "kind": "COND",
+      "label": "if (y != y)",
+      "start_line": 1502,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 35,
+      "kind": "RETURN",
+      "label": "return y;",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 36,
+      "kind": "COND",
+      "label": "if (y < 0)",
+      "start_line": 1506,
+      "end_line": 1513,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "long yi = (long) y;",
+      "start_line": 1507,
+      "end_line": 1507,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "COND",
+      "label": "if (y == yi && (yi & 1) == 1)",
+      "start_line": 1508,
+      "end_line": 1510,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 39,
+      "kind": "RETURN",
+      "label": "return -0.0;",
+      "start_line": 1509,
+      "end_line": 1509,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 40,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1512,
+      "end_line": 1512,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 41,
+      "kind": "COND",
+      "label": "if (y > 0)",
+      "start_line": 1515,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "long yi = (long) y;",
+      "start_line": 1516,
+      "end_line": 1516,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 43,
+      "kind": "COND",
+      "label": "if (y == yi && (yi & 1) == 1)",
+      "start_line": 1517,
+      "end_line": 1519,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 44,
+      "kind": "RETURN",
+      "label": "return Double.NEGATIVE_INFINITY;",
+      "start_line": 1518,
+      "end_line": 1518,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 45,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 46,
+      "kind": "COND",
+      "label": "if (y == Double.NEGATIVE_INFINITY)",
+      "start_line": 1525,
+      "end_line": 1536,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 47,
+      "kind": "COND",
+      "label": "if (x * x == 1.0)",
+      "start_line": 1527,
+      "end_line": 1529,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 48,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1528,
+      "end_line": 1528,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (x * x < 1.0)",
+      "start_line": 1531,
+      "end_line": 1535,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "RETURN",
+      "label": "return Double.POSITIVE_INFINITY;",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 51,
+      "kind": "RETURN",
+      "label": "return 0.0;",
+      "start_line": 1534,
+      "end_line": 1534,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 52,
+      "kind": "COND",
+      "label": "if (x < 0)",
+      "start_line": 1539,
+      "end_line": 1551,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 53,
+      "kind": "COND",
+      "label": "if (y >= TWO_POWER_52 || y <= -TWO_POWER_52)",
+      "start_line": 1541,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 54,
+      "kind": "RETURN",
+      "label": "return pow(-x, y);",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 55,
+      "kind": "COND",
+      "label": "if (y == (long) y)",
+      "start_line": 1545,
+      "end_line": 1550,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 56,
+      "kind": "RETURN",
+      "label": "return ((long)y & 1) == 0 ? pow(-x, y) : -pow(-x, y);",
+      "start_line": 1547,
+      "end_line": 1547,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 57,
+      "kind": "RETURN",
+      "label": "return Double.NaN;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 58,
+      "kind": "STMT",
+      "label": "double ya;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "double yb;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 60,
+      "kind": "COND",
+      "label": "if (y < 8e298 && y > -8e298)",
+      "start_line": 1556,
+      "end_line": 1565,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 61,
+      "kind": "STMT",
+      "label": "double tmp1 = y * HEX_40000000;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "ya = y + tmp1 - tmp1;",
+      "start_line": 1558,
+      "end_line": 1558,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "yb = y - ya;",
+      "start_line": 1559,
+      "end_line": 1559,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "STMT",
+      "label": "double tmp1 = y * 9.31322574615478515625E-10;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "double tmp2 = tmp1 * 9.31322574615478515625E-10;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 66,
+      "kind": "STMT",
+      "label": "ya = (tmp1 + tmp2 - tmp1) * HEX_40000000 * HEX_40000000;",
+      "start_line": 1563,
+      "end_line": 1563,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 67,
+      "kind": "STMT",
+      "label": "yb = y - ya;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 68,
+      "kind": "STMT",
+      "label": "final double lores = log(x, lns);",
+      "start_line": 1568,
+      "end_line": 1568,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 69,
+      "kind": "COND",
+      "label": "if (Double.isInfinite(lores))",
+      "start_line": 1569,
+      "end_line": 1571,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 70,
+      "kind": "RETURN",
+      "label": "return lores;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 71,
+      "kind": "STMT",
+      "label": "double lna = lns[0];",
+      "start_line": 1573,
+      "end_line": 1573,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 72,
+      "kind": "STMT",
+      "label": "double lnb = lns[1];",
+      "start_line": 1574,
+      "end_line": 1574,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 73,
+      "kind": "STMT",
+      "label": "double tmp1 = lna * HEX_40000000;",
+      "start_line": 1577,
+      "end_line": 1577,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 74,
+      "kind": "STMT",
+      "label": "double tmp2 = lna + tmp1 - tmp1;",
+      "start_line": 1578,
+      "end_line": 1578,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 75,
+      "kind": "STMT",
+      "label": "lnb += lna - tmp2;",
+      "start_line": 1579,
+      "end_line": 1579,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 76,
+      "kind": "STMT",
+      "label": "lna = tmp2;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 77,
+      "kind": "STMT",
+      "label": "final double aa = lna * ya;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 78,
+      "kind": "STMT",
+      "label": "final double ab = lna * yb + lnb * ya + lnb * yb;",
+      "start_line": 1584,
+      "end_line": 1584,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 79,
+      "kind": "STMT",
+      "label": "lna = aa+ab;",
+      "start_line": 1586,
+      "end_line": 1586,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 80,
+      "kind": "STMT",
+      "label": "lnb = -(lna - aa - ab);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 81,
+      "kind": "STMT",
+      "label": "double z = 1.0 / 120.0;",
+      "start_line": 1589,
+      "end_line": 1589,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 82,
+      "kind": "STMT",
+      "label": "z = z * lnb + (1.0 / 24.0);",
+      "start_line": 1590,
+      "end_line": 1590,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 83,
+      "kind": "STMT",
+      "label": "z = z * lnb + (1.0 / 6.0);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 84,
+      "kind": "STMT",
+      "label": "z = z * lnb + 0.5;",
+      "start_line": 1592,
+      "end_line": 1592,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 85,
+      "kind": "STMT",
+      "label": "z = z * lnb + 1.0;",
+      "start_line": 1593,
+      "end_line": 1593,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 86,
+      "kind": "STMT",
+      "label": "z = z * lnb;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 87,
+      "kind": "STMT",
+      "label": "final double result = exp(lna, z, null);",
+      "start_line": 1596,
+      "end_line": 1596,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 88,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1598,
+      "end_line": 1598,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 21,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 24,
+      "kind": "FALSE"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "TRUE"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 21,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "TRUE"
+     },
+     {
+      "src": 29,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 28,
+      "dst": 30,
+      "kind": "FALSE"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "TRUE"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 30,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 27,
+      "dst": 33,
+      "kind": "FALSE"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "TRUE"
+     },
+     {
+      "src": 34,
+      "dst": 35,
+      "kind": "TRUE"
+     },
+     {
+      "src": 35,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "FALSE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "TRUE"
+     },
+     {
+      "src": 37,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 39,
+      "kind": "TRUE"
+     },
+     {
+      "src": 39,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "FALSE"
+     },
+     {
+      "src": 40,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 36,
+      "dst": 41,
+      "kind": "FALSE"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "TRUE"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 44,
+      "kind": "TRUE"
+     },
+     {
+      "src": 44,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 43,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 41,
+      "dst": 46,
+      "kind": "FALSE"
+     },
+     {
+      "src": 33,
+      "dst": 46,
+      "kind": "FALSE"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "TRUE"
+     },
+     {
+      "src": 47,
+      "dst": 48,
+      "kind": "TRUE"
+     },
+     {
+      "src": 48,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "FALSE"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 49,
+      "dst": 51,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 46,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "TRUE"
+     },
+     {
+      "src": 53,
+      "dst": 54,
+      "kind": "TRUE"
+     },
+     {
+      "src": 54,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 54,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "FALSE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 56,
+      "kind": "TRUE"
+     },
+     {
+      "src": 56,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 56,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 55,
+      "dst": 57,
+      "kind": "FALSE"
+     },
+     {
+      "src": 57,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 52,
+      "dst": 58,
+      "kind": "FALSE"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "SEQ"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "TRUE"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "SEQ"
+     },
+     {
+      "src": 62,
+      "dst": 63,
+      "kind": "SEQ"
+     },
+     {
+      "src": 60,
+      "dst": 64,
+      "kind": "FALSE"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "SEQ"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 66,
+      "dst": 67,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 68,
+      "kind": "SEQ"
+     },
+     {
+      "src": 67,
+      "dst": 68,
+      "kind": "SEQ"
+     },
+     {
+      "src": 68,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 68,
+      "dst": 69,
+      "kind": "SEQ"
+     },
+     {
+      "src": 69,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 69,
+      "dst": 70,
+      "kind": "TRUE"
+     },
+     {
+      "src": 70,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 69,
+      "dst": 71,
+      "kind": "FALSE"
+     },
+     {
+      "src": 71,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 71,
+      "dst": 72,
+      "kind": "SEQ"
+     },
+     {
+      "src": 72,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 72,
+      "dst": 73,
+      "kind": "SEQ"
+     },
+     {
+      "src": 73,
+      "dst": 74,
+      "kind": "SEQ"
+     },
+     {
+      "src": 74,
+      "dst": 75,
+      "kind": "SEQ"
+     },
+     {
+      "src": 75,
+      "dst": 76,
+      "kind": "SEQ"
+     },
+     {
+      "src": 76,
+      "dst": 77,
+      "kind": "SEQ"
+     },
+     {
+      "src": 77,
+      "dst": 78,
+      "kind": "SEQ"
+     },
+     {
+      "src": 78,
+      "dst": 79,
+      "kind": "SEQ"
+     },
+     {
+      "src": 79,
+      "dst": 80,
+      "kind": "SEQ"
+     },
+     {
+      "src": 80,
+      "dst": 81,
+      "kind": "SEQ"
+     },
+     {
+      "src": 81,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 81,
+      "dst": 82,
+      "kind": "SEQ"
+     },
+     {
+      "src": 82,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 82,
+      "dst": 83,
+      "kind": "SEQ"
+     },
+     {
+      "src": 83,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 83,
+      "dst": 84,
+      "kind": "SEQ"
+     },
+     {
+      "src": 84,
+      "dst": 85,
+      "kind": "SEQ"
+     },
+     {
+      "src": 85,
+      "dst": 86,
+      "kind": "SEQ"
+     },
+     {
+      "src": 86,
+      "dst": 87,
+      "kind": "SEQ"
+     },
+     {
+      "src": 87,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 87,
+      "dst": 88,
+      "kind": "SEQ"
+     },
+     {
+      "src": 88,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 89,
+     "n_edges": 130,
+     "cyclomatic_graph": 43,
+     "cyclomatic_decisions": 38,
+     "n_predicates": 28,
+     "n_loops": 0,
+     "n_returns": 26,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 15,
+     "n_back_edges": 0,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1442": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1444": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1445": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1448": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1449": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1453": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1454": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1455": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1457": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1459": [
+     15,
+     0,
+     6,
+     0
+    ],
+    "1460": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1463": [
+     15,
+     0,
+     6,
+     0
+    ],
+    "1464": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1468": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1469": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1471": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1472": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1475": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1478": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1479": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1480": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1482": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1483": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1485": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1489": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1490": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1491": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1494": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1495": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1497": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1502": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1503": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1507": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1508": [
+     11,
+     0,
+     4,
+     0
+    ],
+    "1509": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1512": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1515": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "1516": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1517": [
+     11,
+     0,
+     4,
+     0
+    ],
+    "1518": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1525": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "1527": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1528": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1531": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1532": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1534": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1541": [
+     0,
+     8,
+     1,
+     3
+    ],
+    "1542": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1545": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "1547": [
+     18,
+     0,
+     2,
+     0
+    ],
+    "1549": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1556": [
+     0,
+     8,
+     2,
+     2
+    ],
+    "1557": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1558": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1559": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1560": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1561": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1562": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1563": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "1564": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1568": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1569": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "1570": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1573": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1574": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1577": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1578": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1579": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1580": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1583": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     12,
+     0,
+     0
+    ],
+    "1586": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1587": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1589": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1591": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1592": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1593": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1596": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1598": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "MATH-904",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-904",
+ "revision_buggy": "4673043763616457113c70219e1950818ced847b",
+ "revision_fixed": "6844aba987aaf32c85a4eb3fba3f6ccf9d7c8db6"
+}

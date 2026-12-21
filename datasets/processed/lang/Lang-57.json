@@ -1,0 +1,68 @@
+{
+ "project": "Lang",
+ "bug": 57,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleSet": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testIsAvailableLocale": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleList": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testCountriesByLanguage": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_LocaleLocale": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testLanguagesByCountry": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_1Part": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_2Part": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_3Part": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_Locale": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testConstructor": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleSet": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testIsAvailableLocale": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleList": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testCountriesByLanguage": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_LocaleLocale": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testLanguagesByCountry": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_1Part": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_2Part": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_3Part": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_Locale": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.lang.LocaleUtilsTest::testConstructor": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleSet": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testIsAvailableLocale": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleList": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testCountriesByLanguage": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_LocaleLocale": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testLanguagesByCountry": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_1Part": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_2Part": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_3Part": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_Locale": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testConstructor": "PASS"
+   },
+   {
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleSet": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testIsAvailableLocale": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testAvailableLocaleList": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testCountriesByLanguage": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_LocaleLocale": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testLanguagesByCountry": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_1Part": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_2Part": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testToLocale_3Part": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testLocaleLookupList_Locale": "PASS",
+    "org.apache.commons.lang.LocaleUtilsTest::testConstructor": "PASS"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "LANG-304",
+ "report_url": "https://issues.apache.org/jira/browse/LANG-304",
+ "revision_buggy": "848a8144bc42fddbbc466a38a897f5c09f0d49e2",
+ "revision_fixed": "cf20d13c64da51becd1351befe02a06144fd6fc1"
+}

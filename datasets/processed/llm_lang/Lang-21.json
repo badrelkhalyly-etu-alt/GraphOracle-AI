@@ -1,0 +1,815 @@
+{
+ "bug": "Lang-21",
+ "class": "org.apache.commons.lang3.time.DateUtilsSameLocalTimeLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-21:LLM:identicalFields@1",
+   "project": "Lang",
+   "bug": "Lang-21",
+   "bug_num": 21,
+   "test_class": "org.apache.commons.lang3.time.DateUtilsSameLocalTimeLLMTest",
+   "test_method": "identicalFields",
+   "assert_id": "identicalFields@1",
+   "variant": "llm",
+   "parent": "identicalFields@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(DateUtils.isSameLocalTime(cal(2010, 0, 1, 10, 30), cal(2010, 0, 1, 10, 30)));",
+   "expected": "",
+   "actual": "DateUtils.isSameLocalTime(cal(2010, 0, 1, 10, 30), cal(2010, 0, 1, 10, 30))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/DateUtils.java",
+    "class": "DateUtils",
+    "method": "isSameLocalTime",
+    "signature": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "start_line": 258,
+    "end_line": 270,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if two calendar objects represent the same local time.</p>\n<p>This method compares the values of the fields of the two objects.\nIn addition, both calendars must be the same of the same type.</p>\n@param cal1  the first calendar, not altered, not null\n@param cal2  the second calendar, not altered, not null\n@return true if they represent the same millisecond instant\n@throws IllegalArgumentException if either date is <code>null</code>\n@since 2.1",
+   "method_source": "    public static boolean isSameLocalTime(Calendar cal1, Calendar cal2) {\n        if (cal1 == null || cal2 == null) {\n            throw new IllegalArgumentException(\"The date must not be null\");\n        }\n        return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) &&\n                cal1.get(Calendar.SECOND) == cal2.get(Calendar.SECOND) &&\n                cal1.get(Calendar.MINUTE) == cal2.get(Calendar.MINUTE) &&\n                cal1.get(Calendar.HOUR) == cal2.get(Calendar.HOUR) &&\n                cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR) &&\n                cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR) &&\n                cal1.get(Calendar.ERA) == cal2.get(Calendar.ERA) &&\n                cal1.getClass() == cal2.getClass());\n    }",
+   "cfg": {
+    "method": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cal1 == null || cal2 == null)",
+      "start_line": 259,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"The date must not be null\");",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) && cal1.get(Ca...",
+      "start_line": 262,
+      "end_line": 269,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 10,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "260": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     0,
+     10,
+     1,
+     1
+    ],
+    "263": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "264": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "265": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "266": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "267": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "268": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "269": [
+     1,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-21:LLM:differentMinute@1",
+   "project": "Lang",
+   "bug": "Lang-21",
+   "bug_num": 21,
+   "test_class": "org.apache.commons.lang3.time.DateUtilsSameLocalTimeLLMTest",
+   "test_method": "differentMinute",
+   "assert_id": "differentMinute@1",
+   "variant": "llm",
+   "parent": "differentMinute@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(DateUtils.isSameLocalTime(cal(2010, 0, 1, 10, 30), cal(2010, 0, 1, 10, 31)));",
+   "expected": "",
+   "actual": "DateUtils.isSameLocalTime(cal(2010, 0, 1, 10, 30), cal(2010, 0, 1, 10, 31))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/DateUtils.java",
+    "class": "DateUtils",
+    "method": "isSameLocalTime",
+    "signature": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "start_line": 258,
+    "end_line": 270,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if two calendar objects represent the same local time.</p>\n<p>This method compares the values of the fields of the two objects.\nIn addition, both calendars must be the same of the same type.</p>\n@param cal1  the first calendar, not altered, not null\n@param cal2  the second calendar, not altered, not null\n@return true if they represent the same millisecond instant\n@throws IllegalArgumentException if either date is <code>null</code>\n@since 2.1",
+   "method_source": "    public static boolean isSameLocalTime(Calendar cal1, Calendar cal2) {\n        if (cal1 == null || cal2 == null) {\n            throw new IllegalArgumentException(\"The date must not be null\");\n        }\n        return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) &&\n                cal1.get(Calendar.SECOND) == cal2.get(Calendar.SECOND) &&\n                cal1.get(Calendar.MINUTE) == cal2.get(Calendar.MINUTE) &&\n                cal1.get(Calendar.HOUR) == cal2.get(Calendar.HOUR) &&\n                cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR) &&\n                cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR) &&\n                cal1.get(Calendar.ERA) == cal2.get(Calendar.ERA) &&\n                cal1.getClass() == cal2.getClass());\n    }",
+   "cfg": {
+    "method": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cal1 == null || cal2 == null)",
+      "start_line": 259,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"The date must not be null\");",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) && cal1.get(Ca...",
+      "start_line": 262,
+      "end_line": 269,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 10,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "260": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     0,
+     10,
+     1,
+     1
+    ],
+    "263": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "264": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "265": [
+     7,
+     0,
+     2,
+     0
+    ],
+    "266": [
+     7,
+     0,
+     2,
+     0
+    ],
+    "267": [
+     7,
+     0,
+     2,
+     0
+    ],
+    "268": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "269": [
+     6,
+     1,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-21:LLM:morningVersusEvening@1",
+   "project": "Lang",
+   "bug": "Lang-21",
+   "bug_num": 21,
+   "test_class": "org.apache.commons.lang3.time.DateUtilsSameLocalTimeLLMTest",
+   "test_method": "morningVersusEvening",
+   "assert_id": "morningVersusEvening@1",
+   "variant": "llm",
+   "parent": "morningVersusEvening@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(DateUtils.isSameLocalTime(cal(2010, 0, 1, 4, 0), cal(2010, 0, 1, 16, 0)));",
+   "expected": "",
+   "actual": "DateUtils.isSameLocalTime(cal(2010, 0, 1, 4, 0), cal(2010, 0, 1, 16, 0))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/DateUtils.java",
+    "class": "DateUtils",
+    "method": "isSameLocalTime",
+    "signature": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "start_line": 258,
+    "end_line": 270,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if two calendar objects represent the same local time.</p>\n<p>This method compares the values of the fields of the two objects.\nIn addition, both calendars must be the same of the same type.</p>\n@param cal1  the first calendar, not altered, not null\n@param cal2  the second calendar, not altered, not null\n@return true if they represent the same millisecond instant\n@throws IllegalArgumentException if either date is <code>null</code>\n@since 2.1",
+   "method_source": "    public static boolean isSameLocalTime(Calendar cal1, Calendar cal2) {\n        if (cal1 == null || cal2 == null) {\n            throw new IllegalArgumentException(\"The date must not be null\");\n        }\n        return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) &&\n                cal1.get(Calendar.SECOND) == cal2.get(Calendar.SECOND) &&\n                cal1.get(Calendar.MINUTE) == cal2.get(Calendar.MINUTE) &&\n                cal1.get(Calendar.HOUR) == cal2.get(Calendar.HOUR) &&\n                cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR) &&\n                cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR) &&\n                cal1.get(Calendar.ERA) == cal2.get(Calendar.ERA) &&\n                cal1.getClass() == cal2.getClass());\n    }",
+   "cfg": {
+    "method": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cal1 == null || cal2 == null)",
+      "start_line": 259,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"The date must not be null\");",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) && cal1.get(Ca...",
+      "start_line": 262,
+      "end_line": 269,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 10,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "260": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     0,
+     10,
+     1,
+     1
+    ],
+    "263": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "264": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "265": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "266": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "267": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "268": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "269": [
+     1,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Lang-21:LLM:differentYear@1",
+   "project": "Lang",
+   "bug": "Lang-21",
+   "bug_num": 21,
+   "test_class": "org.apache.commons.lang3.time.DateUtilsSameLocalTimeLLMTest",
+   "test_method": "differentYear",
+   "assert_id": "differentYear@1",
+   "variant": "llm",
+   "parent": "differentYear@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(DateUtils.isSameLocalTime(cal(2010, 0, 1, 10, 0), cal(2011, 0, 1, 10, 0)));",
+   "expected": "",
+   "actual": "DateUtils.isSameLocalTime(cal(2010, 0, 1, 10, 0), cal(2011, 0, 1, 10, 0))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/DateUtils.java",
+    "class": "DateUtils",
+    "method": "isSameLocalTime",
+    "signature": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "start_line": 258,
+    "end_line": 270,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if two calendar objects represent the same local time.</p>\n<p>This method compares the values of the fields of the two objects.\nIn addition, both calendars must be the same of the same type.</p>\n@param cal1  the first calendar, not altered, not null\n@param cal2  the second calendar, not altered, not null\n@return true if they represent the same millisecond instant\n@throws IllegalArgumentException if either date is <code>null</code>\n@since 2.1",
+   "method_source": "    public static boolean isSameLocalTime(Calendar cal1, Calendar cal2) {\n        if (cal1 == null || cal2 == null) {\n            throw new IllegalArgumentException(\"The date must not be null\");\n        }\n        return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) &&\n                cal1.get(Calendar.SECOND) == cal2.get(Calendar.SECOND) &&\n                cal1.get(Calendar.MINUTE) == cal2.get(Calendar.MINUTE) &&\n                cal1.get(Calendar.HOUR) == cal2.get(Calendar.HOUR) &&\n                cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR) &&\n                cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR) &&\n                cal1.get(Calendar.ERA) == cal2.get(Calendar.ERA) &&\n                cal1.getClass() == cal2.getClass());\n    }",
+   "cfg": {
+    "method": "DateUtils.isSameLocalTime(Calendar cal1, Calendar cal2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cal1 == null || cal2 == null)",
+      "start_line": 259,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"The date must not be null\");",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) && cal1.get(Ca...",
+      "start_line": 262,
+      "end_line": 269,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 10,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "260": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     0,
+     10,
+     1,
+     1
+    ],
+    "263": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "264": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "265": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "266": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "267": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "268": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "269": [
+     6,
+     1,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

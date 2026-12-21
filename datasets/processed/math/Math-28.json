@@ -1,0 +1,38 @@
+{
+ "project": "Math",
+ "bug": 28,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath828Cycle": "ERROR:org.apache.commons.math3.exception.MaxCountExceededException"
+   },
+   {
+    "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath828Cycle": "ERROR:org.apache.commons.math3.exception.MaxCountExceededException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath828Cycle": "PASS"
+   },
+   {
+    "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath828Cycle": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 3,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 20.3,
+ "instances": [],
+ "report_id": "MATH-828",
+ "report_url": "https://issues.apache.org/jira/browse/MATH-828",
+ "revision_buggy": "107d7f3ea8db440cb2f0a9d626c87a34ad061bae",
+ "revision_fixed": "a49e443c44766df45d254e13bea377d4133f5ee6"
+}
