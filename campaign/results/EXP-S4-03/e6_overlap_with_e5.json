@@ -1,0 +1,13 @@
+{
+ "n_prompts": 55,
+ "prompt_bugs": 55,
+ "prompt_bugs_also_in_E5": 19,
+ "prompts_whose_focal_method_is_an_E5_focal_method_same_bug": 7,
+ "prompts_whose_focal_method_signature_appears_anywhere_in_E5": 7,
+ "projects": [
+  "Cli",
+  "Codec",
+  "Csv"
+ ],
+ "conclusion": "E6-conf reuses all three E5 projects; 19 of its 55 bugs and 7 of its focal methods also occur in E5. E6-conf can only be described as new generated oracles on already evaluated projects, never as an unseen-project validation; results must be reported separately for the 36 bugs absent from E5 and the 19 bugs shared with E5."
+}

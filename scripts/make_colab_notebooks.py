@@ -165,7 +165,7 @@ gen = nb([
      "(Lang) and `prompts_math.json` (Math); one completion per prompt (k = 1), temperature 0.2, top-p 0.95, seed 20261221, "
      "max 1,536 new tokens. Three model families: Qwen2.5-Coder-7B-Instruct (Apache-2.0), DeepSeek-Coder-6.7B-Instruct "
      "(DeepSeek licence), IBM Granite-8B-Code-Instruct (Apache-2.0); Colab Pro L4/A100 runs the 7-8B models in fp16 "
-     "(~2-3 h for 336 completions). Prompts cover 5 projects: Lang, Math (development) and Cli, Csv, Codec "
+     "(~2-3 h for 306 completions). Prompts cover 5 projects: Lang, Math (development) and Cli, Csv, Codec "
      "(fresh projects; their generated tests form the confirmatory LLM population E6). "
      "Outputs follow the layout of `experiments/llm_corpus/generated*/` (raw response, extracted Java, manifest) and are "
      "executed with `experiments/llm_corpus/run_llm_corpus.py` on a machine with JDK 8 and the Defects4J checkouts."),
@@ -175,7 +175,7 @@ from pathlib import Path
 from transformers import AutoTokenizer, AutoModelForCausalLM, set_seed
 MODELS = {"qwen": "Qwen/Qwen2.5-Coder-7B-Instruct", "deepseek": "deepseek-ai/deepseek-coder-6.7b-instruct",
           "granite": "ibm-granite/granite-8b-code-instruct-4k"}
-# Fixed budget (pre-declared in campaign/preregistration/E6_llm_generation.md): 5 projects, 112 prompts,
+# Fixed budget (pre-declared in campaign/preregistration/E6_llm_generation.md): 5 projects, 102 prompts (erratum: registered text said 112),
 # 3 families, k = 1 completion per prompt and family -> 336 generated test classes. No resampling, no repair.
 PROMPTS = []
 for f in ["prompts.json", "prompts_math.json", "prompts_cli.json", "prompts_csv.json", "prompts_codec.json"]:

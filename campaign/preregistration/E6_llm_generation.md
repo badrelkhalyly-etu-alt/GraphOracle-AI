@@ -18,3 +18,16 @@ arise naturally, FAR is reported as not estimable and the population speaks only
 automatic bug detection and workload. Constructed or challenge oracles are never mixed in.
 
 **Status at registration.** Prepared (notebook 10); not executed (model hubs unreachable from the build environment).
+
+**Addendum (S4, before any generation).** Overlap with E5 (`campaign/results/EXP-S4-03/e6_overlap_with_e5.json`): all three
+projects are shared; 19 of 55 E6-conf bugs and 7 focal methods also occur in E5. E6-conf is therefore *new generated
+oracles on already-evaluated projects*, not an unseen-project validation; it will be reported separately for the 36
+non-overlapping and the 19 overlapping bugs. An unseen-project LLM population would require prompts from Defects4J
+projects not used anywhere so far (e.g. JxPath, Gson, Compress), which is listed as future work.
+
+**Erratum (final campaign, 2026-12-21, before any generation).** The budget line above states "112 prompts (Lang 20 …)".
+The prompt files frozen at registration (unchanged since tag `campaign-s3-frozen`) contain Lang 30, Math 17, Cli 30,
+Csv 12, Codec 13 = **102 prompts**, i.e. **306 test classes** for 3 families × k = 1. The figure 112 (and "Lang 20")
+was an arithmetic/transcription error in this document. The prompt files are the binding protocol and are not changed;
+no prompts are added to reach 112, since that would alter the population after registration. Notebook 10 already
+loads exactly these five files.
