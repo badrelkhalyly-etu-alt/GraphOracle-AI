@@ -1,0 +1,35 @@
+{
+ "id": "EXP-S1-01/02",
+ "seed": 20261221,
+ "repeats": 3,
+ "folds": 5,
+ "channels": {
+  "s": "B5_text",
+  "g": "C_graphAll",
+  "e": "X_execOnly"
+ },
+ "refs": [
+  "B7_full",
+  "G5_globalSlice"
+ ],
+ "scenarios": {
+  "S1": [
+   10.0,
+   3.0,
+   1.0
+  ],
+  "S2": [
+   5.0,
+   5.0,
+   1.0
+  ],
+  "S3": [
+   20.0,
+   2.0,
+   1.0
+  ]
+ },
+ "target_risk": 0.1,
+ "crc_alpha": 0.05,
+ "elapsed_s": 166.84047079086304
+}

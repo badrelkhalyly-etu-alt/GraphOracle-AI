@@ -38,6 +38,7 @@ VIEWS = {
     # static views: usable when no execution of the code under test is possible
     # (external datasets without a build); trained on GO-D4J, applied cross-dataset
     "S_static":   dict(text=True, req_text=True, groups=["requirement", "assertion", "graph_struct"]),
+    "C_graphAll": {"text": False, "req_text": False, "groups": ["graph", "slice", "deps"]},  # graph channel only (campaign S1)
     "S_static_noCFG": dict(text=True, req_text=True, groups=["requirement", "assertion"]),
 }
 
@@ -136,6 +137,7 @@ class ProbModel:
             if best is None or ll < best[0] * 0.99:
                 best = (ll, C, z, fam)
         _, self.C, z_oof, self.family = best
+        self.z_oof = z_oof  # inner out-of-fold decision values (training order), used by fusion studies
         ok = ~np.isnan(z_oof)
         zo, yo = z_oof[ok], y[ok]
         # ---- all calibrators are fitted on the inner out-of-fold decision values only
