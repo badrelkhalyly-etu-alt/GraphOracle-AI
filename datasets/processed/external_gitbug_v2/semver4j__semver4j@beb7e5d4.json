@@ -1,0 +1,2784 @@
+{
+ "bug": "semver4j__semver4j@beb7e5d4",
+ "instances": [
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldReturnTrueIfVersionIsValid@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldReturnTrueIfVersionIsValid",
+   "test_method_recorded_name": "shouldReturnTrueIfVersionIsValid",
+   "assert_id": "shouldReturnTrueIfVersionIsValid@1",
+   "variant": "dev",
+   "parent": "shouldReturnTrueIfVersionIsValid@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(valid).isTrue();",
+   "expected": "",
+   "actual": "valid",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "isValid",
+    "signature": "Semver.isValid(String version)",
+    "start_line": 87,
+    "end_line": 89,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Checks is given string version is valid.\n@param version version to check\n@return {@code true} if is valid version, {@code false} otherwise",
+   "method_source": "    public static boolean isValid(String version) {\n        return parse(version) != null;\n    }",
+   "cfg": {
+    "method": "Semver.isValid(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parse(version) != null;",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldComparatorsBeSymmetric@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldComparatorsBeSymmetric",
+   "test_method_recorded_name": "shouldComparatorsBeSymmetric",
+   "assert_id": "shouldComparatorsBeSymmetric@1",
+   "variant": "dev",
+   "parent": "shouldComparatorsBeSymmetric@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(greaterThan1).isEqualTo(greaterThan2);",
+   "expected": "greaterThan2",
+   "actual": "greaterThan1",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "isGreaterThan",
+    "signature": "Semver.isGreaterThan(String version)",
+    "start_line": 304,
+    "end_line": 306,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Checks if the version is greater than another version.\n@param version version to compare\n@return {@code true} if the current version is greater than the provided version, {@code false} otherwise\n@see #isGreaterThan(Semver)",
+   "method_source": "    public boolean isGreaterThan(String version) {\n        return isGreaterThan(new Semver(version));\n    }",
+   "cfg": {
+    "method": "Semver.isGreaterThan(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isGreaterThan(new Semver(version));",
+      "start_line": 305,
+      "end_line": 305,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldComparatorsBeSymmetric@2",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldComparatorsBeSymmetric",
+   "test_method_recorded_name": "shouldComparatorsBeSymmetric",
+   "assert_id": "shouldComparatorsBeSymmetric@2",
+   "variant": "dev",
+   "parent": "shouldComparatorsBeSymmetric@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(equivalentTo1).isEqualTo(equivalentTo2);",
+   "expected": "equivalentTo2",
+   "actual": "equivalentTo1",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "isEquivalentTo",
+    "signature": "Semver.isEquivalentTo(String version)",
+    "start_line": 414,
+    "end_line": 416,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Checks if the version equals another version, without taking the build into account.\n@param version version to compare\n@return {@code true} if the current version equals the provided version (build excluded), {@code false} otherwise\n@see #isEquivalentTo(Semver)",
+   "method_source": "    public boolean isEquivalentTo(String version) {\n        return isEquivalentTo(new Semver(version));\n    }",
+   "cfg": {
+    "method": "Semver.isEquivalentTo(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isEquivalentTo(new Semver(version));",
+      "start_line": 415,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldComparatorsBeSymmetric@3",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldComparatorsBeSymmetric",
+   "test_method_recorded_name": "shouldComparatorsBeSymmetric",
+   "assert_id": "shouldComparatorsBeSymmetric@3",
+   "variant": "dev",
+   "parent": "shouldComparatorsBeSymmetric@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(lowerThan1).isEqualTo(lowerThan2);",
+   "expected": "lowerThan2",
+   "actual": "lowerThan1",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "isLowerThan",
+    "signature": "Semver.isLowerThan(String version)",
+    "start_line": 348,
+    "end_line": 350,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Checks if the version is lower than another version.\n@param version version to compare\n@return {@code true} if the current version is lower than the provided version, {@code false} otherwise\n@see #isLowerThan(Semver)",
+   "method_source": "    public boolean isLowerThan(String version) {\n        return isLowerThan(new Semver(version));\n    }",
+   "cfg": {
+    "method": "Semver.isLowerThan(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isLowerThan(new Semver(version));",
+      "start_line": 349,
+      "end_line": 349,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldReturnSemverWhenCanParseVersion@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldReturnSemverWhenCanParseVersion",
+   "test_method_recorded_name": "shouldReturnSemverWhenCanParseVersion",
+   "assert_id": "shouldReturnSemverWhenCanParseVersion@1",
+   "variant": "dev",
+   "parent": "shouldReturnSemverWhenCanParseVersion@1",
+   "assert_kind": "assertThat.isInstanceOf",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(version).isInstanceOf(Semver.class);",
+   "expected": "Semver.class",
+   "actual": "version",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "parse",
+    "signature": "Semver.parse(String version)",
+    "start_line": 58,
+    "end_line": 64,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Try to parse string as semver.\n@param version version string to parse\n@return {@link Semver} when done, {@code null} otherwise",
+   "method_source": "    public static Semver parse(String version) {\n        try {\n            return new Semver(version);\n        } catch (Exception e) {\n            return null;\n        }\n    }",
+   "cfg": {
+    "method": "Semver.parse(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch Exception e",
+      "start_line": 61,
+      "end_line": 63,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return new Semver(version);",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldParseValidSemverWithAllSections@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldParseValidSemverWithAllSections",
+   "test_method_recorded_name": "shouldParseValidSemverWithAllSections",
+   "assert_id": "shouldParseValidSemverWithAllSections@1",
+   "variant": "dev",
+   "parent": "shouldParseValidSemverWithAllSections@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getMajor()).isEqualTo(1);",
+   "expected": "1",
+   "actual": "semver.getMajor()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getMajor",
+    "signature": "Semver.getMajor()",
+    "start_line": 106,
+    "end_line": 108,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the major part of the version.\nExample: for \"1.2.3\" = 1\n@return the major part of the version",
+   "method_source": "    public int getMajor() {\n        return major;\n    }",
+   "cfg": {
+    "method": "Semver.getMajor()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return major;",
+      "start_line": 107,
+      "end_line": 107,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldParseValidSemverWithAllSections@2",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldParseValidSemverWithAllSections",
+   "test_method_recorded_name": "shouldParseValidSemverWithAllSections",
+   "assert_id": "shouldParseValidSemverWithAllSections@2",
+   "variant": "dev",
+   "parent": "shouldParseValidSemverWithAllSections@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getMinor()).isEqualTo(2);",
+   "expected": "2",
+   "actual": "semver.getMinor()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getMinor",
+    "signature": "Semver.getMinor()",
+    "start_line": 116,
+    "end_line": 118,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the minor part of the version.\nExample: for \"1.2.3\" = 2\n@return the minor part of the version",
+   "method_source": "    public int getMinor() {\n        return minor;\n    }",
+   "cfg": {
+    "method": "Semver.getMinor()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return minor;",
+      "start_line": 117,
+      "end_line": 117,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldParseValidSemverWithAllSections@3",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldParseValidSemverWithAllSections",
+   "test_method_recorded_name": "shouldParseValidSemverWithAllSections",
+   "assert_id": "shouldParseValidSemverWithAllSections@3",
+   "variant": "dev",
+   "parent": "shouldParseValidSemverWithAllSections@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getPatch()).isEqualTo(3);",
+   "expected": "3",
+   "actual": "semver.getPatch()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getPatch",
+    "signature": "Semver.getPatch()",
+    "start_line": 126,
+    "end_line": 128,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the patch part of the version.\nExample: for \"1.2.3\" = 3\n@return the patch part of the version",
+   "method_source": "    public int getPatch() {\n        return patch;\n    }",
+   "cfg": {
+    "method": "Semver.getPatch()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return patch;",
+      "start_line": 127,
+      "end_line": 127,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldParseValidSemverWithAllSections@4",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldParseValidSemverWithAllSections",
+   "test_method_recorded_name": "shouldParseValidSemverWithAllSections",
+   "assert_id": "shouldParseValidSemverWithAllSections@4",
+   "variant": "dev",
+   "parent": "shouldParseValidSemverWithAllSections@4",
+   "assert_kind": "assertThat.containsExactly",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getPreRelease()).containsExactly(\"beta\", \"11\");",
+   "expected": "\"beta\"",
+   "actual": "semver.getPreRelease()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getPreRelease",
+    "signature": "Semver.getPreRelease()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the pre-release of the version.\nExample: for \"1.2.3-beta.4+sha98450956\" = {\"beta\", \"4\"}\n@return the pre-release of the version",
+   "method_source": "    public List<String> getPreRelease() {\n        return preRelease;\n    }",
+   "cfg": {
+    "method": "Semver.getPreRelease()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return preRelease;",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldParseValidSemverWithAllSections@5",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldParseValidSemverWithAllSections",
+   "test_method_recorded_name": "shouldParseValidSemverWithAllSections",
+   "assert_id": "shouldParseValidSemverWithAllSections@5",
+   "variant": "dev",
+   "parent": "shouldParseValidSemverWithAllSections@5",
+   "assert_kind": "assertThat.containsExactly",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getBuild()).containsExactly(\"sha\", \"0nsfgkjkjsdf\");",
+   "expected": "\"sha\"",
+   "actual": "semver.getBuild()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getBuild",
+    "signature": "Semver.getBuild()",
+    "start_line": 146,
+    "end_line": 148,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the build of the version.\nExample: for \"1.2.3-beta.4+sha98450956\" = \"sha98450956\"\n@return the build of the version",
+   "method_source": "    public List<String> getBuild() {\n        return build;\n    }",
+   "cfg": {
+    "method": "Semver.getBuild()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return build;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInBuildSection@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInBuildSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInBuildSection",
+   "assert_id": "shouldCreateSemverWithHyphenInBuildSection@1",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInBuildSection@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getMajor()).isEqualTo(1);",
+   "expected": "1",
+   "actual": "semver.getMajor()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getMajor",
+    "signature": "Semver.getMajor()",
+    "start_line": 106,
+    "end_line": 108,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the major part of the version.\nExample: for \"1.2.3\" = 1\n@return the major part of the version",
+   "method_source": "    public int getMajor() {\n        return major;\n    }",
+   "cfg": {
+    "method": "Semver.getMajor()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return major;",
+      "start_line": 107,
+      "end_line": 107,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInBuildSection@2",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInBuildSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInBuildSection",
+   "assert_id": "shouldCreateSemverWithHyphenInBuildSection@2",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInBuildSection@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getMinor()).isEqualTo(2);",
+   "expected": "2",
+   "actual": "semver.getMinor()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getMinor",
+    "signature": "Semver.getMinor()",
+    "start_line": 116,
+    "end_line": 118,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the minor part of the version.\nExample: for \"1.2.3\" = 2\n@return the minor part of the version",
+   "method_source": "    public int getMinor() {\n        return minor;\n    }",
+   "cfg": {
+    "method": "Semver.getMinor()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return minor;",
+      "start_line": 117,
+      "end_line": 117,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInBuildSection@3",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInBuildSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInBuildSection",
+   "assert_id": "shouldCreateSemverWithHyphenInBuildSection@3",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInBuildSection@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getPatch()).isEqualTo(3);",
+   "expected": "3",
+   "actual": "semver.getPatch()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getPatch",
+    "signature": "Semver.getPatch()",
+    "start_line": 126,
+    "end_line": 128,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the patch part of the version.\nExample: for \"1.2.3\" = 3\n@return the patch part of the version",
+   "method_source": "    public int getPatch() {\n        return patch;\n    }",
+   "cfg": {
+    "method": "Semver.getPatch()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return patch;",
+      "start_line": 127,
+      "end_line": 127,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInBuildSection@4",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInBuildSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInBuildSection",
+   "assert_id": "shouldCreateSemverWithHyphenInBuildSection@4",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInBuildSection@4",
+   "assert_kind": "assertThat.isEmpty",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getPreRelease()).isEmpty();",
+   "expected": "",
+   "actual": "semver.getPreRelease()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getPreRelease",
+    "signature": "Semver.getPreRelease()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the pre-release of the version.\nExample: for \"1.2.3-beta.4+sha98450956\" = {\"beta\", \"4\"}\n@return the pre-release of the version",
+   "method_source": "    public List<String> getPreRelease() {\n        return preRelease;\n    }",
+   "cfg": {
+    "method": "Semver.getPreRelease()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return preRelease;",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInBuildSection@5",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInBuildSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInBuildSection",
+   "assert_id": "shouldCreateSemverWithHyphenInBuildSection@5",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInBuildSection@5",
+   "assert_kind": "assertThat.containsExactly",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getBuild()).containsExactly(\"123-abc\");",
+   "expected": "\"123-abc\"",
+   "actual": "semver.getBuild()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getBuild",
+    "signature": "Semver.getBuild()",
+    "start_line": 146,
+    "end_line": 148,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the build of the version.\nExample: for \"1.2.3-beta.4+sha98450956\" = \"sha98450956\"\n@return the build of the version",
+   "method_source": "    public List<String> getBuild() {\n        return build;\n    }",
+   "cfg": {
+    "method": "Semver.getBuild()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return build;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInPreReleaseSection@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "assert_id": "shouldCreateSemverWithHyphenInPreReleaseSection@1",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInPreReleaseSection@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getMajor()).isEqualTo(1);",
+   "expected": "1",
+   "actual": "semver.getMajor()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getMajor",
+    "signature": "Semver.getMajor()",
+    "start_line": 106,
+    "end_line": 108,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the major part of the version.\nExample: for \"1.2.3\" = 1\n@return the major part of the version",
+   "method_source": "    public int getMajor() {\n        return major;\n    }",
+   "cfg": {
+    "method": "Semver.getMajor()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return major;",
+      "start_line": 107,
+      "end_line": 107,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInPreReleaseSection@2",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "assert_id": "shouldCreateSemverWithHyphenInPreReleaseSection@2",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInPreReleaseSection@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getMinor()).isEqualTo(2);",
+   "expected": "2",
+   "actual": "semver.getMinor()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getMinor",
+    "signature": "Semver.getMinor()",
+    "start_line": 116,
+    "end_line": 118,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the minor part of the version.\nExample: for \"1.2.3\" = 2\n@return the minor part of the version",
+   "method_source": "    public int getMinor() {\n        return minor;\n    }",
+   "cfg": {
+    "method": "Semver.getMinor()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return minor;",
+      "start_line": 117,
+      "end_line": 117,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInPreReleaseSection@3",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "assert_id": "shouldCreateSemverWithHyphenInPreReleaseSection@3",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInPreReleaseSection@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getPatch()).isEqualTo(3);",
+   "expected": "3",
+   "actual": "semver.getPatch()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getPatch",
+    "signature": "Semver.getPatch()",
+    "start_line": 126,
+    "end_line": 128,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the patch part of the version.\nExample: for \"1.2.3\" = 3\n@return the patch part of the version",
+   "method_source": "    public int getPatch() {\n        return patch;\n    }",
+   "cfg": {
+    "method": "Semver.getPatch()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return patch;",
+      "start_line": 127,
+      "end_line": 127,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInPreReleaseSection@4",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "assert_id": "shouldCreateSemverWithHyphenInPreReleaseSection@4",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInPreReleaseSection@4",
+   "assert_kind": "assertThat.containsExactly",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getPreRelease()).containsExactly(\"alpha-abc\");",
+   "expected": "\"alpha-abc\"",
+   "actual": "semver.getPreRelease()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getPreRelease",
+    "signature": "Semver.getPreRelease()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the pre-release of the version.\nExample: for \"1.2.3-beta.4+sha98450956\" = {\"beta\", \"4\"}\n@return the pre-release of the version",
+   "method_source": "    public List<String> getPreRelease() {\n        return preRelease;\n    }",
+   "cfg": {
+    "method": "Semver.getPreRelease()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return preRelease;",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldCreateSemverWithHyphenInPreReleaseSection@5",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "test_method_recorded_name": "shouldCreateSemverWithHyphenInPreReleaseSection",
+   "assert_id": "shouldCreateSemverWithHyphenInPreReleaseSection@5",
+   "variant": "dev",
+   "parent": "shouldCreateSemverWithHyphenInPreReleaseSection@5",
+   "assert_kind": "assertThat.containsExactly",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(semver.getBuild()).containsExactly(\"123\");",
+   "expected": "\"123\"",
+   "actual": "semver.getBuild()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "getBuild",
+    "signature": "Semver.getBuild()",
+    "start_line": 146,
+    "end_line": 148,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the build of the version.\nExample: for \"1.2.3-beta.4+sha98450956\" = \"sha98450956\"\n@return the build of the version",
+   "method_source": "    public List<String> getBuild() {\n        return build;\n    }",
+   "cfg": {
+    "method": "Semver.getBuild()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return build;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldSemverBeSymmetric@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldSemverBeSymmetric",
+   "test_method_recorded_name": "shouldSemverBeSymmetric",
+   "assert_id": "shouldSemverBeSymmetric@1",
+   "variant": "dev",
+   "parent": "shouldSemverBeSymmetric@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(equalTo1).isEqualTo(equalTo2);",
+   "expected": "equalTo2",
+   "actual": "equalTo1",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "isEqualTo",
+    "signature": "Semver.isEqualTo(String version)",
+    "start_line": 392,
+    "end_line": 394,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Checks if the version equals (exact compare) another version.\n@param version version to compare\n@return {@code true} if the current version equals the provided version, {@code false} otherwise\n@see #isEqualTo(Semver)",
+   "method_source": "    public boolean isEqualTo(String version) {\n        return isEqualTo(new Semver(version));\n    }",
+   "cfg": {
+    "method": "Semver.isEqualTo(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isEqualTo(new Semver(version));",
+      "start_line": 393,
+      "end_line": 393,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldReturnFalseIfVersionIsValid@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldReturnFalseIfVersionIsValid",
+   "test_method_recorded_name": "shouldReturnFalseIfVersionIsValid",
+   "assert_id": "shouldReturnFalseIfVersionIsValid@1",
+   "variant": "dev",
+   "parent": "shouldReturnFalseIfVersionIsValid@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(valid).isFalse();",
+   "expected": "",
+   "actual": "valid",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "isValid",
+    "signature": "Semver.isValid(String version)",
+    "start_line": 87,
+    "end_line": 89,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Checks is given string version is valid.\n@param version version to check\n@return {@code true} if is valid version, {@code false} otherwise",
+   "method_source": "    public static boolean isValid(String version) {\n        return parse(version) != null;\n    }",
+   "cfg": {
+    "method": "Semver.isValid(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return parse(version) != null;",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldReturnNullWhenCannotParseVersion@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldReturnNullWhenCannotParseVersion",
+   "test_method_recorded_name": "shouldReturnNullWhenCannotParseVersion",
+   "assert_id": "shouldReturnNullWhenCannotParseVersion@1",
+   "variant": "dev",
+   "parent": "shouldReturnNullWhenCannotParseVersion@1",
+   "assert_kind": "assertNull",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(version).isNull();",
+   "expected": "",
+   "actual": "version",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "parse",
+    "signature": "Semver.parse(String version)",
+    "start_line": 58,
+    "end_line": 64,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "Try to parse string as semver.\n@param version version string to parse\n@return {@link Semver} when done, {@code null} otherwise",
+   "method_source": "    public static Semver parse(String version) {\n        try {\n            return new Semver(version);\n        } catch (Exception e) {\n            return null;\n        }\n    }",
+   "cfg": {
+    "method": "Semver.parse(String version)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch Exception e",
+      "start_line": 61,
+      "end_line": 63,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return new Semver(version);",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:semver4j__semver4j@beb7e5d4:SemverTest:shouldSatisfiesVersionUsingExpression@1",
+   "project": "semver4j/semver4j",
+   "bug": "semver4j__semver4j@beb7e5d4",
+   "population": "E1",
+   "test_class": "org.semver4j.SemverTest",
+   "test_method": "shouldSatisfiesVersionUsingExpression",
+   "test_method_recorded_name": "shouldSatisfiesVersionUsingExpression",
+   "assert_id": "shouldSatisfiesVersionUsingExpression@1",
+   "variant": "dev",
+   "parent": "shouldSatisfiesVersionUsingExpression@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(satisfies).isTrue();",
+   "expected": "",
+   "actual": "satisfies",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/semver4j/Semver.java",
+    "class": "Semver",
+    "method": "satisfies",
+    "signature": "Semver.satisfies(String range)",
+    "start_line": 463,
+    "end_line": 466,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Check if the version satisfies a range.\n@param range range\n@return {@code true} if the version satisfies the range, {@code false} otherwise\n@see #satisfies(RangesList)\n@see #satisfies(RangesExpression)",
+   "method_source": "    public boolean satisfies(String range) {\n        RangesList rangesList = RangesListFactory.create(range);\n        return satisfies(rangesList);\n    }",
+   "cfg": {
+    "method": "Semver.satisfies(String range)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "RangesList rangesList = RangesListFactory.create(range);",
+      "start_line": 464,
+      "end_line": 464,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return satisfies(rangesList);",
+      "start_line": 465,
+      "end_line": 465,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

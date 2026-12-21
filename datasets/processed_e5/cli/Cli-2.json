@@ -1,0 +1,38 @@
+{
+ "project": "Cli",
+ "bug": 2,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI51Test::test": "ERROR:org.apache.commons.cli.UnrecognizedOptionException"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI51Test::test": "ERROR:org.apache.commons.cli.UnrecognizedOptionException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI51Test::test": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI51Test::test": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 13.8,
+ "instances": [],
+ "report_id": "CLI-51",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-51",
+ "revision_buggy": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+ "revision_fixed": "2ff9573ffb08dd52ec3a55a49f2d77a1e94efbdf"
+}

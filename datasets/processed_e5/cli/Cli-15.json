@@ -1,0 +1,32 @@
+{
+ "project": "Cli",
+ "bug": 15,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument": "ERROR:java.lang.NoClassDefFoundError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument": "ERROR:java.lang.NoClassDefFoundError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument": "ERROR:java.lang.NoClassDefFoundError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument": "ERROR:java.lang.NoClassDefFoundError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CLI-158",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-158",
+ "revision_buggy": "c338c8aca40d43efda580057f6d41ba228e26ec1",
+ "revision_fixed": "a93139165b160af1c908c85a06b0af6b3dda3387"
+}

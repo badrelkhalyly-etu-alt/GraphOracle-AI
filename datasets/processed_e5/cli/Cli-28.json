@@ -1,0 +1,2751 @@
+{
+ "project": "Cli",
+ "bug": 28,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.ValueTest::testPropertyOptionFlags": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.cli.ValueTest::testPropertyOptionFlags": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.ValueTest::testPropertyOptionFlags": "PASS"
+   },
+   {
+    "org.apache.commons.cli.ValueTest::testPropertyOptionFlags": "PASS"
+   }
+  ]
+ },
+ "n_instances": 24,
+ "n_dev_assertions": 12,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 10.7,
+ "instances": [
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@1",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@1",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@1",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"a\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@2",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@2",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@2",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"c\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@3",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@3",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@3",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"e\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@4",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@4",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@4",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !cmd.hasOption(\"a\") );",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@5",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@5",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@5",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !cmd.hasOption(\"c\") );",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@6",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@6",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@6",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"e\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@7",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@7",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@7",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"a\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@8",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@8",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@8",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !cmd.hasOption(\"c\") );",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@9",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@9",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@9",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"e\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@10",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@10",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@10",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !cmd.hasOption(\"a\") );",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@11",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@11",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@11",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !cmd.hasOption(\"c\") );",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@12",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@12",
+   "variant": "dev",
+   "parent": "testPropertyOptionFlags@12",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( cmd.hasOption(\"e\") );",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@1#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@1#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@1",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"a\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@2#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@2#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@2",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"c\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@3#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@3#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@3",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"e\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@4#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@4#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@4",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!cmd.hasOption(\"a\"));",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@5#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@5#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@5",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!cmd.hasOption(\"c\"));",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@6#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@6#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@6",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"e\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@7#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@7#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@7",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"a\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@8#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@8#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@8",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!cmd.hasOption(\"c\"));",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@9#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@9#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@9",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"e\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@10#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@10#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@10",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!cmd.hasOption(\"a\"));",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@11#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@11#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@11",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!cmd.hasOption(\"c\"));",
+   "expected": "",
+   "actual": "!cmd.hasOption(\"c\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-28:ValueTest:testPropertyOptionFlags@12#flip",
+   "project": "Cli",
+   "bug": "Cli-28",
+   "bug_num": 28,
+   "test_class": "org.apache.commons.cli.ValueTest",
+   "test_method": "testPropertyOptionFlags",
+   "assert_id": "testPropertyOptionFlags@12#flip",
+   "variant": "flip",
+   "parent": "testPropertyOptionFlags@12",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(cmd.hasOption(\"e\"));",
+   "expected": "",
+   "actual": "cmd.hasOption(\"e\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 67,
+    "end_line": 70,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "69": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  }
+ ],
+ "report_id": "CLI-201",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-201",
+ "revision_buggy": "10b14afb9ff42a3f216296f526f65d001b545e3f",
+ "revision_fixed": "3433f467554985a6bd9bf530a4810376be6fe250"
+}

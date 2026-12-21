@@ -1,0 +1,38 @@
+{
+ "project": "Cli",
+ "bug": 36,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI266Test::testOptionComparatorInsertedOrder": "FAIL:org.junit.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI266Test::testOptionComparatorInsertedOrder": "FAIL:org.junit.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI266Test::testOptionComparatorInsertedOrder": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI266Test::testOptionComparatorInsertedOrder": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 5.9,
+ "instances": [],
+ "report_id": "CLI-266",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-266",
+ "revision_buggy": "f6af62367494ff8d0d7844f7f435e5ee36c81dcf",
+ "revision_fixed": "afc13c445a4c80432e52d735685b272fadfeeddf"
+}

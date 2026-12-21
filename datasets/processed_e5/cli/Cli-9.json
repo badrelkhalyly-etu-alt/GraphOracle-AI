@@ -1,0 +1,42 @@
+{
+ "project": "Cli",
+ "bug": 9,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.OptionsTest::testMissingOptionsException": "ERROR:junit.framework.ComparisonFailure",
+    "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions": "ERROR:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.cli.OptionsTest::testMissingOptionsException": "ERROR:junit.framework.ComparisonFailure",
+    "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions": "ERROR:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.OptionsTest::testMissingOptionsException": "PASS",
+    "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions": "PASS"
+   },
+   {
+    "org.apache.commons.cli.OptionsTest::testMissingOptionsException": "PASS",
+    "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 17.6,
+ "instances": [],
+ "report_id": "CLI-149",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-149",
+ "revision_buggy": "298804b71d4e5f8b621f48a300f421229a3f5c86",
+ "revision_fixed": "fea35870b69c0d37ab36ab6783edbc7aacc0842c"
+}

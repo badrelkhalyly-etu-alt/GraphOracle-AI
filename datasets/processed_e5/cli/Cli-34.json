@@ -1,0 +1,2731 @@
+{
+ "project": "Cli",
+ "bug": 34,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.CommandLineTest::testGetParsedOptionValue": "ERROR:junit.framework.AssertionFailedError",
+    "org.apache.commons.cli.OptionBuilderTest::testTwoCompleteOptions": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.cli.CommandLineTest::testGetParsedOptionValue": "ERROR:junit.framework.AssertionFailedError",
+    "org.apache.commons.cli.OptionBuilderTest::testTwoCompleteOptions": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.CommandLineTest::testGetParsedOptionValue": "PASS",
+    "org.apache.commons.cli.OptionBuilderTest::testTwoCompleteOptions": "PASS"
+   },
+   {
+    "org.apache.commons.cli.CommandLineTest::testGetParsedOptionValue": "PASS",
+    "org.apache.commons.cli.OptionBuilderTest::testTwoCompleteOptions": "PASS"
+   }
+  ]
+ },
+ "n_instances": 21,
+ "n_dev_assertions": 16,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 7,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 6.8,
+ "instances": [
+  {
+   "instance_id": "Cli-34:CommandLineTest:testGetParsedOptionValue@1",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.CommandLineTest",
+   "test_method": "testGetParsedOptionValue",
+   "assert_id": "testGetParsedOptionValue@1",
+   "variant": "dev",
+   "parent": "testGetParsedOptionValue@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(123, ((Number) cmd.getParsedOptionValue(\"i\")).intValue());",
+   "expected": "123",
+   "actual": "((Number) cmd.getParsedOptionValue(\"i\")).intValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "getParsedOptionValue",
+    "signature": "CommandLine.getParsedOptionValue(String opt)",
+    "start_line": 113,
+    "end_line": 124,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Return a version of this <code>Option</code> converted to a particular type.\n@param opt the name of the option\n@return the value parsed into a particular object\n@throws ParseException if there are problems turning the option value into the desired type\n@see PatternOptionBuilder\n@since 1.2",
+   "method_source": "    public Object getParsedOptionValue(String opt) throws ParseException\n    {\n        String res = getOptionValue(opt);\n        Option option = resolveOption(opt);\n        \n        if (option == null || res == null)\n        {\n            return null;\n        }\n        \n        return TypeHandler.createValue(res, option.getType());\n    }",
+   "cfg": {
+    "method": "CommandLine.getParsedOptionValue(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "String res = getOptionValue(opt);",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Option option = resolveOption(opt);",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (option == null || res == null)",
+      "start_line": 118,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return TypeHandler.createValue(res, option.getType());",
+      "start_line": 123,
+      "end_line": 123,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 10,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "115": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "118": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "120": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "123": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:CommandLineTest:testGetParsedOptionValue@2",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.CommandLineTest",
+   "test_method": "testGetParsedOptionValue",
+   "assert_id": "testGetParsedOptionValue@2",
+   "variant": "dev",
+   "parent": "testGetParsedOptionValue@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"foo\", cmd.getParsedOptionValue(\"f\"));",
+   "expected": "\"foo\"",
+   "actual": "cmd.getParsedOptionValue(\"f\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "getParsedOptionValue",
+    "signature": "CommandLine.getParsedOptionValue(String opt)",
+    "start_line": 113,
+    "end_line": 124,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Return a version of this <code>Option</code> converted to a particular type.\n@param opt the name of the option\n@return the value parsed into a particular object\n@throws ParseException if there are problems turning the option value into the desired type\n@see PatternOptionBuilder\n@since 1.2",
+   "method_source": "    public Object getParsedOptionValue(String opt) throws ParseException\n    {\n        String res = getOptionValue(opt);\n        Option option = resolveOption(opt);\n        \n        if (option == null || res == null)\n        {\n            return null;\n        }\n        \n        return TypeHandler.createValue(res, option.getType());\n    }",
+   "cfg": {
+    "method": "CommandLine.getParsedOptionValue(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "String res = getOptionValue(opt);",
+      "start_line": 115,
+      "end_line": 115,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Option option = resolveOption(opt);",
+      "start_line": 116,
+      "end_line": 116,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (option == null || res == null)",
+      "start_line": 118,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return TypeHandler.createValue(res, option.getType());",
+      "start_line": 123,
+      "end_line": 123,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 10,
+     "cyclomatic_graph": 4,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "115": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "118": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "120": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "123": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@1",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@1",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( \"s\", simple.getOpt() );",
+   "expected": "\"s\"",
+   "actual": "simple.getOpt()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getOpt",
+    "signature": "Option.getOpt()",
+    "start_line": 176,
+    "end_line": 179,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the name of this Option.\nIt is this String which can be used with\n{@link CommandLine#hasOption(String opt)} and\n{@link CommandLine#getOptionValue(String opt)} to check\nfor existence and argument.\n@return The name of this option",
+   "method_source": "    public String getOpt()\n    {\n        return opt;\n    }",
+   "cfg": {
+    "method": "Option.getOpt()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return opt;",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "178": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@2",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@2",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( \"simple option\", simple.getLongOpt() );",
+   "expected": "\"simple option\"",
+   "actual": "simple.getLongOpt()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getLongOpt",
+    "signature": "Option.getLongOpt()",
+    "start_line": 206,
+    "end_line": 209,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the long name of this Option.\n@return Long name of this option, or null, if there is no long name",
+   "method_source": "    public String getLongOpt()\n    {\n        return longOpt;\n    }",
+   "cfg": {
+    "method": "Option.getLongOpt()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return longOpt;",
+      "start_line": 208,
+      "end_line": 208,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "208": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@3",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@3",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( \"this is a simple option\", simple.getDescription() );",
+   "expected": "\"this is a simple option\"",
+   "actual": "simple.getDescription()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getDescription",
+    "signature": "Option.getDescription()",
+    "start_line": 265,
+    "end_line": 268,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the self-documenting description of this Option\n@return The string description of this option",
+   "method_source": "    public String getDescription()\n    {\n        return description;\n    }",
+   "cfg": {
+    "method": "Option.getDescription()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return description;",
+      "start_line": 267,
+      "end_line": 267,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "267": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@5",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@5",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@5",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( simple.hasArg() );",
+   "expected": "",
+   "actual": "simple.hasArg()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArg",
+    "signature": "OptionBuilder.hasArg()",
+    "start_line": 109,
+    "end_line": 114,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will require an argument value.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArg()\n    {\n        OptionBuilder.numberOfArgs = 1;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArg()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = 1;",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "111": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "113": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@6",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@6",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@6",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( simple.isRequired() );",
+   "expected": "",
+   "actual": "simple.isRequired()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "isRequired",
+    "signature": "OptionBuilder.isRequired()",
+    "start_line": 148,
+    "end_line": 153,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will be required.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder isRequired()\n    {\n        OptionBuilder.required = true;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.isRequired()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.required = true;",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@7",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@7",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@7",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( simple.hasArgs() );",
+   "expected": "",
+   "actual": "simple.hasArgs()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArgs",
+    "signature": "OptionBuilder.hasArgs()",
+    "start_line": 222,
+    "end_line": 227,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created can have unlimited argument values.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArgs()\n    {\n        OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArgs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;",
+      "start_line": 224,
+      "end_line": 224,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "224": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "226": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@8",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@8",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( \"d\", simple.getOpt() );",
+   "expected": "\"d\"",
+   "actual": "simple.getOpt()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getOpt",
+    "signature": "Option.getOpt()",
+    "start_line": 176,
+    "end_line": 179,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the name of this Option.\nIt is this String which can be used with\n{@link CommandLine#hasOption(String opt)} and\n{@link CommandLine#getOptionValue(String opt)} to check\nfor existence and argument.\n@return The name of this option",
+   "method_source": "    public String getOpt()\n    {\n        return opt;\n    }",
+   "cfg": {
+    "method": "Option.getOpt()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return opt;",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "178": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@9",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@9",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( \"dimple option\", simple.getLongOpt() );",
+   "expected": "\"dimple option\"",
+   "actual": "simple.getLongOpt()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getLongOpt",
+    "signature": "Option.getLongOpt()",
+    "start_line": 206,
+    "end_line": 209,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the long name of this Option.\n@return Long name of this option, or null, if there is no long name",
+   "method_source": "    public String getLongOpt()\n    {\n        return longOpt;\n    }",
+   "cfg": {
+    "method": "Option.getLongOpt()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return longOpt;",
+      "start_line": 208,
+      "end_line": 208,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "208": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@10",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@10",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( \"this is a dimple option\", simple.getDescription() );",
+   "expected": "\"this is a dimple option\"",
+   "actual": "simple.getDescription()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getDescription",
+    "signature": "Option.getDescription()",
+    "start_line": 265,
+    "end_line": 268,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the self-documenting description of this Option\n@return The string description of this option",
+   "method_source": "    public String getDescription()\n    {\n        return description;\n    }",
+   "cfg": {
+    "method": "Option.getDescription()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return description;",
+      "start_line": 267,
+      "end_line": 267,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "267": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@11",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@11",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals( String.class, simple.getType() );",
+   "expected": "String.class",
+   "actual": "simple.getType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Option.java",
+    "class": "Option",
+    "method": "getType",
+    "signature": "Option.getType()",
+    "start_line": 186,
+    "end_line": 189,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the type of this Option.\n@return The type of this option",
+   "method_source": "    public Object getType()\n    {\n        return type;\n    }",
+   "cfg": {
+    "method": "Option.getType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return type;",
+      "start_line": 188,
+      "end_line": 188,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "188": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@12",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@12",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@12",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( simple.hasArg() );",
+   "expected": "",
+   "actual": "simple.hasArg()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArg",
+    "signature": "OptionBuilder.hasArg()",
+    "start_line": 109,
+    "end_line": 114,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will require an argument value.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArg()\n    {\n        OptionBuilder.numberOfArgs = 1;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArg()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = 1;",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "111": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "113": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@13",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@13",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@13",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !simple.isRequired() );",
+   "expected": "",
+   "actual": "!simple.isRequired()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "isRequired",
+    "signature": "OptionBuilder.isRequired()",
+    "start_line": 148,
+    "end_line": 153,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will be required.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder isRequired()\n    {\n        OptionBuilder.required = true;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.isRequired()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.required = true;",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@14",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@14",
+   "variant": "dev",
+   "parent": "testTwoCompleteOptions@14",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue( !simple.hasArgs() );",
+   "expected": "",
+   "actual": "!simple.hasArgs()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArgs",
+    "signature": "OptionBuilder.hasArgs()",
+    "start_line": 222,
+    "end_line": 227,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created can have unlimited argument values.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArgs()\n    {\n        OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArgs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;",
+      "start_line": 224,
+      "end_line": 224,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "224": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "226": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@5#flip",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@5#flip",
+   "variant": "flip",
+   "parent": "testTwoCompleteOptions@5",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(simple.hasArg());",
+   "expected": "",
+   "actual": "simple.hasArg()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArg",
+    "signature": "OptionBuilder.hasArg()",
+    "start_line": 109,
+    "end_line": 114,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will require an argument value.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArg()\n    {\n        OptionBuilder.numberOfArgs = 1;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArg()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = 1;",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "111": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "113": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@6#flip",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@6#flip",
+   "variant": "flip",
+   "parent": "testTwoCompleteOptions@6",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(simple.isRequired());",
+   "expected": "",
+   "actual": "simple.isRequired()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "isRequired",
+    "signature": "OptionBuilder.isRequired()",
+    "start_line": 148,
+    "end_line": 153,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will be required.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder isRequired()\n    {\n        OptionBuilder.required = true;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.isRequired()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.required = true;",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@7#flip",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@7#flip",
+   "variant": "flip",
+   "parent": "testTwoCompleteOptions@7",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(simple.hasArgs());",
+   "expected": "",
+   "actual": "simple.hasArgs()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArgs",
+    "signature": "OptionBuilder.hasArgs()",
+    "start_line": 222,
+    "end_line": 227,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created can have unlimited argument values.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArgs()\n    {\n        OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArgs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;",
+      "start_line": 224,
+      "end_line": 224,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "224": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "226": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@12#flip",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@12#flip",
+   "variant": "flip",
+   "parent": "testTwoCompleteOptions@12",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(simple.hasArg());",
+   "expected": "",
+   "actual": "simple.hasArg()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArg",
+    "signature": "OptionBuilder.hasArg()",
+    "start_line": 109,
+    "end_line": 114,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will require an argument value.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArg()\n    {\n        OptionBuilder.numberOfArgs = 1;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArg()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = 1;",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "111": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "113": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@13#flip",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@13#flip",
+   "variant": "flip",
+   "parent": "testTwoCompleteOptions@13",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!simple.isRequired());",
+   "expected": "",
+   "actual": "!simple.isRequired()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "isRequired",
+    "signature": "OptionBuilder.isRequired()",
+    "start_line": 148,
+    "end_line": 153,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created will be required.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder isRequired()\n    {\n        OptionBuilder.required = true;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.isRequired()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.required = true;",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-34:OptionBuilderTest:testTwoCompleteOptions@14#flip",
+   "project": "Cli",
+   "bug": "Cli-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testTwoCompleteOptions",
+   "assert_id": "testTwoCompleteOptions@14#flip",
+   "variant": "flip",
+   "parent": "testTwoCompleteOptions@14",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(!simple.hasArgs());",
+   "expected": "",
+   "actual": "!simple.hasArgs()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "hasArgs",
+    "signature": "OptionBuilder.hasArgs()",
+    "start_line": 222,
+    "end_line": 227,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The next Option created can have unlimited argument values.\n@return the OptionBuilder instance",
+   "method_source": "    public static OptionBuilder hasArgs()\n    {\n        OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;\n\n        return instance;\n    }",
+   "cfg": {
+    "method": "OptionBuilder.hasArgs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;",
+      "start_line": 224,
+      "end_line": 224,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return instance;",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "224": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "226": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CLI-215",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-215",
+ "revision_buggy": "40c4892e932afba6ac2ace430ee59a465565bd50",
+ "revision_fixed": "62a3b36efc78e53c233c2fb49cc8199c5eabec1d"
+}

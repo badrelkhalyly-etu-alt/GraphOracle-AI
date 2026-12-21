@@ -1,0 +1,437 @@
+{
+ "project": "Csv",
+ "bug": 5,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVFormatTest::testNullRecordSeparatorCsv106": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.csv.CSVFormatTest::testNullRecordSeparatorCsv106": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVFormatTest::testNullRecordSeparatorCsv106": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVFormatTest::testNullRecordSeparatorCsv106": "PASS"
+   }
+  ]
+ },
+ "n_instances": 2,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 5.9,
+ "instances": [
+  {
+   "instance_id": "Csv-5:CSVFormatTest:testNullRecordSeparatorCsv106@1",
+   "project": "Csv",
+   "bug": "Csv-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.csv.CSVFormatTest",
+   "test_method": "testNullRecordSeparatorCsv106",
+   "assert_id": "testNullRecordSeparatorCsv106@1",
+   "variant": "dev",
+   "parent": "testNullRecordSeparatorCsv106@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(formatStr);",
+   "expected": "",
+   "actual": "formatStr",
+   "message": "",
+   "traced_from": "format.format(\"A\", \"B\")",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVFormat.java",
+    "class": "CSVFormat",
+    "method": "format",
+    "signature": "CSVFormat.format(final Object... values)",
+    "start_line": 379,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Formats the specified values.\n@param values\nthe values to format\n@return the formatted values",
+   "method_source": "    public String format(final Object... values) {\n        final StringWriter out = new StringWriter();\n        try {\n            new CSVPrinter(out, this).printRecord(values);\n            return out.toString().trim();\n        } catch (final IOException e) {\n            // should not happen because a StringWriter does not do IO.\n            throw new IllegalStateException(e);\n        }\n    }",
+   "cfg": {
+    "method": "CSVFormat.format(final Object... values)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final StringWriter out = new StringWriter();",
+      "start_line": 380,
+      "end_line": 380,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "CATCH",
+      "label": "catch final IOException e",
+      "start_line": 384,
+      "end_line": 387,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "new CSVPrinter(out, this).printRecord(values);",
+      "start_line": 382,
+      "end_line": 382,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return out.toString().trim();",
+      "start_line": 383,
+      "end_line": 383,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(e);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 9,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "380": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "382": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "383": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "384": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "386": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-5:CSVFormatTest:testNullRecordSeparatorCsv106@1#flip",
+   "project": "Csv",
+   "bug": "Csv-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.csv.CSVFormatTest",
+   "test_method": "testNullRecordSeparatorCsv106",
+   "assert_id": "testNullRecordSeparatorCsv106@1#flip",
+   "variant": "flip",
+   "parent": "testNullRecordSeparatorCsv106@1",
+   "assert_kind": "assertNull",
+   "assert_text": "org.junit.Assert.assertNull(formatStr);",
+   "expected": "",
+   "actual": "formatStr",
+   "message": "",
+   "traced_from": "format.format(\"A\", \"B\")",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVFormat.java",
+    "class": "CSVFormat",
+    "method": "format",
+    "signature": "CSVFormat.format(final Object... values)",
+    "start_line": 379,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Formats the specified values.\n@param values\nthe values to format\n@return the formatted values",
+   "method_source": "    public String format(final Object... values) {\n        final StringWriter out = new StringWriter();\n        try {\n            new CSVPrinter(out, this).printRecord(values);\n            return out.toString().trim();\n        } catch (final IOException e) {\n            // should not happen because a StringWriter does not do IO.\n            throw new IllegalStateException(e);\n        }\n    }",
+   "cfg": {
+    "method": "CSVFormat.format(final Object... values)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final StringWriter out = new StringWriter();",
+      "start_line": 380,
+      "end_line": 380,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "CATCH",
+      "label": "catch final IOException e",
+      "start_line": 384,
+      "end_line": 387,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "new CSVPrinter(out, this).printRecord(values);",
+      "start_line": 382,
+      "end_line": 382,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return out.toString().trim();",
+      "start_line": 383,
+      "end_line": 383,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(e);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 9,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "380": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "382": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "383": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "384": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "386": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CSV-106",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-106",
+ "revision_buggy": "bf8f23c3104a137cb42e13bd69b10321cdf92135",
+ "revision_fixed": "73cc5246cf789db8f459e2f539831b6e91bedd26"
+}

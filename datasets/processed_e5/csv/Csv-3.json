@@ -1,0 +1,46 @@
+{
+ "project": "Csv",
+ "bug": 3,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVLexerTest::testEscapedMySqlNullValue": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.csv.CSVLexerTest::testEscapedCharacter": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.csv.CSVParserTest::testBackslashEscaping": "FAIL:org.junit.internal.ArrayComparisonFailure"
+   },
+   {
+    "org.apache.commons.csv.CSVLexerTest::testEscapedMySqlNullValue": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.csv.CSVLexerTest::testEscapedCharacter": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.csv.CSVParserTest::testBackslashEscaping": "FAIL:org.junit.internal.ArrayComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVLexerTest::testEscapedMySqlNullValue": "PASS",
+    "org.apache.commons.csv.CSVLexerTest::testEscapedCharacter": "PASS",
+    "org.apache.commons.csv.CSVParserTest::testBackslashEscaping": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVLexerTest::testEscapedMySqlNullValue": "PASS",
+    "org.apache.commons.csv.CSVLexerTest::testEscapedCharacter": "PASS",
+    "org.apache.commons.csv.CSVParserTest::testBackslashEscaping": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 8.7,
+ "instances": [],
+ "report_id": "CSV-58",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-58",
+ "revision_buggy": "e31980892ce9873047db98ab8ef1b3259607b988",
+ "revision_fixed": "2c6120826245f89fedf2f936ab4a0c3edd8717f3"
+}

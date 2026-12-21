@@ -1,0 +1,1111 @@
+{
+ "bug": "spring-projects__spring-retry@e6091f79",
+ "instances": [
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:runtimeExpressions@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "runtimeExpressions",
+   "test_method_recorded_name": "runtimeExpressions",
+   "assert_id": "runtimeExpressions@1",
+   "variant": "dev",
+   "parent": "runtimeExpressions@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(backOff.getInitialInterval()).isEqualTo(1000);",
+   "expected": "1000",
+   "actual": "backOff.getInitialInterval()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "getInitialInterval",
+    "signature": "ExponentialBackOffPolicy.getInitialInterval()",
+    "start_line": 205,
+    "end_line": 207,
+    "resolution": "type-aware"
+   },
+   "requirement": "The initial period to sleep on the first backoff.\n@return the initial interval",
+   "method_source": "\tpublic long getInitialInterval() {\n\t\treturn this.initialIntervalSupplier != null ? this.initialIntervalSupplier.get() : this.initialInterval;\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.getInitialInterval()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.initialIntervalSupplier != null ? this.initialIntervalSupplier.get() : this...",
+      "start_line": 206,
+      "end_line": 206,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:runtimeExpressions@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "runtimeExpressions",
+   "test_method_recorded_name": "runtimeExpressions",
+   "assert_id": "runtimeExpressions@2",
+   "variant": "dev",
+   "parent": "runtimeExpressions@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(backOff.getMaxInterval()).isEqualTo(2000);",
+   "expected": "2000",
+   "actual": "backOff.getMaxInterval()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "getMaxInterval",
+    "signature": "ExponentialBackOffPolicy.getMaxInterval()",
+    "start_line": 213,
+    "end_line": 215,
+    "resolution": "type-aware"
+   },
+   "requirement": "The maximum interval to sleep for. Defaults to 30 seconds.\n@return the maximum interval.",
+   "method_source": "\tpublic long getMaxInterval() {\n\t\treturn this.maxIntervalSupplier != null ? this.maxIntervalSupplier.get() : this.maxInterval;\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.getMaxInterval()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.maxIntervalSupplier != null ? this.maxIntervalSupplier.get() : this.maxInte...",
+      "start_line": 214,
+      "end_line": 214,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:runtimeExpressions@3",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "runtimeExpressions",
+   "test_method_recorded_name": "runtimeExpressions",
+   "assert_id": "runtimeExpressions@3",
+   "variant": "dev",
+   "parent": "runtimeExpressions@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(backOff.getMultiplier()).isEqualTo(1.2);",
+   "expected": "1.2",
+   "actual": "backOff.getMultiplier()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "getMultiplier",
+    "signature": "ExponentialBackOffPolicy.getMultiplier()",
+    "start_line": 221,
+    "end_line": 223,
+    "resolution": "type-aware"
+   },
+   "requirement": "The multiplier to use to generate the next backoff interval from the last.\n@return the multiplier in use",
+   "method_source": "\tpublic double getMultiplier() {\n\t\treturn this.multiplierSupplier != null ? this.multiplierSupplier.get() : this.multiplier;\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.getMultiplier()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.multiplierSupplier != null ? this.multiplierSupplier.get() : this.multiplier;",
+      "start_line": 222,
+      "end_line": 222,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:runtimeExpressions@4",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "runtimeExpressions",
+   "test_method_recorded_name": "runtimeExpressions",
+   "assert_id": "runtimeExpressions@4",
+   "variant": "dev",
+   "parent": "runtimeExpressions@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(retryPolicy.getMaxAttempts()).isEqualTo(3);",
+   "expected": "3",
+   "actual": "retryPolicy.getMaxAttempts()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/policy/SimpleRetryPolicy.java",
+    "class": "SimpleRetryPolicy",
+    "method": "getMaxAttempts",
+    "signature": "SimpleRetryPolicy.getMaxAttempts()",
+    "start_line": 195,
+    "end_line": 200,
+    "resolution": "type-aware"
+   },
+   "requirement": "The maximum number of attempts before failure.\n@return the maximum number of attempts",
+   "method_source": "\tpublic int getMaxAttempts() {\n\t\tif (this.maxAttemptsSupplier != null) {\n\t\t\treturn this.maxAttemptsSupplier.get();\n\t\t}\n\t\treturn this.maxAttempts;\n\t}",
+   "cfg": {
+    "method": "SimpleRetryPolicy.getMaxAttempts()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.maxAttemptsSupplier != null)",
+      "start_line": 196,
+      "end_line": 198,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return this.maxAttemptsSupplier.get();",
+      "start_line": 197,
+      "end_line": 197,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return this.maxAttempts;",
+      "start_line": 199,
+      "end_line": 199,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:testExpression@4",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "testExpression",
+   "test_method_recorded_name": "testExpression",
+   "assert_id": "testExpression@4",
+   "variant": "dev",
+   "parent": "testExpression@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(backOff.getInitialInterval()).isEqualTo(1);",
+   "expected": "1",
+   "actual": "backOff.getInitialInterval()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "getInitialInterval",
+    "signature": "ExponentialBackOffPolicy.getInitialInterval()",
+    "start_line": 205,
+    "end_line": 207,
+    "resolution": "type-aware"
+   },
+   "requirement": "The initial period to sleep on the first backoff.\n@return the initial interval",
+   "method_source": "\tpublic long getInitialInterval() {\n\t\treturn this.initialIntervalSupplier != null ? this.initialIntervalSupplier.get() : this.initialInterval;\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.getInitialInterval()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.initialIntervalSupplier != null ? this.initialIntervalSupplier.get() : this...",
+      "start_line": 206,
+      "end_line": 206,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:testExpression@5",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "testExpression",
+   "test_method_recorded_name": "testExpression",
+   "assert_id": "testExpression@5",
+   "variant": "dev",
+   "parent": "testExpression@5",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(backOff.getMaxInterval()).isEqualTo(5);",
+   "expected": "5",
+   "actual": "backOff.getMaxInterval()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "getMaxInterval",
+    "signature": "ExponentialBackOffPolicy.getMaxInterval()",
+    "start_line": 213,
+    "end_line": 215,
+    "resolution": "type-aware"
+   },
+   "requirement": "The maximum interval to sleep for. Defaults to 30 seconds.\n@return the maximum interval.",
+   "method_source": "\tpublic long getMaxInterval() {\n\t\treturn this.maxIntervalSupplier != null ? this.maxIntervalSupplier.get() : this.maxInterval;\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.getMaxInterval()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.maxIntervalSupplier != null ? this.maxIntervalSupplier.get() : this.maxInte...",
+      "start_line": 214,
+      "end_line": 214,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:testExpression@6",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "testExpression",
+   "test_method_recorded_name": "testExpression",
+   "assert_id": "testExpression@6",
+   "variant": "dev",
+   "parent": "testExpression@6",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(backOff.getMultiplier()).isEqualTo(1.1);",
+   "expected": "1.1",
+   "actual": "backOff.getMultiplier()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "getMultiplier",
+    "signature": "ExponentialBackOffPolicy.getMultiplier()",
+    "start_line": 221,
+    "end_line": 223,
+    "resolution": "type-aware"
+   },
+   "requirement": "The multiplier to use to generate the next backoff interval from the last.\n@return the multiplier in use",
+   "method_source": "\tpublic double getMultiplier() {\n\t\treturn this.multiplierSupplier != null ? this.multiplierSupplier.get() : this.multiplier;\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.getMultiplier()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.multiplierSupplier != null ? this.multiplierSupplier.get() : this.multiplier;",
+      "start_line": 222,
+      "end_line": 222,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:testExpression@7",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "testExpression",
+   "test_method_recorded_name": "testExpression",
+   "assert_id": "testExpression@7",
+   "variant": "dev",
+   "parent": "testExpression@7",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(retryPolicy.getMaxAttempts()).isEqualTo(5);",
+   "expected": "5",
+   "actual": "retryPolicy.getMaxAttempts()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/policy/SimpleRetryPolicy.java",
+    "class": "SimpleRetryPolicy",
+    "method": "getMaxAttempts",
+    "signature": "SimpleRetryPolicy.getMaxAttempts()",
+    "start_line": 195,
+    "end_line": 200,
+    "resolution": "type-aware"
+   },
+   "requirement": "The maximum number of attempts before failure.\n@return the maximum number of attempts",
+   "method_source": "\tpublic int getMaxAttempts() {\n\t\tif (this.maxAttemptsSupplier != null) {\n\t\t\treturn this.maxAttemptsSupplier.get();\n\t\t}\n\t\treturn this.maxAttempts;\n\t}",
+   "cfg": {
+    "method": "SimpleRetryPolicy.getMaxAttempts()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this.maxAttemptsSupplier != null)",
+      "start_line": 196,
+      "end_line": 198,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return this.maxAttemptsSupplier.get();",
+      "start_line": 197,
+      "end_line": 197,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return this.maxAttempts;",
+      "start_line": 199,
+      "end_line": 199,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@e6091f79:EnableRetryTests:testExpression@9",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@e6091f79",
+   "population": "E1",
+   "test_class": "org.springframework.retry.annotation.EnableRetryTests",
+   "test_method": "testExpression",
+   "test_method_recorded_name": "testExpression",
+   "assert_id": "testExpression@9",
+   "variant": "dev",
+   "parent": "testExpression@9",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(fbp.getBackOffPeriod()).isEqualTo(5000L);",
+   "expected": "5000L",
+   "actual": "fbp.getBackOffPeriod()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/FixedBackOffPolicy.java",
+    "class": "FixedBackOffPolicy",
+    "method": "getBackOffPeriod",
+    "signature": "FixedBackOffPolicy.getBackOffPeriod()",
+    "start_line": 87,
+    "end_line": 89,
+    "resolution": "type-aware"
+   },
+   "requirement": "The backoff period in milliseconds.\n@return the backoff period",
+   "method_source": "\tpublic long getBackOffPeriod() {\n\t\treturn this.backOffPeriod.get();\n\t}",
+   "cfg": {
+    "method": "FixedBackOffPolicy.getBackOffPeriod()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return this.backOffPeriod.get();",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "project": "Cli",
+ "bug": 7,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CLI-121",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-121",
+ "revision_buggy": "73276486b1f39510bf27cb6c0684da805b121f5d",
+ "revision_fixed": "4ee0d6c4f1b553858aeabf3ee6fb37d764f263e2"
+}

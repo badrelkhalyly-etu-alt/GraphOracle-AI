@@ -1,0 +1,491 @@
+{
+ "project": "Cli",
+ "bug": 26,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways": "PASS"
+   },
+   {
+    "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways": "PASS"
+   }
+  ]
+ },
+ "n_instances": 4,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 6.6,
+ "instances": [
+  {
+   "instance_id": "Cli-26:OptionBuilderTest:testBuilderIsResettedAlways@1",
+   "project": "Cli",
+   "bug": "Cli-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testBuilderIsResettedAlways",
+   "assert_id": "testBuilderIsResettedAlways@1",
+   "variant": "dev",
+   "parent": "testBuilderIsResettedAlways@1",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(\"we inherited a description\", OptionBuilder.create('x').getDescription());",
+   "expected": "",
+   "actual": "OptionBuilder.create('x').getDescription()",
+   "message": "\"we inherited a description\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "create",
+    "signature": "OptionBuilder.create(char opt)",
+    "start_line": 314,
+    "end_line": 317,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Create an Option using the current settings and with\nthe specified Option <code>char</code>.\n@param opt the character representation of the Option\n@return the Option instance\n@throws IllegalArgumentException if <code>opt</code> is not\na valid character.  See Option.",
+   "method_source": "    public static Option create(char opt) throws IllegalArgumentException\n    {\n        return create(String.valueOf(opt));\n    }",
+   "cfg": {
+    "method": "OptionBuilder.create(char opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return create(String.valueOf(opt));",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "316": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-26:OptionBuilderTest:testBuilderIsResettedAlways@2",
+   "project": "Cli",
+   "bug": "Cli-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testBuilderIsResettedAlways",
+   "assert_id": "testBuilderIsResettedAlways@2",
+   "variant": "dev",
+   "parent": "testBuilderIsResettedAlways@2",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(\"we inherited a description\", OptionBuilder.create('x').getDescription());",
+   "expected": "",
+   "actual": "OptionBuilder.create('x').getDescription()",
+   "message": "\"we inherited a description\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "create",
+    "signature": "OptionBuilder.create(char opt)",
+    "start_line": 314,
+    "end_line": 317,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Create an Option using the current settings and with\nthe specified Option <code>char</code>.\n@param opt the character representation of the Option\n@return the Option instance\n@throws IllegalArgumentException if <code>opt</code> is not\na valid character.  See Option.",
+   "method_source": "    public static Option create(char opt) throws IllegalArgumentException\n    {\n        return create(String.valueOf(opt));\n    }",
+   "cfg": {
+    "method": "OptionBuilder.create(char opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return create(String.valueOf(opt));",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "316": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-26:OptionBuilderTest:testBuilderIsResettedAlways@1#flip",
+   "project": "Cli",
+   "bug": "Cli-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testBuilderIsResettedAlways",
+   "assert_id": "testBuilderIsResettedAlways@1#flip",
+   "variant": "flip",
+   "parent": "testBuilderIsResettedAlways@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(\"we inherited a description\", OptionBuilder.create('x').getDescription());",
+   "expected": "",
+   "actual": "OptionBuilder.create('x').getDescription()",
+   "message": "\"we inherited a description\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "create",
+    "signature": "OptionBuilder.create(char opt)",
+    "start_line": 314,
+    "end_line": 317,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Create an Option using the current settings and with\nthe specified Option <code>char</code>.\n@param opt the character representation of the Option\n@return the Option instance\n@throws IllegalArgumentException if <code>opt</code> is not\na valid character.  See Option.",
+   "method_source": "    public static Option create(char opt) throws IllegalArgumentException\n    {\n        return create(String.valueOf(opt));\n    }",
+   "cfg": {
+    "method": "OptionBuilder.create(char opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return create(String.valueOf(opt));",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "316": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-26:OptionBuilderTest:testBuilderIsResettedAlways@2#flip",
+   "project": "Cli",
+   "bug": "Cli-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.cli.OptionBuilderTest",
+   "test_method": "testBuilderIsResettedAlways",
+   "assert_id": "testBuilderIsResettedAlways@2#flip",
+   "variant": "flip",
+   "parent": "testBuilderIsResettedAlways@2",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(\"we inherited a description\", OptionBuilder.create('x').getDescription());",
+   "expected": "",
+   "actual": "OptionBuilder.create('x').getDescription()",
+   "message": "\"we inherited a description\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionBuilder.java",
+    "class": "OptionBuilder",
+    "method": "create",
+    "signature": "OptionBuilder.create(char opt)",
+    "start_line": 314,
+    "end_line": 317,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Create an Option using the current settings and with\nthe specified Option <code>char</code>.\n@param opt the character representation of the Option\n@return the Option instance\n@throws IllegalArgumentException if <code>opt</code> is not\na valid character.  See Option.",
+   "method_source": "    public static Option create(char opt) throws IllegalArgumentException\n    {\n        return create(String.valueOf(opt));\n    }",
+   "cfg": {
+    "method": "OptionBuilder.create(char opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return create(String.valueOf(opt));",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "316": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CLI-177",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-177",
+ "revision_buggy": "879c762baac4a9d7aade43d302e730e239a54c21",
+ "revision_fixed": "aa2434d301c49d100f50af544333886a6767ce9d"
+}

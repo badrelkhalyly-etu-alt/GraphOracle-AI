@@ -1,0 +1,2163 @@
+{
+ "bug": "spring-projects__spring-retry@c89b9516",
+ "instances": [
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testMultiBackOff@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testMultiBackOff",
+   "test_method_recorded_name": "testMultiBackOff",
+   "assert_id": "testMultiBackOff@1",
+   "variant": "dev",
+   "parent": "testMultiBackOff@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getLastBackOff()).isEqualTo(seed);",
+   "expected": "seed",
+   "actual": "sleeper.getLastBackOff()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getLastBackOff",
+    "signature": "DummySleeper.getLastBackOff()",
+    "start_line": 37,
+    "end_line": 39,
+    "resolution": "type-aware"
+   },
+   "requirement": "Public getter for the long.\n@return the lastBackOff",
+   "method_source": "\tpublic long getLastBackOff() {\n\t\treturn backOffs.get(backOffs.size() - 1);\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getLastBackOff()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return backOffs.get(backOffs.size() - 1);",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSetMaxInterval@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSetMaxInterval",
+   "test_method_recorded_name": "testSetMaxInterval",
+   "assert_id": "testSetMaxInterval@1",
+   "variant": "dev",
+   "parent": "testSetMaxInterval@1",
+   "assert_kind": "assertThat.contains",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(strategy.toString()).contains(\"maxInterval=1000\");",
+   "expected": "\"maxInterval=1000\"",
+   "actual": "strategy.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "toString",
+    "signature": "ExponentialBackOffPolicy.toString()",
+    "start_line": 307,
+    "end_line": 311,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "\t@Override\n\tpublic String toString() {\n\t\treturn ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval() + \", multiplier=\"\n\t\t\t\t+ getMultiplier() + \", maxInterval=\" + getMaxInterval() + \"]\";\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval()...",
+      "start_line": 309,
+      "end_line": 310,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSetMaxInterval@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSetMaxInterval",
+   "test_method_recorded_name": "testSetMaxInterval",
+   "assert_id": "testSetMaxInterval@2",
+   "variant": "dev",
+   "parent": "testSetMaxInterval@2",
+   "assert_kind": "assertThat.contains",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(strategy.toString()).contains(\"maxInterval=1\");",
+   "expected": "\"maxInterval=1\"",
+   "actual": "strategy.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "toString",
+    "signature": "ExponentialBackOffPolicy.toString()",
+    "start_line": 307,
+    "end_line": 311,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "\t@Override\n\tpublic String toString() {\n\t\treturn ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval() + \", multiplier=\"\n\t\t\t\t+ getMultiplier() + \", maxInterval=\" + getMaxInterval() + \"]\";\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval()...",
+      "start_line": 309,
+      "end_line": 310,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSingleBackOff@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSingleBackOff",
+   "test_method_recorded_name": "testSingleBackOff",
+   "assert_id": "testSingleBackOff@1",
+   "variant": "dev",
+   "parent": "testSingleBackOff@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getLastBackOff()).isEqualTo(ExponentialBackOffPolicy.DEFAULT_INITIAL_INTERVAL);",
+   "expected": "ExponentialBackOffPolicy.DEFAULT_INITIAL_INTERVAL",
+   "actual": "sleeper.getLastBackOff()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getLastBackOff",
+    "signature": "DummySleeper.getLastBackOff()",
+    "start_line": 37,
+    "end_line": 39,
+    "resolution": "type-aware"
+   },
+   "requirement": "Public getter for the long.\n@return the lastBackOff",
+   "method_source": "\tpublic long getLastBackOff() {\n\t\treturn backOffs.get(backOffs.size() - 1);\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getLastBackOff()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return backOffs.get(backOffs.size() - 1);",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSetMultiplier@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSetMultiplier",
+   "test_method_recorded_name": "testSetMultiplier",
+   "assert_id": "testSetMultiplier@1",
+   "variant": "dev",
+   "parent": "testSetMultiplier@1",
+   "assert_kind": "assertThat.contains",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(strategy.toString()).contains(\"multiplier=3.\");",
+   "expected": "\"multiplier=3.\"",
+   "actual": "strategy.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "toString",
+    "signature": "ExponentialBackOffPolicy.toString()",
+    "start_line": 307,
+    "end_line": 311,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "\t@Override\n\tpublic String toString() {\n\t\treturn ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval() + \", multiplier=\"\n\t\t\t\t+ getMultiplier() + \", maxInterval=\" + getMaxInterval() + \"]\";\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval()...",
+      "start_line": 309,
+      "end_line": 310,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSetMultiplier@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSetMultiplier",
+   "test_method_recorded_name": "testSetMultiplier",
+   "assert_id": "testSetMultiplier@2",
+   "variant": "dev",
+   "parent": "testSetMultiplier@2",
+   "assert_kind": "assertThat.contains",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(strategy.toString()).contains(\"multiplier=1.\");",
+   "expected": "\"multiplier=1.\"",
+   "actual": "strategy.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "toString",
+    "signature": "ExponentialBackOffPolicy.toString()",
+    "start_line": 307,
+    "end_line": 311,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "\t@Override\n\tpublic String toString() {\n\t\treturn ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval() + \", multiplier=\"\n\t\t\t\t+ getMultiplier() + \", maxInterval=\" + getMaxInterval() + \"]\";\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval()...",
+      "start_line": 309,
+      "end_line": 310,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testMaximumBackOff@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testMaximumBackOff",
+   "test_method_recorded_name": "testMaximumBackOff",
+   "assert_id": "testMaximumBackOff@1",
+   "variant": "dev",
+   "parent": "testMaximumBackOff@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getLastBackOff()).isEqualTo(50);",
+   "expected": "50",
+   "actual": "sleeper.getLastBackOff()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getLastBackOff",
+    "signature": "DummySleeper.getLastBackOff()",
+    "start_line": 37,
+    "end_line": 39,
+    "resolution": "type-aware"
+   },
+   "requirement": "Public getter for the long.\n@return the lastBackOff",
+   "method_source": "\tpublic long getLastBackOff() {\n\t\treturn backOffs.get(backOffs.size() - 1);\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getLastBackOff()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return backOffs.get(backOffs.size() - 1);",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSetInitialInterval@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSetInitialInterval",
+   "test_method_recorded_name": "testSetInitialInterval",
+   "assert_id": "testSetInitialInterval@1",
+   "variant": "dev",
+   "parent": "testSetInitialInterval@1",
+   "assert_kind": "assertThat.contains",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(strategy.toString()).contains(\"initialInterval=10000,\");",
+   "expected": "\"initialInterval=10000,\"",
+   "actual": "strategy.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "toString",
+    "signature": "ExponentialBackOffPolicy.toString()",
+    "start_line": 307,
+    "end_line": 311,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "\t@Override\n\tpublic String toString() {\n\t\treturn ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval() + \", multiplier=\"\n\t\t\t\t+ getMultiplier() + \", maxInterval=\" + getMaxInterval() + \"]\";\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval()...",
+      "start_line": 309,
+      "end_line": 310,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:ExponentialBackOffPolicyTests:testSetInitialInterval@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.ExponentialBackOffPolicyTests",
+   "test_method": "testSetInitialInterval",
+   "test_method_recorded_name": "testSetInitialInterval",
+   "assert_id": "testSetInitialInterval@2",
+   "variant": "dev",
+   "parent": "testSetInitialInterval@2",
+   "assert_kind": "assertThat.contains",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(strategy.toString()).contains(\"initialInterval=1,\");",
+   "expected": "\"initialInterval=1,\"",
+   "actual": "strategy.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/ExponentialBackOffPolicy.java",
+    "class": "ExponentialBackOffPolicy",
+    "method": "toString",
+    "signature": "ExponentialBackOffPolicy.toString()",
+    "start_line": 307,
+    "end_line": 311,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "\t@Override\n\tpublic String toString() {\n\t\treturn ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval() + \", multiplier=\"\n\t\t\t\t+ getMultiplier() + \", maxInterval=\" + getMaxInterval() + \"]\";\n\t}",
+   "cfg": {
+    "method": "ExponentialBackOffPolicy.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ClassUtils.getShortName(getClass()) + \"[initialInterval=\" + getInitialInterval()...",
+      "start_line": 309,
+      "end_line": 310,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:FixedBackOffPolicyTests:testSingleBackOff@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.FixedBackOffPolicyTests",
+   "test_method": "testSingleBackOff",
+   "test_method_recorded_name": "testSingleBackOff",
+   "assert_id": "testSingleBackOff@1",
+   "variant": "dev",
+   "parent": "testSingleBackOff@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getBackOffs().length).isEqualTo(1);",
+   "expected": "1",
+   "actual": "sleeper.getBackOffs().length",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getBackOffs",
+    "signature": "DummySleeper.getBackOffs()",
+    "start_line": 41,
+    "end_line": 48,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic long[] getBackOffs() {\n\t\tlong[] result = new long[backOffs.size()];\n\t\tint i = 0;\n\t\tfor (Long value : backOffs) {\n\t\t\tresult[i++] = value;\n\t\t}\n\t\treturn result;\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getBackOffs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long[] result = new long[backOffs.size()];",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int i = 0;",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (value : backOffs)",
+      "start_line": 44,
+      "end_line": 46,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result[i++] = value;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 9,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:FixedBackOffPolicyTests:testSingleBackOff@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.FixedBackOffPolicyTests",
+   "test_method": "testSingleBackOff",
+   "test_method_recorded_name": "testSingleBackOff",
+   "assert_id": "testSingleBackOff@2",
+   "variant": "dev",
+   "parent": "testSingleBackOff@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getLastBackOff()).isEqualTo(backOffPeriod);",
+   "expected": "backOffPeriod",
+   "actual": "sleeper.getLastBackOff()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getLastBackOff",
+    "signature": "DummySleeper.getLastBackOff()",
+    "start_line": 37,
+    "end_line": 39,
+    "resolution": "type-aware"
+   },
+   "requirement": "Public getter for the long.\n@return the lastBackOff",
+   "method_source": "\tpublic long getLastBackOff() {\n\t\treturn backOffs.get(backOffs.size() - 1);\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getLastBackOff()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return backOffs.get(backOffs.size() - 1);",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:FixedBackOffPolicyTests:testSetBackoffPeriodNegative@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.FixedBackOffPolicyTests",
+   "test_method": "testSetBackoffPeriodNegative",
+   "test_method_recorded_name": "testSetBackoffPeriodNegative",
+   "assert_id": "testSetBackoffPeriodNegative@1",
+   "variant": "dev",
+   "parent": "testSetBackoffPeriodNegative@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getBackOffs().length).isEqualTo(1);",
+   "expected": "1",
+   "actual": "sleeper.getBackOffs().length",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getBackOffs",
+    "signature": "DummySleeper.getBackOffs()",
+    "start_line": 41,
+    "end_line": 48,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic long[] getBackOffs() {\n\t\tlong[] result = new long[backOffs.size()];\n\t\tint i = 0;\n\t\tfor (Long value : backOffs) {\n\t\t\tresult[i++] = value;\n\t\t}\n\t\treturn result;\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getBackOffs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long[] result = new long[backOffs.size()];",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int i = 0;",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (value : backOffs)",
+      "start_line": 44,
+      "end_line": 46,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result[i++] = value;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 9,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:FixedBackOffPolicyTests:testSetBackoffPeriodNegative@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.FixedBackOffPolicyTests",
+   "test_method": "testSetBackoffPeriodNegative",
+   "test_method_recorded_name": "testSetBackoffPeriodNegative",
+   "assert_id": "testSetBackoffPeriodNegative@2",
+   "variant": "dev",
+   "parent": "testSetBackoffPeriodNegative@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getLastBackOff()).isEqualTo(1);",
+   "expected": "1",
+   "actual": "sleeper.getLastBackOff()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getLastBackOff",
+    "signature": "DummySleeper.getLastBackOff()",
+    "start_line": 37,
+    "end_line": 39,
+    "resolution": "type-aware"
+   },
+   "requirement": "Public getter for the long.\n@return the lastBackOff",
+   "method_source": "\tpublic long getLastBackOff() {\n\t\treturn backOffs.get(backOffs.size() - 1);\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getLastBackOff()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return backOffs.get(backOffs.size() - 1);",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:FixedBackOffPolicyTests:testManyBackOffCalls@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.FixedBackOffPolicyTests",
+   "test_method": "testManyBackOffCalls",
+   "test_method_recorded_name": "testManyBackOffCalls",
+   "assert_id": "testManyBackOffCalls@1",
+   "variant": "dev",
+   "parent": "testManyBackOffCalls@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getLastBackOff()).isEqualTo(backOffPeriod);",
+   "expected": "backOffPeriod",
+   "actual": "sleeper.getLastBackOff()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getLastBackOff",
+    "signature": "DummySleeper.getLastBackOff()",
+    "start_line": 37,
+    "end_line": 39,
+    "resolution": "type-aware"
+   },
+   "requirement": "Public getter for the long.\n@return the lastBackOff",
+   "method_source": "\tpublic long getLastBackOff() {\n\t\treturn backOffs.get(backOffs.size() - 1);\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getLastBackOff()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return backOffs.get(backOffs.size() - 1);",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:FixedBackOffPolicyTests:testManyBackOffCalls@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.FixedBackOffPolicyTests",
+   "test_method": "testManyBackOffCalls",
+   "test_method_recorded_name": "testManyBackOffCalls",
+   "assert_id": "testManyBackOffCalls@2",
+   "variant": "dev",
+   "parent": "testManyBackOffCalls@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(sleeper.getBackOffs().length).isEqualTo(10);",
+   "expected": "10",
+   "actual": "sleeper.getBackOffs().length",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/test/java/org/springframework/retry/backoff/DummySleeper.java",
+    "class": "DummySleeper",
+    "method": "getBackOffs",
+    "signature": "DummySleeper.getBackOffs()",
+    "start_line": 41,
+    "end_line": 48,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic long[] getBackOffs() {\n\t\tlong[] result = new long[backOffs.size()];\n\t\tint i = 0;\n\t\tfor (Long value : backOffs) {\n\t\t\tresult[i++] = value;\n\t\t}\n\t\treturn result;\n\t}",
+   "cfg": {
+    "method": "DummySleeper.getBackOffs()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long[] result = new long[backOffs.size()];",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int i = 0;",
+      "start_line": 43,
+      "end_line": 43,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (value : backOffs)",
+      "start_line": 44,
+      "end_line": 46,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result[i++] = value;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 9,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:UniformRandomBackOffPolicyTests:testSetSleeper@1",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.UniformRandomBackOffPolicyTests",
+   "test_method": "testSetSleeper",
+   "test_method_recorded_name": "testSetSleeper",
+   "assert_id": "testSetSleeper@1",
+   "variant": "dev",
+   "parent": "testSetSleeper@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(withSleeper.getMinBackOffPeriod()).isEqualTo(minBackOff);",
+   "expected": "minBackOff",
+   "actual": "withSleeper.getMinBackOffPeriod()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/UniformRandomBackOffPolicy.java",
+    "class": "UniformRandomBackOffPolicy",
+    "method": "getMinBackOffPeriod",
+    "signature": "UniformRandomBackOffPolicy.getMinBackOffPeriod()",
+    "start_line": 97,
+    "end_line": 99,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The minimum backoff period in milliseconds.\n@return the backoff period",
+   "method_source": "\tpublic long getMinBackOffPeriod() {\n\t\treturn minBackOffPeriod.get();\n\t}",
+   "cfg": {
+    "method": "UniformRandomBackOffPolicy.getMinBackOffPeriod()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return minBackOffPeriod.get();",
+      "start_line": 98,
+      "end_line": 98,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:spring-projects__spring-retry@c89b9516:UniformRandomBackOffPolicyTests:testSetSleeper@2",
+   "project": "spring-projects/spring-retry",
+   "bug": "spring-projects__spring-retry@c89b9516",
+   "population": "E1",
+   "test_class": "org.springframework.retry.backoff.UniformRandomBackOffPolicyTests",
+   "test_method": "testSetSleeper",
+   "test_method_recorded_name": "testSetSleeper",
+   "assert_id": "testSetSleeper@2",
+   "variant": "dev",
+   "parent": "testSetSleeper@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(withSleeper.getMaxBackOffPeriod()).isEqualTo(maxBackOff);",
+   "expected": "maxBackOff",
+   "actual": "withSleeper.getMaxBackOffPeriod()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/springframework/retry/backoff/UniformRandomBackOffPolicy.java",
+    "class": "UniformRandomBackOffPolicy",
+    "method": "getMaxBackOffPeriod",
+    "signature": "UniformRandomBackOffPolicy.getMaxBackOffPeriod()",
+    "start_line": 125,
+    "end_line": 127,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The maximum backoff period in milliseconds.\n@return the backoff period",
+   "method_source": "\tpublic long getMaxBackOffPeriod() {\n\t\treturn maxBackOffPeriod.get();\n\t}",
+   "cfg": {
+    "method": "UniformRandomBackOffPolicy.getMaxBackOffPeriod()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return maxBackOffPeriod.get();",
+      "start_line": 126,
+      "end_line": 126,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

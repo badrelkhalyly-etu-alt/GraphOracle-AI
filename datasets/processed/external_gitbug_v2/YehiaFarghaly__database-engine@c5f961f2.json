@@ -1,0 +1,2416 @@
+{
+ "bug": "YehiaFarghaly__database-engine@c5f961f2",
+ "instances": [
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_OneTuple_ShouldInsertSuccessfully@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_OneTuple_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_OneTuple_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_OneTuple_ShouldInsertSuccessfully@1",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_OneTuple_ShouldInsertSuccessfully@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(table.getPagesName().size()).isEqualTo(1);",
+   "expected": "1",
+   "actual": "table.getPagesName().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Table.java",
+    "class": "Table",
+    "method": "getPagesName",
+    "signature": "Table.getPagesName()",
+    "start_line": 96,
+    "end_line": 98,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<String> getPagesName() {\n\t\treturn pagesName;\n\t}",
+   "cfg": {
+    "method": "Table.getPagesName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return pagesName;",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testCreateTable_InconsistentColumns_ShouldFailCreation@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testCreateTable_InconsistentColumns_ShouldFailCreation",
+   "test_method_recorded_name": "testCreateTable_InconsistentColumns_ShouldFailCreation",
+   "assert_id": "testCreateTable_InconsistentColumns_ShouldFailCreation@1",
+   "variant": "dev",
+   "parent": "testCreateTable_InconsistentColumns_ShouldFailCreation@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(exception.getMessage()).isEqualTo(Constants.ERROR_MESSAGE_MIN_OR_MAX_NOT_VALID);",
+   "expected": "Constants.ERROR_MESSAGE_MIN_OR_MAX_NOT_VALID",
+   "actual": "exception.getMessage()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/app/DBApp.java",
+    "class": "DBApp",
+    "method": "createTable",
+    "signature": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "start_line": 78,
+    "end_line": 96,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Creates a new table in the system with the specified parameters.\n@param strTableName           The name of the table.\n@param strClusteringKeyColumn The name of the clustering key column.\n@param htblColNameType        A Hashtable containing the name and data type\nof each column in the table.\n@param htblColNameMin         A Hashtable containing the name and minimum\nvalue of each column in the table.\n@param htblColNameMax         A Hashtable containing the name and maximum\nvalue of each column in the table.\n@throws DBAppException If the table name is invalid or if the table already\nexists.\n@throws ParseException\n@throws IOException    If an error occurs while creating the table files.",
+   "method_source": "\t@Override\n\tpublic void createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax) throws DBAppException {\n\n\t\tValidator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin,\n\t\t\t\thtblColNameMax);\n\n\t\tTable table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin, htblColNameMax);\n\t\tmyTables.add(strTableName);\n\t\twriter.write(table);\n\n\t\ttry {\n\t\t\ttable.createTableFiles();\n\t\t\tSerializer.serializeTable(table);\n\t\t} catch (IOException e) {\n\t\t\te.printStackTrace();\n\t\t}\n\t}",
+   "cfg": {
+    "method": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Validator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblCol...",
+      "start_line": 83,
+      "end_line": 84,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Table table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColN...",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "myTables.add(strTableName);",
+      "start_line": 87,
+      "end_line": 87,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "writer.write(table);",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 93,
+      "end_line": 95,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "table.createTableFiles();",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "Serializer.serializeTable(table);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "e.printStackTrace();",
+      "start_line": 94,
+      "end_line": 94,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.opentest4j.AssertionFailedError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testCreateTable_InvalidPrimaryKeyColumn_ShouldFailCreation@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testCreateTable_InvalidPrimaryKeyColumn_ShouldFailCreation",
+   "test_method_recorded_name": "testCreateTable_InvalidPrimaryKeyColumn_ShouldFailCreation",
+   "assert_id": "testCreateTable_InvalidPrimaryKeyColumn_ShouldFailCreation@1",
+   "variant": "dev",
+   "parent": "testCreateTable_InvalidPrimaryKeyColumn_ShouldFailCreation@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(exception.getMessage()).isEqualTo(Constants.ERROR_MESSAGE_INVALID_CLUSTERINGKEY);",
+   "expected": "Constants.ERROR_MESSAGE_INVALID_CLUSTERINGKEY",
+   "actual": "exception.getMessage()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/app/DBApp.java",
+    "class": "DBApp",
+    "method": "createTable",
+    "signature": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "start_line": 78,
+    "end_line": 96,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Creates a new table in the system with the specified parameters.\n@param strTableName           The name of the table.\n@param strClusteringKeyColumn The name of the clustering key column.\n@param htblColNameType        A Hashtable containing the name and data type\nof each column in the table.\n@param htblColNameMin         A Hashtable containing the name and minimum\nvalue of each column in the table.\n@param htblColNameMax         A Hashtable containing the name and maximum\nvalue of each column in the table.\n@throws DBAppException If the table name is invalid or if the table already\nexists.\n@throws ParseException\n@throws IOException    If an error occurs while creating the table files.",
+   "method_source": "\t@Override\n\tpublic void createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax) throws DBAppException {\n\n\t\tValidator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin,\n\t\t\t\thtblColNameMax);\n\n\t\tTable table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin, htblColNameMax);\n\t\tmyTables.add(strTableName);\n\t\twriter.write(table);\n\n\t\ttry {\n\t\t\ttable.createTableFiles();\n\t\t\tSerializer.serializeTable(table);\n\t\t} catch (IOException e) {\n\t\t\te.printStackTrace();\n\t\t}\n\t}",
+   "cfg": {
+    "method": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Validator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblCol...",
+      "start_line": 83,
+      "end_line": 84,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Table table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColN...",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "myTables.add(strTableName);",
+      "start_line": 87,
+      "end_line": 87,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "writer.write(table);",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 93,
+      "end_line": 95,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "table.createTableFiles();",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "Serializer.serializeTable(table);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "e.printStackTrace();",
+      "start_line": 94,
+      "end_line": 94,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully@1",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(table.getPagesName().size()).isEqualTo(2);",
+   "expected": "2",
+   "actual": "table.getPagesName().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Table.java",
+    "class": "Table",
+    "method": "getPagesName",
+    "signature": "Table.getPagesName()",
+    "start_line": 96,
+    "end_line": 98,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<String> getPagesName() {\n\t\treturn pagesName;\n\t}",
+   "cfg": {
+    "method": "Table.getPagesName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return pagesName;",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully@2",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully@2",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_InsertingLastRecordIntoFullPage_ShouldInsertSuccessfully@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(page.getTuples().get(199).getPrimaryKey()).isEqualTo(399);",
+   "expected": "399",
+   "actual": "page.getTuples().get(199).getPrimaryKey()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Page.java",
+    "class": "Page",
+    "method": "getTuples",
+    "signature": "Page.getTuples()",
+    "start_line": 38,
+    "end_line": 40,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<Tuple> getTuples() {\n\t\treturn tuples;\n\t}",
+   "cfg": {
+    "method": "Page.getTuples()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return tuples;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully@1",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(table.getPagesName().size()).isEqualTo(2);",
+   "expected": "2",
+   "actual": "table.getPagesName().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Table.java",
+    "class": "Table",
+    "method": "getPagesName",
+    "signature": "Table.getPagesName()",
+    "start_line": 96,
+    "end_line": 98,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<String> getPagesName() {\n\t\treturn pagesName;\n\t}",
+   "cfg": {
+    "method": "Table.getPagesName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return pagesName;",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully@2",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully@2",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_ManyTuples_ShouldInsertSuccessfully@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(page.getSize()).isEqualTo(99);",
+   "expected": "99",
+   "actual": "page.getSize()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Page.java",
+    "class": "Page",
+    "method": "getSize",
+    "signature": "Page.getSize()",
+    "start_line": 54,
+    "end_line": 56,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic int getSize() {\n\t\treturn tuples.size();\n\t}",
+   "cfg": {
+    "method": "Page.getSize()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return tuples.size();",
+      "start_line": 55,
+      "end_line": 55,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testDeleteFromTable_ManyTuplesDeleteOne_ShouldDeleteSuccessfully@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testDeleteFromTable_ManyTuplesDeleteOne_ShouldDeleteSuccessfully",
+   "test_method_recorded_name": "testDeleteFromTable_ManyTuplesDeleteOne_ShouldDeleteSuccessfully",
+   "assert_id": "testDeleteFromTable_ManyTuplesDeleteOne_ShouldDeleteSuccessfully@1",
+   "variant": "dev",
+   "parent": "testDeleteFromTable_ManyTuplesDeleteOne_ShouldDeleteSuccessfully@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(table.getSize()).isEqualTo(99);",
+   "expected": "99",
+   "actual": "table.getSize()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Table.java",
+    "class": "Table",
+    "method": "getSize",
+    "signature": "Table.getSize()",
+    "start_line": 88,
+    "end_line": 90,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic int getSize() {\n\t\treturn size;\n\t}",
+   "cfg": {
+    "method": "Table.getSize()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return size;",
+      "start_line": 89,
+      "end_line": 89,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@1",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(table.getPagesName().size()).isEqualTo(3);",
+   "expected": "3",
+   "actual": "table.getPagesName().size()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Table.java",
+    "class": "Table",
+    "method": "getPagesName",
+    "signature": "Table.getPagesName()",
+    "start_line": 96,
+    "end_line": 98,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<String> getPagesName() {\n\t\treturn pagesName;\n\t}",
+   "cfg": {
+    "method": "Table.getPagesName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return pagesName;",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@2",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@2",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(page.getTuples().get(199).getPrimaryKey()).isEqualTo(399);",
+   "expected": "399",
+   "actual": "page.getTuples().get(199).getPrimaryKey()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Page.java",
+    "class": "Page",
+    "method": "getTuples",
+    "signature": "Page.getTuples()",
+    "start_line": 38,
+    "end_line": 40,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<Tuple> getTuples() {\n\t\treturn tuples;\n\t}",
+   "cfg": {
+    "method": "Page.getTuples()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return tuples;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@3",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@3",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(page.getTuples().get(0).getPrimaryKey()).isEqualTo(400);",
+   "expected": "400",
+   "actual": "page.getTuples().get(0).getPrimaryKey()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Page.java",
+    "class": "Page",
+    "method": "getTuples",
+    "signature": "Page.getTuples()",
+    "start_line": 38,
+    "end_line": 40,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<Tuple> getTuples() {\n\t\treturn tuples;\n\t}",
+   "cfg": {
+    "method": "Page.getTuples()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return tuples;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@4",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "test_method_recorded_name": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully",
+   "assert_id": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@4",
+   "variant": "dev",
+   "parent": "testInsertIntoTable_InsertingRecordShiftingTwoPages_ShouldInsertSuccessfully@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(page.getTuples().get(0).getPrimaryKey()).isEqualTo(800);",
+   "expected": "800",
+   "actual": "page.getTuples().get(0).getPrimaryKey()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Page.java",
+    "class": "Page",
+    "method": "getTuples",
+    "signature": "Page.getTuples()",
+    "start_line": 38,
+    "end_line": 40,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<Tuple> getTuples() {\n\t\treturn tuples;\n\t}",
+   "cfg": {
+    "method": "Page.getTuples()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return tuples;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testCreateTable_AlreadyExistingName_ShouldFailCreation@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testCreateTable_AlreadyExistingName_ShouldFailCreation",
+   "test_method_recorded_name": "testCreateTable_AlreadyExistingName_ShouldFailCreation",
+   "assert_id": "testCreateTable_AlreadyExistingName_ShouldFailCreation@1",
+   "variant": "dev",
+   "parent": "testCreateTable_AlreadyExistingName_ShouldFailCreation@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(exception.getMessage()).isEqualTo(Constants.ERROR_MESSAGE_REPEATED_TABLE_NAME);",
+   "expected": "Constants.ERROR_MESSAGE_REPEATED_TABLE_NAME",
+   "actual": "exception.getMessage()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/app/DBApp.java",
+    "class": "DBApp",
+    "method": "createTable",
+    "signature": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "start_line": 78,
+    "end_line": 96,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Creates a new table in the system with the specified parameters.\n@param strTableName           The name of the table.\n@param strClusteringKeyColumn The name of the clustering key column.\n@param htblColNameType        A Hashtable containing the name and data type\nof each column in the table.\n@param htblColNameMin         A Hashtable containing the name and minimum\nvalue of each column in the table.\n@param htblColNameMax         A Hashtable containing the name and maximum\nvalue of each column in the table.\n@throws DBAppException If the table name is invalid or if the table already\nexists.\n@throws ParseException\n@throws IOException    If an error occurs while creating the table files.",
+   "method_source": "\t@Override\n\tpublic void createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax) throws DBAppException {\n\n\t\tValidator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin,\n\t\t\t\thtblColNameMax);\n\n\t\tTable table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin, htblColNameMax);\n\t\tmyTables.add(strTableName);\n\t\twriter.write(table);\n\n\t\ttry {\n\t\t\ttable.createTableFiles();\n\t\t\tSerializer.serializeTable(table);\n\t\t} catch (IOException e) {\n\t\t\te.printStackTrace();\n\t\t}\n\t}",
+   "cfg": {
+    "method": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Validator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblCol...",
+      "start_line": 83,
+      "end_line": 84,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Table table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColN...",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "myTables.add(strTableName);",
+      "start_line": 87,
+      "end_line": 87,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "writer.write(table);",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 93,
+      "end_line": 95,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "table.createTableFiles();",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "Serializer.serializeTable(table);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "e.printStackTrace();",
+      "start_line": 94,
+      "end_line": 94,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testCreateTable_InvalidDataType_ShouldFailCreation@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testCreateTable_InvalidDataType_ShouldFailCreation",
+   "test_method_recorded_name": "testCreateTable_InvalidDataType_ShouldFailCreation",
+   "assert_id": "testCreateTable_InvalidDataType_ShouldFailCreation@1",
+   "variant": "dev",
+   "parent": "testCreateTable_InvalidDataType_ShouldFailCreation@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(exception.getMessage()).isEqualTo(Constants.ERROR_MESSAGE_DATATYPE);",
+   "expected": "Constants.ERROR_MESSAGE_DATATYPE",
+   "actual": "exception.getMessage()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/app/DBApp.java",
+    "class": "DBApp",
+    "method": "createTable",
+    "signature": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "start_line": 78,
+    "end_line": 96,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Creates a new table in the system with the specified parameters.\n@param strTableName           The name of the table.\n@param strClusteringKeyColumn The name of the clustering key column.\n@param htblColNameType        A Hashtable containing the name and data type\nof each column in the table.\n@param htblColNameMin         A Hashtable containing the name and minimum\nvalue of each column in the table.\n@param htblColNameMax         A Hashtable containing the name and maximum\nvalue of each column in the table.\n@throws DBAppException If the table name is invalid or if the table already\nexists.\n@throws ParseException\n@throws IOException    If an error occurs while creating the table files.",
+   "method_source": "\t@Override\n\tpublic void createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax) throws DBAppException {\n\n\t\tValidator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin,\n\t\t\t\thtblColNameMax);\n\n\t\tTable table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin, htblColNameMax);\n\t\tmyTables.add(strTableName);\n\t\twriter.write(table);\n\n\t\ttry {\n\t\t\ttable.createTableFiles();\n\t\t\tSerializer.serializeTable(table);\n\t\t} catch (IOException e) {\n\t\t\te.printStackTrace();\n\t\t}\n\t}",
+   "cfg": {
+    "method": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Validator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblCol...",
+      "start_line": 83,
+      "end_line": 84,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Table table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColN...",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "myTables.add(strTableName);",
+      "start_line": 87,
+      "end_line": 87,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "writer.write(table);",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 93,
+      "end_line": 95,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "table.createTableFiles();",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "Serializer.serializeTable(table);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "e.printStackTrace();",
+      "start_line": 94,
+      "end_line": 94,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testCreateTable_InvalidMinMax_ShouldFailCreation@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testCreateTable_InvalidMinMax_ShouldFailCreation",
+   "test_method_recorded_name": "testCreateTable_InvalidMinMax_ShouldFailCreation",
+   "assert_id": "testCreateTable_InvalidMinMax_ShouldFailCreation@1",
+   "variant": "dev",
+   "parent": "testCreateTable_InvalidMinMax_ShouldFailCreation@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(exception.getMessage()).isEqualTo(Constants.ERROR_MESSAGE_MIN_OR_MAX_NOT_VALID);",
+   "expected": "Constants.ERROR_MESSAGE_MIN_OR_MAX_NOT_VALID",
+   "actual": "exception.getMessage()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/app/DBApp.java",
+    "class": "DBApp",
+    "method": "createTable",
+    "signature": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "start_line": 78,
+    "end_line": 96,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "Creates a new table in the system with the specified parameters.\n@param strTableName           The name of the table.\n@param strClusteringKeyColumn The name of the clustering key column.\n@param htblColNameType        A Hashtable containing the name and data type\nof each column in the table.\n@param htblColNameMin         A Hashtable containing the name and minimum\nvalue of each column in the table.\n@param htblColNameMax         A Hashtable containing the name and maximum\nvalue of each column in the table.\n@throws DBAppException If the table name is invalid or if the table already\nexists.\n@throws ParseException\n@throws IOException    If an error occurs while creating the table files.",
+   "method_source": "\t@Override\n\tpublic void createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax) throws DBAppException {\n\n\t\tValidator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin,\n\t\t\t\thtblColNameMax);\n\n\t\tTable table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColNameMin, htblColNameMax);\n\t\tmyTables.add(strTableName);\n\t\twriter.write(table);\n\n\t\ttry {\n\t\t\ttable.createTableFiles();\n\t\t\tSerializer.serializeTable(table);\n\t\t} catch (IOException e) {\n\t\t\te.printStackTrace();\n\t\t}\n\t}",
+   "cfg": {
+    "method": "DBApp.createTable(String strTableName, String strClusteringKeyColumn,\n\t\t\tHashtable<String, String> htblColNameType, Hashtable<String, String> htblColNameMin,\n\t\t\tHashtable<String, String> htblColNameMax)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Validator.validateTableCreation(myTables, strTableName, strClusteringKeyColumn, htblCol...",
+      "start_line": 83,
+      "end_line": 84,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "Table table = new Table(strTableName, strClusteringKeyColumn, htblColNameType, htblColN...",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "myTables.add(strTableName);",
+      "start_line": 87,
+      "end_line": 87,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "writer.write(table);",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 93,
+      "end_line": 95,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "table.createTableFiles();",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "Serializer.serializeTable(table);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "e.printStackTrace();",
+      "start_line": 94,
+      "end_line": 94,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 7,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:YehiaFarghaly__database-engine@c5f961f2:DBAppTest:testUpdateTable_ValidInput_ShouldUpdateSuccessfully@1",
+   "project": "YehiaFarghaly/database-engine",
+   "bug": "YehiaFarghaly__database-engine@c5f961f2",
+   "population": "E1",
+   "test_class": "app.DBAppTest",
+   "test_method": "testUpdateTable_ValidInput_ShouldUpdateSuccessfully",
+   "test_method_recorded_name": "testUpdateTable_ValidInput_ShouldUpdateSuccessfully",
+   "assert_id": "testUpdateTable_ValidInput_ShouldUpdateSuccessfully@1",
+   "variant": "dev",
+   "parent": "testUpdateTable_ValidInput_ShouldUpdateSuccessfully@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "assertj",
+   "assert_text": "assertThat(updated.getCells().get(2).getValue()).isEqualTo(updatedName);",
+   "expected": "updatedName",
+   "actual": "updated.getCells().get(2).getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/storage/Tuple.java",
+    "class": "Tuple",
+    "method": "getCells",
+    "signature": "Tuple.getCells()",
+    "start_line": 24,
+    "end_line": 26,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "\tpublic Vector<Cell> getCells() {\n\t\treturn cells;\n\t}",
+   "cfg": {
+    "method": "Tuple.getCells()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return cells;",
+      "start_line": 25,
+      "end_line": 25,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

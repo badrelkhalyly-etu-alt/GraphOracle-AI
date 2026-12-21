@@ -1,0 +1,52 @@
+{
+ "project": "Cli",
+ "bug": 16,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli2.bug.BugCLI123Test::testMultipleChildOptions": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testParentOptionAndChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testSingleChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.DefaultingCommandLineTest::testGetOptions_Order": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.commandline.PreferencesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.PropertiesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.WriteableCommandLineImplTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugCLI123Test::testMultipleChildOptions": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testParentOptionAndChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testSingleChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.DefaultingCommandLineTest::testGetOptions_Order": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.commandline.PreferencesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.PropertiesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.WriteableCommandLineImplTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli2.bug.BugCLI123Test::testMultipleChildOptions": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testParentOptionAndChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testSingleChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.DefaultingCommandLineTest::testGetOptions_Order": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.commandline.PreferencesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.PropertiesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.WriteableCommandLineImplTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugCLI123Test::testMultipleChildOptions": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testParentOptionAndChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.bug.BugCLI123Test::testSingleChildOption": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.DefaultingCommandLineTest::testGetOptions_Order": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.cli2.commandline.PreferencesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.PropertiesCommandLineTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.cli2.commandline.WriteableCommandLineImplTest::testGetOptions_Order": "ERROR:java.lang.NoClassDefFoundError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CLI-123",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-123",
+ "revision_buggy": "eed25612b11caf1f4e6e572e58db4306f31803c9",
+ "revision_fixed": "f104dd060c6c88450ac9ee9eb818b26374512440"
+}

@@ -1,0 +1,2599 @@
+{
+ "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+ "instances": [
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_inline_interface_body@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_inline_interface_body",
+   "test_method_recorded_name": "test_inline_interface_body",
+   "assert_id": "test_inline_interface_body@2",
+   "variant": "dev",
+   "parent": "test_inline_interface_body@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{ type t }\", e.getModuleType().getText());",
+   "expected": "\"{ type t }\"",
+   "actual": "e.getModuleType().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getModuleType",
+    "signature": "RPsiInnerModule.getModuleType()",
+    "start_line": 24,
+    "end_line": 25,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiModuleType getModuleType();",
+   "cfg": {
+    "method": "RPsiInnerModule.getModuleType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_inline_interface_body@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_inline_interface_body",
+   "test_method_recorded_name": "test_inline_interface_body",
+   "assert_id": "test_inline_interface_body@3",
+   "variant": "dev",
+   "parent": "test_inline_interface_body@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{ type t = int }\", e.getBody().getText());",
+   "expected": "\"{ type t = int }\"",
+   "actual": "e.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_inline_interface@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_inline_interface",
+   "test_method_recorded_name": "test_inline_interface",
+   "assert_id": "test_inline_interface@3",
+   "variant": "dev",
+   "parent": "test_inline_interface@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{ let watchUrl: (url => unit) => watcherID }\", module.getModuleType().getText());",
+   "expected": "\"{ let watchUrl: (url => unit) => watcherID }\"",
+   "actual": "module.getModuleType().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getModuleType",
+    "signature": "RPsiInnerModule.getModuleType()",
+    "start_line": 24,
+    "end_line": 25,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiModuleType getModuleType();",
+   "cfg": {
+    "method": "RPsiInnerModule.getModuleType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_inline_interface@4",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_inline_interface",
+   "test_method_recorded_name": "test_inline_interface",
+   "assert_id": "test_inline_interface@4",
+   "variant": "dev",
+   "parent": "test_inline_interface@4",
+   "assert_kind": "assertNull",
+   "assert_style": "junit",
+   "assert_text": "assertNull(module.getBody());",
+   "expected": "",
+   "actual": "module.getBody()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_interface_with_constraints@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_interface_with_constraints",
+   "test_method_recorded_name": "test_interface_with_constraints",
+   "assert_id": "test_interface_with_constraints@2",
+   "variant": "dev",
+   "parent": "test_interface_with_constraints@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"I\", e.getModuleType().getText());",
+   "expected": "\"I\"",
+   "actual": "e.getModuleType().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getModuleType",
+    "signature": "RPsiInnerModule.getModuleType()",
+    "start_line": 24,
+    "end_line": 25,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiModuleType getModuleType();",
+   "cfg": {
+    "method": "RPsiInnerModule.getModuleType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "junit.framework.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_interface_with_constraints@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_interface_with_constraints",
+   "test_method_recorded_name": "test_interface_with_constraints",
+   "assert_id": "test_interface_with_constraints@3",
+   "variant": "dev",
+   "parent": "test_interface_with_constraints@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(myTypes.A_MODULE_NAME, e.getModuleType().getFirstChild().getNode().getElementType());",
+   "expected": "myTypes.A_MODULE_NAME",
+   "actual": "e.getModuleType().getFirstChild().getNode().getElementType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getModuleType",
+    "signature": "RPsiInnerModule.getModuleType()",
+    "start_line": 24,
+    "end_line": 25,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiModuleType getModuleType();",
+   "cfg": {
+    "method": "RPsiInnerModule.getModuleType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "junit.framework.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_interface_with_constraints@4",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_interface_with_constraints",
+   "test_method_recorded_name": "test_interface_with_constraints",
+   "assert_id": "test_interface_with_constraints@4",
+   "variant": "dev",
+   "parent": "test_interface_with_constraints@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"type t = X.t\", e.getConstraints().get(0).getText());",
+   "expected": "\"type t = X.t\"",
+   "actual": "e.getConstraints().get(0).getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getConstraints",
+    "signature": "RPsiInnerModule.getConstraints()",
+    "start_line": 30,
+    "end_line": 31,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @NotNull\n    List<RPsiTypeConstraint> getConstraints();",
+   "cfg": {
+    "method": "RPsiInnerModule.getConstraints()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "junit.framework.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_interface_with_constraints@5",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_interface_with_constraints",
+   "test_method_recorded_name": "test_interface_with_constraints",
+   "assert_id": "test_interface_with_constraints@5",
+   "variant": "dev",
+   "parent": "test_interface_with_constraints@5",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{}\", e.getBody().getText());",
+   "expected": "\"{}\"",
+   "actual": "e.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "junit.framework.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_annotation_after@1",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_annotation_after",
+   "test_method_recorded_name": "test_annotation_after",
+   "assert_id": "test_annotation_after@1",
+   "variant": "dev",
+   "parent": "test_annotation_after@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"module M = {}\", m.getText());",
+   "expected": "\"module M = {}\"",
+   "actual": "m.getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/ORUtil.java",
+    "class": "ORUtil",
+    "method": "findImmediateFirstChildOfClass",
+    "signature": "ORUtil.findImmediateFirstChildOfClass(@Nullable PsiElement element, @NotNull Class<T> clazz)",
+    "start_line": 233,
+    "end_line": 245,
+    "resolution": "traced-receiver:receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    public static <T extends PsiElement> T findImmediateFirstChildOfClass(@Nullable PsiElement element, @NotNull Class<T> clazz) {\n        PsiElement child = element == null ? null : element.getFirstChild();\n\n        while (child != null) {\n            if (clazz.isInstance(child)) {\n                return clazz.cast(child);\n            }\n            child = child.getNextSibling();\n        }\n\n        return null;\n    }",
+   "cfg": {
+    "method": "ORUtil.findImmediateFirstChildOfClass(@Nullable PsiElement element, @NotNull Class<T> clazz)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "PsiElement child = element == null ? null : element.getFirstChild();",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (child != null)",
+      "start_line": 237,
+      "end_line": 242,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (clazz.isInstance(child))",
+      "start_line": 238,
+      "end_line": 240,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return clazz.cast(child);",
+      "start_line": 239,
+      "end_line": 239,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "child = child.getNextSibling();",
+      "start_line": 241,
+      "end_line": 241,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 244,
+      "end_line": 244,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 13,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_annotation_after@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_annotation_after",
+   "test_method_recorded_name": "test_annotation_after",
+   "assert_id": "test_annotation_after@2",
+   "variant": "dev",
+   "parent": "test_annotation_after@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"@module\", a.getName());",
+   "expected": "\"@module\"",
+   "actual": "a.getName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/impl/RPsiAnnotation.java",
+    "class": "RPsiAnnotation",
+    "method": "getName",
+    "signature": "RPsiAnnotation.getName()",
+    "start_line": 20,
+    "end_line": 24,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public @Nullable String getName() {\n        PsiElement identifier = getNameIdentifier();\n        return identifier == null ? null : identifier.getText();\n    }",
+   "cfg": {
+    "method": "RPsiAnnotation.getName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "PsiElement identifier = getNameIdentifier();",
+      "start_line": 22,
+      "end_line": 22,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return identifier == null ? null : identifier.getText();",
+      "start_line": 23,
+      "end_line": 23,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_module@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_module",
+   "test_method_recorded_name": "test_module",
+   "assert_id": "test_module@3",
+   "variant": "dev",
+   "parent": "test_module@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{ open Css\\n let y = 1 }\", module.getBody().getText());",
+   "expected": "\"{ open Css\\n let y = 1 }\"",
+   "actual": "module.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_inner@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_inner",
+   "test_method_recorded_name": "test_alias_inner",
+   "assert_id": "test_alias_inner@2",
+   "variant": "dev",
+   "parent": "test_alias_inner@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"C.D\", ee.getBody().getText());",
+   "expected": "\"C.D\"",
+   "actual": "ee.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_inner@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_inner",
+   "test_method_recorded_name": "test_alias_inner",
+   "assert_id": "test_alias_inner@3",
+   "variant": "dev",
+   "parent": "test_alias_inner@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"C.D\", ee.getAlias());",
+   "expected": "\"C.D\"",
+   "actual": "ee.getAlias()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAlias",
+    "signature": "RPsiInnerModule.getAlias()",
+    "start_line": 11,
+    "end_line": 12,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    String getAlias();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAlias()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_inner@4",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_inner",
+   "test_method_recorded_name": "test_alias_inner",
+   "assert_id": "test_alias_inner@4",
+   "variant": "dev",
+   "parent": "test_alias_inner@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"D\", ee.getAliasSymbol().getText());",
+   "expected": "\"D\"",
+   "actual": "ee.getAliasSymbol().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAliasSymbol",
+    "signature": "RPsiInnerModule.getAliasSymbol()",
+    "start_line": 14,
+    "end_line": 15,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiUpperSymbol getAliasSymbol();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAliasSymbol()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_inner@5",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_inner",
+   "test_method_recorded_name": "test_alias_inner",
+   "assert_id": "test_alias_inner@5",
+   "variant": "dev",
+   "parent": "test_alias_inner@5",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(myTypes.A_MODULE_NAME, ee.getAliasSymbol().getNode().getElementType());",
+   "expected": "myTypes.A_MODULE_NAME",
+   "actual": "ee.getAliasSymbol().getNode().getElementType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAliasSymbol",
+    "signature": "RPsiInnerModule.getAliasSymbol()",
+    "start_line": 14,
+    "end_line": 15,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiUpperSymbol getAliasSymbol();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAliasSymbol()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_interface_sig_body@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_interface_sig_body",
+   "test_method_recorded_name": "test_interface_sig_body",
+   "assert_id": "test_interface_sig_body@2",
+   "variant": "dev",
+   "parent": "test_interface_sig_body@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"MType\", e.getModuleType().getText());",
+   "expected": "\"MType\"",
+   "actual": "e.getModuleType().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getModuleType",
+    "signature": "RPsiInnerModule.getModuleType()",
+    "start_line": 24,
+    "end_line": 25,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiModuleType getModuleType();",
+   "cfg": {
+    "method": "RPsiInnerModule.getModuleType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_interface_sig_body@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_interface_sig_body",
+   "test_method_recorded_name": "test_interface_sig_body",
+   "assert_id": "test_interface_sig_body@3",
+   "variant": "dev",
+   "parent": "test_interface_sig_body@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{ type t = int }\", e.getBody().getText());",
+   "expected": "\"{ type t = int }\"",
+   "actual": "e.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_decode_first_class_module@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_decode_first_class_module",
+   "test_method_recorded_name": "test_decode_first_class_module",
+   "assert_id": "test_decode_first_class_module@3",
+   "variant": "dev",
+   "parent": "test_decode_first_class_module@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"(unpack selectors)\", e.getBody().getText());",
+   "expected": "\"(unpack selectors)\"",
+   "actual": "e.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_path@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_path",
+   "test_method_recorded_name": "test_alias_path",
+   "assert_id": "test_alias_path@2",
+   "variant": "dev",
+   "parent": "test_alias_path@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Y.Z\", e.getAlias());",
+   "expected": "\"Y.Z\"",
+   "actual": "e.getAlias()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAlias",
+    "signature": "RPsiInnerModule.getAlias()",
+    "start_line": 11,
+    "end_line": 12,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    String getAlias();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAlias()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_path@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_path",
+   "test_method_recorded_name": "test_alias_path",
+   "assert_id": "test_alias_path@3",
+   "variant": "dev",
+   "parent": "test_alias_path@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Z\", e.getAliasSymbol().getText());",
+   "expected": "\"Z\"",
+   "actual": "e.getAliasSymbol().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAliasSymbol",
+    "signature": "RPsiInnerModule.getAliasSymbol()",
+    "start_line": 14,
+    "end_line": 15,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiUpperSymbol getAliasSymbol();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAliasSymbol()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias_path@4",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias_path",
+   "test_method_recorded_name": "test_alias_path",
+   "assert_id": "test_alias_path@4",
+   "variant": "dev",
+   "parent": "test_alias_path@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(myTypes.A_MODULE_NAME, e.getAliasSymbol().getNode().getElementType());",
+   "expected": "myTypes.A_MODULE_NAME",
+   "actual": "e.getAliasSymbol().getNode().getElementType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAliasSymbol",
+    "signature": "RPsiInnerModule.getAliasSymbol()",
+    "start_line": 14,
+    "end_line": 15,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiUpperSymbol getAliasSymbol();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAliasSymbol()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias@2",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias",
+   "test_method_recorded_name": "test_alias",
+   "assert_id": "test_alias@2",
+   "variant": "dev",
+   "parent": "test_alias@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Y\", e.getAlias());",
+   "expected": "\"Y\"",
+   "actual": "e.getAlias()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAlias",
+    "signature": "RPsiInnerModule.getAlias()",
+    "start_line": 11,
+    "end_line": 12,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    String getAlias();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAlias()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias",
+   "test_method_recorded_name": "test_alias",
+   "assert_id": "test_alias@3",
+   "variant": "dev",
+   "parent": "test_alias@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"Y\", e.getAliasSymbol().getText());",
+   "expected": "\"Y\"",
+   "actual": "e.getAliasSymbol().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAliasSymbol",
+    "signature": "RPsiInnerModule.getAliasSymbol()",
+    "start_line": 14,
+    "end_line": 15,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiUpperSymbol getAliasSymbol();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAliasSymbol()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_alias@4",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_alias",
+   "test_method_recorded_name": "test_alias",
+   "assert_id": "test_alias@4",
+   "variant": "dev",
+   "parent": "test_alias@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(myTypes.A_MODULE_NAME, e.getAliasSymbol().getNode().getElementType());",
+   "expected": "myTypes.A_MODULE_NAME",
+   "actual": "e.getAliasSymbol().getNode().getElementType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getAliasSymbol",
+    "signature": "RPsiInnerModule.getAliasSymbol()",
+    "start_line": 14,
+    "end_line": 15,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    RPsiUpperSymbol getAliasSymbol();",
+   "cfg": {
+    "method": "RPsiInnerModule.getAliasSymbol()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:giraud__reasonml-idea-plugin@f665f0fc:ModuleParsingTest:test_empty@3",
+   "project": "giraud/reasonml-idea-plugin",
+   "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+   "population": "E1",
+   "test_class": "com.reason.lang.rescript.ModuleParsingTest",
+   "test_method": "test_empty",
+   "test_method_recorded_name": "test_empty",
+   "assert_id": "test_empty@3",
+   "variant": "dev",
+   "parent": "test_empty@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"{}\", e.getBody().getText());",
+   "expected": "\"{}\"",
+   "actual": "e.getBody().getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/reason/lang/core/psi/RPsiInnerModule.java",
+    "class": "RPsiInnerModule",
+    "method": "getBody",
+    "signature": "RPsiInnerModule.getBody()",
+    "start_line": 27,
+    "end_line": 28,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Nullable\n    PsiElement getBody();",
+   "cfg": {
+    "method": "RPsiInnerModule.getBody()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

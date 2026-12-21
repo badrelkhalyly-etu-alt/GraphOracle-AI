@@ -1,0 +1,647 @@
+{
+ "bug": "fishercoder1534__Leetcode@2110c6b0",
+ "instances": [
+  {
+   "instance_id": "GB:fishercoder1534__Leetcode@2110c6b0:_235Test:test1@1",
+   "project": "fishercoder1534/Leetcode",
+   "bug": "fishercoder1534__Leetcode@2110c6b0",
+   "population": "E1",
+   "test_class": "com.fishercoder._235Test",
+   "test_method": "test1",
+   "test_method_recorded_name": "test1",
+   "assert_id": "test1@1",
+   "variant": "dev",
+   "parent": "test1@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(root, solution1.lowestCommonAncestor(root, p, q));",
+   "expected": "root",
+   "actual": "solution1.lowestCommonAncestor(root, p, q)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/fishercoder/solutions/_235.java",
+    "class": "_235.Solution1",
+    "method": "lowestCommonAncestor",
+    "signature": "_235.Solution1.lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)",
+    "start_line": 8,
+    "end_line": 19,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n            if (root == null || p == root || q == root) {\n                return root;\n            }\n            if ((root.val - p.val) * (root.val - q.val) > 0) {\n                if (root.val - p.val > 0) {\n                    return lowestCommonAncestor(root.left, p, q);\n                }\n                return lowestCommonAncestor(root.right, p, q);\n            }\n            return root;\n        }",
+   "cfg": {
+    "method": "_235.Solution1.lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (root == null || p == root || q == root)",
+      "start_line": 9,
+      "end_line": 11,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return root;",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if ((root.val - p.val) * (root.val - q.val) > 0)",
+      "start_line": 12,
+      "end_line": 17,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (root.val - p.val > 0)",
+      "start_line": 13,
+      "end_line": 15,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return lowestCommonAncestor(root.left, p, q);",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return lowestCommonAncestor(root.right, p, q);",
+      "start_line": 16,
+      "end_line": 16,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return root;",
+      "start_line": 18,
+      "end_line": 18,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fishercoder1534__Leetcode@2110c6b0:_235Test:test2@1",
+   "project": "fishercoder1534/Leetcode",
+   "bug": "fishercoder1534__Leetcode@2110c6b0",
+   "population": "E1",
+   "test_class": "com.fishercoder._235Test",
+   "test_method": "test2",
+   "test_method_recorded_name": "test2",
+   "assert_id": "test2@1",
+   "variant": "dev",
+   "parent": "test2@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(p, solution1.lowestCommonAncestor(root, p, q));",
+   "expected": "p",
+   "actual": "solution1.lowestCommonAncestor(root, p, q)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/fishercoder/solutions/_235.java",
+    "class": "_235.Solution1",
+    "method": "lowestCommonAncestor",
+    "signature": "_235.Solution1.lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)",
+    "start_line": 8,
+    "end_line": 19,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n            if (root == null || p == root || q == root) {\n                return root;\n            }\n            if ((root.val - p.val) * (root.val - q.val) > 0) {\n                if (root.val - p.val > 0) {\n                    return lowestCommonAncestor(root.left, p, q);\n                }\n                return lowestCommonAncestor(root.right, p, q);\n            }\n            return root;\n        }",
+   "cfg": {
+    "method": "_235.Solution1.lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (root == null || p == root || q == root)",
+      "start_line": 9,
+      "end_line": 11,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return root;",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if ((root.val - p.val) * (root.val - q.val) > 0)",
+      "start_line": 12,
+      "end_line": 17,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (root.val - p.val > 0)",
+      "start_line": 13,
+      "end_line": 15,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return lowestCommonAncestor(root.left, p, q);",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return lowestCommonAncestor(root.right, p, q);",
+      "start_line": 16,
+      "end_line": 16,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return root;",
+      "start_line": 18,
+      "end_line": 18,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:fishercoder1534__Leetcode@2110c6b0:_235Test:test3@1",
+   "project": "fishercoder1534/Leetcode",
+   "bug": "fishercoder1534__Leetcode@2110c6b0",
+   "population": "E1",
+   "test_class": "com.fishercoder._235Test",
+   "test_method": "test3",
+   "test_method_recorded_name": "test3",
+   "assert_id": "test3@1",
+   "variant": "dev",
+   "parent": "test3@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(root, solution1.lowestCommonAncestor(root, p, q));",
+   "expected": "root",
+   "actual": "solution1.lowestCommonAncestor(root, p, q)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/fishercoder/solutions/_235.java",
+    "class": "_235.Solution1",
+    "method": "lowestCommonAncestor",
+    "signature": "_235.Solution1.lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)",
+    "start_line": 8,
+    "end_line": 19,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n            if (root == null || p == root || q == root) {\n                return root;\n            }\n            if ((root.val - p.val) * (root.val - q.val) > 0) {\n                if (root.val - p.val > 0) {\n                    return lowestCommonAncestor(root.left, p, q);\n                }\n                return lowestCommonAncestor(root.right, p, q);\n            }\n            return root;\n        }",
+   "cfg": {
+    "method": "_235.Solution1.lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (root == null || p == root || q == root)",
+      "start_line": 9,
+      "end_line": 11,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return root;",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if ((root.val - p.val) * (root.val - q.val) > 0)",
+      "start_line": 12,
+      "end_line": 17,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (root.val - p.val > 0)",
+      "start_line": 13,
+      "end_line": 15,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return lowestCommonAncestor(root.left, p, q);",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return lowestCommonAncestor(root.right, p, q);",
+      "start_line": 16,
+      "end_line": 16,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return root;",
+      "start_line": 18,
+      "end_line": 18,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

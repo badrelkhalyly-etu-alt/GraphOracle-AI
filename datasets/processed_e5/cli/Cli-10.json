@@ -1,0 +1,28 @@
+{
+ "project": "Cli",
+ "bug": 10,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.ParseRequiredTest::testReuseOptionsTwice": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.cli.ParseRequiredTest::testReuseOptionsTwice": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.ParseRequiredTest::testReuseOptionsTwice": "PASS"
+   },
+   {
+    "org.apache.commons.cli.ParseRequiredTest::testReuseOptionsTwice": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CLI-156",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-156",
+ "revision_buggy": "d0f6128191443bbf49e1c9fde616f87c16486db4",
+ "revision_fixed": "d72a578a8949e4b1c437ec55997d8786836f139c"
+}

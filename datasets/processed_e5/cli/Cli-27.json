@@ -1,0 +1,36 @@
+{
+ "project": "Cli",
+ "bug": 27,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.BasicParserTest::testOptionGroupLong": "ERROR:junit.framework.ComparisonFailure",
+    "org.apache.commons.cli.GnuParserTest::testOptionGroupLong": "ERROR:junit.framework.ComparisonFailure",
+    "org.apache.commons.cli.PosixParserTest::testOptionGroupLong": "ERROR:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.cli.BasicParserTest::testOptionGroupLong": "ERROR:junit.framework.ComparisonFailure",
+    "org.apache.commons.cli.GnuParserTest::testOptionGroupLong": "ERROR:junit.framework.ComparisonFailure",
+    "org.apache.commons.cli.PosixParserTest::testOptionGroupLong": "ERROR:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.BasicParserTest::testOptionGroupLong": "PASS",
+    "org.apache.commons.cli.GnuParserTest::testOptionGroupLong": "PASS",
+    "org.apache.commons.cli.PosixParserTest::testOptionGroupLong": "PASS"
+   },
+   {
+    "org.apache.commons.cli.BasicParserTest::testOptionGroupLong": "PASS",
+    "org.apache.commons.cli.GnuParserTest::testOptionGroupLong": "PASS",
+    "org.apache.commons.cli.PosixParserTest::testOptionGroupLong": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CLI-182",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-182",
+ "revision_buggy": "6a999186695d404ccb6c1528df68fe2eb42863c2",
+ "revision_fixed": "4c971f08861e8cefb8ca9ac20799bfdad4e973a4"
+}

@@ -1,0 +1,38 @@
+{
+ "project": "Cli",
+ "bug": 31,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testDefaultArgName": "ERROR:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testDefaultArgName": "ERROR:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testDefaultArgName": "PASS"
+   },
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testDefaultArgName": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 11.0,
+ "instances": [],
+ "report_id": "CLI-205",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-205",
+ "revision_buggy": "4381ba54c845402f18760fb04ff1f6db1922f6b2",
+ "revision_fixed": "4d2c8a22d1e1831858029b8ef225a07f4445a221"
+}

@@ -1,0 +1,28 @@
+{
+ "project": "Cli",
+ "bug": 40,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.TypeHandlerTest::testCreateValueInteger_failure": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.cli.TypeHandlerTest::testCreateValueInteger_failure": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.TypeHandlerTest::testCreateValueInteger_failure": "PASS"
+   },
+   {
+    "org.apache.commons.cli.TypeHandlerTest::testCreateValueInteger_failure": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CLI-282",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-282",
+ "revision_buggy": "e400f9256a2af526e9a06b9d5d2965965109a8db",
+ "revision_fixed": "b0024d482050a08efc36c3cabee37c0af0e57a10"
+}

@@ -1,0 +1,28 @@
+{
+ "project": "Cli",
+ "bug": 13,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli2.bug.BugLoopingOptionLookAlikeTest::testLoopingOptionLookAlike2": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugLoopingOptionLookAlikeTest::testLoopingOptionLookAlike2": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli2.bug.BugLoopingOptionLookAlikeTest::testLoopingOptionLookAlike2": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugLoopingOptionLookAlikeTest::testLoopingOptionLookAlike2": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CLI-61",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-61",
+ "revision_buggy": "e2ba946ea0e01c36c84f97f483e1d22cfd64b917",
+ "revision_fixed": "538fb6889f0387a40b821cfb315685e929110736"
+}

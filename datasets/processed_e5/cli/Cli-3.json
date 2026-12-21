@@ -1,0 +1,31 @@
+{
+ "project": "Cli",
+ "bug": 3,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern": "PASS"
+   },
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern": "PASS"
+   }
+  ]
+ },
+ "compile_errors": {
+  "p1_buggy": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=44791 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n/tmp/go-work-e5/Cli-3/overlay_p1_buggy/org/apache/commons/cli/PatternOptionBuilderTest.java:81: error: exception MalformedURLException is never thrown in body of corresponding try statement\n       catch( java.net.MalformedURLException exp ) {\n       ^\nNote: Some input files use unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n"
+ },
+ "reason": "instrumented compilation failed",
+ "report_id": "cli-1",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-1",
+ "revision_buggy": "85248e8ae52232ed75c2b4c52d4071bdf192db37",
+ "revision_fixed": "d35f2fa7a06457469a617677eeb4c1dc21484006"
+}

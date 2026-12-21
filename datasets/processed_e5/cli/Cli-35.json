@@ -1,0 +1,28 @@
+{
+ "project": "Cli",
+ "bug": 35,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch": "ERROR:org.apache.commons.cli.AmbiguousOptionException"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch": "ERROR:org.apache.commons.cli.AmbiguousOptionException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CLI-252",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-252",
+ "revision_buggy": "a154084dbf5af77f6f3a64a7561fd77aadb78429",
+ "revision_fixed": "085a1538fa20d8e48faad49eaffd697f024bf1af"
+}

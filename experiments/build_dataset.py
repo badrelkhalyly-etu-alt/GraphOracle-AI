@@ -35,13 +35,15 @@ sys.path[:0] = [str(ROOT / "java-analyzer"), str(ROOT / "decision-engine")]
 
 from goanalyzer.parse import parse, iter_methods, text, walk  # noqa: E402
 from goanalyzer.cfg import build_cfg  # noqa: E402
+from goanalyzer.resolve import TypeAwareResolver
 from goanalyzer.instrument import extract_assertions, make_variants, instrument  # noqa: E402
 from goanalyzer import execution as ex  # noqa: E402
 
 import os
 D4J = Path(os.environ.get("GO_D4J", "/opt/data/defects4j/framework/projects"))
 _TP = Path(os.environ.get("GO_THIRD_PARTY", "/opt/data"))
-REPOS = {"Lang": _TP / "commons-lang", "Math": _TP / "commons-math"}
+REPOS = {"Lang": _TP / "commons-lang", "Math": _TP / "commons-math", "Cli": _TP / "commons-cli",
+         "Csv": _TP / "commons-csv", "Codec": _TP / "commons-codec"}
 
 
 def sh(cmd, **kw):
@@ -128,7 +130,8 @@ def _arity(params: str) -> int:
     return n
 
 
-MUTANTS_PER_METHOD = 6
+TYPE_AWARE = os.environ.get("GO_TYPE_AWARE", "1") == "1"  # S3; set 0 to reproduce v1 exactly
+MUTANTS_PER_METHOD = int(os.environ.get("GO_MUTANTS", "6"))  # 0 disables the B3 mutation stage
 
 
 def mutation_stage(instances, src_root: Path, test_root: Path, work: Path, runtime: Path, tests_arg, bid, log):
@@ -344,6 +347,8 @@ def process_bug(project: str, bid: int, rev_b: str, rev_f: str, work_root: Path,
                 excluded["side_effect_mismatch"] += 1
                 continue
             path, m, how = index.resolve(a.qualified_calls, focal_guess)
+            if m is None and TYPE_AWARE:  # S3 fallback: v1-resolved oracles keep their focal method
+                path, m, how = TypeAwareResolver(index).resolve(a.actual, src, a.test_method, a.stmt_start)
             if m is None:
                 excluded["unresolved_focal"] += 1
                 continue

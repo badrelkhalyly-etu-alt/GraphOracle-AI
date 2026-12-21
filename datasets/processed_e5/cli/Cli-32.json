@@ -1,0 +1,2133 @@
+{
+ "project": "Cli",
+ "bug": 32,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testRenderWrappedTextWordCut": "ERROR:java.lang.StringIndexOutOfBoundsException",
+    "org.apache.commons.cli.HelpFormatterTest::testFindWrapPos": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testRenderWrappedTextWordCut": "ERROR:java.lang.StringIndexOutOfBoundsException",
+    "org.apache.commons.cli.HelpFormatterTest::testFindWrapPos": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testRenderWrappedTextWordCut": "PASS",
+    "org.apache.commons.cli.HelpFormatterTest::testFindWrapPos": "PASS"
+   },
+   {
+    "org.apache.commons.cli.HelpFormatterTest::testRenderWrappedTextWordCut": "PASS",
+    "org.apache.commons.cli.HelpFormatterTest::testFindWrapPos": "PASS"
+   }
+  ]
+ },
+ "n_instances": 5,
+ "n_dev_assertions": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 5,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 12.3,
+ "instances": [
+  {
+   "instance_id": "Cli-32:HelpFormatterTest:testFindWrapPos@1",
+   "project": "Cli",
+   "bug": "Cli-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.cli.HelpFormatterTest",
+   "test_method": "testFindWrapPos",
+   "assert_id": "testFindWrapPos@1",
+   "variant": "dev",
+   "parent": "testFindWrapPos@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"wrap position\", 7, hf.findWrapPos(text, 8, 0));",
+   "expected": "7",
+   "actual": "hf.findWrapPos(text, 8, 0)",
+   "message": "\"wrap position\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/HelpFormatter.java",
+    "class": "HelpFormatter",
+    "method": "findWrapPos",
+    "signature": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "start_line": 902,
+    "end_line": 943,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Finds the next text wrap position after <code>startPos</code> for the\ntext in <code>text</code> with the column width <code>width</code>.\nThe wrap point is the last position before startPos+width having a\nwhitespace character (space, \\n, \\r). If there is no whitespace character\nbefore startPos+width, it will return startPos+width.\n@param text The text being searched for the wrap position\n@param width width of the wrapped text\n@param startPos position from which to start the lookup whitespace\ncharacter\n@return postion on which the text must be wrapped or -1 if the wrap\nposition is at the end of the text",
+   "method_source": "    protected int findWrapPos(String text, int width, int startPos)\n    {\n        int pos;\n        \n        // the line ends before the max wrap pos or a new line char found\n        if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width)\n                || ((pos = text.indexOf('\\t', startPos)) != -1 && pos <= width))\n        {\n            return pos + 1;\n        }\n        else if (startPos + width >= text.length())\n        {\n            return -1;\n        }\n\n\n        // look for the last whitespace character before startPos+width\n        pos = startPos + width;\n\n        char c;\n\n        while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ')\n                && (c != '\\n') && (c != '\\r'))\n        {\n            --pos;\n        }\n\n        // if we found it - just return\n        if (pos > startPos)\n        {\n            return pos;\n        }\n        \n        // if we didn't find one, simply chop at startPos+width\n        pos = startPos + width;\n        while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ')\n               && (c != '\\n') && (c != '\\r'))\n        {\n            ++pos;\n        }        \n        return pos == text.length() ? -1 : pos;\n    }",
+   "cfg": {
+    "method": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int pos;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width) || ((pos = text.indexO...",
+      "start_line": 907,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return pos + 1;",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (startPos + width >= text.length())",
+      "start_line": 912,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return -1;",
+      "start_line": 914,
+      "end_line": 914,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 919,
+      "end_line": 919,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "char c;",
+      "start_line": 921,
+      "end_line": 921,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c != '\\r'))",
+      "start_line": 923,
+      "end_line": 927,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "--pos;",
+      "start_line": 926,
+      "end_line": 926,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (pos > startPos)",
+      "start_line": 930,
+      "end_line": 933,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return pos;",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 936,
+      "end_line": 936,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c !...",
+      "start_line": 937,
+      "end_line": 941,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "++pos;",
+      "start_line": 940,
+      "end_line": 940,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return pos == text.length() ? -1 : pos;",
+      "start_line": 942,
+      "end_line": 942,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 18,
+     "n_edges": 26,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 16,
+     "n_predicates": 5,
+     "n_loops": 2,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "907": [
+     3,
+     11,
+     3,
+     1
+    ],
+    "908": [
+     3,
+     5,
+     3,
+     1
+    ],
+    "910": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     6,
+     0,
+     2
+    ],
+    "914": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "919": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "923": [
+     0,
+     16,
+     2,
+     6
+    ],
+    "926": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "930": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "932": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "936": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "937": [
+     0,
+     17,
+     3,
+     5
+    ],
+    "940": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "942": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-32:HelpFormatterTest:testFindWrapPos@2",
+   "project": "Cli",
+   "bug": "Cli-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.cli.HelpFormatterTest",
+   "test_method": "testFindWrapPos",
+   "assert_id": "testFindWrapPos@2",
+   "variant": "dev",
+   "parent": "testFindWrapPos@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"wrap position 2\", -1, hf.findWrapPos(text, 8, 8));",
+   "expected": "-1",
+   "actual": "hf.findWrapPos(text, 8, 8)",
+   "message": "\"wrap position 2\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/HelpFormatter.java",
+    "class": "HelpFormatter",
+    "method": "findWrapPos",
+    "signature": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "start_line": 902,
+    "end_line": 943,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Finds the next text wrap position after <code>startPos</code> for the\ntext in <code>text</code> with the column width <code>width</code>.\nThe wrap point is the last position before startPos+width having a\nwhitespace character (space, \\n, \\r). If there is no whitespace character\nbefore startPos+width, it will return startPos+width.\n@param text The text being searched for the wrap position\n@param width width of the wrapped text\n@param startPos position from which to start the lookup whitespace\ncharacter\n@return postion on which the text must be wrapped or -1 if the wrap\nposition is at the end of the text",
+   "method_source": "    protected int findWrapPos(String text, int width, int startPos)\n    {\n        int pos;\n        \n        // the line ends before the max wrap pos or a new line char found\n        if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width)\n                || ((pos = text.indexOf('\\t', startPos)) != -1 && pos <= width))\n        {\n            return pos + 1;\n        }\n        else if (startPos + width >= text.length())\n        {\n            return -1;\n        }\n\n\n        // look for the last whitespace character before startPos+width\n        pos = startPos + width;\n\n        char c;\n\n        while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ')\n                && (c != '\\n') && (c != '\\r'))\n        {\n            --pos;\n        }\n\n        // if we found it - just return\n        if (pos > startPos)\n        {\n            return pos;\n        }\n        \n        // if we didn't find one, simply chop at startPos+width\n        pos = startPos + width;\n        while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ')\n               && (c != '\\n') && (c != '\\r'))\n        {\n            ++pos;\n        }        \n        return pos == text.length() ? -1 : pos;\n    }",
+   "cfg": {
+    "method": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int pos;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width) || ((pos = text.indexO...",
+      "start_line": 907,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return pos + 1;",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (startPos + width >= text.length())",
+      "start_line": 912,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return -1;",
+      "start_line": 914,
+      "end_line": 914,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 919,
+      "end_line": 919,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "char c;",
+      "start_line": 921,
+      "end_line": 921,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c != '\\r'))",
+      "start_line": 923,
+      "end_line": 927,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "--pos;",
+      "start_line": 926,
+      "end_line": 926,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (pos > startPos)",
+      "start_line": 930,
+      "end_line": 933,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return pos;",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 936,
+      "end_line": 936,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c !...",
+      "start_line": 937,
+      "end_line": 941,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "++pos;",
+      "start_line": 940,
+      "end_line": 940,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return pos == text.length() ? -1 : pos;",
+      "start_line": 942,
+      "end_line": 942,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 18,
+     "n_edges": 26,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 16,
+     "n_predicates": 5,
+     "n_loops": 2,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "907": [
+     3,
+     11,
+     3,
+     1
+    ],
+    "908": [
+     3,
+     5,
+     3,
+     1
+    ],
+    "910": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     6,
+     0,
+     2
+    ],
+    "914": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "919": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "923": [
+     0,
+     16,
+     2,
+     6
+    ],
+    "926": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "930": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "932": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "936": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "937": [
+     0,
+     17,
+     3,
+     5
+    ],
+    "940": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "942": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-32:HelpFormatterTest:testFindWrapPos@3",
+   "project": "Cli",
+   "bug": "Cli-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.cli.HelpFormatterTest",
+   "test_method": "testFindWrapPos",
+   "assert_id": "testFindWrapPos@3",
+   "variant": "dev",
+   "parent": "testFindWrapPos@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"wrap position 3\", 3, hf.findWrapPos(text, 3, 0));",
+   "expected": "3",
+   "actual": "hf.findWrapPos(text, 3, 0)",
+   "message": "\"wrap position 3\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/HelpFormatter.java",
+    "class": "HelpFormatter",
+    "method": "findWrapPos",
+    "signature": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "start_line": 902,
+    "end_line": 943,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Finds the next text wrap position after <code>startPos</code> for the\ntext in <code>text</code> with the column width <code>width</code>.\nThe wrap point is the last position before startPos+width having a\nwhitespace character (space, \\n, \\r). If there is no whitespace character\nbefore startPos+width, it will return startPos+width.\n@param text The text being searched for the wrap position\n@param width width of the wrapped text\n@param startPos position from which to start the lookup whitespace\ncharacter\n@return postion on which the text must be wrapped or -1 if the wrap\nposition is at the end of the text",
+   "method_source": "    protected int findWrapPos(String text, int width, int startPos)\n    {\n        int pos;\n        \n        // the line ends before the max wrap pos or a new line char found\n        if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width)\n                || ((pos = text.indexOf('\\t', startPos)) != -1 && pos <= width))\n        {\n            return pos + 1;\n        }\n        else if (startPos + width >= text.length())\n        {\n            return -1;\n        }\n\n\n        // look for the last whitespace character before startPos+width\n        pos = startPos + width;\n\n        char c;\n\n        while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ')\n                && (c != '\\n') && (c != '\\r'))\n        {\n            --pos;\n        }\n\n        // if we found it - just return\n        if (pos > startPos)\n        {\n            return pos;\n        }\n        \n        // if we didn't find one, simply chop at startPos+width\n        pos = startPos + width;\n        while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ')\n               && (c != '\\n') && (c != '\\r'))\n        {\n            ++pos;\n        }        \n        return pos == text.length() ? -1 : pos;\n    }",
+   "cfg": {
+    "method": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int pos;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width) || ((pos = text.indexO...",
+      "start_line": 907,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return pos + 1;",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (startPos + width >= text.length())",
+      "start_line": 912,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return -1;",
+      "start_line": 914,
+      "end_line": 914,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 919,
+      "end_line": 919,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "char c;",
+      "start_line": 921,
+      "end_line": 921,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c != '\\r'))",
+      "start_line": 923,
+      "end_line": 927,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "--pos;",
+      "start_line": 926,
+      "end_line": 926,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (pos > startPos)",
+      "start_line": 930,
+      "end_line": 933,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return pos;",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 936,
+      "end_line": 936,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c !...",
+      "start_line": 937,
+      "end_line": 941,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "++pos;",
+      "start_line": 940,
+      "end_line": 940,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return pos == text.length() ? -1 : pos;",
+      "start_line": 942,
+      "end_line": 942,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 18,
+     "n_edges": 26,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 16,
+     "n_predicates": 5,
+     "n_loops": 2,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "907": [
+     3,
+     11,
+     3,
+     1
+    ],
+    "908": [
+     3,
+     5,
+     3,
+     1
+    ],
+    "910": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     6,
+     0,
+     2
+    ],
+    "914": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "919": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "923": [
+     0,
+     16,
+     2,
+     6
+    ],
+    "926": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "930": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "932": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "936": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "937": [
+     0,
+     17,
+     3,
+     5
+    ],
+    "940": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "942": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-32:HelpFormatterTest:testFindWrapPos@4",
+   "project": "Cli",
+   "bug": "Cli-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.cli.HelpFormatterTest",
+   "test_method": "testFindWrapPos",
+   "assert_id": "testFindWrapPos@4",
+   "variant": "dev",
+   "parent": "testFindWrapPos@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"wrap position 4\", 6, hf.findWrapPos(text, 6, 0));",
+   "expected": "6",
+   "actual": "hf.findWrapPos(text, 6, 0)",
+   "message": "\"wrap position 4\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/HelpFormatter.java",
+    "class": "HelpFormatter",
+    "method": "findWrapPos",
+    "signature": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "start_line": 902,
+    "end_line": 943,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Finds the next text wrap position after <code>startPos</code> for the\ntext in <code>text</code> with the column width <code>width</code>.\nThe wrap point is the last position before startPos+width having a\nwhitespace character (space, \\n, \\r). If there is no whitespace character\nbefore startPos+width, it will return startPos+width.\n@param text The text being searched for the wrap position\n@param width width of the wrapped text\n@param startPos position from which to start the lookup whitespace\ncharacter\n@return postion on which the text must be wrapped or -1 if the wrap\nposition is at the end of the text",
+   "method_source": "    protected int findWrapPos(String text, int width, int startPos)\n    {\n        int pos;\n        \n        // the line ends before the max wrap pos or a new line char found\n        if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width)\n                || ((pos = text.indexOf('\\t', startPos)) != -1 && pos <= width))\n        {\n            return pos + 1;\n        }\n        else if (startPos + width >= text.length())\n        {\n            return -1;\n        }\n\n\n        // look for the last whitespace character before startPos+width\n        pos = startPos + width;\n\n        char c;\n\n        while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ')\n                && (c != '\\n') && (c != '\\r'))\n        {\n            --pos;\n        }\n\n        // if we found it - just return\n        if (pos > startPos)\n        {\n            return pos;\n        }\n        \n        // if we didn't find one, simply chop at startPos+width\n        pos = startPos + width;\n        while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ')\n               && (c != '\\n') && (c != '\\r'))\n        {\n            ++pos;\n        }        \n        return pos == text.length() ? -1 : pos;\n    }",
+   "cfg": {
+    "method": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int pos;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width) || ((pos = text.indexO...",
+      "start_line": 907,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return pos + 1;",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (startPos + width >= text.length())",
+      "start_line": 912,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return -1;",
+      "start_line": 914,
+      "end_line": 914,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 919,
+      "end_line": 919,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "char c;",
+      "start_line": 921,
+      "end_line": 921,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c != '\\r'))",
+      "start_line": 923,
+      "end_line": 927,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "--pos;",
+      "start_line": 926,
+      "end_line": 926,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (pos > startPos)",
+      "start_line": 930,
+      "end_line": 933,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return pos;",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 936,
+      "end_line": 936,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c !...",
+      "start_line": 937,
+      "end_line": 941,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "++pos;",
+      "start_line": 940,
+      "end_line": 940,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return pos == text.length() ? -1 : pos;",
+      "start_line": 942,
+      "end_line": 942,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 18,
+     "n_edges": 26,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 16,
+     "n_predicates": 5,
+     "n_loops": 2,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "907": [
+     3,
+     11,
+     3,
+     1
+    ],
+    "908": [
+     3,
+     5,
+     3,
+     1
+    ],
+    "910": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     6,
+     0,
+     2
+    ],
+    "914": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "919": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "923": [
+     0,
+     16,
+     2,
+     6
+    ],
+    "926": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "930": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "932": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "936": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "937": [
+     0,
+     17,
+     3,
+     5
+    ],
+    "940": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "942": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-32:HelpFormatterTest:testFindWrapPos@5",
+   "project": "Cli",
+   "bug": "Cli-32",
+   "bug_num": 32,
+   "test_class": "org.apache.commons.cli.HelpFormatterTest",
+   "test_method": "testFindWrapPos",
+   "assert_id": "testFindWrapPos@5",
+   "variant": "dev",
+   "parent": "testFindWrapPos@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"wrap position 4\", -1, hf.findWrapPos(text, 6, 7));",
+   "expected": "-1",
+   "actual": "hf.findWrapPos(text, 6, 7)",
+   "message": "\"wrap position 4\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/HelpFormatter.java",
+    "class": "HelpFormatter",
+    "method": "findWrapPos",
+    "signature": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "start_line": 902,
+    "end_line": 943,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Finds the next text wrap position after <code>startPos</code> for the\ntext in <code>text</code> with the column width <code>width</code>.\nThe wrap point is the last position before startPos+width having a\nwhitespace character (space, \\n, \\r). If there is no whitespace character\nbefore startPos+width, it will return startPos+width.\n@param text The text being searched for the wrap position\n@param width width of the wrapped text\n@param startPos position from which to start the lookup whitespace\ncharacter\n@return postion on which the text must be wrapped or -1 if the wrap\nposition is at the end of the text",
+   "method_source": "    protected int findWrapPos(String text, int width, int startPos)\n    {\n        int pos;\n        \n        // the line ends before the max wrap pos or a new line char found\n        if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width)\n                || ((pos = text.indexOf('\\t', startPos)) != -1 && pos <= width))\n        {\n            return pos + 1;\n        }\n        else if (startPos + width >= text.length())\n        {\n            return -1;\n        }\n\n\n        // look for the last whitespace character before startPos+width\n        pos = startPos + width;\n\n        char c;\n\n        while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ')\n                && (c != '\\n') && (c != '\\r'))\n        {\n            --pos;\n        }\n\n        // if we found it - just return\n        if (pos > startPos)\n        {\n            return pos;\n        }\n        \n        // if we didn't find one, simply chop at startPos+width\n        pos = startPos + width;\n        while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ')\n               && (c != '\\n') && (c != '\\r'))\n        {\n            ++pos;\n        }        \n        return pos == text.length() ? -1 : pos;\n    }",
+   "cfg": {
+    "method": "HelpFormatter.findWrapPos(String text, int width, int startPos)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int pos;",
+      "start_line": 904,
+      "end_line": 904,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (((pos = text.indexOf('\\n', startPos)) != -1 && pos <= width) || ((pos = text.indexO...",
+      "start_line": 907,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return pos + 1;",
+      "start_line": 910,
+      "end_line": 910,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (startPos + width >= text.length())",
+      "start_line": 912,
+      "end_line": 915,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return -1;",
+      "start_line": 914,
+      "end_line": 914,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 919,
+      "end_line": 919,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "char c;",
+      "start_line": 921,
+      "end_line": 921,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while ((pos >= startPos) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c != '\\r'))",
+      "start_line": 923,
+      "end_line": 927,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "--pos;",
+      "start_line": 926,
+      "end_line": 926,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (pos > startPos)",
+      "start_line": 930,
+      "end_line": 933,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return pos;",
+      "start_line": 932,
+      "end_line": 932,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "pos = startPos + width;",
+      "start_line": 936,
+      "end_line": 936,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while ((pos <= text.length()) && ((c = text.charAt(pos)) != ' ') && (c != '\\n') && (c !...",
+      "start_line": 937,
+      "end_line": 941,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "++pos;",
+      "start_line": 940,
+      "end_line": 940,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return pos == text.length() ? -1 : pos;",
+      "start_line": 942,
+      "end_line": 942,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 18,
+     "n_edges": 26,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 16,
+     "n_predicates": 5,
+     "n_loops": 2,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "907": [
+     3,
+     11,
+     3,
+     1
+    ],
+    "908": [
+     3,
+     5,
+     3,
+     1
+    ],
+    "910": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "912": [
+     0,
+     6,
+     0,
+     2
+    ],
+    "914": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "919": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "923": [
+     0,
+     16,
+     2,
+     6
+    ],
+    "926": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "930": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "932": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "936": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "937": [
+     0,
+     17,
+     3,
+     5
+    ],
+    "940": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "942": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "report_id": "CLI-193",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-193",
+ "revision_buggy": "23df383408513eddaf3e6dc4244c89fd48427695",
+ "revision_fixed": "777cb81088d47472df21a452edd5ba568d4b3fdf"
+}

@@ -1,0 +1,237 @@
+{
+ "bug": "snowflakedb__snowflake-jdbc@f2c8eba7",
+ "instances": [
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@f2c8eba7:RestRequestTest:testIsNonRetryableHTTPCode@1",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@f2c8eba7",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.RestRequestTest",
+   "test_method": "testIsNonRetryableHTTPCode",
+   "test_method_recorded_name": "testIsNonRetryableHTTPCode",
+   "assert_id": "testIsNonRetryableHTTPCode@1",
+   "variant": "dev",
+   "parent": "testIsNonRetryableHTTPCode@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(\n            String.format(\n                \"Result must be true but false: HTTP Code: %d, RetryHTTP403: %s\",\n                t.statusCode, t.retryHTTP403),\n            RestRequest.isNonRetryableHTTPCode(\n                anyStatusCodeResponse(t.statusCode), t.retryHTTP403));",
+   "expected": "",
+   "actual": "RestRequest.isNonRetryableHTTPCode(\n                anyStatusCodeResponse(t.statusCode), t.retryHTTP403)",
+   "message": "String.format(\n                \"Result must be true but false: HTTP Code: %d, RetryHTTP403: %s\",\n                t.statusCode, t.retryHTTP403)",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/RestRequest.java",
+    "class": "RestRequest",
+    "method": "isNonRetryableHTTPCode",
+    "signature": "RestRequest.isNonRetryableHTTPCode(CloseableHttpResponse response, boolean retryHTTP403)",
+    "start_line": 442,
+    "end_line": 451,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "  static boolean isNonRetryableHTTPCode(CloseableHttpResponse response, boolean retryHTTP403) {\n    return response != null\n        && (response.getStatusLine().getStatusCode() < 500\n            || // service unavailable\n            response.getStatusLine().getStatusCode() >= 600)\n        && // gateway timeout\n        response.getStatusLine().getStatusCode() != 408\n        && // request timeout\n        (!retryHTTP403 || response.getStatusLine().getStatusCode() != 403);\n  }",
+   "cfg": {
+    "method": "RestRequest.isNonRetryableHTTPCode(CloseableHttpResponse response, boolean retryHTTP403)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return response != null && (response.getStatusLine().getStatusCode() < 500 || // servic...",
+      "start_line": 443,
+      "end_line": 450,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@f2c8eba7:RestRequestTest:testIsNonRetryableHTTPCode@2",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@f2c8eba7",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.RestRequestTest",
+   "test_method": "testIsNonRetryableHTTPCode",
+   "test_method_recorded_name": "testIsNonRetryableHTTPCode",
+   "assert_id": "testIsNonRetryableHTTPCode@2",
+   "variant": "dev",
+   "parent": "testIsNonRetryableHTTPCode@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(\n            String.format(\n                \"Result must be false but true: HTTP Code: %d, RetryHTTP403: %s\",\n                t.statusCode, t.retryHTTP403),\n            RestRequest.isNonRetryableHTTPCode(\n                anyStatusCodeResponse(t.statusCode), t.retryHTTP403));",
+   "expected": "",
+   "actual": "RestRequest.isNonRetryableHTTPCode(\n                anyStatusCodeResponse(t.statusCode), t.retryHTTP403)",
+   "message": "String.format(\n                \"Result must be false but true: HTTP Code: %d, RetryHTTP403: %s\",\n                t.statusCode, t.retryHTTP403)",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/RestRequest.java",
+    "class": "RestRequest",
+    "method": "isNonRetryableHTTPCode",
+    "signature": "RestRequest.isNonRetryableHTTPCode(CloseableHttpResponse response, boolean retryHTTP403)",
+    "start_line": 442,
+    "end_line": 451,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "  static boolean isNonRetryableHTTPCode(CloseableHttpResponse response, boolean retryHTTP403) {\n    return response != null\n        && (response.getStatusLine().getStatusCode() < 500\n            || // service unavailable\n            response.getStatusLine().getStatusCode() >= 600)\n        && // gateway timeout\n        response.getStatusLine().getStatusCode() != 408\n        && // request timeout\n        (!retryHTTP403 || response.getStatusLine().getStatusCode() != 403);\n  }",
+   "cfg": {
+    "method": "RestRequest.isNonRetryableHTTPCode(CloseableHttpResponse response, boolean retryHTTP403)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return response != null && (response.getStatusLine().getStatusCode() < 500 || // servic...",
+      "start_line": 443,
+      "end_line": 450,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

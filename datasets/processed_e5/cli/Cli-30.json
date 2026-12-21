@@ -1,0 +1,70 @@
+{
+ "project": "Cli",
+ "bug": 30,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.OptionGroupTest::testTwoOptionsFromGroupWithProperties": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.OptionGroupTest::testTwoOptionsFromGroupWithProperties": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionGroup": "ERROR:org.apache.commons.cli.AlreadySelectedException",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionUnexpected": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionUnexpected": "PASS",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionUnexpected": "PASS",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionUnexpected": "PASS",
+    "org.apache.commons.cli.OptionGroupTest::testTwoOptionsFromGroupWithProperties": "PASS",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionUnexpected": "PASS"
+   },
+   {
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.BasicParserTest::testPropertyOptionUnexpected": "PASS",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.DefaultParserTest::testPropertyOptionUnexpected": "PASS",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.GnuParserTest::testPropertyOptionUnexpected": "PASS",
+    "org.apache.commons.cli.OptionGroupTest::testTwoOptionsFromGroupWithProperties": "PASS",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionGroup": "PASS",
+    "org.apache.commons.cli.PosixParserTest::testPropertyOptionUnexpected": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 4,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 19.5,
+ "instances": [],
+ "report_id": "CLI-203",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-203",
+ "revision_buggy": "5560a086886c4d6dba2c30eb75e57e3167765c6e",
+ "revision_fixed": "324b7f901b91614927926a5bab1d9e0e2325f018"
+}

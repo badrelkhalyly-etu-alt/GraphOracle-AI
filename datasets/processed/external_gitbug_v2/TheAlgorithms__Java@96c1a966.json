@@ -1,0 +1,647 @@
+{
+ "bug": "TheAlgorithms__Java@96c1a966",
+ "instances": [
+  {
+   "instance_id": "GB:TheAlgorithms__Java@96c1a966:FindMaxTest:testFindMax0@1",
+   "project": "TheAlgorithms/Java",
+   "bug": "TheAlgorithms__Java@96c1a966",
+   "population": "E1",
+   "test_class": "com.thealgorithms.maths.FindMaxTest",
+   "test_method": "testFindMax0",
+   "test_method_recorded_name": "testFindMax0",
+   "assert_id": "testFindMax0@1",
+   "variant": "dev",
+   "parent": "testFindMax0@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n            10,\n            FindMax.findMax(new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 })\n        );",
+   "expected": "10",
+   "actual": "FindMax.findMax(new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 })",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/thealgorithms/maths/FindMax.java",
+    "class": "FindMax",
+    "method": "findMax",
+    "signature": "FindMax.findMax(int[] array)",
+    "start_line": 32,
+    "end_line": 40,
+    "resolution": "receiver-class"
+   },
+   "requirement": "find max of array\n@param array the array contains element\n@return max value of given array",
+   "method_source": "    public static int findMax(int[] array) {\n        int max = array[0];\n        for (int i = 1; i < array.length; ++i) {\n            if (array[i] > max) {\n                max = array[i];\n            }\n        }\n        return max;\n    }",
+   "cfg": {
+    "method": "FindMax.findMax(int[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int max = array[0];",
+      "start_line": 33,
+      "end_line": 33,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 1;",
+      "start_line": 34,
+      "end_line": 34,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 34,
+      "end_line": 38,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: ++i",
+      "start_line": 34,
+      "end_line": 34,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (array[i] > max)",
+      "start_line": 35,
+      "end_line": 37,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "max = array[i];",
+      "start_line": 36,
+      "end_line": 36,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return max;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:TheAlgorithms__Java@96c1a966:FindMaxTest:testFindMax1@1",
+   "project": "TheAlgorithms/Java",
+   "bug": "TheAlgorithms__Java@96c1a966",
+   "population": "E1",
+   "test_class": "com.thealgorithms.maths.FindMaxTest",
+   "test_method": "testFindMax1",
+   "test_method_recorded_name": "testFindMax1",
+   "assert_id": "testFindMax1@1",
+   "variant": "dev",
+   "parent": "testFindMax1@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n            7,\n            FindMax.findMax(new int[] { 6, 3, 5, 1, 7, 4, 1 })\n        );",
+   "expected": "7",
+   "actual": "FindMax.findMax(new int[] { 6, 3, 5, 1, 7, 4, 1 })",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/thealgorithms/maths/FindMax.java",
+    "class": "FindMax",
+    "method": "findMax",
+    "signature": "FindMax.findMax(int[] array)",
+    "start_line": 32,
+    "end_line": 40,
+    "resolution": "receiver-class"
+   },
+   "requirement": "find max of array\n@param array the array contains element\n@return max value of given array",
+   "method_source": "    public static int findMax(int[] array) {\n        int max = array[0];\n        for (int i = 1; i < array.length; ++i) {\n            if (array[i] > max) {\n                max = array[i];\n            }\n        }\n        return max;\n    }",
+   "cfg": {
+    "method": "FindMax.findMax(int[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int max = array[0];",
+      "start_line": 33,
+      "end_line": 33,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 1;",
+      "start_line": 34,
+      "end_line": 34,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 34,
+      "end_line": 38,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: ++i",
+      "start_line": 34,
+      "end_line": 34,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (array[i] > max)",
+      "start_line": 35,
+      "end_line": 37,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "max = array[i];",
+      "start_line": 36,
+      "end_line": 36,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return max;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:TheAlgorithms__Java@96c1a966:FindMaxTest:testFindMax2@1",
+   "project": "TheAlgorithms/Java",
+   "bug": "TheAlgorithms__Java@96c1a966",
+   "population": "E1",
+   "test_class": "com.thealgorithms.maths.FindMaxTest",
+   "test_method": "testFindMax2",
+   "test_method_recorded_name": "testFindMax2",
+   "assert_id": "testFindMax2@1",
+   "variant": "dev",
+   "parent": "testFindMax2@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n            10,\n            FindMax.findMax(new int[] { 10, 0 })\n        );",
+   "expected": "10",
+   "actual": "FindMax.findMax(new int[] { 10, 0 })",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/com/thealgorithms/maths/FindMax.java",
+    "class": "FindMax",
+    "method": "findMax",
+    "signature": "FindMax.findMax(int[] array)",
+    "start_line": 32,
+    "end_line": 40,
+    "resolution": "receiver-class"
+   },
+   "requirement": "find max of array\n@param array the array contains element\n@return max value of given array",
+   "method_source": "    public static int findMax(int[] array) {\n        int max = array[0];\n        for (int i = 1; i < array.length; ++i) {\n            if (array[i] > max) {\n                max = array[i];\n            }\n        }\n        return max;\n    }",
+   "cfg": {
+    "method": "FindMax.findMax(int[] array)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int max = array[0];",
+      "start_line": 33,
+      "end_line": 33,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 1;",
+      "start_line": 34,
+      "end_line": 34,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < array.length)",
+      "start_line": 34,
+      "end_line": 38,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: ++i",
+      "start_line": 34,
+      "end_line": 34,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (array[i] > max)",
+      "start_line": 35,
+      "end_line": 37,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "max = array[i];",
+      "start_line": 36,
+      "end_line": 36,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return max;",
+      "start_line": 39,
+      "end_line": 39,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

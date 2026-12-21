@@ -1,0 +1,338 @@
+{
+ "bug": "slub__urnlib@106be8d1",
+ "instances": [
+  {
+   "instance_id": "GB:slub__urnlib@106be8d1:RQFRFC8141Test:NULL_object_is_empty@1",
+   "project": "slub/urnlib",
+   "bug": "slub__urnlib@106be8d1",
+   "population": "E1",
+   "test_class": "de.slub.urn.RQFRFC8141Test",
+   "test_method": "NULL_object_is_empty",
+   "test_method_recorded_name": "NULL_object_is_empty",
+   "assert_id": "NULL_object_is_empty@1",
+   "variant": "dev",
+   "parent": "NULL_object_is_empty@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(n.resolutionParameters().isEmpty());",
+   "expected": "",
+   "actual": "n.resolutionParameters().isEmpty()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/de/slub/urn/RQF_RFC8141.java",
+    "class": "RQF_RFC8141",
+    "method": "resolutionParameters",
+    "signature": "RQF_RFC8141.resolutionParameters()",
+    "start_line": 136,
+    "end_line": 138,
+    "resolution": "type-aware"
+   },
+   "requirement": "Return a map of resolution parameters where the key is a parameter name and the value a parameter value.\n@return Map of resolution parameters",
+   "method_source": "    public Map<String, String> resolutionParameters() {\n        return resolutionParameters;\n    }",
+   "cfg": {
+    "method": "RQF_RFC8141.resolutionParameters()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return resolutionParameters;",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:slub__urnlib@106be8d1:RQFRFC8141Test:NULL_object_is_empty@2",
+   "project": "slub/urnlib",
+   "bug": "slub__urnlib@106be8d1",
+   "population": "E1",
+   "test_class": "de.slub.urn.RQFRFC8141Test",
+   "test_method": "NULL_object_is_empty",
+   "test_method_recorded_name": "NULL_object_is_empty",
+   "assert_id": "NULL_object_is_empty@2",
+   "variant": "dev",
+   "parent": "NULL_object_is_empty@2",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(n.queryParameters().isEmpty());",
+   "expected": "",
+   "actual": "n.queryParameters().isEmpty()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/de/slub/urn/RQF_RFC8141.java",
+    "class": "RQF_RFC8141",
+    "method": "queryParameters",
+    "signature": "RQF_RFC8141.queryParameters()",
+    "start_line": 145,
+    "end_line": 147,
+    "resolution": "type-aware"
+   },
+   "requirement": "Return a map of query parameters where the key is a parameter name and the value a parameter value.\n@return Map of query parameters",
+   "method_source": "    public Map<String, String> queryParameters() {\n        return queryParameters;\n    }",
+   "cfg": {
+    "method": "RQF_RFC8141.queryParameters()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return queryParameters;",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:slub__urnlib@106be8d1:RQFRFC8141Test:NULL_object_is_empty@3",
+   "project": "slub/urnlib",
+   "bug": "slub__urnlib@106be8d1",
+   "population": "E1",
+   "test_class": "de.slub.urn.RQFRFC8141Test",
+   "test_method": "NULL_object_is_empty",
+   "test_method_recorded_name": "NULL_object_is_empty",
+   "assert_id": "NULL_object_is_empty@3",
+   "variant": "dev",
+   "parent": "NULL_object_is_empty@3",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(n.fragment().isEmpty());",
+   "expected": "",
+   "actual": "n.fragment().isEmpty()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/de/slub/urn/RQF_RFC8141.java",
+    "class": "RQF_RFC8141",
+    "method": "fragment",
+    "signature": "RQF_RFC8141.fragment()",
+    "start_line": 154,
+    "end_line": 156,
+    "resolution": "type-aware"
+   },
+   "requirement": "Return the fragment component string.\n@return Fragment component",
+   "method_source": "    public String fragment() {\n        return fragment;\n    }",
+   "cfg": {
+    "method": "RQF_RFC8141.fragment()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return fragment;",
+      "start_line": 155,
+      "end_line": 155,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

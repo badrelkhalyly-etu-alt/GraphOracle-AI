@@ -1,0 +1,1619 @@
+{
+ "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+ "instances": [
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:ConnectStringParseTest:testParseWithIllegalUriCharacters@1",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.ConnectStringParseTest",
+   "test_method": "testParseWithIllegalUriCharacters",
+   "test_method_recorded_name": "testParseWithIllegalUriCharacters",
+   "assert_id": "testParseWithIllegalUriCharacters@1",
+   "variant": "dev",
+   "parent": "testParseWithIllegalUriCharacters@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"://:-1\", cstring.toString());",
+   "expected": "\"://:-1\"",
+   "actual": "cstring.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeConnectString.java",
+    "class": "SnowflakeConnectString",
+    "method": "toString",
+    "signature": "SnowflakeConnectString.toString()",
+    "start_line": 171,
+    "end_line": 173,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "  public String toString() {\n    return toString(true);\n  }",
+   "cfg": {
+    "method": "SnowflakeConnectString.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return toString(true);",
+      "start_line": 172,
+      "end_line": 172,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testGetParentLogger@1",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testGetParentLogger",
+   "test_method_recorded_name": "testGetParentLogger",
+   "assert_id": "testGetParentLogger@1",
+   "variant": "dev",
+   "parent": "testGetParentLogger@1",
+   "assert_kind": "assertNull",
+   "assert_style": "junit",
+   "assert_text": "assertNull(snowflakeDriver.getParentLogger());",
+   "expected": "",
+   "actual": "snowflakeDriver.getParentLogger()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "getParentLogger",
+    "signature": "SnowflakeDriver.getParentLogger()",
+    "start_line": 219,
+    "end_line": 222,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "  @Override\n  public java.util.logging.Logger getParentLogger() throws SQLFeatureNotSupportedException {\n    return null;\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.getParentLogger()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 221,
+      "end_line": 221,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@1",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@1",
+   "variant": "dev",
+   "parent": "testAcceptUrls@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(\"URL is not valid: \" + t.url, snowflakeDriver.acceptsURL(t.url));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(t.url)",
+   "message": "\"URL is not valid: \" + t.url",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@2",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@2",
+   "variant": "dev",
+   "parent": "testAcceptUrls@2",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@3",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@3",
+   "variant": "dev",
+   "parent": "testAcceptUrls@3",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflake://\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@4",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@4",
+   "variant": "dev",
+   "parent": "testAcceptUrls@4",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflake://:\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://:\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@5",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@5",
+   "variant": "dev",
+   "parent": "testAcceptUrls@5",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflake://:8080\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://:8080\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@6",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@6",
+   "variant": "dev",
+   "parent": "testAcceptUrls@6",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflake://localhost:xyz\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://localhost:xyz\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@7",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@7",
+   "variant": "dev",
+   "parent": "testAcceptUrls@7",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflak://localhost:8080\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflak://localhost:8080\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@8",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@8",
+   "variant": "dev",
+   "parent": "testAcceptUrls@8",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflake://localhost:8080/a=b\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://localhost:8080/a=b\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@9",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@9",
+   "variant": "dev",
+   "parent": "testAcceptUrls@9",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:snowflake://testaccount.com?proxyHost=%%\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://testaccount.com?proxyHost=%%\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@10",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@10",
+   "variant": "dev",
+   "parent": "testAcceptUrls@10",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(\n        snowflakeDriver.acceptsURL(\"jdbc:snowflake://testaccount.com?proxyHost=%b&proxyPort=\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:snowflake://testaccount.com?proxyHost=%b&proxyPort=\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testAcceptUrls@11",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testAcceptUrls",
+   "test_method_recorded_name": "testAcceptUrls",
+   "assert_id": "testAcceptUrls@11",
+   "variant": "dev",
+   "parent": "testAcceptUrls@11",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.acceptsURL(\"jdbc:mysql://localhost:3306/dbname\"));",
+   "expected": "",
+   "actual": "snowflakeDriver.acceptsURL(\"jdbc:mysql://localhost:3306/dbname\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "acceptsURL",
+    "signature": "SnowflakeDriver.acceptsURL(String url)",
+    "start_line": 161,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether a given url is in a valid format.\n<p>The current uri format is: jdbc:snowflake://[host[:port]]\n<p>jdbc:snowflake:// - run in embedded mode jdbc:snowflake://localhost - connect to localhost\ndefault port (8080)\n<p>jdbc:snowflake://localhost:8080- connect to localhost port 8080\n@param url url of the database including host and port\n@return true if the url is valid",
+   "method_source": "  @Override\n  public boolean acceptsURL(String url) {\n    return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.acceptsURL(String url)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return SnowflakeConnectString.parse(url, EMPTY_PROPERTIES).isValid();",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:snowflakedb__snowflake-jdbc@002bc9bb:SnowflakeDriverTest:testJDBCCompliant@1",
+   "project": "snowflakedb/snowflake-jdbc",
+   "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+   "population": "E1",
+   "test_class": "net.snowflake.client.jdbc.SnowflakeDriverTest",
+   "test_method": "testJDBCCompliant",
+   "test_method_recorded_name": "testJDBCCompliant",
+   "assert_id": "testJDBCCompliant@1",
+   "variant": "dev",
+   "parent": "testJDBCCompliant@1",
+   "assert_kind": "assertFalse",
+   "assert_style": "junit",
+   "assert_text": "assertFalse(snowflakeDriver.jdbcCompliant());",
+   "expected": "",
+   "actual": "snowflakeDriver.jdbcCompliant()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/net/snowflake/client/jdbc/SnowflakeDriver.java",
+    "class": "SnowflakeDriver",
+    "method": "jdbcCompliant",
+    "signature": "SnowflakeDriver.jdbcCompliant()",
+    "start_line": 214,
+    "end_line": 217,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "  @Override\n  public boolean jdbcCompliant() {\n    return false;\n  }",
+   "cfg": {
+    "method": "SnowflakeDriver.jdbcCompliant()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 216,
+      "end_line": 216,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

@@ -162,3 +162,38 @@ class LateFusionModel:
         return self.fusion.predict(Z, np.zeros((len(Z), 1)))
 
 
+
+
+# ---------------------------------------------------------------- frozen S3 candidate (semantic + SOEG + execution)
+class SOEGFusionModel:
+    """Late fusion of text semantics (B5_text), the Semantic Oracle Evidence Graph channel and execution evidence.
+    Thresholds: class-specific (tau_V, tau_I) from inner OOF values (EXP-S3-02 selection)."""
+
+    def fit(self, insts, y, groups, seed):
+        from goanalyzer.semantic_graph import soeg_features, SOEG_KEYS
+        from exp_s3_soeg import fit_channel
+        self.keys = list(SOEG_KEYS)
+        self.ms = M.ProbModel(view="B5_text").fit(insts, y, groups, seed=seed)
+        self.me = M.ProbModel(view="X_execOnly").fit(insts, y, groups, seed=seed)
+        S = np.array([[soeg_features(i)[k] for k in self.keys] for i in insts], float)
+        self.md, zd, self.soeg_family = fit_channel(S, y, groups, seed, family="both")
+        Zin = np.column_stack([self.ms.z_oof, zd, self.me.z_oof])
+        ok = ~np.isnan(Zin).any(1)
+        self.fusion = Fusion("simplex").fit(Zin[ok], np.zeros((ok.sum(), 1)), y[ok])
+        p_in = self.fusion.predict(Zin[ok], np.zeros((ok.sum(), 1)))
+        self.tau_V, self.tau_I = classwise_thresholds(p_in, y[ok])
+        self.tau_fixed = M.select_threshold(p_in, y[ok], 0.10, rule="point")
+        self.weights = self.fusion.weights(Zin[:1], np.zeros((1, 1)))[0].tolist()
+        return self
+
+    def decision_values(self, insts):
+        from goanalyzer.semantic_graph import soeg_features
+        from exp_s3_soeg import dec
+        S = np.array([[soeg_features(i)[k] for k in self.keys] for i in insts], float)
+        zs = self.ms.clf.decision_function(M._dense(self.ms.family, self.ms._matrix(insts, fit=False)))
+        ze = self.me.clf.decision_function(M._dense(self.me.family, self.me._matrix(insts, fit=False)))
+        return np.column_stack([zs, dec(self.md, S), ze])
+
+    def predict_proba(self, insts):
+        Z = self.decision_values(insts)
+        return self.fusion.predict(Z, np.zeros((len(Z), 1)))

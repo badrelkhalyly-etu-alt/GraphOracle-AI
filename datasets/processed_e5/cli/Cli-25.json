@@ -1,0 +1,38 @@
+{
+ "project": "Cli",
+ "bug": 25,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "ERROR:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "ERROR:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 7.6,
+ "instances": [],
+ "report_id": "CLI-162",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-162",
+ "revision_buggy": "02dd7c20646bf67dcfb6f7da6beeb7cdffc6ac22",
+ "revision_fixed": "6a585453d385449dc23d90479488f92f02cd6b83"
+}

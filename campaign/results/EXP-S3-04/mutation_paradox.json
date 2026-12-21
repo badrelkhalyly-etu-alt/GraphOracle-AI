@@ -1,0 +1,136 @@
+{
+ "n_passing_scored": 326,
+ "by_variant": [
+  {
+   "variant": "dev",
+   "valid": 1,
+   "count": 272,
+   "mean": 0.256
+  },
+  {
+   "variant": "obs",
+   "valid": 0,
+   "count": 54,
+   "mean": 0.563
+  }
+ ],
+ "by_kind": [
+  {
+   "kind": "assertEquals",
+   "valid": 0,
+   "count": 43,
+   "mean": 0.609
+  },
+  {
+   "kind": "assertEquals",
+   "valid": 1,
+   "count": 203,
+   "mean": 0.287
+  },
+  {
+   "kind": "assertFalse",
+   "valid": 0,
+   "count": 6,
+   "mean": 0.278
+  },
+  {
+   "kind": "assertFalse",
+   "valid": 1,
+   "count": 6,
+   "mean": 0.417
+  },
+  {
+   "kind": "assertNotNull",
+   "valid": 0,
+   "count": 1,
+   "mean": 1.0
+  },
+  {
+   "kind": "assertNotNull",
+   "valid": 1,
+   "count": 1,
+   "mean": 0.167
+  },
+  {
+   "kind": "assertNull",
+   "valid": 1,
+   "count": 2,
+   "mean": 0.167
+  },
+  {
+   "kind": "assertSame",
+   "valid": 1,
+   "count": 2,
+   "mean": 0.667
+  },
+  {
+   "kind": "assertTrue",
+   "valid": 0,
+   "count": 4,
+   "mean": 0.396
+  },
+  {
+   "kind": "assertTrue",
+   "valid": 1,
+   "count": 58,
+   "mean": 0.124
+  }
+ ],
+ "auc_score_predicts_valid": 0.24666394335511985,
+ "auc_ci95_component_bootstrap": [
+  0.1281441808110773,
+  0.49585914374976836
+ ],
+ "auc_assertEquals_only": 0.25083056478405313,
+ "invalid_passing_variants": {
+  "obs": 54
+ },
+ "n_sites_with_both": 0,
+ "per_bug_auc": [
+  {
+   "bug": "Lang-14",
+   "n": 12,
+   "auc": 0.556
+  },
+  {
+   "bug": "Lang-24",
+   "n": 46,
+   "auc": 0.311
+  },
+  {
+   "bug": "Lang-30",
+   "n": 43,
+   "auc": 0.333
+  },
+  {
+   "bug": "Lang-31",
+   "n": 10,
+   "auc": 0.0
+  },
+  {
+   "bug": "Lang-34",
+   "n": 6,
+   "auc": 0.5
+  },
+  {
+   "bug": "Lang-41",
+   "n": 39,
+   "auc": 0.318
+  }
+ ],
+ "share_bugs_auc_below_0.5": 0.6666666666666666,
+ "same_site_obs_vs_dev_parent": {
+  "n_pairs": 55,
+  "n_components": 11,
+  "mean_ms_obs_invalid": 0.5575757575757576,
+  "mean_ms_dev_parent_valid": 0.8348484848484848,
+  "paired_diff": -0.2772727272727273,
+  "ci95": [
+   -0.5208333333333334,
+   -0.051369957890071205
+  ],
+  "share_equal": 0.41818181818181815,
+  "caveat": "ms(a) counts a mutant as killing when the oracle fails under it; for developer parents that already fail on the unmutated buggy version, ms is not a strength measure (pre-existing failure). The same-site comparison is therefore not interpretable and is reported only to document that the v1 comparison mixed different assertion sites."
+ },
+ "interpretation": "All 54 invalid passing oracles are 'obs' variants (expected value = observed buggy output) created at bug-revealing sites; no assertion site contains both a passing valid and a passing invalid oracle. The anti-correlation compares bug-revealing sites (expressions that depend on the faulty code, hence killed by mutants of the focal method) with non-revealing sites. It is a site-selection effect of the dataset construction, not evidence that invalidity causes strength. Structural strength S(o;P) is defined only for oracles that pass on P."
+}

@@ -1,0 +1,817 @@
+{
+ "bug": "iipc__jwarc@6c7083b7",
+ "instances": [
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithCorruptDates@1",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithCorruptDates",
+   "test_method_recorded_name": "testParsingArcWithCorruptDates",
+   "assert_id": "testParsingArcWithCorruptDates@1",
+   "variant": "dev",
+   "parent": "testParsingArcWithCorruptDates@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.of(\"2000-12-12T07:39:00Z\"), parser.headers().first(\"WARC-Date\"));",
+   "expected": "Optional.of(\"2000-12-12T07:39:00Z\")",
+   "actual": "parser.headers().first(\"WARC-Date\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithCorruptDates@2",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithCorruptDates",
+   "test_method_recorded_name": "testParsingArcWithCorruptDates",
+   "assert_id": "testParsingArcWithCorruptDates@2",
+   "variant": "dev",
+   "parent": "testParsingArcWithCorruptDates@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.of(\"2000-12-12T07:39:42Z\"), parser.headers().first(\"WARC-Date\"));",
+   "expected": "Optional.of(\"2000-12-12T07:39:42Z\")",
+   "actual": "parser.headers().first(\"WARC-Date\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithCorruptDates@3",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithCorruptDates",
+   "test_method_recorded_name": "testParsingArcWithCorruptDates",
+   "assert_id": "testParsingArcWithCorruptDates@3",
+   "variant": "dev",
+   "parent": "testParsingArcWithCorruptDates@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.empty(), parser.headers().first(\"WARC-Date\"));",
+   "expected": "Optional.empty()",
+   "actual": "parser.headers().first(\"WARC-Date\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; no expected/actual in message)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "java.lang.AssertionError",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithBogusMime@1",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithBogusMime",
+   "test_method_recorded_name": "testParsingArcWithBogusMime",
+   "assert_id": "testParsingArcWithBogusMime@1",
+   "variant": "dev",
+   "parent": "testParsingArcWithBogusMime@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.of(\"494\"), parser.headers().sole(\"Content-Length\"));",
+   "expected": "Optional.of(\"494\")",
+   "actual": "parser.headers().sole(\"Content-Length\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithBogusMime@2",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithBogusMime",
+   "test_method_recorded_name": "testParsingArcWithBogusMime",
+   "assert_id": "testParsingArcWithBogusMime@2",
+   "variant": "dev",
+   "parent": "testParsingArcWithBogusMime@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.of(\"494\"), parser.headers().sole(\"Content-Length\"));",
+   "expected": "Optional.of(\"494\")",
+   "actual": "parser.headers().sole(\"Content-Length\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithBogusMime@3",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithBogusMime",
+   "test_method_recorded_name": "testParsingArcWithBogusMime",
+   "assert_id": "testParsingArcWithBogusMime@3",
+   "variant": "dev",
+   "parent": "testParsingArcWithBogusMime@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.of(\"494\"), parser.headers().sole(\"Content-Length\"));",
+   "expected": "Optional.of(\"494\")",
+   "actual": "parser.headers().sole(\"Content-Length\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:iipc__jwarc@6c7083b7:WarcParserTest:testParsingArcWithBogusMime@4",
+   "project": "iipc/jwarc",
+   "bug": "iipc__jwarc@6c7083b7",
+   "population": "E1",
+   "test_class": "org.netpreserve.jwarc.WarcParserTest",
+   "test_method": "testParsingArcWithBogusMime",
+   "test_method_recorded_name": "testParsingArcWithBogusMime",
+   "assert_id": "testParsingArcWithBogusMime@4",
+   "variant": "dev",
+   "parent": "testParsingArcWithBogusMime@4",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Optional.of(\"494\"), parser.headers().sole(\"Content-Length\"));",
+   "expected": "Optional.of(\"494\")",
+   "actual": "parser.headers().sole(\"Content-Length\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/org/netpreserve/jwarc/WarcParser.java",
+    "class": "WarcParser",
+    "method": "headers",
+    "signature": "WarcParser.headers()",
+    "start_line": 317,
+    "end_line": 319,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    public MessageHeaders headers() {\n        return new MessageHeaders(headerMap);\n    }",
+   "cfg": {
+    "method": "WarcParser.headers()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new MessageHeaders(headerMap);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

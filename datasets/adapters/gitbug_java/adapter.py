@@ -27,6 +27,7 @@ Execution evidence and its granularity (never mixed):
     excluded. No INVALID label exists in E1: FAR cannot be estimated on E1.
 """
 import argparse
+import os
 import json
 import re
 import subprocess
@@ -39,6 +40,7 @@ sys.path[:0] = [str(ROOT / "java-analyzer"), str(ROOT / "experiments")]
 from goanalyzer.instrument import extract_assertions, Assertion, _calls, _trace_identifier  # noqa: E402
 from goanalyzer.parse import walk, text  # noqa: E402
 from goanalyzer.cfg import build_cfg  # noqa: E402
+from goanalyzer.resolve import TypeAwareResolver  # noqa: E402
 from goanalyzer.parse import parse, iter_methods, package_of  # noqa: E402
 from build_dataset import SourceIndex  # noqa: E402
 
@@ -241,6 +243,8 @@ def process(bug, work: Path, log_rows):
                     eb, prov = "NA", f"method-level-only ({res1}; {why})"
                 focal_guess = cls.removesuffix("Test").removesuffix("Tests")
                 path, m, how = index.resolve(a.qualified_calls, focal_guess)
+                if m is None and os.environ.get("GO_TYPE_AWARE", "1") == "1":
+                    path, m, how = TypeAwareResolver(index).resolve(a.actual, src, mname, a.stmt_start)
                 if m is None:  # receiver is a local variable: trace it to its defining expression
                     idents = re.findall(r"\b([a-z][A-Za-z0-9_]*)\b", a.actual or "")
                     for ident in dict.fromkeys(idents):

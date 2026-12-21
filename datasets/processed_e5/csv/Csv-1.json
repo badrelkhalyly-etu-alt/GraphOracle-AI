@@ -1,0 +1,4859 @@
+{
+ "project": "Csv",
+ "bug": 1,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVParserTest::testGetLineNumberWithCR": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.csv.CSVParserTest::testGetLineNumberWithCR": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVParserTest::testGetLineNumberWithCR": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVParserTest::testGetLineNumberWithCR": "PASS"
+   }
+  ]
+ },
+ "n_instances": 18,
+ "n_dev_assertions": 8,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 1,
+  "unresolved_focal": 0
+ },
+ "seconds": 6.8,
+ "instances": [
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@1",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@1",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, parser.getLineNumber());",
+   "expected": "0",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@2",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@2",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@2",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@3",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@3",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, parser.getLineNumber());",
+   "expected": "1",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@4",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@4",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@4",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@5",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@5",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, parser.getLineNumber());",
+   "expected": "2",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@7",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@7",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, parser.getLineNumber());",
+   "expected": "2",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@8",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@8",
+   "variant": "dev",
+   "parent": "testGetLineNumberWithCR@8",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@1#swap",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@1#swap",
+   "variant": "swap",
+   "parent": "testGetLineNumberWithCR@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, parser.getLineNumber());",
+   "expected": "1",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@2#flip",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@2#flip",
+   "variant": "flip",
+   "parent": "testGetLineNumberWithCR@2",
+   "assert_kind": "assertNull",
+   "assert_text": "org.junit.Assert.assertNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@3#obs",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@3#obs",
+   "variant": "obs",
+   "parent": "testGetLineNumberWithCR@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, parser.getLineNumber());",
+   "expected": "0",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@3#swap",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@3#swap",
+   "variant": "swap",
+   "parent": "testGetLineNumberWithCR@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, parser.getLineNumber());",
+   "expected": "2",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@4#flip",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@4#flip",
+   "variant": "flip",
+   "parent": "testGetLineNumberWithCR@4",
+   "assert_kind": "assertNull",
+   "assert_text": "org.junit.Assert.assertNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@5#obs",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@5#obs",
+   "variant": "obs",
+   "parent": "testGetLineNumberWithCR@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, parser.getLineNumber());",
+   "expected": "0",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@5#swap",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@5#swap",
+   "variant": "swap",
+   "parent": "testGetLineNumberWithCR@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, parser.getLineNumber());",
+   "expected": "1",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@6#flip",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@6#flip",
+   "variant": "flip",
+   "parent": "testGetLineNumberWithCR@6",
+   "assert_kind": "assertNull",
+   "assert_text": "org.junit.Assert.assertNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@7#obs",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@7#obs",
+   "variant": "obs",
+   "parent": "testGetLineNumberWithCR@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, parser.getLineNumber());",
+   "expected": "0",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@7#swap",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@7#swap",
+   "variant": "swap",
+   "parent": "testGetLineNumberWithCR@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, parser.getLineNumber());",
+   "expected": "0",
+   "actual": "parser.getLineNumber()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getLineNumber",
+    "signature": "CSVParser.getLineNumber()",
+    "start_line": 248,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the current line number in the input stream.\n<p/>\nATTENTION: in case your csv has multiline-values the returned\nnumber does not correspond to the record-number\n@return current line number",
+   "method_source": "    public int getLineNumber() {\n        return lexer.getLineNumber();\n    }",
+   "cfg": {
+    "method": "CSVParser.getLineNumber()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return lexer.getLineNumber();",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "249": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Csv-1:CSVParserTest:testGetLineNumberWithCR@8#flip",
+   "project": "Csv",
+   "bug": "Csv-1",
+   "bug_num": 1,
+   "test_class": "org.apache.commons.csv.CSVParserTest",
+   "test_method": "testGetLineNumberWithCR",
+   "assert_id": "testGetLineNumberWithCR@8#flip",
+   "variant": "flip",
+   "parent": "testGetLineNumberWithCR@8",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(parser.getRecord());",
+   "expected": "",
+   "actual": "parser.getRecord()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/csv/CSVParser.java",
+    "class": "CSVParser",
+    "method": "getRecord",
+    "signature": "CSVParser.getRecord()",
+    "start_line": 135,
+    "end_line": 164,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Parses the next record from the current point in the stream.\n@return the record as an array of values, or <tt>null</tt> if the end of the stream has been reached\n@throws IOException on parse error or input read-failure",
+   "method_source": "    CSVRecord getRecord() throws IOException {\n        CSVRecord result = new CSVRecord(null, headerMapping);\n        record.clear();\n        do {\n            reusableToken.reset();\n            lexer.nextToken(reusableToken);\n            switch (reusableToken.type) {\n                case TOKEN:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EORECORD:\n                    record.add(reusableToken.content.toString());\n                    break;\n                case EOF:\n                    if (reusableToken.isReady) {\n                        record.add(reusableToken.content.toString());\n                    } else {\n                        result = null;\n                    }\n                    break;\n                case INVALID:\n                    throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");\n            }\n        } while (reusableToken.type == TOKEN);\n        \n        if (!record.isEmpty()) {\n            result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);\n        }\n        return result;\n    }",
+   "cfg": {
+    "method": "CSVParser.getRecord()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "CSVRecord result = new CSVRecord(null, headerMapping);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "record.clear();",
+      "start_line": 137,
+      "end_line": 137,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "do-while (reusableToken.type == TOKEN)",
+      "start_line": 138,
+      "end_line": 158,
+      "stmt_type": "do_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "reusableToken.reset();",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "lexer.nextToken(reusableToken);",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "SWITCH",
+      "label": "switch (reusableToken.type)",
+      "start_line": 141,
+      "end_line": 157,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 143,
+      "end_line": 143,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (reusableToken.isReady)",
+      "start_line": 149,
+      "end_line": 153,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "record.add(reusableToken.content.toString());",
+      "start_line": 150,
+      "end_line": 150,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = null;",
+      "start_line": 152,
+      "end_line": 152,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 154,
+      "end_line": 154,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new IOException(\"(line \" + getLineNumber() + \") invalid parse sequence\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (!record.isEmpty())",
+      "start_line": 160,
+      "end_line": 162,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = new CSVRecord(record.toArray(new String[record.size()]), headerMapping);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 163,
+      "end_line": 163,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 17,
+      "kind": "CASE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 8,
+      "dst": 5,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 10,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 12,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 16,
+      "dst": 5,
+      "kind": "BREAK"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 21,
+     "n_edges": 35,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 4,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 1,
+     "max_nesting": 7,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "136": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "137": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "140": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     7,
+     3,
+     2
+    ],
+    "143": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "144": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "146": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "150": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "152": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "154": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "156": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "160": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "161": [
+     0,
+     14,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CSV-75",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-75",
+ "revision_buggy": "0833f45bffd40f44ba6f294d84e9bac8a9ba0a37",
+ "revision_fixed": "de1838ea067f3fbc4c7c21b9eeae077c739ecb73"
+}

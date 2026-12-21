@@ -1,0 +1,4452 @@
+{
+ "bug": "davidmoten__word-wrap@e59eedf0",
+ "instances": [
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:longWordForcesBreakNoHyphens@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "longWordForcesBreakNoHyphens",
+   "test_method_recorded_name": "longWordForcesBreakNoHyphens",
+   "assert_id": "longWordForcesBreakNoHyphens@1",
+   "variant": "dev",
+   "parent": "longWordForcesBreakNoHyphens@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hellot\\nhere\",\n                WordWrap.from(\"hellothere\").maxWidth(6).insertHyphens(false).wrap());",
+   "expected": "\"hellot\\nhere\"",
+   "actual": "WordWrap.from(\"hellothere\").maxWidth(6).insertHyphens(false).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testDontBreakLongWords@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testDontBreakLongWords",
+   "test_method_recorded_name": "testDontBreakLongWords",
+   "assert_id": "testDontBreakLongWords@1",
+   "variant": "dev",
+   "parent": "testDontBreakLongWords@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hello\\njonathon\", s);",
+   "expected": "\"hello\\njonathon\"",
+   "actual": "s",
+   "message": "",
+   "traced_from": "WordWrap.from(\"hello jonathon\").maxWidth(6).breakWords(false).wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testDontBreakLongWords2@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testDontBreakLongWords2",
+   "test_method_recorded_name": "testDontBreakLongWords2",
+   "assert_id": "testDontBreakLongWords2@1",
+   "variant": "dev",
+   "parent": "testDontBreakLongWords2@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hell\\njonathon\", s);",
+   "expected": "\"hell\\njonathon\"",
+   "actual": "s",
+   "message": "",
+   "traced_from": "WordWrap.from(\"hell jonathon\").maxWidth(6).breakWords(false).wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testDontWrapNumbers@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testDontWrapNumbers",
+   "test_method_recorded_name": "testDontWrapNumbers",
+   "assert_id": "testDontWrapNumbers@1",
+   "variant": "dev",
+   "parent": "testDontWrapNumbers@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hello\\n123\", WordWrap.from(\"hello 123\").extraWordChars(\"0123456789\").breakWords(false).maxWidth(8).wrap());",
+   "expected": "\"hello\\n123\"",
+   "actual": "WordWrap.from(\"hello 123\").extraWordChars(\"0123456789\").breakWords(false).maxWidth(8).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testExcludeWordChars@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testExcludeWordChars",
+   "test_method_recorded_name": "testExcludeWordChars",
+   "assert_id": "testExcludeWordChars@1",
+   "variant": "dev",
+   "parent": "testExcludeWordChars@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"a-\\nbc\", text);",
+   "expected": "\"a-\\nbc\"",
+   "actual": "text",
+   "message": "",
+   "traced_from": "WordWrap.from(\"abc\").maxWidth(2).extraWordChars(\"abc\")\n                .excludeExtraWordChars(\"abc\").wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testFromFile@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testFromFile",
+   "test_method_recorded_name": "testFromFile",
+   "assert_id": "testFromFile@1",
+   "variant": "dev",
+   "parent": "testFromFile@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hi\", WordWrap.from(new File(\"target/test1.txt\"), StandardCharsets.UTF_8)\n                .maxWidth(6).wrap());",
+   "expected": "\"hi\"",
+   "actual": "WordWrap.from(new File(\"target/test1.txt\"), StandardCharsets.UTF_8)\n                .maxWidth(6).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testFromInputStream@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testFromInputStream",
+   "test_method_recorded_name": "testFromInputStream",
+   "assert_id": "testFromInputStream@1",
+   "variant": "dev",
+   "parent": "testFromInputStream@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hi\", WordWrap.fromUtf8(bytes).maxWidth(6).wrap());",
+   "expected": "\"hi\"",
+   "actual": "WordWrap.fromUtf8(bytes).maxWidth(6).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testIncludeWordChars@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testIncludeWordChars",
+   "test_method_recorded_name": "testIncludeWordChars",
+   "assert_id": "testIncludeWordChars@1",
+   "variant": "dev",
+   "parent": "testIncludeWordChars@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"a-\\nbc\", text);",
+   "expected": "\"a-\\nbc\"",
+   "actual": "text",
+   "message": "",
+   "traced_from": "WordWrap.from(\"abc\").maxWidth(2).extraWordChars(\"\")\n                .includeExtraWordChars(\"abc\").wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testLeftTrimLeadingEmpty@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testLeftTrimLeadingEmpty",
+   "test_method_recorded_name": "testLeftTrimLeadingEmpty",
+   "assert_id": "testLeftTrimLeadingEmpty@1",
+   "variant": "dev",
+   "parent": "testLeftTrimLeadingEmpty@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"\", s.toString());",
+   "expected": "\"\"",
+   "actual": "s.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/StringBuilder2.java",
+    "class": "StringBuilder2",
+    "method": "toString",
+    "signature": "StringBuilder2.toString()",
+    "start_line": 84,
+    "end_line": 87,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public String toString() {\n        return new String(chars, 0, length);\n    }",
+   "cfg": {
+    "method": "StringBuilder2.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(chars, 0, length);",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testLeftTrimLeadingSpaces0@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testLeftTrimLeadingSpaces0",
+   "test_method_recorded_name": "testLeftTrimLeadingSpaces0",
+   "assert_id": "testLeftTrimLeadingSpaces0@1",
+   "variant": "dev",
+   "parent": "testLeftTrimLeadingSpaces0@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"abc\", s.toString());",
+   "expected": "\"abc\"",
+   "actual": "s.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/StringBuilder2.java",
+    "class": "StringBuilder2",
+    "method": "toString",
+    "signature": "StringBuilder2.toString()",
+    "start_line": 84,
+    "end_line": 87,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public String toString() {\n        return new String(chars, 0, length);\n    }",
+   "cfg": {
+    "method": "StringBuilder2.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(chars, 0, length);",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testLeftTrimLeadingSpaces1@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testLeftTrimLeadingSpaces1",
+   "test_method_recorded_name": "testLeftTrimLeadingSpaces1",
+   "assert_id": "testLeftTrimLeadingSpaces1@1",
+   "variant": "dev",
+   "parent": "testLeftTrimLeadingSpaces1@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"abc\", s.toString());",
+   "expected": "\"abc\"",
+   "actual": "s.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/StringBuilder2.java",
+    "class": "StringBuilder2",
+    "method": "toString",
+    "signature": "StringBuilder2.toString()",
+    "start_line": 84,
+    "end_line": 87,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public String toString() {\n        return new String(chars, 0, length);\n    }",
+   "cfg": {
+    "method": "StringBuilder2.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(chars, 0, length);",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testLeftTrimLeadingSpaces3@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testLeftTrimLeadingSpaces3",
+   "test_method_recorded_name": "testLeftTrimLeadingSpaces3",
+   "assert_id": "testLeftTrimLeadingSpaces3@1",
+   "variant": "dev",
+   "parent": "testLeftTrimLeadingSpaces3@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"abc\", s.toString());",
+   "expected": "\"abc\"",
+   "actual": "s.toString()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/StringBuilder2.java",
+    "class": "StringBuilder2",
+    "method": "toString",
+    "signature": "StringBuilder2.toString()",
+    "start_line": 84,
+    "end_line": 87,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public String toString() {\n        return new String(chars, 0, length);\n    }",
+   "cfg": {
+    "method": "StringBuilder2.toString()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(chars, 0, length);",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testNewLineOverride@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testNewLineOverride",
+   "test_method_recorded_name": "testNewLineOverride",
+   "assert_id": "testNewLineOverride@1",
+   "variant": "dev",
+   "parent": "testNewLineOverride@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"a-\\r\\nbc\", text);",
+   "expected": "\"a-\\r\\nbc\"",
+   "actual": "text",
+   "message": "",
+   "traced_from": "WordWrap.from(\"abc\").maxWidth(2).newLine(\"\\r\\n\").wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testNumbersWrapByDefault@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testNumbersWrapByDefault",
+   "test_method_recorded_name": "testNumbersWrapByDefault",
+   "assert_id": "testNumbersWrapByDefault@1",
+   "variant": "dev",
+   "parent": "testNumbersWrapByDefault@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hello 12\\n3\", WordWrap.from(\"hello 123\").breakWords(false).maxWidth(8).wrap());",
+   "expected": "\"hello 12\\n3\"",
+   "actual": "WordWrap.from(\"hello 123\").breakWords(false).maxWidth(8).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testRightTrimAtEnd@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testRightTrimAtEnd",
+   "test_method_recorded_name": "testRightTrimAtEnd",
+   "assert_id": "testRightTrimAtEnd@1",
+   "variant": "dev",
+   "parent": "testRightTrimAtEnd@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"abc\", WordWrap.rightTrim(\"abc  \"));",
+   "expected": "\"abc\"",
+   "actual": "WordWrap.rightTrim(\"abc  \")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap",
+    "method": "rightTrim",
+    "signature": "WordWrap.rightTrim(CharSequence s)",
+    "start_line": 542,
+    "end_line": 557,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @VisibleForTesting\n    static CharSequence rightTrim(CharSequence s) {\n        int i = s.length();\n        while (i > 0) {\n            if (Character.isWhitespace(s.charAt(i - 1))) {\n                i--;\n            } else {\n                break;\n            }\n        }\n        if (i != s.length()) {\n            return s.subSequence(0, i);\n        } else {\n            return s;\n        }\n    }",
+   "cfg": {
+    "method": "WordWrap.rightTrim(CharSequence s)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int i = s.length();",
+      "start_line": 544,
+      "end_line": 544,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (i > 0)",
+      "start_line": 545,
+      "end_line": 551,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (Character.isWhitespace(s.charAt(i - 1)))",
+      "start_line": 546,
+      "end_line": 550,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "i--;",
+      "start_line": 547,
+      "end_line": 547,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 549,
+      "end_line": 549,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (i != s.length())",
+      "start_line": 552,
+      "end_line": 556,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return s.subSequence(0, i);",
+      "start_line": 553,
+      "end_line": 553,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return s;",
+      "start_line": 555,
+      "end_line": 555,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "BREAK"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testRightTrimEmpty@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testRightTrimEmpty",
+   "test_method_recorded_name": "testRightTrimEmpty",
+   "assert_id": "testRightTrimEmpty@1",
+   "variant": "dev",
+   "parent": "testRightTrimEmpty@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"\", WordWrap.rightTrim(\"\"));",
+   "expected": "\"\"",
+   "actual": "WordWrap.rightTrim(\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap",
+    "method": "rightTrim",
+    "signature": "WordWrap.rightTrim(CharSequence s)",
+    "start_line": 542,
+    "end_line": 557,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @VisibleForTesting\n    static CharSequence rightTrim(CharSequence s) {\n        int i = s.length();\n        while (i > 0) {\n            if (Character.isWhitespace(s.charAt(i - 1))) {\n                i--;\n            } else {\n                break;\n            }\n        }\n        if (i != s.length()) {\n            return s.subSequence(0, i);\n        } else {\n            return s;\n        }\n    }",
+   "cfg": {
+    "method": "WordWrap.rightTrim(CharSequence s)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int i = s.length();",
+      "start_line": 544,
+      "end_line": 544,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (i > 0)",
+      "start_line": 545,
+      "end_line": 551,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (Character.isWhitespace(s.charAt(i - 1)))",
+      "start_line": 546,
+      "end_line": 550,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "i--;",
+      "start_line": 547,
+      "end_line": 547,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 549,
+      "end_line": 549,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (i != s.length())",
+      "start_line": 552,
+      "end_line": 556,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return s.subSequence(0, i);",
+      "start_line": 553,
+      "end_line": 553,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return s;",
+      "start_line": 555,
+      "end_line": 555,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "BREAK"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testRightTrimNoSpace@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testRightTrimNoSpace",
+   "test_method_recorded_name": "testRightTrimNoSpace",
+   "assert_id": "testRightTrimNoSpace@1",
+   "variant": "dev",
+   "parent": "testRightTrimNoSpace@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"abc\", WordWrap.rightTrim(\"abc\"));",
+   "expected": "\"abc\"",
+   "actual": "WordWrap.rightTrim(\"abc\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap",
+    "method": "rightTrim",
+    "signature": "WordWrap.rightTrim(CharSequence s)",
+    "start_line": 542,
+    "end_line": 557,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @VisibleForTesting\n    static CharSequence rightTrim(CharSequence s) {\n        int i = s.length();\n        while (i > 0) {\n            if (Character.isWhitespace(s.charAt(i - 1))) {\n                i--;\n            } else {\n                break;\n            }\n        }\n        if (i != s.length()) {\n            return s.subSequence(0, i);\n        } else {\n            return s;\n        }\n    }",
+   "cfg": {
+    "method": "WordWrap.rightTrim(CharSequence s)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int i = s.length();",
+      "start_line": 544,
+      "end_line": 544,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (i > 0)",
+      "start_line": 545,
+      "end_line": 551,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (Character.isWhitespace(s.charAt(i - 1)))",
+      "start_line": 546,
+      "end_line": 550,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "i--;",
+      "start_line": 547,
+      "end_line": 547,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 549,
+      "end_line": 549,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (i != s.length())",
+      "start_line": 552,
+      "end_line": 556,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return s.subSequence(0, i);",
+      "start_line": 553,
+      "end_line": 553,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return s;",
+      "start_line": 555,
+      "end_line": 555,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "BREAK"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testRightTrimOnlySpace@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testRightTrimOnlySpace",
+   "test_method_recorded_name": "testRightTrimOnlySpace",
+   "assert_id": "testRightTrimOnlySpace@1",
+   "variant": "dev",
+   "parent": "testRightTrimOnlySpace@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"\", WordWrap.rightTrim(\"  \"));",
+   "expected": "\"\"",
+   "actual": "WordWrap.rightTrim(\"  \")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap",
+    "method": "rightTrim",
+    "signature": "WordWrap.rightTrim(CharSequence s)",
+    "start_line": 542,
+    "end_line": 557,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    @VisibleForTesting\n    static CharSequence rightTrim(CharSequence s) {\n        int i = s.length();\n        while (i > 0) {\n            if (Character.isWhitespace(s.charAt(i - 1))) {\n                i--;\n            } else {\n                break;\n            }\n        }\n        if (i != s.length()) {\n            return s.subSequence(0, i);\n        } else {\n            return s;\n        }\n    }",
+   "cfg": {
+    "method": "WordWrap.rightTrim(CharSequence s)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int i = s.length();",
+      "start_line": 544,
+      "end_line": 544,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (i > 0)",
+      "start_line": 545,
+      "end_line": 551,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (Character.isWhitespace(s.charAt(i - 1)))",
+      "start_line": 546,
+      "end_line": 550,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "i--;",
+      "start_line": 547,
+      "end_line": 547,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 549,
+      "end_line": 549,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (i != s.length())",
+      "start_line": 552,
+      "end_line": 556,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return s.subSequence(0, i);",
+      "start_line": 553,
+      "end_line": 553,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return s;",
+      "start_line": 555,
+      "end_line": 555,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "BREAK"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 11,
+     "n_edges": 16,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testSetWordChars@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testSetWordChars",
+   "test_method_recorded_name": "testSetWordChars",
+   "assert_id": "testSetWordChars@1",
+   "variant": "dev",
+   "parent": "testSetWordChars@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"a-\\nbc\", text);",
+   "expected": "\"a-\\nbc\"",
+   "actual": "text",
+   "message": "",
+   "traced_from": "WordWrap.from(\"abc\").maxWidth(2).extraWordChars(\"abc\").wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testStatelessness@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testStatelessness",
+   "test_method_recorded_name": "testStatelessness",
+   "assert_id": "testStatelessness@1",
+   "variant": "dev",
+   "parent": "testStatelessness@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hello super-\\ncool\", WordWrap.from(\"hello super-cool\").breakWords(false).maxWidth(12).wrap());",
+   "expected": "\"hello super-\\ncool\"",
+   "actual": "WordWrap.from(\"hello super-cool\").breakWords(false).maxWidth(12).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.junit.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testStatelessness@2",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testStatelessness",
+   "test_method_recorded_name": "testStatelessness",
+   "assert_id": "testStatelessness@2",
+   "variant": "dev",
+   "parent": "testStatelessness@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hello\\nsuper-cool\", WordWrap.from(\"hello super-cool\").breakWords(false).maxWidth(12).includeExtraWordChars(\"-\").wrap());",
+   "expected": "\"hello\\nsuper-cool\"",
+   "actual": "WordWrap.from(\"hello super-cool\").breakWords(false).maxWidth(12).includeExtraWordChars(\"-\").wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.junit.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testStatelessness@3",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testStatelessness",
+   "test_method_recorded_name": "testStatelessness",
+   "assert_id": "testStatelessness@3",
+   "variant": "dev",
+   "parent": "testStatelessness@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"hello super-\\ncool\", WordWrap.from(\"hello super-cool\").breakWords(false).maxWidth(12).wrap());",
+   "expected": "\"hello super-\\ncool\"",
+   "actual": "WordWrap.from(\"hello super-cool\").breakWords(false).maxWidth(12).wrap()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.junit.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testStringWidth@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testStringWidth",
+   "test_method_recorded_name": "testStringWidth",
+   "assert_id": "testStringWidth@1",
+   "variant": "dev",
+   "parent": "testStringWidth@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"a-\\nbc\", text);",
+   "expected": "\"a-\\nbc\"",
+   "actual": "text",
+   "message": "",
+   "traced_from": "WordWrap.from(\"abc\").maxWidth(4).stringWidth(s -> s.length() * 2).wrap()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrap",
+    "signature": "WordWrap.Builder.wrap()",
+    "start_line": 383,
+    "end_line": 388,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Performs the wrapping of the source text and returns output as a String.\n@return wrapped text",
+   "method_source": "        public String wrap() {\n            // close not required\n           StringWriter out = new StringWriter();\n           wrap(out);\n           return out.toString();\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter out = new StringWriter();",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "wrap(out);",
+      "start_line": 386,
+      "end_line": 386,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return out.toString();",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": true,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testToList@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testToList",
+   "test_method_recorded_name": "testToList",
+   "assert_id": "testToList@1",
+   "variant": "dev",
+   "parent": "testToList@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Arrays.asList(\"hello\", \"there how\", \"are you\"), list);",
+   "expected": "Arrays.asList(\"hello\", \"there how\", \"are you\")",
+   "actual": "list",
+   "message": "",
+   "traced_from": "WordWrap.from(\"hello there how are you\").maxWidth(10).wrapToList()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrapToList",
+    "signature": "WordWrap.Builder.wrapToList()",
+    "start_line": 294,
+    "end_line": 317,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public List<String> wrapToList() {\n            List<String> lines = new ArrayList<>();\n            StringBuilder b = new StringBuilder();\n            boolean[] building = new boolean[1];\n            wrap(new LineConsumer() {\n\n                @Override\n                public void write(char[] chars, int offset, int length) throws IOException {\n                    building[0] = true;\n                    b.append(chars, offset, length);\n                }\n                \n                @Override\n                public void writeNewLine() throws IOException {\n                    lines.add(b.toString());\n                    b.setLength(0);\n                    building[0] = false;\n                }\n            });\n            if (building[0]) {\n                lines.add(b.toString());\n            }\n            return lines;\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrapToList()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List<String> lines = new ArrayList<>();",
+      "start_line": 295,
+      "end_line": 295,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "StringBuilder b = new StringBuilder();",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "boolean[] building = new boolean[1];",
+      "start_line": 297,
+      "end_line": 297,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "wrap(new LineConsumer() { @Override public void write(char[] chars, int offset, int len...",
+      "start_line": 298,
+      "end_line": 312,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (building[0])",
+      "start_line": 313,
+      "end_line": 315,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "lines.add(b.toString());",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return lines;",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 14,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testToListFinishWithNewLines@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testToListFinishWithNewLines",
+   "test_method_recorded_name": "testToListFinishWithNewLines",
+   "assert_id": "testToListFinishWithNewLines@1",
+   "variant": "dev",
+   "parent": "testToListFinishWithNewLines@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Arrays.asList(\"hello\", \"\", \"\",\"\"), list);",
+   "expected": "Arrays.asList(\"hello\", \"\", \"\",\"\")",
+   "actual": "list",
+   "message": "",
+   "traced_from": "WordWrap.from(\"hello\\n\\n\\n\\n\").maxWidth(10).wrapToList()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrapToList",
+    "signature": "WordWrap.Builder.wrapToList()",
+    "start_line": 294,
+    "end_line": 317,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public List<String> wrapToList() {\n            List<String> lines = new ArrayList<>();\n            StringBuilder b = new StringBuilder();\n            boolean[] building = new boolean[1];\n            wrap(new LineConsumer() {\n\n                @Override\n                public void write(char[] chars, int offset, int length) throws IOException {\n                    building[0] = true;\n                    b.append(chars, offset, length);\n                }\n                \n                @Override\n                public void writeNewLine() throws IOException {\n                    lines.add(b.toString());\n                    b.setLength(0);\n                    building[0] = false;\n                }\n            });\n            if (building[0]) {\n                lines.add(b.toString());\n            }\n            return lines;\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrapToList()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List<String> lines = new ArrayList<>();",
+      "start_line": 295,
+      "end_line": 295,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "StringBuilder b = new StringBuilder();",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "boolean[] building = new boolean[1];",
+      "start_line": 297,
+      "end_line": 297,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "wrap(new LineConsumer() { @Override public void write(char[] chars, int offset, int len...",
+      "start_line": 298,
+      "end_line": 312,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (building[0])",
+      "start_line": 313,
+      "end_line": 315,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "lines.add(b.toString());",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return lines;",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 14,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testToListWithNewLines@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testToListWithNewLines",
+   "test_method_recorded_name": "testToListWithNewLines",
+   "assert_id": "testToListWithNewLines@1",
+   "variant": "dev",
+   "parent": "testToListWithNewLines@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(Arrays.asList(\"hello\", \"\", \"\",\"\", \"how how\"), list);",
+   "expected": "Arrays.asList(\"hello\", \"\", \"\",\"\", \"how how\")",
+   "actual": "list",
+   "message": "",
+   "traced_from": "WordWrap.from(\"hello\\n\\n\\n\\nhow how\\n\").maxWidth(10).wrapToList()",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap.Builder",
+    "method": "wrapToList",
+    "signature": "WordWrap.Builder.wrapToList()",
+    "start_line": 294,
+    "end_line": 317,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "        public List<String> wrapToList() {\n            List<String> lines = new ArrayList<>();\n            StringBuilder b = new StringBuilder();\n            boolean[] building = new boolean[1];\n            wrap(new LineConsumer() {\n\n                @Override\n                public void write(char[] chars, int offset, int length) throws IOException {\n                    building[0] = true;\n                    b.append(chars, offset, length);\n                }\n                \n                @Override\n                public void writeNewLine() throws IOException {\n                    lines.add(b.toString());\n                    b.setLength(0);\n                    building[0] = false;\n                }\n            });\n            if (building[0]) {\n                lines.add(b.toString());\n            }\n            return lines;\n        }",
+   "cfg": {
+    "method": "WordWrap.Builder.wrapToList()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List<String> lines = new ArrayList<>();",
+      "start_line": 295,
+      "end_line": 295,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "StringBuilder b = new StringBuilder();",
+      "start_line": 296,
+      "end_line": 296,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "boolean[] building = new boolean[1];",
+      "start_line": 297,
+      "end_line": 297,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "wrap(new LineConsumer() { @Override public void write(char[] chars, int offset, int len...",
+      "start_line": 298,
+      "end_line": 312,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (building[0])",
+      "start_line": 313,
+      "end_line": 315,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "lines.add(b.toString());",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return lines;",
+      "start_line": 316,
+      "end_line": 316,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 14,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:davidmoten__word-wrap@e59eedf0:WordWrapTest:testWrapToFile@1",
+   "project": "davidmoten/word-wrap",
+   "bug": "davidmoten__word-wrap@e59eedf0",
+   "population": "E1",
+   "test_class": "org.davidmoten.text.utils.WordWrapTest",
+   "test_method": "testWrapToFile",
+   "test_method_recorded_name": "testWrapToFile",
+   "assert_id": "testWrapToFile@1",
+   "variant": "dev",
+   "parent": "testWrapToFile@1",
+   "assert_kind": "assertTrue",
+   "assert_style": "junit",
+   "assert_text": "assertTrue(file.exists());",
+   "expected": "",
+   "actual": "file.exists()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "src/main/java/org/davidmoten/text/utils/WordWrap.java",
+    "class": "WordWrap",
+    "method": "WordWrap",
+    "signature": "WordWrap.WordWrap()",
+    "start_line": 28,
+    "end_line": 30,
+    "resolution": "traced-receiver:test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    private WordWrap() {\n        // prevent instantiation\n    }",
+   "cfg": {
+    "method": "WordWrap.WordWrap()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 1,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

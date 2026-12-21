@@ -1,0 +1,28 @@
+{
+ "project": "Csv",
+ "bug": 2,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVRecordTest::testGetStringInconsistentRecord": "ERROR:java.lang.Exception"
+   },
+   {
+    "org.apache.commons.csv.CSVRecordTest::testGetStringInconsistentRecord": "ERROR:java.lang.Exception"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVRecordTest::testGetStringInconsistentRecord": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVRecordTest::testGetStringInconsistentRecord": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CSV-96",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-96",
+ "revision_buggy": "5744ee8a1698687fe4acc0c269cbbbb1e234b06d",
+ "revision_fixed": "a0d975933d6fe9eb5f359088de43508c1d3109bf"
+}

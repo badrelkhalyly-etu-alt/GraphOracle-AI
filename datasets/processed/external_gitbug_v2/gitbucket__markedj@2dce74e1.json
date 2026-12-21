@@ -1,0 +1,3263 @@
+{
+ "bug": "gitbucket__markedj@2dce74e1",
+ "instances": [
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testAutolink@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testAutolink",
+   "test_method_recorded_name": "testAutolink",
+   "assert_id": "testAutolink@1",
+   "variant": "dev",
+   "parent": "testAutolink@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><a href=\\\"mailto:takezoe@gmail.com\\\">takezoe@gmail.com</a></p>\", result);",
+   "expected": "\"<p><a href=\\\"mailto:takezoe@gmail.com\\\">takezoe@gmail.com</a></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"<takezoe@gmail.com>\", new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testHardLineBreakWithSpaces@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testHardLineBreakWithSpaces",
+   "test_method_recorded_name": "testHardLineBreakWithSpaces",
+   "assert_id": "testHardLineBreakWithSpaces@1",
+   "variant": "dev",
+   "parent": "testHardLineBreakWithSpaces@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>Line 1<br>\\n\" +\n                \" Line 2</p>\", result);",
+   "expected": "\"<p>Line 1<br>\\n\" +\n                \" Line 2</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"Line 1  \\n\" +\n                \"Line 2\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testSanitize@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testSanitize",
+   "test_method_recorded_name": "testSanitize",
+   "assert_id": "testSanitize@1",
+   "variant": "dev",
+   "parent": "testSanitize@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>&lt;b&gt;bold&lt;/b&gt;&lt;script&gt;alert('test!');&lt;/script&gt;</p>\", result);",
+   "expected": "\"<p>&lt;b&gt;bold&lt;/b&gt;&lt;script&gt;alert('test!');&lt;/script&gt;</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"<b>bold</b><script>alert('test!');</script>\", options)",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testSanitize@2",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testSanitize",
+   "test_method_recorded_name": "testSanitize",
+   "assert_id": "testSanitize@2",
+   "variant": "dev",
+   "parent": "testSanitize@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><b>bold</b></p>\", result);",
+   "expected": "\"<p><b>bold</b></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"<b>bold</b><script>alert('test!');</script>\", options)",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testSanitize@3",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testSanitize",
+   "test_method_recorded_name": "testSanitize",
+   "assert_id": "testSanitize@3",
+   "variant": "dev",
+   "parent": "testSanitize@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<ul>\\n\" +\n                    \" <li><b>test</b></li><b> </b>\\n\" +\n                    \"</ul><b> </b>\", result);",
+   "expected": "\"<ul>\\n\" +\n                    \" <li><b>test</b></li><b> </b>\\n\" +\n                    \"</ul><b> </b>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"- <b>test\", options)",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testIns@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testIns",
+   "test_method_recorded_name": "testIns",
+   "assert_id": "testIns@1",
+   "variant": "dev",
+   "parent": "testIns@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>\\n <del>123</del></p>\", result);",
+   "expected": "\"<p>\\n <del>123</del></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"~~123~~\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testEmptyTableCell@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testEmptyTableCell",
+   "test_method_recorded_name": "testEmptyTableCell",
+   "assert_id": "testEmptyTableCell@1",
+   "variant": "dev",
+   "parent": "testEmptyTableCell@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n                \"<table>\\n\" +\n                        \" <thead>\\n\" +\n                        \"  <tr>\\n\" +\n                        \"   <th>ID</th>\\n\" +\n                        \"   <th>name</th>\\n\" +\n                        \"   <th>note</th>\\n\" +\n                        \"  </tr>\\n\" +\n                        \" </thead>\\n\" +\n                        \" <tbody>\\n\" +\n                        \"  <tr>\\n\" +\n                        \"   <td>1</td>\\n\" +\n                        \"   <td>foo</td>\\n\" +\n                        \"   <td>This is foo</td>\\n\" +\n                        \"  </tr>\\n\" +\n                        \"  <tr>\\n\" +\n                        \"   <td>2</td>\\n\" +\n                        \"   <td>bar</td>\\n\" +\n                        \"   <td></td>\\n\" +\n                        \"  </tr>\\n\" +\n                        \" </tbody>\\n\" +\n                        \"</table>\", result);",
+   "expected": "\"<table>\\n\" +\n                        \" <thead>\\n\" +\n                        \"  <tr>\\n\" +\n                        \"   <th>ID</th>\\n\" +\n                        \"   <th>name</th>\\n\" +\n                        \"   <th>note</th>\\n\" +\n                        \"  </tr>\\n\" +\n                        \" </thead>\\n\" +\n                        \" <tbody>\\n\" +\n                        \"  <tr>\\n\" +\n                        \"   <td>1</td>\\n\" +\n                        \"   <td>foo</td>\\n\" +\n                        \"   <td>This is foo</td>\\n\" +\n                        \"  </tr>\\n\" +\n                        \"  <tr>\\n\" +\n                        \"   <td>2</td>\\n\" +\n                        \"   <td>bar</td>\\n\" +\n                        \"   <td></td>\\n\" +\n                        \"  </tr>\\n\" +\n                        \" </tbody>\\n\" +\n                        \"</table>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\n                \"|ID|name|note|\\n\" +\n                \"|-|-|-|\\n\" +\n                \"|1|foo|This is foo|\\n\" +\n                \"|2|bar||\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testEmptyItemOfList@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testEmptyItemOfList",
+   "test_method_recorded_name": "testEmptyItemOfList",
+   "assert_id": "testEmptyItemOfList@1",
+   "variant": "dev",
+   "parent": "testEmptyItemOfList@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(loadResourceAsString(\"empty_item_of_list.html\"), result);",
+   "expected": "loadResourceAsString(\"empty_item_of_list.html\")",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(loadResourceAsString(\"empty_item_of_list.md\"), new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testFencedCodeBlock@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testFencedCodeBlock",
+   "test_method_recorded_name": "testFencedCodeBlock",
+   "assert_id": "testFencedCodeBlock@1",
+   "variant": "dev",
+   "parent": "testFencedCodeBlock@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(expect, result);",
+   "expected": "expect",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testQuote@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testQuote",
+   "test_method_recorded_name": "testQuote",
+   "assert_id": "testQuote@1",
+   "variant": "dev",
+   "parent": "testQuote@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(expect, result);",
+   "expected": "expect",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testNestedContentOfList@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testNestedContentOfList",
+   "test_method_recorded_name": "testNestedContentOfList",
+   "assert_id": "testNestedContentOfList@1",
+   "variant": "dev",
+   "parent": "testNestedContentOfList@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(loadResourceAsString(\"nested_content_of_list.html\"), result);",
+   "expected": "loadResourceAsString(\"nested_content_of_list.html\")",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(loadResourceAsString(\"nested_content_of_list.md\"), new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testEm@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testEm",
+   "test_method_recorded_name": "testEm",
+   "assert_id": "testEm@1",
+   "variant": "dev",
+   "parent": "testEm@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><em>aa<strong>a</strong>aa</em></p>\", result);",
+   "expected": "\"<p><em>aa<strong>a</strong>aa</em></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"_aa__a__aa_\", new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testEm@2",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testEm",
+   "test_method_recorded_name": "testEm",
+   "assert_id": "testEm@2",
+   "variant": "dev",
+   "parent": "testEm@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><em>aa</em>o<em>aa</em></p>\", result);",
+   "expected": "\"<p><em>aa</em>o<em>aa</em></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"*aa*o*aa*\", new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testEm@3",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testEm",
+   "test_method_recorded_name": "testEm",
+   "assert_id": "testEm@3",
+   "variant": "dev",
+   "parent": "testEm@3",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><em>aa__aa</em></p>\", result);",
+   "expected": "\"<p><em>aa__aa</em></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"_aa__aa_\", new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testHr@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testHr",
+   "test_method_recorded_name": "testHr",
+   "assert_id": "testHr@1",
+   "variant": "dev",
+   "parent": "testHr@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>This is a paragraph</p>\\n\" +\n                \"<hr>\\n\" +\n                \"<p>This is a paragraph after a horizontal rule</p>\", result);",
+   "expected": "\"<p>This is a paragraph</p>\\n\" +\n                \"<hr>\\n\" +\n                \"<p>This is a paragraph after a horizontal rule</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\n                \"This is a paragraph\\n\" +\n                \"\\n\" +\n                \"--------------------------\\n\" +\n                \"This is a paragraph after a horizontal rule\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testCodeBlock@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testCodeBlock",
+   "test_method_recorded_name": "testCodeBlock",
+   "assert_id": "testCodeBlock@1",
+   "variant": "dev",
+   "parent": "testCodeBlock@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n                \"<pre><code>public class HelloWorld {\\n\" +\n                \"}\\n\" +\n                \"</code></pre>\", result);",
+   "expected": "\"<pre><code>public class HelloWorld {\\n\" +\n                \"}\\n\" +\n                \"</code></pre>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\n                \"    public class HelloWorld {\\n\" +\n                \"    }\", new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testHardLineBreakWithBackslash@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testHardLineBreakWithBackslash",
+   "test_method_recorded_name": "testHardLineBreakWithBackslash",
+   "assert_id": "testHardLineBreakWithBackslash@1",
+   "variant": "dev",
+   "parent": "testHardLineBreakWithBackslash@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>Line 1<br>\\n\" +\n                \" Line 2</p>\", result);",
+   "expected": "\"<p>Line 1<br>\\n\" +\n                \" Line 2</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"Line 1\\\\\\n\" +\n                \"Line 2\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "NA",
+   "exec_granularity": "method-only",
+   "exec_provenance": "method-level-only (Failure; 0 expected-literal matches)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Failure",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "org.junit.ComparisonFailure",
+   "bug_revealing_method": true,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testMarked2@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testMarked2",
+   "test_method_recorded_name": "testMarked2",
+   "assert_id": "testMarked2@1",
+   "variant": "dev",
+   "parent": "testMarked2@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(expect, result);",
+   "expected": "expect",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testMarked3@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testMarked3",
+   "test_method_recorded_name": "testMarked3",
+   "assert_id": "testMarked3@1",
+   "variant": "dev",
+   "parent": "testMarked3@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(expect, result);",
+   "expected": "expect",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testReflink@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testReflink",
+   "test_method_recorded_name": "testReflink",
+   "assert_id": "testReflink@1",
+   "variant": "dev",
+   "parent": "testReflink@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><a href=\\\"http://example.com\\\">FOO</a>, <a href=\\\"http://example.com\\\">bar</a>, [Bar]</p>\", result);",
+   "expected": "\"<p><a href=\\\"http://example.com\\\">FOO</a>, <a href=\\\"http://example.com\\\">bar</a>, [Bar]</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"[FOO], [bar][Foo], [Bar]\\n\\n[Foo]: http://example.com\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testInvalidColumnTable@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testInvalidColumnTable",
+   "test_method_recorded_name": "testInvalidColumnTable",
+   "assert_id": "testInvalidColumnTable@1",
+   "variant": "dev",
+   "parent": "testInvalidColumnTable@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(loadResourceAsString(\"table.html\"), result);",
+   "expected": "loadResourceAsString(\"table.html\")",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(loadResourceAsString(\"table.md\"), new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testBreaks@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testBreaks",
+   "test_method_recorded_name": "testBreaks",
+   "assert_id": "testBreaks@1",
+   "variant": "dev",
+   "parent": "testBreaks@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>first line second line</p>\", result);",
+   "expected": "\"<p>first line second line</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, options)",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testBreaks@2",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testBreaks",
+   "test_method_recorded_name": "testBreaks",
+   "assert_id": "testBreaks@2",
+   "variant": "dev",
+   "parent": "testBreaks@2",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p>first line<br>\\n second line</p>\", result);",
+   "expected": "\"<p>first line<br>\\n second line</p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, options)",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testMarked@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testMarked",
+   "test_method_recorded_name": "testMarked",
+   "assert_id": "testMarked@1",
+   "variant": "dev",
+   "parent": "testMarked@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(expect, result);",
+   "expected": "expect",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(md, new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testParagraphSeparation@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testParagraphSeparation",
+   "test_method_recorded_name": "testParagraphSeparation",
+   "assert_id": "testParagraphSeparation@1",
+   "variant": "dev",
+   "parent": "testParagraphSeparation@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\n                \"<p>Message A</p>\\n\" +\n                \"<ul>\\n\" +\n                \" <li>List A</li>\\n\" +\n                \" <li>List B</li>\\n\" +\n                \"</ul>\", result);",
+   "expected": "\"<p>Message A</p>\\n\" +\n                \"<ul>\\n\" +\n                \" <li>List A</li>\\n\" +\n                \" <li>List B</li>\\n\" +\n                \"</ul>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\n                \"Message A\\n\" +\n                \"- List A\\n\" +\n                \"- List B\", new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testStrong@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testStrong",
+   "test_method_recorded_name": "testStrong",
+   "assert_id": "testStrong@1",
+   "variant": "dev",
+   "parent": "testStrong@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(\"<p><strong>123</strong></p>\", result);",
+   "expected": "\"<p><strong>123</strong></p>\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(\"**123**\")",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src)",
+    "start_line": 8,
+    "end_line": 11,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src){\n        Options options = new Options();\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "Options options = new Options();",
+      "start_line": 9,
+      "end_line": 9,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 10,
+      "end_line": 10,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  },
+  {
+   "instance_id": "GB:gitbucket__markedj@2dce74e1:MarkedTest:testNptable@1",
+   "project": "gitbucket/markedj",
+   "bug": "gitbucket__markedj@2dce74e1",
+   "population": "E1",
+   "test_class": "io.github.gitbucket.markedj.MarkedTest",
+   "test_method": "testNptable",
+   "test_method_recorded_name": "testNptable",
+   "assert_id": "testNptable@1",
+   "variant": "dev",
+   "parent": "testNptable@1",
+   "assert_kind": "assertEquals",
+   "assert_style": "junit",
+   "assert_text": "assertEquals(expect, result);",
+   "expected": "expect",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Marked.marked(loadResourceAsString(\"nptable.md\"), new Options())",
+   "focal": {
+    "file": "src/main/java/io/github/gitbucket/markedj/Marked.java",
+    "class": "Marked",
+    "method": "marked",
+    "signature": "Marked.marked(String src, Options options)",
+    "start_line": 13,
+    "end_line": 15,
+    "resolution": "receiver-class"
+   },
+   "requirement": "",
+   "method_source": "    public static String marked(String src, Options options){\n        return marked(src, options, new Renderer(options));\n    }",
+   "cfg": {
+    "method": "Marked.marked(String src, Options options)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return marked(src, options, new Renderer(options));",
+      "start_line": 14,
+      "end_line": 14,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "exec_granularity": "assertion",
+   "exec_provenance": "R-pass (method passed on buggy)",
+   "reach_uncertain": false,
+   "method_outcome_buggy": "Passed",
+   "method_outcome_fixed": "Passed",
+   "method_failure_type": "",
+   "bug_revealing_method": false,
+   "evidence_provenance": "gitbug-java:actions_runs[1] (buggy+tests), actions_runs[2] (fixed+tests)",
+   "label": "VALID",
+   "label_provenance": "developer assertion in a method recorded as passing on fixed",
+   "label_exec_fixed": "P(method-level)"
+  }
+ ]
+}

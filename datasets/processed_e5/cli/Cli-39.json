@@ -1,0 +1,32 @@
+{
+ "project": "Cli",
+ "bug": 39,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist": "PASS"
+   },
+   {
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist": "PASS"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CLI-274",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-274",
+ "revision_buggy": "70a392756c713f404fed0e3ddd48aa18ce20485f",
+ "revision_fixed": "0b453953fa5f55cf2e8fd034d4d55972deb7647a"
+}

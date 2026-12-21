@@ -1,0 +1,628 @@
+{
+ "project": "Cli",
+ "bug": 37,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue": "PASS"
+   }
+  ]
+ },
+ "n_instances": 5,
+ "n_dev_assertions": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 5.9,
+ "instances": [
+  {
+   "instance_id": "Cli-37:BugCLI265Test:shouldParseShortOptionWithoutValue@1",
+   "project": "Cli",
+   "bug": "Cli-37",
+   "bug_num": 37,
+   "test_class": "org.apache.commons.cli.bug.BugCLI265Test",
+   "test_method": "shouldParseShortOptionWithoutValue",
+   "assert_id": "shouldParseShortOptionWithoutValue@1",
+   "variant": "dev",
+   "parent": "shouldParseShortOptionWithoutValue@1",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(commandLine.hasOption(\"t1\"));",
+   "expected": "",
+   "actual": "commandLine.hasOption(\"t1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 65,
+    "end_line": 68,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "67": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-37:BugCLI265Test:shouldParseShortOptionWithoutValue@2",
+   "project": "Cli",
+   "bug": "Cli-37",
+   "bug_num": 37,
+   "test_class": "org.apache.commons.cli.bug.BugCLI265Test",
+   "test_method": "shouldParseShortOptionWithoutValue",
+   "assert_id": "shouldParseShortOptionWithoutValue@2",
+   "variant": "dev",
+   "parent": "shouldParseShortOptionWithoutValue@2",
+   "assert_kind": "assertNotEquals",
+   "assert_text": "assertNotEquals(\"Second option has been used as value for first option\", \"-last\", commandLine.getOptionValue(\"t1\"));",
+   "expected": "\"-last\"",
+   "actual": "commandLine.getOptionValue(\"t1\")",
+   "message": "\"Second option has been used as value for first option\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "getOptionValue",
+    "signature": "CommandLine.getOptionValue(String opt)",
+    "start_line": 142,
+    "end_line": 147,
+    "resolution": "type-aware"
+   },
+   "requirement": "Retrieve the first argument, if any, of this option.\n@param opt the name of the option\n@return Value of the argument if option is set, and has an argument,\notherwise null.",
+   "method_source": "    public String getOptionValue(String opt)\n    {\n        String[] values = getOptionValues(opt);\n\n        return (values == null) ? null : values[0];\n    }",
+   "cfg": {
+    "method": "CommandLine.getOptionValue(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "String[] values = getOptionValues(opt);",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return (values == null) ? null : values[0];",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "144": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "146": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-37:BugCLI265Test:shouldParseShortOptionWithoutValue@3",
+   "project": "Cli",
+   "bug": "Cli-37",
+   "bug_num": 37,
+   "test_class": "org.apache.commons.cli.bug.BugCLI265Test",
+   "test_method": "shouldParseShortOptionWithoutValue",
+   "assert_id": "shouldParseShortOptionWithoutValue@3",
+   "variant": "dev",
+   "parent": "shouldParseShortOptionWithoutValue@3",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(\"Second option has not been detected\", commandLine.hasOption(\"last\"));",
+   "expected": "",
+   "actual": "commandLine.hasOption(\"last\")",
+   "message": "\"Second option has not been detected\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 65,
+    "end_line": 68,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "67": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-37:BugCLI265Test:shouldParseShortOptionWithoutValue@1#flip",
+   "project": "Cli",
+   "bug": "Cli-37",
+   "bug_num": 37,
+   "test_class": "org.apache.commons.cli.bug.BugCLI265Test",
+   "test_method": "shouldParseShortOptionWithoutValue",
+   "assert_id": "shouldParseShortOptionWithoutValue@1#flip",
+   "variant": "flip",
+   "parent": "shouldParseShortOptionWithoutValue@1",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(commandLine.hasOption(\"t1\"));",
+   "expected": "",
+   "actual": "commandLine.hasOption(\"t1\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 65,
+    "end_line": 68,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "67": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-37:BugCLI265Test:shouldParseShortOptionWithoutValue@3#obs",
+   "project": "Cli",
+   "bug": "Cli-37",
+   "bug_num": 37,
+   "test_class": "org.apache.commons.cli.bug.BugCLI265Test",
+   "test_method": "shouldParseShortOptionWithoutValue",
+   "assert_id": "shouldParseShortOptionWithoutValue@3#obs",
+   "variant": "obs",
+   "parent": "shouldParseShortOptionWithoutValue@3",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(\"Second option has not been detected\", commandLine.hasOption(\"last\"));",
+   "expected": "",
+   "actual": "commandLine.hasOption(\"last\")",
+   "message": "\"Second option has not been detected\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 65,
+    "end_line": 68,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains(resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains(resolveOption(opt));",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "67": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  }
+ ],
+ "report_id": "CLI-265",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-265",
+ "revision_buggy": "9e51962309fac2806f5fe0e4e3df94e0e187607a",
+ "revision_fixed": "1bf9e6c551b6a2e7d37291673a1ff77c338ce131"
+}

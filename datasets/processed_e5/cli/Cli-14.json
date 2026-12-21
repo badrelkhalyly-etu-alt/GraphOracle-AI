@@ -1,0 +1,28 @@
+{
+ "project": "Cli",
+ "bug": 14,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli2.bug.BugCLI144Test::testFileValidator": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugCLI144Test::testFileValidator": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli2.bug.BugCLI144Test::testFileValidator": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.cli2.bug.BugCLI144Test::testFileValidator": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CLI-144",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-144",
+ "revision_buggy": "b7b2069f9d846c6aea5fee98508ec1491fdf1123",
+ "revision_fixed": "c338c8aca40d43efda580057f6d41ba228e26ec1"
+}

@@ -1,0 +1,32 @@
+{
+ "project": "Cli",
+ "bug": 23,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testInfiniteLoop": "ERROR:java.lang.RuntimeException",
+    "org.apache.commons.cli.bug.BugCLI162Test::testPrintHelpLongLines": "ERROR:java.lang.RuntimeException"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testInfiniteLoop": "ERROR:java.lang.RuntimeException",
+    "org.apache.commons.cli.bug.BugCLI162Test::testPrintHelpLongLines": "ERROR:java.lang.RuntimeException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testInfiniteLoop": "PASS",
+    "org.apache.commons.cli.bug.BugCLI162Test::testPrintHelpLongLines": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testInfiniteLoop": "PASS",
+    "org.apache.commons.cli.bug.BugCLI162Test::testPrintHelpLongLines": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CLI-162",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-162",
+ "revision_buggy": "88cf9e4ab6e1b127de46fb2540f4d1fffac56442",
+ "revision_fixed": "2ddaae14dd23643a4b5f71f8274534b0b34556a4"
+}

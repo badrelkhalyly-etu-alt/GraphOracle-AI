@@ -1,0 +1,1014 @@
+[
+ {
+  "bug": "semver4j__semver4j@beb7e5d4",
+  "repository": "semver4j/semver4j",
+  "fixed_commit": "beb7e5d466c708721740f6fe99ca33ca9f4ed9ea",
+  "buggy_commit": "48ffbfd1f66c78c43599e64ac3068038caba1766",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 24,
+  "excluded": {
+   "no_assertions": 3,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.7,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "snowflakedb__snowflake-jdbc@f2c8eba7",
+  "repository": "snowflakedb/snowflake-jdbc",
+  "fixed_commit": "f2c8eba735350e574c4831637c5e6554be46bfdd",
+  "buggy_commit": "fcdae49626ffda223ec9c79cf045dbf553e2b615",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 2,
+  "excluded": {
+   "no_assertions": 3,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "damianszczepanik__cucumber-reporting@f11e9867",
+  "repository": "damianszczepanik/cucumber-reporting",
+  "fixed_commit": "f11e9867941b79e8fc3ba36570018bb6a70ac278",
+  "buggy_commit": "aeab02210a21a26f0eca75513c4e82454c922e85",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 1,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 4,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "adoble__adr-j@7fe616c5",
+  "repository": "adoble/adr-j",
+  "fixed_commit": "7fe616c55a5b9d8c17f0e69a5aaf8daca9d78abd",
+  "buggy_commit": "13d472a0a6c56795027b9a45047fa0c2549a248c",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 6,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 3,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "spring-projects__spring-retry@e6091f79",
+  "repository": "spring-projects/spring-retry",
+  "fixed_commit": "e6091f790c64394508591052f962b833e2459346",
+  "buggy_commit": "cfa5550e9cce149a569ad71eeeec374f36137a9b",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 9,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 37,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.9,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "crowdin__crowdin-api-client-java@f0f22b2b",
+  "repository": "crowdin/crowdin-api-client-java",
+  "fixed_commit": "f0f22b2b56d76d631224688193feed6eb501af30",
+  "buggy_commit": "334d414753ffbddfd4769fc46a3f4d666304d9c1",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 25,
+  "excluded": {
+   "no_assertions": 14,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 142,
+   "no_recorded_result": 0
+  },
+  "seconds": 2.0,
+  "n_changed_test_files": 6
+ },
+ {
+  "bug": "mthmulders__mcs@12a39786",
+  "repository": "mthmulders/mcs",
+  "fixed_commit": "12a39786d7533a368462d3c46be77072948c6e48",
+  "buggy_commit": "d7fbf8eaf58c416bf5fd861a005f47dd3d0d2d09",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "davidmoten__openapi-to-plantuml@77334086",
+  "repository": "davidmoten/openapi-to-plantuml",
+  "fixed_commit": "77334086198150825c3eefd7118c0b75ceaa0366",
+  "buggy_commit": "b921ab3832237fd3dc6b9af7edafd440afd072df",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 0
+ },
+ {
+  "bug": "vmzakharov__dataframe-ec@e9eb4dbe",
+  "repository": "vmzakharov/dataframe-ec",
+  "fixed_commit": "e9eb4dbe0e703e13f8597be61fde10e604de127d",
+  "buggy_commit": "d11d1fdeaa72b654f50bd23ec5056f218b1e30b7",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 98,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 1.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "retel-io__ari-proxy@610e9b67",
+  "repository": "retel-io/ari-proxy",
+  "fixed_commit": "610e9b6725e1aab80abb5866a07d50aabc4e8874",
+  "buggy_commit": "f9fde350e2b08bd2ae7e40d07bd6449c434a78cd",
+  "status": "excluded",
+  "reason": "fetch failed",
+  "detail": "git fetch -q --depth 1 --filter=blob:none origin f9fde350e2b08bd2ae7e40d07bd6449c434a78cd: fatal: could not read Username for 'https://github.com': terminal prompts disabled\n"
+ },
+ {
+  "bug": "traccar__traccar@a722658e",
+  "repository": "traccar/traccar",
+  "fixed_commit": "a722658e5a3c2c15ceffa51a80b63bda758264bd",
+  "buggy_commit": "9ceecf357132989390e8bb18160338b27539eaaa",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.3,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "YehiaFarghaly__database-engine@c5f961f2",
+  "repository": "YehiaFarghaly/database-engine",
+  "fixed_commit": "c5f961f27373a552d506ba0380d3898188971523",
+  "buggy_commit": "403a4c0b3b6ce9c1890524224b210fc619cf057d",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 16,
+  "excluded": {
+   "no_assertions": 2,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 17,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.8,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "c-rack__cbor-java@cabd70d0",
+  "repository": "c-rack/cbor-java",
+  "fixed_commit": "cabd70d02e864354117d73d96d70ab021d748188",
+  "buggy_commit": "b010e8c62bf76b7aa3fc54fe21e78e6f8c8d403d",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 7,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "spring-projects__spring-guice@ce15b8e5",
+  "repository": "spring-projects/spring-guice",
+  "fixed_commit": "ce15b8e5802ad435ab296693ac84dd41d64106f1",
+  "buggy_commit": "e133fee483ec614a6de0e977fbc6b685b2a99d24",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 4,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 3,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "klausbrunner__solarpositioning@4d35aecb",
+  "repository": "klausbrunner/solarpositioning",
+  "fixed_commit": "4d35aecb484006f9949a1dfeaa4607dc62097854",
+  "buggy_commit": "8faa18c7024a96c17bfa2d46f087045be7679dc4",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 22,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "AuthMe__ConfigMe@aa91a6b3",
+  "repository": "AuthMe/ConfigMe",
+  "fixed_commit": "aa91a6b315ec1ca94780459cc9d697218aea24cb",
+  "buggy_commit": "7449db4901c1464177fc2835ad543abb51a0b7ad",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 4,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "gitbucket__markedj@2dce74e1",
+  "repository": "gitbucket/markedj",
+  "fixed_commit": "2dce74e1208340c7738970613f435185d71f640e",
+  "buggy_commit": "2881d5b54714f2ff970365013b6cbaf304c37884",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 27,
+  "excluded": {
+   "no_assertions": 2,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "Moderocky__ByteSkript@1dce2997",
+  "repository": "Moderocky/ByteSkript",
+  "fixed_commit": "1dce2997df7f55536293234a04b666de3d6b2a85",
+  "buggy_commit": "65ea545567a680bc0062572f48500d9e061e1b35",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "cdimascio__dotenv-java@bbfbcfa6",
+  "repository": "cdimascio/dotenv-java",
+  "fixed_commit": "bbfbcfa63e3ab0bb76fbacb51833daec9f6c4fa9",
+  "buggy_commit": "c93e7e8103beede491b9b867eb671e934c6e6a12",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 5,
+  "excluded": {
+   "no_assertions": 10,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 3,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "st-tu-dresden__salespoint@85a764f8",
+  "repository": "st-tu-dresden/salespoint",
+  "fixed_commit": "85a764f892aaca4cfcb6749e55f3131a23cc8f66",
+  "buggy_commit": "e9c2fe5efee8ad76bf73738f46f911c18eb078b8",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 3,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "salesforce__grammaticus@cdf67a1a",
+  "repository": "salesforce/grammaticus",
+  "fixed_commit": "cdf67a1ad578e17f22695299d840aab2901c5609",
+  "buggy_commit": "d6d4d50ea1ec1e840b131b2f6c9f3417e55925cd",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 5,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 6,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "stellar__java-stellar-sdk@15cc6d2c",
+  "repository": "stellar/java-stellar-sdk",
+  "fixed_commit": "15cc6d2c813117a27e23ed571b1842258968c049",
+  "buggy_commit": "06641953c4603f70ba2a0274f2e367bdb8c3da03",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 13,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 4,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "bhlangonijr__chesslib@cf68677e",
+  "repository": "bhlangonijr/chesslib",
+  "fixed_commit": "cf68677eac6d6a84c8ef286aadbddf11d3155e4c",
+  "buggy_commit": "97526078581d438edc5795d43dcd26633eb035c0",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 13,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 36,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "fusesource__jansi@58260c6c",
+  "repository": "fusesource/jansi",
+  "fixed_commit": "58260c6ce08c203e342df7d221c9902ada230d8c",
+  "buggy_commit": "7bc5862085f8626be485a1563e24d22130dd8ebc",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 15,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "dmak__jaxb-xew-plugin@f4893513",
+  "repository": "dmak/jaxb-xew-plugin",
+  "fixed_commit": "f48935133d6ad30ad31613fca3b64db50f77fd26",
+  "buggy_commit": "f2320aaa24d70d087ff24edc326912ac22d1acb8",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "nikoo28__java-solutions@8d81307e",
+  "repository": "nikoo28/java-solutions",
+  "fixed_commit": "8d81307ea1651f3dffe2d9d620378c08f04463ee",
+  "buggy_commit": "7a73ea56d05ff1f0fa085da259d02cb247b29db8",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 6,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "giraud__reasonml-idea-plugin@f665f0fc",
+  "repository": "giraud/reasonml-idea-plugin",
+  "fixed_commit": "f665f0fc21e68d9b18df66ccfed299e898d8ee93",
+  "buggy_commit": "4543078ccff514b0858ffe99092a78fa44b8596b",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 25,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 18,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.4,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "BrightSpots__rcv@076f75e2",
+  "repository": "BrightSpots/rcv",
+  "fixed_commit": "076f75e2417ac2001171f51f359dfcd15d71ee66",
+  "buggy_commit": "cd6ca49d8e58642c3142e1c4ee40a78e6c9060e5",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 0
+ },
+ {
+  "bug": "jhy__jsoup@e52224fb",
+  "repository": "jhy/jsoup",
+  "fixed_commit": "e52224fbfe6632248cc58c593efae9a22ba2e622",
+  "buggy_commit": "9d104b7ea2a715c62553559a9869356913eb87c1",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 609,
+  "excluded": {
+   "no_assertions": 3,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 36,
+   "no_recorded_result": 0
+  },
+  "seconds": 21.5,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "crawler-commons__crawler-commons@2c2cb3bf",
+  "repository": "crawler-commons/crawler-commons",
+  "fixed_commit": "2c2cb3bf7a95c9dde49f8f9b93abc858b8c9311f",
+  "buggy_commit": "d8a61263654a4b3b5c3f726943f2fc8cdacc579d",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 93,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 34,
+   "no_recorded_result": 0
+  },
+  "seconds": 3.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "IBM__JSONata4Java@1485a41c",
+  "repository": "IBM/JSONata4Java",
+  "fixed_commit": "1485a41ccf50f6f35a3a260a13df184990a347bb",
+  "buggy_commit": "42bc6fffaa02ea92a4a3354f0842764c16a23995",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 6,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "beanshell__beanshell@f345606a",
+  "repository": "beanshell/beanshell",
+  "fixed_commit": "f345606a29bd6a9485dfcf395f40191af5c5c9ef",
+  "buggy_commit": "7a5f87834cc692ebfa13251c7c62cfbf2ae833ad",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 0
+ },
+ {
+  "bug": "davidmoten__word-wrap@e59eedf0",
+  "repository": "davidmoten/word-wrap",
+  "fixed_commit": "e59eedf0bac7d5ca7ee0062f3816c7ac5c3de4e0",
+  "buggy_commit": "930eb5e91a40f00a6782e939606d6c1d397629e0",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 27,
+  "excluded": {
+   "no_assertions": 42,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.4,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "Bindambc__whatsapp-business-java-api@fd321cb6",
+  "repository": "Bindambc/whatsapp-business-java-api",
+  "fixed_commit": "fd321cb6343781a129c19b23df293f1b858b64cc",
+  "buggy_commit": "b6e5f7d58726e61a80751cc4bdf984239c5c498d",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 11,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 65,
+   "no_recorded_result": 0
+  },
+  "seconds": 1.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "ezylang__EvalEx@7c39c547",
+  "repository": "ezylang/EvalEx",
+  "fixed_commit": "7c39c5478a3934ae862aa5d86718d7414ecb3a3c",
+  "buggy_commit": "df8eeeb85e2402bb88784729c497d9b3cfcfa27d",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 22,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "revelc__formatter-maven-plugin@3e9843d2",
+  "repository": "revelc/formatter-maven-plugin",
+  "fixed_commit": "3e9843d2ab9946bcc3ce9930c033e6651affc312",
+  "buggy_commit": "a6994326aabd92963c25bfe2062ce346cf620ad5",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 2,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "TheAlgorithms__Java@96c1a966",
+  "repository": "TheAlgorithms/Java",
+  "fixed_commit": "96c1a96647c947f8f0c531ade3bc18967359e0ea",
+  "buggy_commit": "4f1514980495c4daaae2eb060228a87e14cbae11",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 3,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.2,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "LMAX-Exchange__Simple-DSL@7d81cd9e",
+  "repository": "LMAX-Exchange/Simple-DSL",
+  "fixed_commit": "7d81cd9e2951eb4c90243f62d92b4f365a16fbc1",
+  "buggy_commit": "81182e58bd8036e09ac7cea8c169ec427133d0eb",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 77,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 45,
+   "no_recorded_result": 0
+  },
+  "seconds": 2.5,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "aws__aws-secretsmanager-jdbc@d25e52d6",
+  "repository": "aws/aws-secretsmanager-jdbc",
+  "fixed_commit": "d25e52d637cff0b8fc971738d514522074ba4e6e",
+  "buggy_commit": "42dc301cc7e1a47b148f8526392be9fe8ecdaff2",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 5,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 3,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "iipc__jwarc@6c7083b7",
+  "repository": "iipc/jwarc",
+  "fixed_commit": "6c7083b72172f32646843958eedf19cad38eb4b1",
+  "buggy_commit": "eb28cfa8e5cff83c249b830d468458bd6f369036",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 7,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "gradle__common-custom-user-data-gradle-plugin@982c7798",
+  "repository": "gradle/common-custom-user-data-gradle-plugin",
+  "fixed_commit": "982c77984b5e263fe8abf40fb0b8ed7dfd0a5b82",
+  "buggy_commit": "ffb66dd7b41dd42ffef3b5f1c2a9b388b737f6e6",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "ballerina-platform__lsp4intellij@8b03edde",
+  "repository": "ballerina-platform/lsp4intellij",
+  "fixed_commit": "8b03eddead47f04da18c51534a558654206eeae6",
+  "buggy_commit": "e194fe9ff5f079b81dd9ba48520524d1757900ab",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 13,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 7,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "assertj__assertj-vavr@f4d7f276",
+  "repository": "assertj/assertj-vavr",
+  "fixed_commit": "f4d7f276e87c5612bd743d0fd21f947d059170f8",
+  "buggy_commit": "cd521160aae3675f8427d13b8e0db4b137dc3082",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 5,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 1,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "xtremexp__UT4X-Converter@e16bad18",
+  "repository": "xtremexp/UT4X-Converter",
+  "fixed_commit": "e16bad18b562c554a0db5bfab6496553d9ba8349",
+  "buggy_commit": "1ac372fdc83c7e3e1f6121832d054d7e6fba2873",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 1,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 1,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "Netflix__frigga@126b52a5",
+  "repository": "Netflix/frigga",
+  "fixed_commit": "126b52a5586381684c0ac975ac3d2ab37b6f7596",
+  "buggy_commit": "6b520bbb2e0cc0197da2b2c79805924411fe61ed",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 0
+ },
+ {
+  "bug": "awslabs__aws-java-nio-spi-for-s3@ea1044d5",
+  "repository": "awslabs/aws-java-nio-spi-for-s3",
+  "fixed_commit": "ea1044d51bb4f61af05b6651539a719b7a03c529",
+  "buggy_commit": "a5c2d52a5401544add754f75bb12e0b2a8ed3e81",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 11,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 3,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "aws__event-ruler@68481127",
+  "repository": "aws/event-ruler",
+  "fixed_commit": "68481127e05057f46f51ab9a665161c77f42c5e6",
+  "buggy_commit": "e97a9ce044db03277fad612df079609baa4cbd1a",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 92,
+  "excluded": {
+   "no_assertions": 2,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 32,
+   "no_recorded_result": 0
+  },
+  "seconds": 1.1,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "w3c__epubcheck@0759a82a",
+  "repository": "w3c/epubcheck",
+  "fixed_commit": "0759a82ae40706269aa3c88e9a175bf8ce7a2f54",
+  "buggy_commit": "873d4f5dbb3d9877feaec73292099adfdfc3ca30",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 0
+ },
+ {
+  "bug": "jitterted__ensembler@0963194c",
+  "repository": "jitterted/ensembler",
+  "fixed_commit": "0963194c9ebcb9998b912a2f78e232de2282709a",
+  "buggy_commit": "4ce609fbc4780d465fa748783034c0ea06a98784",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "fishercoder1534__Leetcode@2110c6b0",
+  "repository": "fishercoder1534/Leetcode",
+  "fixed_commit": "2110c6b023b7c5623b2603dae9979201f2b2c3ac",
+  "buggy_commit": "24b7a6aecc4e431640a2b82a562199008a8bb896",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 3,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.4,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "wmixvideo__nfe@67518e14",
+  "repository": "wmixvideo/nfe",
+  "fixed_commit": "67518e14db7e1c5b910cadb3bd902e99b79bec4c",
+  "buggy_commit": "ec5ddf7e7342c50740918957f579a9f3b16c7db6",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 1,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 1,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.4,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "GoSimpleLLC__nbvcxz@ee8d5c62",
+  "repository": "GoSimpleLLC/nbvcxz",
+  "fixed_commit": "ee8d5c62f4fbba1b975a1e8675abb5dff3ef4cb6",
+  "buggy_commit": "122c97d9eb71575bd12cf5c22e2ccd70ce826e62",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 5,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "slub__urnlib@106be8d1",
+  "repository": "slub/urnlib",
+  "fixed_commit": "106be8d1b8047f93a715edc03fdc1b17c3aacc4b",
+  "buggy_commit": "b80e5e252a53248c8db0d042fce90065eede0ab0",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 3,
+  "excluded": {
+   "no_assertions": 3,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 5,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "Enigmatis__graphql-java-annotations@183752ce",
+  "repository": "Enigmatis/graphql-java-annotations",
+  "fixed_commit": "183752ce8b9ab64dfd43b0679336b28faf7c03b9",
+  "buggy_commit": "6d9d7a79de7b1a8f25aef7850e4666c864557ae9",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 2,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 17,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.3,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "semver4j__semver4j@de7dadc7",
+  "repository": "semver4j/semver4j",
+  "fixed_commit": "de7dadc7ece69328c712c239ae9671000df57d20",
+  "buggy_commit": "bf853ab2691e22186c1bc9b3e541639da09939e6",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 23,
+  "excluded": {
+   "no_assertions": 3,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.3,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "snowflakedb__snowflake-jdbc@002bc9bb",
+  "repository": "snowflakedb/snowflake-jdbc",
+  "fixed_commit": "002bc9bb528a71b0233742240d02ce4677fb75d6",
+  "buggy_commit": "9d275808696a9366c10f097bd328d828c816d4fb",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 14,
+  "excluded": {
+   "no_assertions": 5,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 1,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 2
+ },
+ {
+  "bug": "spring-projects__spring-retry@c89b9516",
+  "repository": "spring-projects/spring-retry",
+  "fixed_commit": "c89b9516d9763cbb97689071dc4c8dc50090bf1e",
+  "buggy_commit": "6af7bc0eeb7ba0c3d5d540571f75d3f1f15a461c",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 17,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 3,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 3
+ },
+ {
+  "bug": "mthmulders__mcs@eff905be",
+  "repository": "mthmulders/mcs",
+  "fixed_commit": "eff905bef8d83a3ca49683eb3c246ab600f8fadc",
+  "buggy_commit": "7c8b5bc9c7f26865d6785e06051e73317c06af2c",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 0,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 6,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.0,
+  "n_changed_test_files": 1
+ },
+ {
+  "bug": "vmzakharov__dataframe-ec@12af9919",
+  "repository": "vmzakharov/dataframe-ec",
+  "fixed_commit": "12af99192d241ff9e4dcf78e92cef31117b7d05a",
+  "buggy_commit": "1109752c4e8a4e9574343e8c6df9bed78a5160ec",
+  "status": "ok",
+  "reason": "",
+  "n_instances": 95,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.1,
+  "n_changed_test_files": 3
+ },
+ {
+  "bug": "traccar__traccar@45a0d3b8",
+  "repository": "traccar/traccar",
+  "fixed_commit": "45a0d3b8673a5bab98570b84a864e6b313fe2899",
+  "buggy_commit": "65f54c200cf0dcadaa9a1ce685e3eaeb88ce7506",
+  "status": "excluded",
+  "reason": "no usable assertion",
+  "n_instances": 0,
+  "excluded": {
+   "no_assertions": 1,
+   "not_passing_on_fixed": 0,
+   "unresolved_focal": 0,
+   "no_recorded_result": 0
+  },
+  "seconds": 0.3,
+  "n_changed_test_files": 1
+ }
+]

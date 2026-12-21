@@ -1,0 +1,1125 @@
+{
+ "project": "Cli",
+ "bug": 5,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.UtilTest::testStripLeadingHyphens": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.bug.BugCLI133Test::testOrder": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.cli.UtilTest::testStripLeadingHyphens": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.cli.bug.BugCLI133Test::testOrder": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.UtilTest::testStripLeadingHyphens": "PASS",
+    "org.apache.commons.cli.bug.BugCLI133Test::testOrder": "PASS"
+   },
+   {
+    "org.apache.commons.cli.UtilTest::testStripLeadingHyphens": "PASS",
+    "org.apache.commons.cli.bug.BugCLI133Test::testOrder": "PASS"
+   }
+  ]
+ },
+ "n_instances": 6,
+ "n_dev_assertions": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 2,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 13.9,
+ "instances": [
+  {
+   "instance_id": "Cli-5:UtilTest:testStripLeadingHyphens@1",
+   "project": "Cli",
+   "bug": "Cli-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.cli.UtilTest",
+   "test_method": "testStripLeadingHyphens",
+   "assert_id": "testStripLeadingHyphens@1",
+   "variant": "dev",
+   "parent": "testStripLeadingHyphens@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"f\", Util.stripLeadingHyphens(\"-f\"));",
+   "expected": "\"f\"",
+   "actual": "Util.stripLeadingHyphens(\"-f\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Util.java",
+    "class": "Util",
+    "method": "stripLeadingHyphens",
+    "signature": "Util.stripLeadingHyphens(String str)",
+    "start_line": 34,
+    "end_line": 46,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Remove the hyphens from the begining of <code>str</code> and\nreturn the new String.</p>\n@param str The string from which the hyphens should be removed.\n@return the new String.",
+   "method_source": "    static String stripLeadingHyphens(String str)\n    {\n        if (str.startsWith(\"--\"))\n        {\n            return str.substring(2, str.length());\n        }\n        else if (str.startsWith(\"-\"))\n        {\n            return str.substring(1, str.length());\n        }\n\n        return str;\n    }",
+   "cfg": {
+    "method": "Util.stripLeadingHyphens(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"--\"))",
+      "start_line": 36,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return str.substring(2, str.length());",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"-\"))",
+      "start_line": 40,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return str.substring(1, str.length());",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return str;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 12,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "36": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "38": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "42": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "45": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-5:UtilTest:testStripLeadingHyphens@2",
+   "project": "Cli",
+   "bug": "Cli-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.cli.UtilTest",
+   "test_method": "testStripLeadingHyphens",
+   "assert_id": "testStripLeadingHyphens@2",
+   "variant": "dev",
+   "parent": "testStripLeadingHyphens@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"foo\", Util.stripLeadingHyphens(\"--foo\"));",
+   "expected": "\"foo\"",
+   "actual": "Util.stripLeadingHyphens(\"--foo\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Util.java",
+    "class": "Util",
+    "method": "stripLeadingHyphens",
+    "signature": "Util.stripLeadingHyphens(String str)",
+    "start_line": 34,
+    "end_line": 46,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Remove the hyphens from the begining of <code>str</code> and\nreturn the new String.</p>\n@param str The string from which the hyphens should be removed.\n@return the new String.",
+   "method_source": "    static String stripLeadingHyphens(String str)\n    {\n        if (str.startsWith(\"--\"))\n        {\n            return str.substring(2, str.length());\n        }\n        else if (str.startsWith(\"-\"))\n        {\n            return str.substring(1, str.length());\n        }\n\n        return str;\n    }",
+   "cfg": {
+    "method": "Util.stripLeadingHyphens(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"--\"))",
+      "start_line": 36,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return str.substring(2, str.length());",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"-\"))",
+      "start_line": 40,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return str.substring(1, str.length());",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return str;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 12,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "36": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "38": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "42": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "45": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-5:UtilTest:testStripLeadingHyphens@3",
+   "project": "Cli",
+   "bug": "Cli-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.cli.UtilTest",
+   "test_method": "testStripLeadingHyphens",
+   "assert_id": "testStripLeadingHyphens@3",
+   "variant": "dev",
+   "parent": "testStripLeadingHyphens@3",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(Util.stripLeadingHyphens(null));",
+   "expected": "",
+   "actual": "Util.stripLeadingHyphens(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Util.java",
+    "class": "Util",
+    "method": "stripLeadingHyphens",
+    "signature": "Util.stripLeadingHyphens(String str)",
+    "start_line": 34,
+    "end_line": 46,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Remove the hyphens from the begining of <code>str</code> and\nreturn the new String.</p>\n@param str The string from which the hyphens should be removed.\n@return the new String.",
+   "method_source": "    static String stripLeadingHyphens(String str)\n    {\n        if (str.startsWith(\"--\"))\n        {\n            return str.substring(2, str.length());\n        }\n        else if (str.startsWith(\"-\"))\n        {\n            return str.substring(1, str.length());\n        }\n\n        return str;\n    }",
+   "cfg": {
+    "method": "Util.stripLeadingHyphens(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"--\"))",
+      "start_line": 36,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return str.substring(2, str.length());",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"-\"))",
+      "start_line": 40,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return str.substring(1, str.length());",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return str;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 12,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "36": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "38": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "42": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "45": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-5:UtilTest:testStripLeadingHyphens@3#flip",
+   "project": "Cli",
+   "bug": "Cli-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.cli.UtilTest",
+   "test_method": "testStripLeadingHyphens",
+   "assert_id": "testStripLeadingHyphens@3#flip",
+   "variant": "flip",
+   "parent": "testStripLeadingHyphens@3",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(Util.stripLeadingHyphens(null));",
+   "expected": "",
+   "actual": "Util.stripLeadingHyphens(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Util.java",
+    "class": "Util",
+    "method": "stripLeadingHyphens",
+    "signature": "Util.stripLeadingHyphens(String str)",
+    "start_line": 34,
+    "end_line": 46,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Remove the hyphens from the begining of <code>str</code> and\nreturn the new String.</p>\n@param str The string from which the hyphens should be removed.\n@return the new String.",
+   "method_source": "    static String stripLeadingHyphens(String str)\n    {\n        if (str.startsWith(\"--\"))\n        {\n            return str.substring(2, str.length());\n        }\n        else if (str.startsWith(\"-\"))\n        {\n            return str.substring(1, str.length());\n        }\n\n        return str;\n    }",
+   "cfg": {
+    "method": "Util.stripLeadingHyphens(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"--\"))",
+      "start_line": 36,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return str.substring(2, str.length());",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"-\"))",
+      "start_line": 40,
+      "end_line": 43,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return str.substring(1, str.length());",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return str;",
+      "start_line": 45,
+      "end_line": 45,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 12,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 5,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "36": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "38": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "42": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "45": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Cli-5:BugCLI133Test:testOrder@1",
+   "project": "Cli",
+   "bug": "Cli-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.cli.bug.BugCLI133Test",
+   "test_method": "testOrder",
+   "assert_id": "testOrder@1",
+   "variant": "dev",
+   "parent": "testOrder@1",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(line.hasOption(null));",
+   "expected": "",
+   "actual": "line.hasOption(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 66,
+    "end_line": 69,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains( resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains( resolveOption(opt));",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "68": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Cli-5:BugCLI133Test:testOrder@1#flip",
+   "project": "Cli",
+   "bug": "Cli-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.cli.bug.BugCLI133Test",
+   "test_method": "testOrder",
+   "assert_id": "testOrder@1#flip",
+   "variant": "flip",
+   "parent": "testOrder@1",
+   "assert_kind": "assertTrue",
+   "assert_text": "org.junit.Assert.assertTrue(line.hasOption(null));",
+   "expected": "",
+   "actual": "line.hasOption(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/CommandLine.java",
+    "class": "CommandLine",
+    "method": "hasOption",
+    "signature": "CommandLine.hasOption(String opt)",
+    "start_line": 66,
+    "end_line": 69,
+    "resolution": "type-aware"
+   },
+   "requirement": "Query to see if an option has been set.\n@param opt Short name of the option\n@return true if set, false if not",
+   "method_source": "    public boolean hasOption(String opt)\n    {\n        return options.contains( resolveOption(opt));\n    }",
+   "cfg": {
+    "method": "CommandLine.hasOption(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return options.contains( resolveOption(opt));",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "68": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CLI-133",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-133",
+ "revision_buggy": "2b0a94aee899d9e7d855c402ad40eb4e318f46e7",
+ "revision_fixed": "3880640ee6268a2ecb2912e1ae896153dc2229e5"
+}

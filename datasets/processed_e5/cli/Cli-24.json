@@ -1,0 +1,38 @@
+{
+ "project": "Cli",
+ "bug": 24,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "ERROR:java.lang.IllegalStateException"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "ERROR:java.lang.IllegalStateException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "PASS"
+   },
+   {
+    "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 7.9,
+ "instances": [],
+ "report_id": "CLI-162",
+ "report_url": "https://issues.apache.org/jira/browse/CLI-162",
+ "revision_buggy": "ac6e754ecfc86822aa1ab74d657b0b3f0222b2e6",
+ "revision_fixed": "02dd7c20646bf67dcfb6f7da6beeb7cdffc6ac22"
+}

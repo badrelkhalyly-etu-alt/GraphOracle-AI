@@ -9,6 +9,7 @@ runs); (5) keep inference-time evidence from the buggy version only. Output inst
 variant="llm" and the generator provenance; they are never mixed with GO-D4J training data.
 """
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -108,6 +109,9 @@ def run_one(entry, rows, provenance):
             excl["flaky"] += 1
             continue
         path, m, how = index.resolve(a.qualified_calls, focal_guess)
+        if m is None and os.environ.get("GO_TYPE_AWARE", "1") == "1":
+            from goanalyzer.resolve import TypeAwareResolver
+            path, m, how = TypeAwareResolver(index).resolve(a.actual, gsrc, a.test_method, a.stmt_start)
         if m is None:
             excl["unresolved_focal"] += 1
             u = excl["unresolved_focal_outcome_on_fixed"]
