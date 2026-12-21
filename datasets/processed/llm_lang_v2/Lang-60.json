@@ -1,0 +1,730 @@
+{
+ "bug": "Lang-60",
+ "class": "org.apache.commons.lang.text.StrBuilderContainsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-60:LLM:containsPresent@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderContainsLLMTest",
+   "test_method": "containsPresent",
+   "assert_id": "containsPresent@1",
+   "variant": "llm",
+   "parent": "containsPresent@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(new StrBuilder(\"abc\").contains('b'));",
+   "expected": "",
+   "actual": "new StrBuilder(\"abc\").contains('b')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "StrBuilder",
+    "signature": "StrBuilder.StrBuilder(int initialCapacity)",
+    "start_line": 106,
+    "end_line": 112,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructor that creates an empty builder the specified initial capacity.\n@param initialCapacity  the initial capacity, zero or less will be converted to 32",
+   "method_source": "    public StrBuilder(int initialCapacity) {\n        super();\n        if (initialCapacity <= 0) {\n            initialCapacity = CAPACITY;\n        }\n        buffer = new char[initialCapacity];\n    }",
+   "cfg": {
+    "method": "StrBuilder.StrBuilder(int initialCapacity)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "super();",
+      "start_line": 107,
+      "end_line": 107,
+      "stmt_type": "explicit_constructor_invocation"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (initialCapacity <= 0)",
+      "start_line": 108,
+      "end_line": 110,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "initialCapacity = CAPACITY;",
+      "start_line": 109,
+      "end_line": 109,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "buffer = new char[initialCapacity];",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "107": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "108": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "109": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "112": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-60:LLM:containsAbsent@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderContainsLLMTest",
+   "test_method": "containsAbsent",
+   "assert_id": "containsAbsent@1",
+   "variant": "llm",
+   "parent": "containsAbsent@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(new StrBuilder(\"abc\").contains('z'));",
+   "expected": "",
+   "actual": "new StrBuilder(\"abc\").contains('z')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "StrBuilder",
+    "signature": "StrBuilder.StrBuilder(int initialCapacity)",
+    "start_line": 106,
+    "end_line": 112,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructor that creates an empty builder the specified initial capacity.\n@param initialCapacity  the initial capacity, zero or less will be converted to 32",
+   "method_source": "    public StrBuilder(int initialCapacity) {\n        super();\n        if (initialCapacity <= 0) {\n            initialCapacity = CAPACITY;\n        }\n        buffer = new char[initialCapacity];\n    }",
+   "cfg": {
+    "method": "StrBuilder.StrBuilder(int initialCapacity)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "super();",
+      "start_line": 107,
+      "end_line": 107,
+      "stmt_type": "explicit_constructor_invocation"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (initialCapacity <= 0)",
+      "start_line": 108,
+      "end_line": 110,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "initialCapacity = CAPACITY;",
+      "start_line": 109,
+      "end_line": 109,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "buffer = new char[initialCapacity];",
+      "start_line": 111,
+      "end_line": 111,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "107": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "108": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "109": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "112": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-60:LLM:emptyBuilder@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderContainsLLMTest",
+   "test_method": "emptyBuilder",
+   "assert_id": "emptyBuilder@1",
+   "variant": "llm",
+   "parent": "emptyBuilder@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(new StrBuilder().contains('a'));",
+   "expected": "",
+   "actual": "new StrBuilder().contains('a')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "StrBuilder",
+    "signature": "StrBuilder.StrBuilder()",
+    "start_line": 97,
+    "end_line": 99,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructor that creates an empty builder initial capacity 32 characters.",
+   "method_source": "    public StrBuilder() {\n        this(CAPACITY);\n    }",
+   "cfg": {
+    "method": "StrBuilder.StrBuilder()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(CAPACITY);",
+      "start_line": 98,
+      "end_line": 98,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "98": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "99": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-60:LLM:truncatedContentIsNotFound@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderContainsLLMTest",
+   "test_method": "truncatedContentIsNotFound",
+   "assert_id": "truncatedContentIsNotFound@1",
+   "variant": "llm",
+   "parent": "truncatedContentIsNotFound@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(sb.contains('e'));",
+   "expected": "",
+   "actual": "sb.contains('e')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "contains",
+    "signature": "StrBuilder.contains(char ch)",
+    "start_line": 1671,
+    "end_line": 1679,
+    "resolution": "type-aware"
+   },
+   "requirement": "Checks if the string builder contains the specified char.\n@param ch  the character to find\n@return true if the builder contains the character",
+   "method_source": "    public boolean contains(char ch) {\n        char[] thisBuf = buffer;\n        for (int i = 0; i < thisBuf.length; i++) {\n            if (thisBuf[i] == ch) {\n                return true;\n            }\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "StrBuilder.contains(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "char[] thisBuf = buffer;",
+      "start_line": 1672,
+      "end_line": 1672,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < thisBuf.length)",
+      "start_line": 1673,
+      "end_line": 1677,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (thisBuf[i] == ch)",
+      "start_line": 1674,
+      "end_line": 1676,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1675,
+      "end_line": 1675,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1678,
+      "end_line": 1678,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1672": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1673": [
+     0,
+     8,
+     1,
+     1
+    ],
+    "1674": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "1675": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1678": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

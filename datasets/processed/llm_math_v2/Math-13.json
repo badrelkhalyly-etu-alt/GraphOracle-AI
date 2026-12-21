@@ -1,0 +1,541 @@
+{
+ "bug": "Math-13",
+ "class": "org.apache.commons.math3.optimization.general.AbstractLeastSquaresOptimizerLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 2,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Math-13:LLM:testDiagonalWeights@1",
+   "project": "Math",
+   "bug": "Math-13",
+   "bug_num": 13,
+   "test_class": "org.apache.commons.math3.optimization.general.AbstractLeastSquaresOptimizerLLMTest",
+   "test_method": "testDiagonalWeights",
+   "assert_id": "testDiagonalWeights@1",
+   "variant": "llm",
+   "parent": "testDiagonalWeights@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3.0, r.getPoint()[0], 1e-8);",
+   "expected": "3.0",
+   "actual": "r.getPoint()[0]",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/PointVectorValuePair.java",
+    "class": "PointVectorValuePair",
+    "method": "getPoint",
+    "signature": "PointVectorValuePair.getPoint()",
+    "start_line": 78,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "Gets the point.\n@return a copy of the stored point.",
+   "method_source": "    public double[] getPoint() {\n        final double[] p = getKey();\n        return p == null ? null : p.clone();\n    }",
+   "cfg": {
+    "method": "PointVectorValuePair.getPoint()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final double[] p = getKey();",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return p == null ? null : p.clone();",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-13:LLM:testDiagonalWeights@2",
+   "project": "Math",
+   "bug": "Math-13",
+   "bug_num": 13,
+   "test_class": "org.apache.commons.math3.optimization.general.AbstractLeastSquaresOptimizerLLMTest",
+   "test_method": "testDiagonalWeights",
+   "assert_id": "testDiagonalWeights@2",
+   "variant": "llm",
+   "parent": "testDiagonalWeights@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(4.0, r.getPoint()[1], 1e-8);",
+   "expected": "4.0",
+   "actual": "r.getPoint()[1]",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/PointVectorValuePair.java",
+    "class": "PointVectorValuePair",
+    "method": "getPoint",
+    "signature": "PointVectorValuePair.getPoint()",
+    "start_line": 78,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "Gets the point.\n@return a copy of the stored point.",
+   "method_source": "    public double[] getPoint() {\n        final double[] p = getKey();\n        return p == null ? null : p.clone();\n    }",
+   "cfg": {
+    "method": "PointVectorValuePair.getPoint()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final double[] p = getKey();",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return p == null ? null : p.clone();",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-13:LLM:testDiagonalWeights@3",
+   "project": "Math",
+   "bug": "Math-13",
+   "bug_num": 13,
+   "test_class": "org.apache.commons.math3.optimization.general.AbstractLeastSquaresOptimizerLLMTest",
+   "test_method": "testDiagonalWeights",
+   "assert_id": "testDiagonalWeights@3",
+   "variant": "llm",
+   "parent": "testDiagonalWeights@3",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.0, opt.getRMS(), 1e-8);",
+   "expected": "0.0",
+   "actual": "opt.getRMS()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optim/nonlinear/vector/jacobian/AbstractLeastSquaresOptimizer.java",
+    "class": "AbstractLeastSquaresOptimizer",
+    "method": "getRMS",
+    "signature": "AbstractLeastSquaresOptimizer.getRMS()",
+    "start_line": 91,
+    "end_line": 93,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the root-mean-square (RMS) value.\nThe RMS the root of the arithmetic mean of the square of all weighted\nresiduals.\nThis is related to the criterion that is minimized by the optimizer\nas follows: If <em>c</em> if the criterion, and <em>n</em> is the\nnumber of measurements, then the RMS is <em>sqrt (c/n)</em>.\n@return the RMS value.",
+   "method_source": "    public double getRMS() {\n        return FastMath.sqrt(getChiSquare() / getTargetSize());\n    }",
+   "cfg": {
+    "method": "AbstractLeastSquaresOptimizer.getRMS()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return FastMath.sqrt(getChiSquare() / getTargetSize());",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-13:LLM:testLargeNumberOfWeights@1",
+   "project": "Math",
+   "bug": "Math-13",
+   "bug_num": 13,
+   "test_class": "org.apache.commons.math3.optimization.general.AbstractLeastSquaresOptimizerLLMTest",
+   "test_method": "testLargeNumberOfWeights",
+   "assert_id": "testLargeNumberOfWeights@1",
+   "variant": "llm",
+   "parent": "testLargeNumberOfWeights@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2.0, r.getPoint()[0], 1e-8);",
+   "expected": "2.0",
+   "actual": "r.getPoint()[0]",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/optimization/PointVectorValuePair.java",
+    "class": "PointVectorValuePair",
+    "method": "getPoint",
+    "signature": "PointVectorValuePair.getPoint()",
+    "start_line": 78,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "Gets the point.\n@return a copy of the stored point.",
+   "method_source": "    public double[] getPoint() {\n        final double[] p = getKey();\n        return p == null ? null : p.clone();\n    }",
+   "cfg": {
+    "method": "PointVectorValuePair.getPoint()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final double[] p = getKey();",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return p == null ? null : p.clone();",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     6,
+     1,
+     1
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

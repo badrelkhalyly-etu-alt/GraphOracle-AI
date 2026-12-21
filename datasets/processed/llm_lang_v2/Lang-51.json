@@ -1,0 +1,1119 @@
+{
+ "bug": "Lang-51",
+ "class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 7,
+ "n_assertions": 7,
+ "status": "ok",
+ "n_instances": 7,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-51:LLM:nullIsFalse@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "nullIsFalse",
+   "assert_id": "nullIsFalse@1",
+   "variant": "llm",
+   "parent": "nullIsFalse@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(BooleanUtils.toBoolean((String) null));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean((String) null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-51:LLM:trueLower@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "trueLower",
+   "assert_id": "trueLower@1",
+   "variant": "llm",
+   "parent": "trueLower@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(BooleanUtils.toBoolean(\"true\"));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean(\"true\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-51:LLM:trueMixed@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "trueMixed",
+   "assert_id": "trueMixed@1",
+   "variant": "llm",
+   "parent": "trueMixed@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(BooleanUtils.toBoolean(\"tRUe\"));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean(\"tRUe\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-51:LLM:onAndYes@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "onAndYes",
+   "assert_id": "onAndYes@1",
+   "variant": "llm",
+   "parent": "onAndYes@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(BooleanUtils.toBoolean(\"on\") && BooleanUtils.toBoolean(\"YES\"));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean(\"on\") && BooleanUtils.toBoolean(\"YES\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-51:LLM:falseString@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "falseString",
+   "assert_id": "falseString@1",
+   "variant": "llm",
+   "parent": "falseString@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(BooleanUtils.toBoolean(\"false\"));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean(\"false\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-51:LLM:threeLetterNonYes@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "threeLetterNonYes",
+   "assert_id": "threeLetterNonYes@1",
+   "variant": "llm",
+   "parent": "threeLetterNonYes@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(BooleanUtils.toBoolean(\"tru\"));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean(\"tru\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Lang-51:LLM:garbage@1",
+   "project": "Lang",
+   "bug": "Lang-51",
+   "bug_num": 51,
+   "test_class": "org.apache.commons.lang.BooleanUtilsToBooleanLLMTest",
+   "test_method": "garbage",
+   "assert_id": "garbage@1",
+   "variant": "llm",
+   "parent": "garbage@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(BooleanUtils.toBoolean(\"x gti\"));",
+   "expected": "",
+   "actual": "BooleanUtils.toBoolean(\"x gti\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/BooleanUtils.java",
+    "class": "BooleanUtils",
+    "method": "toBoolean",
+    "signature": "BooleanUtils.toBoolean(Boolean bool)",
+    "start_line": 182,
+    "end_line": 187,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Converts a Boolean to a boolean handling <code>null</code>\nby returning <code>false</code>.</p>\n<pre>\nBooleanUtils.toBoolean(Boolean.TRUE)  = true\nBooleanUtils.toBoolean(Boolean.FALSE) = false\nBooleanUtils.toBoolean(null)          = false\n</pre>\n@param bool  the boolean to convert\n@return <code>true</code> or <code>false</code>,\n<code>null</code> returns <code>false</code>",
+   "method_source": "    public static boolean toBoolean(Boolean bool) {\n        if (bool == null) {\n            return false;\n        }\n        return bool.booleanValue() ? true : false;\n    }",
+   "cfg": {
+    "method": "BooleanUtils.toBoolean(Boolean bool)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (bool == null)",
+      "start_line": 183,
+      "end_line": 185,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 184,
+      "end_line": 184,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return bool.booleanValue() ? true : false;",
+      "start_line": 186,
+      "end_line": 186,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "183": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "184": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "186": [
+     7,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

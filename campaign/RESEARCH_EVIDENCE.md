@@ -57,3 +57,29 @@ n/e = not estimable (no invalid oracles). E4 paired ΔFAR candidate − v1: −0
 On the 15 red-but-valid E3b oracles: pass/fail rejects all 15; candidate → 13 HUMAN_REVIEW, 1 BUG_FINDING, 1 REJECT; v1 → 15 HUMAN_REVIEW. On the 60 assertions of bug-revealing E1 methods: candidate (fixed) 60 to review; v1 accepts 28, reviews 32.
 
 **Interpretation.** (1) Late fusion's development gain does not transfer as a workload gain to new projects: its frozen threshold becomes more conservative (E1 coverage 0.17). (2) Without execution evidence, none of the models separates constructed wrong expected values on unseen projects (E4 AURC ≈ 0.46); semantic evidence is the limiting factor. (3) With genuine LLM tests, the dominant risk is not wrong oracles but the loss of bug-revealing ones by pass/fail filtering (23 % of E3b, 15 % of E3); keeping them through calibrated abstention is the externally supported benefit.
+
+## S3 — 2026-12-21 (remediation, then one fresh confirmatory population)
+
+**Type-aware focal resolution (EXP-S3-03).** Unresolved focal methods: E1 800 → 531 (+269 included oracles, 34 → 37 bugs); E3 5 → 3; E3b 40 → 7 — the two genuine invalid LLM oracles of E3b (pass on buggy, fail on fixed) were among the previously excluded ones and are now included. On E5, 98 of 264 oracles were resolved only by the new fallback.
+
+**SOEG (EXP-S3-01, GO-D4J, 3×5 grouped CV).** Standalone test AUC: SOEG 0.742; text 0.784; execution 0.745; global CFG 0.586; dependences 0.579; assertion CFG 0.499. Share of invalid oracles with an identical valid twin vector: 100 % for every CFG representation, 92 % for SOEG. Pooled (mean over 3 repeats): text+SOEG+exec AURC 0.146, FAR@0.40 0.052; text+exec 0.149 / 0.060; S2 candidate 0.151 / 0.058; +graph 0.143 / 0.055; paired (repeat 0) text+SOEG+exec − text+exec ΔAURC −0.002 [−0.031; 0.019] — no significant gain. Per construction: flip/off1/swap AUC ≈ 0.90–0.93 for all methods (construction cues), 'obs' (expected = observed buggy output) ≈ 0.47–0.52 with execution and 0.66 without. Development check on E4: SOEG 0.561, text 0.542, both 0.564.
+
+**Threshold transfer (EXP-S3-02, development).** On new projects the semantic channel's decision values are compressed (sd 0.41–1.10 vs 1.48 at source) and the execution channel is constant where evidence is missing (E4: fused confidence 0.56 vs 0.76) → a frozen τ decides 0–17 % of oracles. By the pre-stated criterion, class-specific thresholds were selected (mixed targets: coverage 0.164, selective risk 0.125; valid-only targets: coverage 0.526, FRR 0.000). Coverage-targeted and quantile-mapped rules reach coverage 0.33–0.35 at selective risk 0.37–0.38 (rejected).
+
+**Mutation paradox (EXP-S3-04).** AUC 0.247 [0.128; 0.496] (component bootstrap); all 54 invalid passing oracles are 'obs' variants at bug-revealing sites; no site has both a passing valid and a passing invalid oracle → site-selection effect of construction (docs/mutation_paradox.md).
+
+**Fresh confirmatory population E5 (EXP-S3-05; Commons CLI, CSV, Codec; pre-registered; opened once).** 210 oracles (89 invalid, 52 red-but-valid), 26 bugs.
+| policy | coverage | FAR [95 % CI] | FRR | sel. risk | HRR | bug-revealing preserved | automatic bug detection | AURC |
+|---|---|---|---|---|---|---|---|---|
+| S3 candidate, matched 0.40 | 0.400 | 0.022 [0.000; 0.062] | 0.083 | 0.143 | 0.600 | 0.808 | 0.115 | 0.176 |
+| S3 candidate, class-specific | 0.295 | 0.034 [0.000; 0.089] | 0.000 | 0.048 | 0.705 | 1.000 | 0.135 | 0.176 |
+| S2 F_simplex, matched 0.40 | 0.400 | 0.034 [0.000; 0.066] | 0.099 | 0.179 | 0.600 | 0.769 | 0.019 | 0.178 |
+| v1 B7, matched 0.40 | 0.400 | 0.045 [0.000; 0.083] | 0.008 | 0.060 | 0.600 | 0.981 | 0.096 | 0.134 |
+| v1 B7, frozen τ | 0.043 | 0.000 | 0.000 | 0.000 | 0.957 | 1.000 | 0.019 | 0.134 |
+| B1 pass/fail | 1.000 | 0.202 [0.070; 0.321] | 0.430 | 0.333 | 0.000 | 0.000 | 0.000 | – |
+| always retain + review | 0.000 | 0.000 | 0.000 | – | 1.000 | 1.000 | 0.000 | – |
+| always VALID | 1.000 | 1.000 | 0.000 | 0.424 | 0.000 | 1.000 | 1.000 | – |
+
+Paired (bug bootstrap): S3 − v1 ΔFAR@0.40 −0.021 [−0.063; 0.030] (inconclusive); S3 − S2 −0.008 [−0.048; 0.042] (inconclusive); ΔAURC S3 − v1 +0.034 [−0.008; 0.069]. Versus pass/fail: S3 (matched) ΔFAR −0.176 [−0.291; −0.055], ΔFRR −0.352 [−0.516; −0.220], bug-revealing preserved +0.813 [0.557; 1.000]; v1 (matched) ΔFAR −0.155 [−0.260; −0.051], ΔFRR −0.425 [−0.549; −0.315]. Per project (FAR S3 / v1 / pass-fail): CLI 0.032 / 0.032 / 0.290; Codec 0.019 / 0.057 / 0.170; CSV 0 / 0 / 0 (5 invalid only).
+
+**Interpretation.** Confirmed (fresh, cross-project, executed labels; constructed invalid oracles): calibrated verification with abstention beats pass/fail filtering on false acceptance, false rejection and bug-revealing preservation — for every GraphOracle-AI version. Not confirmed: any gain of the S2/S3 refinements over v1 (inconclusive FAR; AURC favours v1). Genuine LLM evidence (development): 3 invalid among 203 included oracles; S3 accepted 1 of the 2 regression-style invalid ones — the remaining hard case is an oracle that encodes the bug.

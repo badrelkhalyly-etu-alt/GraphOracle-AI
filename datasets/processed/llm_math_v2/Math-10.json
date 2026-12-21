@@ -1,0 +1,1274 @@
+{
+ "bug": "Math-10",
+ "class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 11,
+ "status": "ok",
+ "n_instances": 11,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Math-10:LLM:testAtan2FirstQuadrant@1",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2FirstQuadrant",
+   "assert_id": "testAtan2FirstQuadrant@1",
+   "variant": "llm",
+   "parent": "testAtan2FirstQuadrant@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(Math.PI / 4, r.getValue(), 1e-15);",
+   "expected": "Math.PI / 4",
+   "actual": "r.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2FirstQuadrant@2",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2FirstQuadrant",
+   "assert_id": "testAtan2FirstQuadrant@2",
+   "variant": "llm",
+   "parent": "testAtan2FirstQuadrant@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.5, r.getPartialDerivative(1, 0), 1e-15);",
+   "expected": "0.5",
+   "actual": "r.getPartialDerivative(1, 0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getPartialDerivative",
+    "signature": "DerivativeStructure.getPartialDerivative(final int ... orders)",
+    "start_line": 244,
+    "end_line": 247,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get a partial derivative.\n@param orders derivation orders with respect to each variable (if all orders are 0,\nthe value is returned)\n@return partial derivative\n@see #getValue()\n@exception DimensionMismatchException if the numbers of variables does not\nmatch the instance\n@exception NumberIsTooLargeException if sum of derivation orders is larger\nthan the instance limits",
+   "method_source": "    public double getPartialDerivative(final int ... orders)\n        throws DimensionMismatchException, NumberIsTooLargeException {\n        return data[compiler.getPartialDerivativeIndex(orders)];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getPartialDerivative(final int ... orders)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[compiler.getPartialDerivativeIndex(orders)];",
+      "start_line": 246,
+      "end_line": 246,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "246": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2FirstQuadrant@3",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2FirstQuadrant",
+   "assert_id": "testAtan2FirstQuadrant@3",
+   "variant": "llm",
+   "parent": "testAtan2FirstQuadrant@3",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-0.5, r.getPartialDerivative(0, 1), 1e-15);",
+   "expected": "-0.5",
+   "actual": "r.getPartialDerivative(0, 1)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getPartialDerivative",
+    "signature": "DerivativeStructure.getPartialDerivative(final int ... orders)",
+    "start_line": 244,
+    "end_line": 247,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get a partial derivative.\n@param orders derivation orders with respect to each variable (if all orders are 0,\nthe value is returned)\n@return partial derivative\n@see #getValue()\n@exception DimensionMismatchException if the numbers of variables does not\nmatch the instance\n@exception NumberIsTooLargeException if sum of derivation orders is larger\nthan the instance limits",
+   "method_source": "    public double getPartialDerivative(final int ... orders)\n        throws DimensionMismatchException, NumberIsTooLargeException {\n        return data[compiler.getPartialDerivativeIndex(orders)];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getPartialDerivative(final int ... orders)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[compiler.getPartialDerivativeIndex(orders)];",
+      "start_line": 246,
+      "end_line": 246,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "246": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2NegativeX@1",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2NegativeX",
+   "assert_id": "testAtan2NegativeX@1",
+   "variant": "llm",
+   "parent": "testAtan2NegativeX@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3 * Math.PI / 4, r.getValue(), 1e-15);",
+   "expected": "3 * Math.PI / 4",
+   "actual": "r.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2SignedZeros@1",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2SignedZeros",
+   "assert_id": "testAtan2SignedZeros@1",
+   "variant": "llm",
+   "parent": "testAtan2SignedZeros@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.0, pp.getValue(), 1e-15);",
+   "expected": "0.0",
+   "actual": "pp.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2SignedZeros@2",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2SignedZeros",
+   "assert_id": "testAtan2SignedZeros@2",
+   "variant": "llm",
+   "parent": "testAtan2SignedZeros@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.doubleToLongBits(pp.getValue()) == Double.doubleToLongBits(0.0));",
+   "expected": "",
+   "actual": "Double.doubleToLongBits(pp.getValue()) == Double.doubleToLongBits(0.0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2SignedZeros@3",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2SignedZeros",
+   "assert_id": "testAtan2SignedZeros@3",
+   "variant": "llm",
+   "parent": "testAtan2SignedZeros@3",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(Math.PI, pm.getValue(), 1e-15);",
+   "expected": "Math.PI",
+   "actual": "pm.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2SignedZeros@4",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2SignedZeros",
+   "assert_id": "testAtan2SignedZeros@4",
+   "variant": "llm",
+   "parent": "testAtan2SignedZeros@4",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.0, mp.getValue(), 1e-15);",
+   "expected": "0.0",
+   "actual": "mp.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2SignedZeros@5",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2SignedZeros",
+   "assert_id": "testAtan2SignedZeros@5",
+   "variant": "llm",
+   "parent": "testAtan2SignedZeros@5",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.doubleToLongBits(mp.getValue()) == Double.doubleToLongBits(-0.0));",
+   "expected": "",
+   "actual": "Double.doubleToLongBits(mp.getValue()) == Double.doubleToLongBits(-0.0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2SignedZeros@6",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2SignedZeros",
+   "assert_id": "testAtan2SignedZeros@6",
+   "variant": "llm",
+   "parent": "testAtan2SignedZeros@6",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-Math.PI, mm.getValue(), 1e-15);",
+   "expected": "-Math.PI",
+   "actual": "mm.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-10:LLM:testAtan2MatchesMath@1",
+   "project": "Math",
+   "bug": "Math-10",
+   "bug_num": 10,
+   "test_class": "org.apache.commons.math3.analysis.differentiation.DSCompilerLLMTest",
+   "test_method": "testAtan2MatchesMath",
+   "assert_id": "testAtan2MatchesMath@1",
+   "variant": "llm",
+   "parent": "testAtan2MatchesMath@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(Math.atan2(yv, xv), r.getValue(), 1e-15);",
+   "expected": "Math.atan2(yv, xv)",
+   "actual": "r.getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/analysis/differentiation/DerivativeStructure.java",
+    "class": "DerivativeStructure",
+    "method": "getValue",
+    "signature": "DerivativeStructure.getValue()",
+    "start_line": 230,
+    "end_line": 232,
+    "resolution": "type-aware"
+   },
+   "requirement": "Get the value part of the derivative structure.\n@return value part of the derivative structure\n@see #getPartialDerivative(int...)",
+   "method_source": "    public double getValue() {\n        return data[0];\n    }",
+   "cfg": {
+    "method": "DerivativeStructure.getValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return data[0];",
+      "start_line": 231,
+      "end_line": 231,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "231": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

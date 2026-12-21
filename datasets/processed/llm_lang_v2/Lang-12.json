@@ -1,0 +1,2563 @@
+{
+ "bug": "Lang-12",
+ "class": "org.apache.commons.lang3.RandomStringUtilsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 1,
+  "unresolved_focal": 1,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 1
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-12:LLM:zeroCountGivesEmpty@1",
+   "project": "Lang",
+   "bug": "Lang-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.lang3.RandomStringUtilsLLMTest",
+   "test_method": "zeroCountGivesEmpty",
+   "assert_id": "zeroCountGivesEmpty@1",
+   "variant": "llm",
+   "parent": "zeroCountGivesEmpty@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", RandomStringUtils.random(0, 0, 0, true, true, null, new Random(1)));",
+   "expected": "\"\"",
+   "actual": "RandomStringUtils.random(0, 0, 0, true, true, null, new Random(1))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/RandomStringUtils.java",
+    "class": "RandomStringUtils",
+    "method": "random",
+    "signature": "RandomStringUtils.random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random)",
+    "start_line": 223,
+    "end_line": 282,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Creates a random string based on a variety of options, using\nsupplied source of randomness.</p>\n<p>If start and end are both {@code 0}, start and end are set\nto {@code ' '} and {@code 'z'}, the ASCII printable\ncharacters, will be used, unless letters and numbers are both\n{@code false}, in which case, start and end are set to\n{@code 0} and {@code Integer.MAX_VALUE}.\n<p>If set is not {@code null}, characters between start and\nend are chosen.</p>\n<p>This method accepts a user-supplied {@link Random}\ninstance to use as a source of randomness. By seeding a single\n{@link Random} instance with a fixed seed and using it for each call,\nthe same random sequence of strings can be generated repeatedly\nand predictably.</p>\n@param count  the length of random string to create\n@param start  the position in set of chars to start at\n@param end  the position in set of chars to end before\n@param letters  only allow letters?\n@param numbers  only allow numbers?\n@param chars  the set of chars to choose randoms from, must not be empty.\nIf {@code null}, then it will use the set of all chars.\n@param random  a source of randomness.\n@return the random string\n@throws ArrayIndexOutOfBoundsException if there are not\n{@code (end - start) + 1} characters in the set array.\n@throws IllegalArgumentException if {@code count} &lt; 0 or the provided chars array is empty.\n@since 2.0",
+   "method_source": "    public static String random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random) {\n        if (count == 0) {\n            return \"\";\n        } else if (count < 0) {\n            throw new IllegalArgumentException(\"Requested random string length \" + count + \" is less than 0.\");\n        }\n\n        if (start == 0 && end == 0) {\n                if (!letters && !numbers) {\n                    end = Integer.MAX_VALUE;\n                } else {\n                    end = 'z' + 1;\n                    start = ' ';                \n                }\n        }\n\n        char[] buffer = new char[count];\n        int gap = end - start;\n\n        while (count-- != 0) {\n            char ch;\n            if (chars == null) {\n                ch = (char) (random.nextInt(gap) + start);\n            } else {\n                ch = chars[random.nextInt(gap) + start];\n            }\n            if (letters && Character.isLetter(ch)\n                    || numbers && Character.isDigit(ch)\n                    || !letters && !numbers) {\n                if(ch >= 56320 && ch <= 57343) {\n                    if(count == 0) {\n                        count++;\n                    } else {\n                        // low surrogate, insert high surrogate after putting it in\n                        buffer[count] = ch;\n                        count--;\n                        buffer[count] = (char) (55296 + random.nextInt(128));\n                    }\n                } else if(ch >= 55296 && ch <= 56191) {\n                    if(count == 0) {\n                        count++;\n                    } else {\n                        // high surrogate, insert low surrogate before putting it in\n                        buffer[count] = (char) (56320 + random.nextInt(128));\n                        count--;\n                        buffer[count] = ch;\n                    }\n                } else if(ch >= 56192 && ch <= 56319) {\n                    // private high surrogate, no effing clue, so skip it\n                    count++;\n                } else {\n                    buffer[count] = ch;\n                }\n            } else {\n                count++;\n            }\n        }\n        return new String(buffer);\n    }",
+   "cfg": {
+    "method": "RandomStringUtils.random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 225,
+      "end_line": 229,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return \"\";",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (count < 0)",
+      "start_line": 227,
+      "end_line": 229,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Requested random string length \" + count + \" is les...",
+      "start_line": 228,
+      "end_line": 228,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (start == 0 && end == 0)",
+      "start_line": 231,
+      "end_line": 238,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (!letters && !numbers)",
+      "start_line": 232,
+      "end_line": 237,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "end = Integer.MAX_VALUE;",
+      "start_line": 233,
+      "end_line": 233,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "end = 'z' + 1;",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "start = ' ';",
+      "start_line": 236,
+      "end_line": 236,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "char[] buffer = new char[count];",
+      "start_line": 240,
+      "end_line": 240,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int gap = end - start;",
+      "start_line": 241,
+      "end_line": 241,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "LOOP",
+      "label": "while (count-- != 0)",
+      "start_line": 243,
+      "end_line": 280,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "char ch;",
+      "start_line": 244,
+      "end_line": 244,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (chars == null)",
+      "start_line": 245,
+      "end_line": 249,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "ch = (char) (random.nextInt(gap) + start);",
+      "start_line": 246,
+      "end_line": 246,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "ch = chars[random.nextInt(gap) + start];",
+      "start_line": 248,
+      "end_line": 248,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "COND",
+      "label": "if (letters && Character.isLetter(ch) || numbers && Character.isDigit(ch) || !letters &...",
+      "start_line": 250,
+      "end_line": 279,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (ch >= 56320 && ch <= 57343)",
+      "start_line": 253,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 254,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 255,
+      "end_line": 255,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 258,
+      "end_line": 258,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "count--;",
+      "start_line": 259,
+      "end_line": 259,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "buffer[count] = (char) (55296 + random.nextInt(128));",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if (ch >= 55296 && ch <= 56191)",
+      "start_line": 262,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 263,
+      "end_line": 270,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "buffer[count] = (char) (56320 + random.nextInt(128));",
+      "start_line": 267,
+      "end_line": 267,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "count--;",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 269,
+      "end_line": 269,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 32,
+      "kind": "COND",
+      "label": "if (ch >= 56192 && ch <= 56319)",
+      "start_line": 271,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 273,
+      "end_line": 273,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 34,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 278,
+      "end_line": 278,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 36,
+      "kind": "RETURN",
+      "label": "return new String(buffer);",
+      "start_line": 281,
+      "end_line": 281,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "TRUE"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "TRUE"
+     },
+     {
+      "src": 32,
+      "dst": 34,
+      "kind": "FALSE"
+     },
+     {
+      "src": 34,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 35,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 25,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 28,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 31,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 33,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 35,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 14,
+      "dst": 36,
+      "kind": "FALSE"
+     },
+     {
+      "src": 36,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 36,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 37,
+     "n_edges": 56,
+     "cyclomatic_graph": 21,
+     "cyclomatic_decisions": 23,
+     "n_predicates": 12,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 7,
+     "max_nesting": 11,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "225": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "226": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "227": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "228": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "231": [
+     4,
+     0,
+     4,
+     0
+    ],
+    "232": [
+     4,
+     0,
+     4,
+     0
+    ],
+    "233": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "235": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "236": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "240": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "241": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "243": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "245": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "246": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "248": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "250": [
+     8,
+     0,
+     6,
+     0
+    ],
+    "251": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "253": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "254": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "255": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "258": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "259": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "260": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "263": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "267": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "268": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "269": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "271": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "273": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "275": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "278": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "280": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "281": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-12:LLM:requestedLength@1",
+   "project": "Lang",
+   "bug": "Lang-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.lang3.RandomStringUtilsLLMTest",
+   "test_method": "requestedLength",
+   "assert_id": "requestedLength@1",
+   "variant": "llm",
+   "parent": "requestedLength@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(7, RandomStringUtils.random(7, 0, 0, true, true, null, new Random(1)).length());",
+   "expected": "7",
+   "actual": "RandomStringUtils.random(7, 0, 0, true, true, null, new Random(1)).length()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/RandomStringUtils.java",
+    "class": "RandomStringUtils",
+    "method": "random",
+    "signature": "RandomStringUtils.random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random)",
+    "start_line": 223,
+    "end_line": 282,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Creates a random string based on a variety of options, using\nsupplied source of randomness.</p>\n<p>If start and end are both {@code 0}, start and end are set\nto {@code ' '} and {@code 'z'}, the ASCII printable\ncharacters, will be used, unless letters and numbers are both\n{@code false}, in which case, start and end are set to\n{@code 0} and {@code Integer.MAX_VALUE}.\n<p>If set is not {@code null}, characters between start and\nend are chosen.</p>\n<p>This method accepts a user-supplied {@link Random}\ninstance to use as a source of randomness. By seeding a single\n{@link Random} instance with a fixed seed and using it for each call,\nthe same random sequence of strings can be generated repeatedly\nand predictably.</p>\n@param count  the length of random string to create\n@param start  the position in set of chars to start at\n@param end  the position in set of chars to end before\n@param letters  only allow letters?\n@param numbers  only allow numbers?\n@param chars  the set of chars to choose randoms from, must not be empty.\nIf {@code null}, then it will use the set of all chars.\n@param random  a source of randomness.\n@return the random string\n@throws ArrayIndexOutOfBoundsException if there are not\n{@code (end - start) + 1} characters in the set array.\n@throws IllegalArgumentException if {@code count} &lt; 0 or the provided chars array is empty.\n@since 2.0",
+   "method_source": "    public static String random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random) {\n        if (count == 0) {\n            return \"\";\n        } else if (count < 0) {\n            throw new IllegalArgumentException(\"Requested random string length \" + count + \" is less than 0.\");\n        }\n\n        if (start == 0 && end == 0) {\n                if (!letters && !numbers) {\n                    end = Integer.MAX_VALUE;\n                } else {\n                    end = 'z' + 1;\n                    start = ' ';                \n                }\n        }\n\n        char[] buffer = new char[count];\n        int gap = end - start;\n\n        while (count-- != 0) {\n            char ch;\n            if (chars == null) {\n                ch = (char) (random.nextInt(gap) + start);\n            } else {\n                ch = chars[random.nextInt(gap) + start];\n            }\n            if (letters && Character.isLetter(ch)\n                    || numbers && Character.isDigit(ch)\n                    || !letters && !numbers) {\n                if(ch >= 56320 && ch <= 57343) {\n                    if(count == 0) {\n                        count++;\n                    } else {\n                        // low surrogate, insert high surrogate after putting it in\n                        buffer[count] = ch;\n                        count--;\n                        buffer[count] = (char) (55296 + random.nextInt(128));\n                    }\n                } else if(ch >= 55296 && ch <= 56191) {\n                    if(count == 0) {\n                        count++;\n                    } else {\n                        // high surrogate, insert low surrogate before putting it in\n                        buffer[count] = (char) (56320 + random.nextInt(128));\n                        count--;\n                        buffer[count] = ch;\n                    }\n                } else if(ch >= 56192 && ch <= 56319) {\n                    // private high surrogate, no effing clue, so skip it\n                    count++;\n                } else {\n                    buffer[count] = ch;\n                }\n            } else {\n                count++;\n            }\n        }\n        return new String(buffer);\n    }",
+   "cfg": {
+    "method": "RandomStringUtils.random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 225,
+      "end_line": 229,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return \"\";",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (count < 0)",
+      "start_line": 227,
+      "end_line": 229,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Requested random string length \" + count + \" is les...",
+      "start_line": 228,
+      "end_line": 228,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (start == 0 && end == 0)",
+      "start_line": 231,
+      "end_line": 238,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (!letters && !numbers)",
+      "start_line": 232,
+      "end_line": 237,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "end = Integer.MAX_VALUE;",
+      "start_line": 233,
+      "end_line": 233,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "end = 'z' + 1;",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "start = ' ';",
+      "start_line": 236,
+      "end_line": 236,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "char[] buffer = new char[count];",
+      "start_line": 240,
+      "end_line": 240,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int gap = end - start;",
+      "start_line": 241,
+      "end_line": 241,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "LOOP",
+      "label": "while (count-- != 0)",
+      "start_line": 243,
+      "end_line": 280,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "char ch;",
+      "start_line": 244,
+      "end_line": 244,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (chars == null)",
+      "start_line": 245,
+      "end_line": 249,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "ch = (char) (random.nextInt(gap) + start);",
+      "start_line": 246,
+      "end_line": 246,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "ch = chars[random.nextInt(gap) + start];",
+      "start_line": 248,
+      "end_line": 248,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "COND",
+      "label": "if (letters && Character.isLetter(ch) || numbers && Character.isDigit(ch) || !letters &...",
+      "start_line": 250,
+      "end_line": 279,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (ch >= 56320 && ch <= 57343)",
+      "start_line": 253,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 254,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 255,
+      "end_line": 255,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 258,
+      "end_line": 258,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "count--;",
+      "start_line": 259,
+      "end_line": 259,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "buffer[count] = (char) (55296 + random.nextInt(128));",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if (ch >= 55296 && ch <= 56191)",
+      "start_line": 262,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 263,
+      "end_line": 270,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "buffer[count] = (char) (56320 + random.nextInt(128));",
+      "start_line": 267,
+      "end_line": 267,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "count--;",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 269,
+      "end_line": 269,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 32,
+      "kind": "COND",
+      "label": "if (ch >= 56192 && ch <= 56319)",
+      "start_line": 271,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 273,
+      "end_line": 273,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 34,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 278,
+      "end_line": 278,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 36,
+      "kind": "RETURN",
+      "label": "return new String(buffer);",
+      "start_line": 281,
+      "end_line": 281,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "TRUE"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "TRUE"
+     },
+     {
+      "src": 32,
+      "dst": 34,
+      "kind": "FALSE"
+     },
+     {
+      "src": 34,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 35,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 25,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 28,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 31,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 33,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 35,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 14,
+      "dst": 36,
+      "kind": "FALSE"
+     },
+     {
+      "src": 36,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 36,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 37,
+     "n_edges": 56,
+     "cyclomatic_graph": 21,
+     "cyclomatic_decisions": 23,
+     "n_predicates": 12,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 7,
+     "max_nesting": 11,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "225": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "226": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "227": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "228": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "231": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "232": [
+     2,
+     2,
+     3,
+     1
+    ],
+    "233": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "235": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "236": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "240": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "241": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "243": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "245": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "246": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "248": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "250": [
+     0,
+     8,
+     2,
+     4
+    ],
+    "251": [
+     2,
+     4,
+     3,
+     3
+    ],
+    "253": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "254": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "255": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "258": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "259": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "260": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "263": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "267": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "268": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "269": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "271": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "273": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "275": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "278": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "280": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "281": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-12:LLM:sameSeedSameString@1",
+   "project": "Lang",
+   "bug": "Lang-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.lang3.RandomStringUtilsLLMTest",
+   "test_method": "sameSeedSameString",
+   "assert_id": "sameSeedSameString@1",
+   "variant": "llm",
+   "parent": "sameSeedSameString@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(RandomStringUtils.random(8, 0, 0, true, false, null, new Random(5)),\n                     RandomStringUtils.random(8, 0, 0, true, false, null, new Random(5)));",
+   "expected": "RandomStringUtils.random(8, 0, 0, true, false, null, new Random(5))",
+   "actual": "RandomStringUtils.random(8, 0, 0, true, false, null, new Random(5))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/RandomStringUtils.java",
+    "class": "RandomStringUtils",
+    "method": "random",
+    "signature": "RandomStringUtils.random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random)",
+    "start_line": 223,
+    "end_line": 282,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Creates a random string based on a variety of options, using\nsupplied source of randomness.</p>\n<p>If start and end are both {@code 0}, start and end are set\nto {@code ' '} and {@code 'z'}, the ASCII printable\ncharacters, will be used, unless letters and numbers are both\n{@code false}, in which case, start and end are set to\n{@code 0} and {@code Integer.MAX_VALUE}.\n<p>If set is not {@code null}, characters between start and\nend are chosen.</p>\n<p>This method accepts a user-supplied {@link Random}\ninstance to use as a source of randomness. By seeding a single\n{@link Random} instance with a fixed seed and using it for each call,\nthe same random sequence of strings can be generated repeatedly\nand predictably.</p>\n@param count  the length of random string to create\n@param start  the position in set of chars to start at\n@param end  the position in set of chars to end before\n@param letters  only allow letters?\n@param numbers  only allow numbers?\n@param chars  the set of chars to choose randoms from, must not be empty.\nIf {@code null}, then it will use the set of all chars.\n@param random  a source of randomness.\n@return the random string\n@throws ArrayIndexOutOfBoundsException if there are not\n{@code (end - start) + 1} characters in the set array.\n@throws IllegalArgumentException if {@code count} &lt; 0 or the provided chars array is empty.\n@since 2.0",
+   "method_source": "    public static String random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random) {\n        if (count == 0) {\n            return \"\";\n        } else if (count < 0) {\n            throw new IllegalArgumentException(\"Requested random string length \" + count + \" is less than 0.\");\n        }\n\n        if (start == 0 && end == 0) {\n                if (!letters && !numbers) {\n                    end = Integer.MAX_VALUE;\n                } else {\n                    end = 'z' + 1;\n                    start = ' ';                \n                }\n        }\n\n        char[] buffer = new char[count];\n        int gap = end - start;\n\n        while (count-- != 0) {\n            char ch;\n            if (chars == null) {\n                ch = (char) (random.nextInt(gap) + start);\n            } else {\n                ch = chars[random.nextInt(gap) + start];\n            }\n            if (letters && Character.isLetter(ch)\n                    || numbers && Character.isDigit(ch)\n                    || !letters && !numbers) {\n                if(ch >= 56320 && ch <= 57343) {\n                    if(count == 0) {\n                        count++;\n                    } else {\n                        // low surrogate, insert high surrogate after putting it in\n                        buffer[count] = ch;\n                        count--;\n                        buffer[count] = (char) (55296 + random.nextInt(128));\n                    }\n                } else if(ch >= 55296 && ch <= 56191) {\n                    if(count == 0) {\n                        count++;\n                    } else {\n                        // high surrogate, insert low surrogate before putting it in\n                        buffer[count] = (char) (56320 + random.nextInt(128));\n                        count--;\n                        buffer[count] = ch;\n                    }\n                } else if(ch >= 56192 && ch <= 56319) {\n                    // private high surrogate, no effing clue, so skip it\n                    count++;\n                } else {\n                    buffer[count] = ch;\n                }\n            } else {\n                count++;\n            }\n        }\n        return new String(buffer);\n    }",
+   "cfg": {
+    "method": "RandomStringUtils.random(int count, int start, int end, boolean letters, boolean numbers,\n                                char[] chars, Random random)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 225,
+      "end_line": 229,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return \"\";",
+      "start_line": 226,
+      "end_line": 226,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (count < 0)",
+      "start_line": 227,
+      "end_line": 229,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Requested random string length \" + count + \" is les...",
+      "start_line": 228,
+      "end_line": 228,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (start == 0 && end == 0)",
+      "start_line": 231,
+      "end_line": 238,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (!letters && !numbers)",
+      "start_line": 232,
+      "end_line": 237,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "end = Integer.MAX_VALUE;",
+      "start_line": 233,
+      "end_line": 233,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "end = 'z' + 1;",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "start = ' ';",
+      "start_line": 236,
+      "end_line": 236,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "char[] buffer = new char[count];",
+      "start_line": 240,
+      "end_line": 240,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int gap = end - start;",
+      "start_line": 241,
+      "end_line": 241,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "LOOP",
+      "label": "while (count-- != 0)",
+      "start_line": 243,
+      "end_line": 280,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "char ch;",
+      "start_line": 244,
+      "end_line": 244,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (chars == null)",
+      "start_line": 245,
+      "end_line": 249,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "ch = (char) (random.nextInt(gap) + start);",
+      "start_line": 246,
+      "end_line": 246,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "ch = chars[random.nextInt(gap) + start];",
+      "start_line": 248,
+      "end_line": 248,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "COND",
+      "label": "if (letters && Character.isLetter(ch) || numbers && Character.isDigit(ch) || !letters &...",
+      "start_line": 250,
+      "end_line": 279,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (ch >= 56320 && ch <= 57343)",
+      "start_line": 253,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 254,
+      "end_line": 261,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 255,
+      "end_line": 255,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 258,
+      "end_line": 258,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "count--;",
+      "start_line": 259,
+      "end_line": 259,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "buffer[count] = (char) (55296 + random.nextInt(128));",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if (ch >= 55296 && ch <= 56191)",
+      "start_line": 262,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "COND",
+      "label": "if (count == 0)",
+      "start_line": 263,
+      "end_line": 270,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "buffer[count] = (char) (56320 + random.nextInt(128));",
+      "start_line": 267,
+      "end_line": 267,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "count--;",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 269,
+      "end_line": 269,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 32,
+      "kind": "COND",
+      "label": "if (ch >= 56192 && ch <= 56319)",
+      "start_line": 271,
+      "end_line": 276,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 273,
+      "end_line": 273,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 34,
+      "kind": "STMT",
+      "label": "buffer[count] = ch;",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "count++;",
+      "start_line": 278,
+      "end_line": 278,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 36,
+      "kind": "RETURN",
+      "label": "return new String(buffer);",
+      "start_line": 281,
+      "end_line": 281,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "TRUE"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "TRUE"
+     },
+     {
+      "src": 32,
+      "dst": 34,
+      "kind": "FALSE"
+     },
+     {
+      "src": 34,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 35,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 25,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 28,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 31,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 33,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 35,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 14,
+      "dst": 36,
+      "kind": "FALSE"
+     },
+     {
+      "src": 36,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 36,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 37,
+     "n_edges": 56,
+     "cyclomatic_graph": 21,
+     "cyclomatic_decisions": 23,
+     "n_predicates": 12,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 7,
+     "max_nesting": 11,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "225": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "226": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "227": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "228": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "231": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "232": [
+     2,
+     2,
+     3,
+     1
+    ],
+    "233": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "235": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "236": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "240": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "241": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "243": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "245": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "246": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "248": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "250": [
+     1,
+     7,
+     2,
+     4
+    ],
+    "251": [
+     4,
+     2,
+     5,
+     1
+    ],
+    "253": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "254": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "255": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "258": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "259": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "260": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "263": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "267": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "268": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "269": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "271": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "273": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "275": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "278": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "280": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "281": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

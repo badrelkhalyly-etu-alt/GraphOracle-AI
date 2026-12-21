@@ -1,0 +1,7665 @@
+{
+ "bug": "Math-17",
+ "class": "org.apache.commons.math3.dfp.DfpLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Math-17:LLM:testMultiplySmallDigit@1",
+   "project": "Math",
+   "bug": "Math-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.math3.dfp.DfpLLMTest",
+   "test_method": "testMultiplySmallDigit",
+   "assert_id": "testMultiplySmallDigit@1",
+   "variant": "llm",
+   "parent": "testMultiplySmallDigit@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(field.newDfp(\"4.5\"), x.multiply(3));",
+   "expected": "field.newDfp(\"4.5\")",
+   "actual": "x.multiply(3)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/dfp/Dfp.java",
+    "class": "Dfp",
+    "method": "multiply",
+    "signature": "Dfp.multiply(final Dfp x)",
+    "start_line": 1496,
+    "end_line": 1596,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Multiply this by x.\n@param x multiplicand\n@return product of this and x",
+   "method_source": "    public Dfp multiply(final Dfp x) {\n\n        // make sure we don't mix number with different precision\n        if (field.getRadixDigits() != x.field.getRadixDigits()) {\n            field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n            final Dfp result = newInstance(getZero());\n            result.nans = QNAN;\n            return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n        }\n\n        Dfp result = newInstance(getZero());\n\n        /* handle special cases */\n        if (nans != FINITE || x.nans != FINITE) {\n            if (isNaN()) {\n                return this;\n            }\n\n            if (x.isNaN()) {\n                return x;\n            }\n\n            if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0) {\n                result = newInstance(x);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == INFINITE) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) ||\n                    (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] == 0) ) {\n                field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n                result = newInstance(getZero());\n                result.nans = QNAN;\n                result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n                return result;\n            }\n        }\n\n        int[] product = new int[mant.length*2];  // Big enough to hold even the largest result\n\n        for (int i = 0; i < mant.length; i++) {\n            int rh = 0;  // acts as a carry\n            for (int j=0; j<mant.length; j++) {\n                int r = mant[i] * x.mant[j];    // multiply the 2 digits\n                r = r + product[i+j] + rh;  // add to the product digit with carry in\n\n                rh = r / RADIX;\n                product[i+j] = r - rh * RADIX;\n            }\n            product[i+mant.length] = rh;\n        }\n\n        // Find the most sig digit\n        int md = mant.length * 2 - 1;  // default, in case result is zero\n        for (int i = mant.length * 2 - 1; i >= 0; i--) {\n            if (product[i] != 0) {\n                md = i;\n                break;\n            }\n        }\n\n        // Copy the digits into the result\n        for (int i = 0; i < mant.length; i++) {\n            result.mant[mant.length - i - 1] = product[md - i];\n        }\n\n        // Fixup the exponent.\n        result.exp = exp + x.exp + md - 2 * mant.length + 1;\n        result.sign = (byte)((sign == x.sign)?1:-1);\n\n        if (result.mant[mant.length-1] == 0) {\n            // if result is zero, set exp to zero\n            result.exp = 0;\n        }\n\n        final int excp;\n        if (md > (mant.length-1)) {\n            excp = result.round(product[md-mant.length]);\n        } else {\n            excp = result.round(0); // has no effect except to check status\n        }\n\n        if (excp != 0) {\n            result = dotrap(excp, MULTIPLY_TRAP, x, result);\n        }\n\n        return result;\n\n    }",
+   "cfg": {
+    "method": "Dfp.multiply(final Dfp x)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (field.getRadixDigits() != x.field.getRadixDigits())",
+      "start_line": 1499,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1500,
+      "end_line": 1500,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "final Dfp result = newInstance(getZero());",
+      "start_line": 1501,
+      "end_line": 1501,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1502,
+      "end_line": 1502,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Dfp result = newInstance(getZero());",
+      "start_line": 1506,
+      "end_line": 1506,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (nans != FINITE || x.nans != FINITE)",
+      "start_line": 1509,
+      "end_line": 1544,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (isNaN())",
+      "start_line": 1510,
+      "end_line": 1512,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 1511,
+      "end_line": 1511,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (x.isNaN())",
+      "start_line": 1514,
+      "end_line": 1516,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1515,
+      "end_line": 1515,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0)",
+      "start_line": 1518,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1519,
+      "end_line": 1519,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1520,
+      "end_line": 1520,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0)",
+      "start_line": 1524,
+      "end_line": 1528,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = newInstance(x);",
+      "start_line": 1525,
+      "end_line": 1525,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1526,
+      "end_line": 1526,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1527,
+      "end_line": 1527,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == INFINITE)",
+      "start_line": 1530,
+      "end_line": 1534,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1531,
+      "end_line": 1531,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1533,
+      "end_line": 1533,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) || (nans == INF...",
+      "start_line": 1536,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1538,
+      "end_line": 1538,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "result = newInstance(getZero());",
+      "start_line": 1539,
+      "end_line": 1539,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1540,
+      "end_line": 1540,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1541,
+      "end_line": 1541,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "STMT",
+      "label": "int[] product = new int[mant.length*2];",
+      "start_line": 1546,
+      "end_line": 1546,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 34,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1548,
+      "end_line": 1558,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 36,
+      "kind": "STMT",
+      "label": "int rh = 0;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "init: int j=0;",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "LOOP",
+      "label": "for (j<mant.length)",
+      "start_line": 1550,
+      "end_line": 1556,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 39,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 40,
+      "kind": "STMT",
+      "label": "int r = mant[i] * x.mant[j];",
+      "start_line": 1551,
+      "end_line": 1551,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 41,
+      "kind": "STMT",
+      "label": "r = r + product[i+j] + rh;",
+      "start_line": 1552,
+      "end_line": 1552,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "rh = r / RADIX;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 43,
+      "kind": "STMT",
+      "label": "product[i+j] = r - rh * RADIX;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 44,
+      "kind": "STMT",
+      "label": "product[i+mant.length] = rh;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 45,
+      "kind": "STMT",
+      "label": "int md = mant.length * 2 - 1;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 46,
+      "kind": "STMT",
+      "label": "init: int i = mant.length * 2 - 1;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 47,
+      "kind": "LOOP",
+      "label": "for (i >= 0)",
+      "start_line": 1562,
+      "end_line": 1567,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 48,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (product[i] != 0)",
+      "start_line": 1563,
+      "end_line": 1566,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "STMT",
+      "label": "md = i;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 51,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 1565,
+      "end_line": 1565,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 52,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 53,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1570,
+      "end_line": 1572,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 54,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 55,
+      "kind": "STMT",
+      "label": "result.mant[mant.length - i - 1] = product[md - i];",
+      "start_line": 1571,
+      "end_line": 1571,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 56,
+      "kind": "STMT",
+      "label": "result.exp = exp + x.exp + md - 2 * mant.length + 1;",
+      "start_line": 1575,
+      "end_line": 1575,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 57,
+      "kind": "STMT",
+      "label": "result.sign = (byte)((sign == x.sign)?1:-1);",
+      "start_line": 1576,
+      "end_line": 1576,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 58,
+      "kind": "COND",
+      "label": "if (result.mant[mant.length-1] == 0)",
+      "start_line": 1578,
+      "end_line": 1581,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "result.exp = 0;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 60,
+      "kind": "STMT",
+      "label": "final int excp;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 61,
+      "kind": "COND",
+      "label": "if (md > (mant.length-1))",
+      "start_line": 1584,
+      "end_line": 1588,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "excp = result.round(product[md-mant.length]);",
+      "start_line": 1585,
+      "end_line": 1585,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "excp = result.round(0);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "COND",
+      "label": "if (excp != 0)",
+      "start_line": 1590,
+      "end_line": 1592,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "result = dotrap(excp, MULTIPLY_TRAP, x, result);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 66,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "SEQ"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "SEQ"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "SEQ"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "SEQ"
+     },
+     {
+      "src": 35,
+      "dst": 34,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "TRUE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "SEQ"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 39,
+      "dst": 38,
+      "kind": "BACK"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "TRUE"
+     },
+     {
+      "src": 40,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 40,
+      "dst": 41,
+      "kind": "SEQ"
+     },
+     {
+      "src": 41,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "SEQ"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 43,
+      "dst": 39,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 44,
+      "kind": "FALSE"
+     },
+     {
+      "src": 44,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 44,
+      "dst": 35,
+      "kind": "SEQ"
+     },
+     {
+      "src": 34,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 46,
+      "kind": "SEQ"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "SEQ"
+     },
+     {
+      "src": 48,
+      "dst": 47,
+      "kind": "BACK"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "TRUE"
+     },
+     {
+      "src": 49,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 51,
+      "kind": "SEQ"
+     },
+     {
+      "src": 49,
+      "dst": 48,
+      "kind": "FALSE"
+     },
+     {
+      "src": 47,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 52,
+      "kind": "BREAK"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "SEQ"
+     },
+     {
+      "src": 54,
+      "dst": 53,
+      "kind": "BACK"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "TRUE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 54,
+      "kind": "SEQ"
+     },
+     {
+      "src": 53,
+      "dst": 56,
+      "kind": "FALSE"
+     },
+     {
+      "src": 56,
+      "dst": 57,
+      "kind": "SEQ"
+     },
+     {
+      "src": 57,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 57,
+      "dst": 58,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "TRUE"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 60,
+      "kind": "FALSE"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "SEQ"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "TRUE"
+     },
+     {
+      "src": 62,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 61,
+      "dst": 63,
+      "kind": "FALSE"
+     },
+     {
+      "src": 63,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 62,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "TRUE"
+     },
+     {
+      "src": 65,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 66,
+      "kind": "FALSE"
+     },
+     {
+      "src": 66,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 67,
+     "n_edges": 112,
+     "cyclomatic_graph": 47,
+     "cyclomatic_decisions": 29,
+     "n_predicates": 16,
+     "n_loops": 4,
+     "n_returns": 8,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 31,
+     "n_back_edges": 4,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1499": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1500": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1502": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1503": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1509": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1510": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1511": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1514": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1515": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1518": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1519": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1520": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1524": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1525": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1526": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1527": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1530": [
+     8,
+     0,
+     4,
+     0
+    ],
+    "1531": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1532": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1533": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1536": [
+     32,
+     0,
+     12,
+     0
+    ],
+    "1538": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1540": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1541": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1542": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1546": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1548": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1549": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1550": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1551": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1552": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1554": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1555": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1557": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1561": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1562": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "1563": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1564": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1565": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1570": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1571": [
+     0,
+     15,
+     0,
+     0
+    ],
+    "1575": [
+     0,
+     17,
+     0,
+     0
+    ],
+    "1576": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "1578": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1580": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1585": [
+     0,
+     11,
+     0,
+     0
+    ],
+    "1587": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "1591": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-17:LLM:testMultiplyByZero@1",
+   "project": "Math",
+   "bug": "Math-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.math3.dfp.DfpLLMTest",
+   "test_method": "testMultiplyByZero",
+   "assert_id": "testMultiplyByZero@1",
+   "variant": "llm",
+   "parent": "testMultiplyByZero@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(x.multiply(0).isZero());",
+   "expected": "",
+   "actual": "x.multiply(0).isZero()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/dfp/Dfp.java",
+    "class": "Dfp",
+    "method": "isZero",
+    "signature": "Dfp.isZero()",
+    "start_line": 885,
+    "end_line": 895,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Check if instance is equal to zero.\n@return true if instance is equal to zero",
+   "method_source": "    public boolean isZero() {\n\n        if (isNaN()) {\n            field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n            dotrap(DfpField.FLAG_INVALID, LESS_THAN_TRAP, this, newInstance(getZero()));\n            return false;\n        }\n\n        return (mant[mant.length - 1] == 0) && !isInfinite();\n\n    }",
+   "cfg": {
+    "method": "Dfp.isZero()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isNaN())",
+      "start_line": 887,
+      "end_line": 891,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 888,
+      "end_line": 888,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "dotrap(DfpField.FLAG_INVALID, LESS_THAN_TRAP, this, newInstance(getZero()));",
+      "start_line": 889,
+      "end_line": 889,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 890,
+      "end_line": 890,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return (mant[mant.length - 1] == 0) && !isInfinite();",
+      "start_line": 893,
+      "end_line": 893,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 11,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "887": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "888": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "889": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "890": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "893": [
+     1,
+     15,
+     2,
+     2
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-17:LLM:testMultiplyByLargeInt@1",
+   "project": "Math",
+   "bug": "Math-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.math3.dfp.DfpLLMTest",
+   "test_method": "testMultiplyByLargeInt",
+   "assert_id": "testMultiplyByLargeInt@1",
+   "variant": "llm",
+   "parent": "testMultiplyByLargeInt@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(field.newDfp(\"20000\"), x.multiply(10000));",
+   "expected": "field.newDfp(\"20000\")",
+   "actual": "x.multiply(10000)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/dfp/Dfp.java",
+    "class": "Dfp",
+    "method": "multiply",
+    "signature": "Dfp.multiply(final Dfp x)",
+    "start_line": 1496,
+    "end_line": 1596,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Multiply this by x.\n@param x multiplicand\n@return product of this and x",
+   "method_source": "    public Dfp multiply(final Dfp x) {\n\n        // make sure we don't mix number with different precision\n        if (field.getRadixDigits() != x.field.getRadixDigits()) {\n            field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n            final Dfp result = newInstance(getZero());\n            result.nans = QNAN;\n            return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n        }\n\n        Dfp result = newInstance(getZero());\n\n        /* handle special cases */\n        if (nans != FINITE || x.nans != FINITE) {\n            if (isNaN()) {\n                return this;\n            }\n\n            if (x.isNaN()) {\n                return x;\n            }\n\n            if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0) {\n                result = newInstance(x);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == INFINITE) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) ||\n                    (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] == 0) ) {\n                field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n                result = newInstance(getZero());\n                result.nans = QNAN;\n                result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n                return result;\n            }\n        }\n\n        int[] product = new int[mant.length*2];  // Big enough to hold even the largest result\n\n        for (int i = 0; i < mant.length; i++) {\n            int rh = 0;  // acts as a carry\n            for (int j=0; j<mant.length; j++) {\n                int r = mant[i] * x.mant[j];    // multiply the 2 digits\n                r = r + product[i+j] + rh;  // add to the product digit with carry in\n\n                rh = r / RADIX;\n                product[i+j] = r - rh * RADIX;\n            }\n            product[i+mant.length] = rh;\n        }\n\n        // Find the most sig digit\n        int md = mant.length * 2 - 1;  // default, in case result is zero\n        for (int i = mant.length * 2 - 1; i >= 0; i--) {\n            if (product[i] != 0) {\n                md = i;\n                break;\n            }\n        }\n\n        // Copy the digits into the result\n        for (int i = 0; i < mant.length; i++) {\n            result.mant[mant.length - i - 1] = product[md - i];\n        }\n\n        // Fixup the exponent.\n        result.exp = exp + x.exp + md - 2 * mant.length + 1;\n        result.sign = (byte)((sign == x.sign)?1:-1);\n\n        if (result.mant[mant.length-1] == 0) {\n            // if result is zero, set exp to zero\n            result.exp = 0;\n        }\n\n        final int excp;\n        if (md > (mant.length-1)) {\n            excp = result.round(product[md-mant.length]);\n        } else {\n            excp = result.round(0); // has no effect except to check status\n        }\n\n        if (excp != 0) {\n            result = dotrap(excp, MULTIPLY_TRAP, x, result);\n        }\n\n        return result;\n\n    }",
+   "cfg": {
+    "method": "Dfp.multiply(final Dfp x)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (field.getRadixDigits() != x.field.getRadixDigits())",
+      "start_line": 1499,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1500,
+      "end_line": 1500,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "final Dfp result = newInstance(getZero());",
+      "start_line": 1501,
+      "end_line": 1501,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1502,
+      "end_line": 1502,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Dfp result = newInstance(getZero());",
+      "start_line": 1506,
+      "end_line": 1506,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (nans != FINITE || x.nans != FINITE)",
+      "start_line": 1509,
+      "end_line": 1544,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (isNaN())",
+      "start_line": 1510,
+      "end_line": 1512,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 1511,
+      "end_line": 1511,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (x.isNaN())",
+      "start_line": 1514,
+      "end_line": 1516,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1515,
+      "end_line": 1515,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0)",
+      "start_line": 1518,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1519,
+      "end_line": 1519,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1520,
+      "end_line": 1520,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0)",
+      "start_line": 1524,
+      "end_line": 1528,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = newInstance(x);",
+      "start_line": 1525,
+      "end_line": 1525,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1526,
+      "end_line": 1526,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1527,
+      "end_line": 1527,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == INFINITE)",
+      "start_line": 1530,
+      "end_line": 1534,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1531,
+      "end_line": 1531,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1533,
+      "end_line": 1533,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) || (nans == INF...",
+      "start_line": 1536,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1538,
+      "end_line": 1538,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "result = newInstance(getZero());",
+      "start_line": 1539,
+      "end_line": 1539,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1540,
+      "end_line": 1540,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1541,
+      "end_line": 1541,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "STMT",
+      "label": "int[] product = new int[mant.length*2];",
+      "start_line": 1546,
+      "end_line": 1546,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 34,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1548,
+      "end_line": 1558,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 36,
+      "kind": "STMT",
+      "label": "int rh = 0;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "init: int j=0;",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "LOOP",
+      "label": "for (j<mant.length)",
+      "start_line": 1550,
+      "end_line": 1556,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 39,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 40,
+      "kind": "STMT",
+      "label": "int r = mant[i] * x.mant[j];",
+      "start_line": 1551,
+      "end_line": 1551,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 41,
+      "kind": "STMT",
+      "label": "r = r + product[i+j] + rh;",
+      "start_line": 1552,
+      "end_line": 1552,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "rh = r / RADIX;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 43,
+      "kind": "STMT",
+      "label": "product[i+j] = r - rh * RADIX;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 44,
+      "kind": "STMT",
+      "label": "product[i+mant.length] = rh;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 45,
+      "kind": "STMT",
+      "label": "int md = mant.length * 2 - 1;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 46,
+      "kind": "STMT",
+      "label": "init: int i = mant.length * 2 - 1;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 47,
+      "kind": "LOOP",
+      "label": "for (i >= 0)",
+      "start_line": 1562,
+      "end_line": 1567,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 48,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (product[i] != 0)",
+      "start_line": 1563,
+      "end_line": 1566,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "STMT",
+      "label": "md = i;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 51,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 1565,
+      "end_line": 1565,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 52,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 53,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1570,
+      "end_line": 1572,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 54,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 55,
+      "kind": "STMT",
+      "label": "result.mant[mant.length - i - 1] = product[md - i];",
+      "start_line": 1571,
+      "end_line": 1571,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 56,
+      "kind": "STMT",
+      "label": "result.exp = exp + x.exp + md - 2 * mant.length + 1;",
+      "start_line": 1575,
+      "end_line": 1575,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 57,
+      "kind": "STMT",
+      "label": "result.sign = (byte)((sign == x.sign)?1:-1);",
+      "start_line": 1576,
+      "end_line": 1576,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 58,
+      "kind": "COND",
+      "label": "if (result.mant[mant.length-1] == 0)",
+      "start_line": 1578,
+      "end_line": 1581,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "result.exp = 0;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 60,
+      "kind": "STMT",
+      "label": "final int excp;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 61,
+      "kind": "COND",
+      "label": "if (md > (mant.length-1))",
+      "start_line": 1584,
+      "end_line": 1588,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "excp = result.round(product[md-mant.length]);",
+      "start_line": 1585,
+      "end_line": 1585,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "excp = result.round(0);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "COND",
+      "label": "if (excp != 0)",
+      "start_line": 1590,
+      "end_line": 1592,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "result = dotrap(excp, MULTIPLY_TRAP, x, result);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 66,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "SEQ"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "SEQ"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "SEQ"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "SEQ"
+     },
+     {
+      "src": 35,
+      "dst": 34,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "TRUE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "SEQ"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 39,
+      "dst": 38,
+      "kind": "BACK"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "TRUE"
+     },
+     {
+      "src": 40,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 40,
+      "dst": 41,
+      "kind": "SEQ"
+     },
+     {
+      "src": 41,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "SEQ"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 43,
+      "dst": 39,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 44,
+      "kind": "FALSE"
+     },
+     {
+      "src": 44,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 44,
+      "dst": 35,
+      "kind": "SEQ"
+     },
+     {
+      "src": 34,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 46,
+      "kind": "SEQ"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "SEQ"
+     },
+     {
+      "src": 48,
+      "dst": 47,
+      "kind": "BACK"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "TRUE"
+     },
+     {
+      "src": 49,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 51,
+      "kind": "SEQ"
+     },
+     {
+      "src": 49,
+      "dst": 48,
+      "kind": "FALSE"
+     },
+     {
+      "src": 47,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 52,
+      "kind": "BREAK"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "SEQ"
+     },
+     {
+      "src": 54,
+      "dst": 53,
+      "kind": "BACK"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "TRUE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 54,
+      "kind": "SEQ"
+     },
+     {
+      "src": 53,
+      "dst": 56,
+      "kind": "FALSE"
+     },
+     {
+      "src": 56,
+      "dst": 57,
+      "kind": "SEQ"
+     },
+     {
+      "src": 57,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 57,
+      "dst": 58,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "TRUE"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 60,
+      "kind": "FALSE"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "SEQ"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "TRUE"
+     },
+     {
+      "src": 62,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 61,
+      "dst": 63,
+      "kind": "FALSE"
+     },
+     {
+      "src": 63,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 62,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "TRUE"
+     },
+     {
+      "src": 65,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 66,
+      "kind": "FALSE"
+     },
+     {
+      "src": 66,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 67,
+     "n_edges": 112,
+     "cyclomatic_graph": 47,
+     "cyclomatic_decisions": 29,
+     "n_predicates": 16,
+     "n_loops": 4,
+     "n_returns": 8,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 31,
+     "n_back_edges": 4,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1499": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1500": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1502": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1503": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1509": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1510": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1511": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1514": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1515": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1518": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1519": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1520": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1524": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1525": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1526": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1527": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1530": [
+     8,
+     0,
+     4,
+     0
+    ],
+    "1531": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1532": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1533": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1536": [
+     32,
+     0,
+     12,
+     0
+    ],
+    "1538": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1540": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1541": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1542": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1546": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1548": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1549": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1550": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1551": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1552": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1554": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1555": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1557": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1561": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1562": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "1563": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1564": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1565": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1570": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1571": [
+     0,
+     15,
+     0,
+     0
+    ],
+    "1575": [
+     0,
+     17,
+     0,
+     0
+    ],
+    "1576": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "1578": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1580": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1585": [
+     0,
+     11,
+     0,
+     0
+    ],
+    "1587": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "1591": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-17:LLM:testMultiplyByLargeInt@2",
+   "project": "Math",
+   "bug": "Math-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.math3.dfp.DfpLLMTest",
+   "test_method": "testMultiplyByLargeInt",
+   "assert_id": "testMultiplyByLargeInt@2",
+   "variant": "llm",
+   "parent": "testMultiplyByLargeInt@2",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(field.newDfp(\"200000\"), x.multiply(100000));",
+   "expected": "field.newDfp(\"200000\")",
+   "actual": "x.multiply(100000)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/dfp/Dfp.java",
+    "class": "Dfp",
+    "method": "multiply",
+    "signature": "Dfp.multiply(final Dfp x)",
+    "start_line": 1496,
+    "end_line": 1596,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Multiply this by x.\n@param x multiplicand\n@return product of this and x",
+   "method_source": "    public Dfp multiply(final Dfp x) {\n\n        // make sure we don't mix number with different precision\n        if (field.getRadixDigits() != x.field.getRadixDigits()) {\n            field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n            final Dfp result = newInstance(getZero());\n            result.nans = QNAN;\n            return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n        }\n\n        Dfp result = newInstance(getZero());\n\n        /* handle special cases */\n        if (nans != FINITE || x.nans != FINITE) {\n            if (isNaN()) {\n                return this;\n            }\n\n            if (x.isNaN()) {\n                return x;\n            }\n\n            if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0) {\n                result = newInstance(x);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == INFINITE) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) ||\n                    (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] == 0) ) {\n                field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n                result = newInstance(getZero());\n                result.nans = QNAN;\n                result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n                return result;\n            }\n        }\n\n        int[] product = new int[mant.length*2];  // Big enough to hold even the largest result\n\n        for (int i = 0; i < mant.length; i++) {\n            int rh = 0;  // acts as a carry\n            for (int j=0; j<mant.length; j++) {\n                int r = mant[i] * x.mant[j];    // multiply the 2 digits\n                r = r + product[i+j] + rh;  // add to the product digit with carry in\n\n                rh = r / RADIX;\n                product[i+j] = r - rh * RADIX;\n            }\n            product[i+mant.length] = rh;\n        }\n\n        // Find the most sig digit\n        int md = mant.length * 2 - 1;  // default, in case result is zero\n        for (int i = mant.length * 2 - 1; i >= 0; i--) {\n            if (product[i] != 0) {\n                md = i;\n                break;\n            }\n        }\n\n        // Copy the digits into the result\n        for (int i = 0; i < mant.length; i++) {\n            result.mant[mant.length - i - 1] = product[md - i];\n        }\n\n        // Fixup the exponent.\n        result.exp = exp + x.exp + md - 2 * mant.length + 1;\n        result.sign = (byte)((sign == x.sign)?1:-1);\n\n        if (result.mant[mant.length-1] == 0) {\n            // if result is zero, set exp to zero\n            result.exp = 0;\n        }\n\n        final int excp;\n        if (md > (mant.length-1)) {\n            excp = result.round(product[md-mant.length]);\n        } else {\n            excp = result.round(0); // has no effect except to check status\n        }\n\n        if (excp != 0) {\n            result = dotrap(excp, MULTIPLY_TRAP, x, result);\n        }\n\n        return result;\n\n    }",
+   "cfg": {
+    "method": "Dfp.multiply(final Dfp x)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (field.getRadixDigits() != x.field.getRadixDigits())",
+      "start_line": 1499,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1500,
+      "end_line": 1500,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "final Dfp result = newInstance(getZero());",
+      "start_line": 1501,
+      "end_line": 1501,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1502,
+      "end_line": 1502,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Dfp result = newInstance(getZero());",
+      "start_line": 1506,
+      "end_line": 1506,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (nans != FINITE || x.nans != FINITE)",
+      "start_line": 1509,
+      "end_line": 1544,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (isNaN())",
+      "start_line": 1510,
+      "end_line": 1512,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 1511,
+      "end_line": 1511,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (x.isNaN())",
+      "start_line": 1514,
+      "end_line": 1516,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1515,
+      "end_line": 1515,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0)",
+      "start_line": 1518,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1519,
+      "end_line": 1519,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1520,
+      "end_line": 1520,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0)",
+      "start_line": 1524,
+      "end_line": 1528,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = newInstance(x);",
+      "start_line": 1525,
+      "end_line": 1525,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1526,
+      "end_line": 1526,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1527,
+      "end_line": 1527,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == INFINITE)",
+      "start_line": 1530,
+      "end_line": 1534,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1531,
+      "end_line": 1531,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1533,
+      "end_line": 1533,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) || (nans == INF...",
+      "start_line": 1536,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1538,
+      "end_line": 1538,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "result = newInstance(getZero());",
+      "start_line": 1539,
+      "end_line": 1539,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1540,
+      "end_line": 1540,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1541,
+      "end_line": 1541,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "STMT",
+      "label": "int[] product = new int[mant.length*2];",
+      "start_line": 1546,
+      "end_line": 1546,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 34,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1548,
+      "end_line": 1558,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 36,
+      "kind": "STMT",
+      "label": "int rh = 0;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "init: int j=0;",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "LOOP",
+      "label": "for (j<mant.length)",
+      "start_line": 1550,
+      "end_line": 1556,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 39,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 40,
+      "kind": "STMT",
+      "label": "int r = mant[i] * x.mant[j];",
+      "start_line": 1551,
+      "end_line": 1551,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 41,
+      "kind": "STMT",
+      "label": "r = r + product[i+j] + rh;",
+      "start_line": 1552,
+      "end_line": 1552,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "rh = r / RADIX;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 43,
+      "kind": "STMT",
+      "label": "product[i+j] = r - rh * RADIX;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 44,
+      "kind": "STMT",
+      "label": "product[i+mant.length] = rh;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 45,
+      "kind": "STMT",
+      "label": "int md = mant.length * 2 - 1;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 46,
+      "kind": "STMT",
+      "label": "init: int i = mant.length * 2 - 1;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 47,
+      "kind": "LOOP",
+      "label": "for (i >= 0)",
+      "start_line": 1562,
+      "end_line": 1567,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 48,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (product[i] != 0)",
+      "start_line": 1563,
+      "end_line": 1566,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "STMT",
+      "label": "md = i;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 51,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 1565,
+      "end_line": 1565,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 52,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 53,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1570,
+      "end_line": 1572,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 54,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 55,
+      "kind": "STMT",
+      "label": "result.mant[mant.length - i - 1] = product[md - i];",
+      "start_line": 1571,
+      "end_line": 1571,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 56,
+      "kind": "STMT",
+      "label": "result.exp = exp + x.exp + md - 2 * mant.length + 1;",
+      "start_line": 1575,
+      "end_line": 1575,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 57,
+      "kind": "STMT",
+      "label": "result.sign = (byte)((sign == x.sign)?1:-1);",
+      "start_line": 1576,
+      "end_line": 1576,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 58,
+      "kind": "COND",
+      "label": "if (result.mant[mant.length-1] == 0)",
+      "start_line": 1578,
+      "end_line": 1581,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "result.exp = 0;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 60,
+      "kind": "STMT",
+      "label": "final int excp;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 61,
+      "kind": "COND",
+      "label": "if (md > (mant.length-1))",
+      "start_line": 1584,
+      "end_line": 1588,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "excp = result.round(product[md-mant.length]);",
+      "start_line": 1585,
+      "end_line": 1585,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "excp = result.round(0);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "COND",
+      "label": "if (excp != 0)",
+      "start_line": 1590,
+      "end_line": 1592,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "result = dotrap(excp, MULTIPLY_TRAP, x, result);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 66,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "SEQ"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "SEQ"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "SEQ"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "SEQ"
+     },
+     {
+      "src": 35,
+      "dst": 34,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "TRUE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "SEQ"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 39,
+      "dst": 38,
+      "kind": "BACK"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "TRUE"
+     },
+     {
+      "src": 40,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 40,
+      "dst": 41,
+      "kind": "SEQ"
+     },
+     {
+      "src": 41,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "SEQ"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 43,
+      "dst": 39,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 44,
+      "kind": "FALSE"
+     },
+     {
+      "src": 44,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 44,
+      "dst": 35,
+      "kind": "SEQ"
+     },
+     {
+      "src": 34,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 46,
+      "kind": "SEQ"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "SEQ"
+     },
+     {
+      "src": 48,
+      "dst": 47,
+      "kind": "BACK"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "TRUE"
+     },
+     {
+      "src": 49,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 51,
+      "kind": "SEQ"
+     },
+     {
+      "src": 49,
+      "dst": 48,
+      "kind": "FALSE"
+     },
+     {
+      "src": 47,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 52,
+      "kind": "BREAK"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "SEQ"
+     },
+     {
+      "src": 54,
+      "dst": 53,
+      "kind": "BACK"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "TRUE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 54,
+      "kind": "SEQ"
+     },
+     {
+      "src": 53,
+      "dst": 56,
+      "kind": "FALSE"
+     },
+     {
+      "src": 56,
+      "dst": 57,
+      "kind": "SEQ"
+     },
+     {
+      "src": 57,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 57,
+      "dst": 58,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "TRUE"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 60,
+      "kind": "FALSE"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "SEQ"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "TRUE"
+     },
+     {
+      "src": 62,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 61,
+      "dst": 63,
+      "kind": "FALSE"
+     },
+     {
+      "src": 63,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 62,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "TRUE"
+     },
+     {
+      "src": 65,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 66,
+      "kind": "FALSE"
+     },
+     {
+      "src": 66,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 67,
+     "n_edges": 112,
+     "cyclomatic_graph": 47,
+     "cyclomatic_decisions": 29,
+     "n_predicates": 16,
+     "n_loops": 4,
+     "n_returns": 8,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 31,
+     "n_back_edges": 4,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1499": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1500": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1502": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1503": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1509": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1510": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1511": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1514": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1515": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1518": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1519": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1520": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1524": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1525": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1526": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1527": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1530": [
+     8,
+     0,
+     4,
+     0
+    ],
+    "1531": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1532": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1533": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1536": [
+     32,
+     0,
+     12,
+     0
+    ],
+    "1538": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1540": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1541": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1542": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1546": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1548": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1549": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1550": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1551": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1552": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1554": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1555": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1557": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1561": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1562": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "1563": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1564": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1565": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1570": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1571": [
+     0,
+     15,
+     0,
+     0
+    ],
+    "1575": [
+     0,
+     17,
+     0,
+     0
+    ],
+    "1576": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "1578": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1580": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1585": [
+     0,
+     11,
+     0,
+     0
+    ],
+    "1587": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "1591": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-17:LLM:testMultiplyNegative@1",
+   "project": "Math",
+   "bug": "Math-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.math3.dfp.DfpLLMTest",
+   "test_method": "testMultiplyNegative",
+   "assert_id": "testMultiplyNegative@1",
+   "variant": "llm",
+   "parent": "testMultiplyNegative@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(field.newDfp(\"-5\"), x.multiply(-4));",
+   "expected": "field.newDfp(\"-5\")",
+   "actual": "x.multiply(-4)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/dfp/Dfp.java",
+    "class": "Dfp",
+    "method": "multiply",
+    "signature": "Dfp.multiply(final Dfp x)",
+    "start_line": 1496,
+    "end_line": 1596,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Multiply this by x.\n@param x multiplicand\n@return product of this and x",
+   "method_source": "    public Dfp multiply(final Dfp x) {\n\n        // make sure we don't mix number with different precision\n        if (field.getRadixDigits() != x.field.getRadixDigits()) {\n            field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n            final Dfp result = newInstance(getZero());\n            result.nans = QNAN;\n            return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n        }\n\n        Dfp result = newInstance(getZero());\n\n        /* handle special cases */\n        if (nans != FINITE || x.nans != FINITE) {\n            if (isNaN()) {\n                return this;\n            }\n\n            if (x.isNaN()) {\n                return x;\n            }\n\n            if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0) {\n                result = newInstance(x);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == INFINITE) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) ||\n                    (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] == 0) ) {\n                field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n                result = newInstance(getZero());\n                result.nans = QNAN;\n                result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n                return result;\n            }\n        }\n\n        int[] product = new int[mant.length*2];  // Big enough to hold even the largest result\n\n        for (int i = 0; i < mant.length; i++) {\n            int rh = 0;  // acts as a carry\n            for (int j=0; j<mant.length; j++) {\n                int r = mant[i] * x.mant[j];    // multiply the 2 digits\n                r = r + product[i+j] + rh;  // add to the product digit with carry in\n\n                rh = r / RADIX;\n                product[i+j] = r - rh * RADIX;\n            }\n            product[i+mant.length] = rh;\n        }\n\n        // Find the most sig digit\n        int md = mant.length * 2 - 1;  // default, in case result is zero\n        for (int i = mant.length * 2 - 1; i >= 0; i--) {\n            if (product[i] != 0) {\n                md = i;\n                break;\n            }\n        }\n\n        // Copy the digits into the result\n        for (int i = 0; i < mant.length; i++) {\n            result.mant[mant.length - i - 1] = product[md - i];\n        }\n\n        // Fixup the exponent.\n        result.exp = exp + x.exp + md - 2 * mant.length + 1;\n        result.sign = (byte)((sign == x.sign)?1:-1);\n\n        if (result.mant[mant.length-1] == 0) {\n            // if result is zero, set exp to zero\n            result.exp = 0;\n        }\n\n        final int excp;\n        if (md > (mant.length-1)) {\n            excp = result.round(product[md-mant.length]);\n        } else {\n            excp = result.round(0); // has no effect except to check status\n        }\n\n        if (excp != 0) {\n            result = dotrap(excp, MULTIPLY_TRAP, x, result);\n        }\n\n        return result;\n\n    }",
+   "cfg": {
+    "method": "Dfp.multiply(final Dfp x)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (field.getRadixDigits() != x.field.getRadixDigits())",
+      "start_line": 1499,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1500,
+      "end_line": 1500,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "final Dfp result = newInstance(getZero());",
+      "start_line": 1501,
+      "end_line": 1501,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1502,
+      "end_line": 1502,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Dfp result = newInstance(getZero());",
+      "start_line": 1506,
+      "end_line": 1506,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (nans != FINITE || x.nans != FINITE)",
+      "start_line": 1509,
+      "end_line": 1544,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (isNaN())",
+      "start_line": 1510,
+      "end_line": 1512,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 1511,
+      "end_line": 1511,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (x.isNaN())",
+      "start_line": 1514,
+      "end_line": 1516,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1515,
+      "end_line": 1515,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0)",
+      "start_line": 1518,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1519,
+      "end_line": 1519,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1520,
+      "end_line": 1520,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0)",
+      "start_line": 1524,
+      "end_line": 1528,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = newInstance(x);",
+      "start_line": 1525,
+      "end_line": 1525,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1526,
+      "end_line": 1526,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1527,
+      "end_line": 1527,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == INFINITE)",
+      "start_line": 1530,
+      "end_line": 1534,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1531,
+      "end_line": 1531,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1533,
+      "end_line": 1533,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) || (nans == INF...",
+      "start_line": 1536,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1538,
+      "end_line": 1538,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "result = newInstance(getZero());",
+      "start_line": 1539,
+      "end_line": 1539,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1540,
+      "end_line": 1540,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1541,
+      "end_line": 1541,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "STMT",
+      "label": "int[] product = new int[mant.length*2];",
+      "start_line": 1546,
+      "end_line": 1546,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 34,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1548,
+      "end_line": 1558,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 36,
+      "kind": "STMT",
+      "label": "int rh = 0;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "init: int j=0;",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "LOOP",
+      "label": "for (j<mant.length)",
+      "start_line": 1550,
+      "end_line": 1556,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 39,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 40,
+      "kind": "STMT",
+      "label": "int r = mant[i] * x.mant[j];",
+      "start_line": 1551,
+      "end_line": 1551,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 41,
+      "kind": "STMT",
+      "label": "r = r + product[i+j] + rh;",
+      "start_line": 1552,
+      "end_line": 1552,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "rh = r / RADIX;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 43,
+      "kind": "STMT",
+      "label": "product[i+j] = r - rh * RADIX;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 44,
+      "kind": "STMT",
+      "label": "product[i+mant.length] = rh;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 45,
+      "kind": "STMT",
+      "label": "int md = mant.length * 2 - 1;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 46,
+      "kind": "STMT",
+      "label": "init: int i = mant.length * 2 - 1;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 47,
+      "kind": "LOOP",
+      "label": "for (i >= 0)",
+      "start_line": 1562,
+      "end_line": 1567,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 48,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (product[i] != 0)",
+      "start_line": 1563,
+      "end_line": 1566,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "STMT",
+      "label": "md = i;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 51,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 1565,
+      "end_line": 1565,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 52,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 53,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1570,
+      "end_line": 1572,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 54,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 55,
+      "kind": "STMT",
+      "label": "result.mant[mant.length - i - 1] = product[md - i];",
+      "start_line": 1571,
+      "end_line": 1571,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 56,
+      "kind": "STMT",
+      "label": "result.exp = exp + x.exp + md - 2 * mant.length + 1;",
+      "start_line": 1575,
+      "end_line": 1575,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 57,
+      "kind": "STMT",
+      "label": "result.sign = (byte)((sign == x.sign)?1:-1);",
+      "start_line": 1576,
+      "end_line": 1576,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 58,
+      "kind": "COND",
+      "label": "if (result.mant[mant.length-1] == 0)",
+      "start_line": 1578,
+      "end_line": 1581,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "result.exp = 0;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 60,
+      "kind": "STMT",
+      "label": "final int excp;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 61,
+      "kind": "COND",
+      "label": "if (md > (mant.length-1))",
+      "start_line": 1584,
+      "end_line": 1588,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "excp = result.round(product[md-mant.length]);",
+      "start_line": 1585,
+      "end_line": 1585,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "excp = result.round(0);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "COND",
+      "label": "if (excp != 0)",
+      "start_line": 1590,
+      "end_line": 1592,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "result = dotrap(excp, MULTIPLY_TRAP, x, result);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 66,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "SEQ"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "SEQ"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "SEQ"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "SEQ"
+     },
+     {
+      "src": 35,
+      "dst": 34,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "TRUE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "SEQ"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 39,
+      "dst": 38,
+      "kind": "BACK"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "TRUE"
+     },
+     {
+      "src": 40,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 40,
+      "dst": 41,
+      "kind": "SEQ"
+     },
+     {
+      "src": 41,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "SEQ"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 43,
+      "dst": 39,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 44,
+      "kind": "FALSE"
+     },
+     {
+      "src": 44,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 44,
+      "dst": 35,
+      "kind": "SEQ"
+     },
+     {
+      "src": 34,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 46,
+      "kind": "SEQ"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "SEQ"
+     },
+     {
+      "src": 48,
+      "dst": 47,
+      "kind": "BACK"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "TRUE"
+     },
+     {
+      "src": 49,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 51,
+      "kind": "SEQ"
+     },
+     {
+      "src": 49,
+      "dst": 48,
+      "kind": "FALSE"
+     },
+     {
+      "src": 47,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 52,
+      "kind": "BREAK"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "SEQ"
+     },
+     {
+      "src": 54,
+      "dst": 53,
+      "kind": "BACK"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "TRUE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 54,
+      "kind": "SEQ"
+     },
+     {
+      "src": 53,
+      "dst": 56,
+      "kind": "FALSE"
+     },
+     {
+      "src": 56,
+      "dst": 57,
+      "kind": "SEQ"
+     },
+     {
+      "src": 57,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 57,
+      "dst": 58,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "TRUE"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 60,
+      "kind": "FALSE"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "SEQ"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "TRUE"
+     },
+     {
+      "src": 62,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 61,
+      "dst": 63,
+      "kind": "FALSE"
+     },
+     {
+      "src": 63,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 62,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "TRUE"
+     },
+     {
+      "src": 65,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 66,
+      "kind": "FALSE"
+     },
+     {
+      "src": 66,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 67,
+     "n_edges": 112,
+     "cyclomatic_graph": 47,
+     "cyclomatic_decisions": 29,
+     "n_predicates": 16,
+     "n_loops": 4,
+     "n_returns": 8,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 31,
+     "n_back_edges": 4,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1499": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1500": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1502": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1503": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1509": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1510": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1511": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1514": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1515": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1518": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1519": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1520": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1524": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1525": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1526": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1527": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1530": [
+     8,
+     0,
+     4,
+     0
+    ],
+    "1531": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1532": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1533": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1536": [
+     32,
+     0,
+     12,
+     0
+    ],
+    "1538": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1540": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1541": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1542": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1546": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1548": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1549": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1550": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1551": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1552": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1554": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1555": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1557": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1561": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1562": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "1563": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1564": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1565": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1570": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1571": [
+     0,
+     15,
+     0,
+     0
+    ],
+    "1575": [
+     0,
+     17,
+     0,
+     0
+    ],
+    "1576": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "1578": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1580": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1585": [
+     0,
+     11,
+     0,
+     0
+    ],
+    "1587": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "1591": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Math-17:LLM:testMultiplyMatchesDfpProduct@1",
+   "project": "Math",
+   "bug": "Math-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.math3.dfp.DfpLLMTest",
+   "test_method": "testMultiplyMatchesDfpProduct",
+   "assert_id": "testMultiplyMatchesDfpProduct@1",
+   "variant": "llm",
+   "parent": "testMultiplyMatchesDfpProduct@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(x.multiply(field.newDfp(12345)), x.multiply(12345));",
+   "expected": "x.multiply(field.newDfp(12345))",
+   "actual": "x.multiply(12345)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/dfp/Dfp.java",
+    "class": "Dfp",
+    "method": "multiply",
+    "signature": "Dfp.multiply(final Dfp x)",
+    "start_line": 1496,
+    "end_line": 1596,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Multiply this by x.\n@param x multiplicand\n@return product of this and x",
+   "method_source": "    public Dfp multiply(final Dfp x) {\n\n        // make sure we don't mix number with different precision\n        if (field.getRadixDigits() != x.field.getRadixDigits()) {\n            field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n            final Dfp result = newInstance(getZero());\n            result.nans = QNAN;\n            return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n        }\n\n        Dfp result = newInstance(getZero());\n\n        /* handle special cases */\n        if (nans != FINITE || x.nans != FINITE) {\n            if (isNaN()) {\n                return this;\n            }\n\n            if (x.isNaN()) {\n                return x;\n            }\n\n            if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0) {\n                result = newInstance(x);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if (x.nans == INFINITE && nans == INFINITE) {\n                result = newInstance(this);\n                result.sign = (byte) (sign * x.sign);\n                return result;\n            }\n\n            if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) ||\n                    (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] == 0) ) {\n                field.setIEEEFlagsBits(DfpField.FLAG_INVALID);\n                result = newInstance(getZero());\n                result.nans = QNAN;\n                result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);\n                return result;\n            }\n        }\n\n        int[] product = new int[mant.length*2];  // Big enough to hold even the largest result\n\n        for (int i = 0; i < mant.length; i++) {\n            int rh = 0;  // acts as a carry\n            for (int j=0; j<mant.length; j++) {\n                int r = mant[i] * x.mant[j];    // multiply the 2 digits\n                r = r + product[i+j] + rh;  // add to the product digit with carry in\n\n                rh = r / RADIX;\n                product[i+j] = r - rh * RADIX;\n            }\n            product[i+mant.length] = rh;\n        }\n\n        // Find the most sig digit\n        int md = mant.length * 2 - 1;  // default, in case result is zero\n        for (int i = mant.length * 2 - 1; i >= 0; i--) {\n            if (product[i] != 0) {\n                md = i;\n                break;\n            }\n        }\n\n        // Copy the digits into the result\n        for (int i = 0; i < mant.length; i++) {\n            result.mant[mant.length - i - 1] = product[md - i];\n        }\n\n        // Fixup the exponent.\n        result.exp = exp + x.exp + md - 2 * mant.length + 1;\n        result.sign = (byte)((sign == x.sign)?1:-1);\n\n        if (result.mant[mant.length-1] == 0) {\n            // if result is zero, set exp to zero\n            result.exp = 0;\n        }\n\n        final int excp;\n        if (md > (mant.length-1)) {\n            excp = result.round(product[md-mant.length]);\n        } else {\n            excp = result.round(0); // has no effect except to check status\n        }\n\n        if (excp != 0) {\n            result = dotrap(excp, MULTIPLY_TRAP, x, result);\n        }\n\n        return result;\n\n    }",
+   "cfg": {
+    "method": "Dfp.multiply(final Dfp x)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (field.getRadixDigits() != x.field.getRadixDigits())",
+      "start_line": 1499,
+      "end_line": 1504,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1500,
+      "end_line": 1500,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "final Dfp result = newInstance(getZero());",
+      "start_line": 1501,
+      "end_line": 1501,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1502,
+      "end_line": 1502,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1503,
+      "end_line": 1503,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Dfp result = newInstance(getZero());",
+      "start_line": 1506,
+      "end_line": 1506,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (nans != FINITE || x.nans != FINITE)",
+      "start_line": 1509,
+      "end_line": 1544,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (isNaN())",
+      "start_line": 1510,
+      "end_line": 1512,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return this;",
+      "start_line": 1511,
+      "end_line": 1511,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (x.isNaN())",
+      "start_line": 1514,
+      "end_line": 1516,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return x;",
+      "start_line": 1515,
+      "end_line": 1515,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (nans == INFINITE && x.nans == FINITE && x.mant[mant.length-1] != 0)",
+      "start_line": 1518,
+      "end_line": 1522,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1519,
+      "end_line": 1519,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1520,
+      "end_line": 1520,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1521,
+      "end_line": 1521,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] != 0)",
+      "start_line": 1524,
+      "end_line": 1528,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "result = newInstance(x);",
+      "start_line": 1525,
+      "end_line": 1525,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1526,
+      "end_line": 1526,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1527,
+      "end_line": 1527,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "COND",
+      "label": "if (x.nans == INFINITE && nans == INFINITE)",
+      "start_line": 1530,
+      "end_line": 1534,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "result = newInstance(this);",
+      "start_line": 1531,
+      "end_line": 1531,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "result.sign = (byte) (sign * x.sign);",
+      "start_line": 1532,
+      "end_line": 1532,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1533,
+      "end_line": 1533,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 26,
+      "kind": "COND",
+      "label": "if ( (x.nans == INFINITE && nans == FINITE && mant[mant.length-1] == 0) || (nans == INF...",
+      "start_line": 1536,
+      "end_line": 1543,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "field.setIEEEFlagsBits(DfpField.FLAG_INVALID);",
+      "start_line": 1538,
+      "end_line": 1538,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "result = newInstance(getZero());",
+      "start_line": 1539,
+      "end_line": 1539,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "STMT",
+      "label": "result.nans = QNAN;",
+      "start_line": 1540,
+      "end_line": 1540,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "result = dotrap(DfpField.FLAG_INVALID, MULTIPLY_TRAP, x, result);",
+      "start_line": 1541,
+      "end_line": 1541,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 31,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1542,
+      "end_line": 1542,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 32,
+      "kind": "STMT",
+      "label": "int[] product = new int[mant.length*2];",
+      "start_line": 1546,
+      "end_line": 1546,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 34,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1548,
+      "end_line": 1558,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1548,
+      "end_line": 1548,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 36,
+      "kind": "STMT",
+      "label": "int rh = 0;",
+      "start_line": 1549,
+      "end_line": 1549,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 37,
+      "kind": "STMT",
+      "label": "init: int j=0;",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 38,
+      "kind": "LOOP",
+      "label": "for (j<mant.length)",
+      "start_line": 1550,
+      "end_line": 1556,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 39,
+      "kind": "STMT",
+      "label": "update: j++",
+      "start_line": 1550,
+      "end_line": 1550,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 40,
+      "kind": "STMT",
+      "label": "int r = mant[i] * x.mant[j];",
+      "start_line": 1551,
+      "end_line": 1551,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 41,
+      "kind": "STMT",
+      "label": "r = r + product[i+j] + rh;",
+      "start_line": 1552,
+      "end_line": 1552,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "rh = r / RADIX;",
+      "start_line": 1554,
+      "end_line": 1554,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 43,
+      "kind": "STMT",
+      "label": "product[i+j] = r - rh * RADIX;",
+      "start_line": 1555,
+      "end_line": 1555,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 44,
+      "kind": "STMT",
+      "label": "product[i+mant.length] = rh;",
+      "start_line": 1557,
+      "end_line": 1557,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 45,
+      "kind": "STMT",
+      "label": "int md = mant.length * 2 - 1;",
+      "start_line": 1561,
+      "end_line": 1561,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 46,
+      "kind": "STMT",
+      "label": "init: int i = mant.length * 2 - 1;",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 47,
+      "kind": "LOOP",
+      "label": "for (i >= 0)",
+      "start_line": 1562,
+      "end_line": 1567,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 48,
+      "kind": "STMT",
+      "label": "update: i--",
+      "start_line": 1562,
+      "end_line": 1562,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 49,
+      "kind": "COND",
+      "label": "if (product[i] != 0)",
+      "start_line": 1563,
+      "end_line": 1566,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 50,
+      "kind": "STMT",
+      "label": "md = i;",
+      "start_line": 1564,
+      "end_line": 1564,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 51,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 1565,
+      "end_line": 1565,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 52,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 53,
+      "kind": "LOOP",
+      "label": "for (i < mant.length)",
+      "start_line": 1570,
+      "end_line": 1572,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 54,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1570,
+      "end_line": 1570,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 55,
+      "kind": "STMT",
+      "label": "result.mant[mant.length - i - 1] = product[md - i];",
+      "start_line": 1571,
+      "end_line": 1571,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 56,
+      "kind": "STMT",
+      "label": "result.exp = exp + x.exp + md - 2 * mant.length + 1;",
+      "start_line": 1575,
+      "end_line": 1575,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 57,
+      "kind": "STMT",
+      "label": "result.sign = (byte)((sign == x.sign)?1:-1);",
+      "start_line": 1576,
+      "end_line": 1576,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 58,
+      "kind": "COND",
+      "label": "if (result.mant[mant.length-1] == 0)",
+      "start_line": 1578,
+      "end_line": 1581,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 59,
+      "kind": "STMT",
+      "label": "result.exp = 0;",
+      "start_line": 1580,
+      "end_line": 1580,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 60,
+      "kind": "STMT",
+      "label": "final int excp;",
+      "start_line": 1583,
+      "end_line": 1583,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 61,
+      "kind": "COND",
+      "label": "if (md > (mant.length-1))",
+      "start_line": 1584,
+      "end_line": 1588,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 62,
+      "kind": "STMT",
+      "label": "excp = result.round(product[md-mant.length]);",
+      "start_line": 1585,
+      "end_line": 1585,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 63,
+      "kind": "STMT",
+      "label": "excp = result.round(0);",
+      "start_line": 1587,
+      "end_line": 1587,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 64,
+      "kind": "COND",
+      "label": "if (excp != 0)",
+      "start_line": 1590,
+      "end_line": 1592,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 65,
+      "kind": "STMT",
+      "label": "result = dotrap(excp, MULTIPLY_TRAP, x, result);",
+      "start_line": 1591,
+      "end_line": 1591,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 66,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 1594,
+      "end_line": 1594,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 14,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "TRUE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 22,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "TRUE"
+     },
+     {
+      "src": 27,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "SEQ"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "SEQ"
+     },
+     {
+      "src": 29,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 30,
+      "dst": 31,
+      "kind": "SEQ"
+     },
+     {
+      "src": 31,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 26,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 32,
+      "kind": "FALSE"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "SEQ"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "SEQ"
+     },
+     {
+      "src": 35,
+      "dst": 34,
+      "kind": "BACK"
+     },
+     {
+      "src": 34,
+      "dst": 36,
+      "kind": "TRUE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "SEQ"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "SEQ"
+     },
+     {
+      "src": 39,
+      "dst": 38,
+      "kind": "BACK"
+     },
+     {
+      "src": 38,
+      "dst": 40,
+      "kind": "TRUE"
+     },
+     {
+      "src": 40,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 40,
+      "dst": 41,
+      "kind": "SEQ"
+     },
+     {
+      "src": 41,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 41,
+      "dst": 42,
+      "kind": "SEQ"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 43,
+      "kind": "SEQ"
+     },
+     {
+      "src": 43,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 43,
+      "dst": 39,
+      "kind": "SEQ"
+     },
+     {
+      "src": 38,
+      "dst": 44,
+      "kind": "FALSE"
+     },
+     {
+      "src": 44,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 44,
+      "dst": 35,
+      "kind": "SEQ"
+     },
+     {
+      "src": 34,
+      "dst": 45,
+      "kind": "FALSE"
+     },
+     {
+      "src": 45,
+      "dst": 46,
+      "kind": "SEQ"
+     },
+     {
+      "src": 46,
+      "dst": 47,
+      "kind": "SEQ"
+     },
+     {
+      "src": 48,
+      "dst": 47,
+      "kind": "BACK"
+     },
+     {
+      "src": 47,
+      "dst": 49,
+      "kind": "TRUE"
+     },
+     {
+      "src": 49,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 49,
+      "dst": 50,
+      "kind": "TRUE"
+     },
+     {
+      "src": 50,
+      "dst": 51,
+      "kind": "SEQ"
+     },
+     {
+      "src": 49,
+      "dst": 48,
+      "kind": "FALSE"
+     },
+     {
+      "src": 47,
+      "dst": 52,
+      "kind": "FALSE"
+     },
+     {
+      "src": 51,
+      "dst": 52,
+      "kind": "BREAK"
+     },
+     {
+      "src": 52,
+      "dst": 53,
+      "kind": "SEQ"
+     },
+     {
+      "src": 54,
+      "dst": 53,
+      "kind": "BACK"
+     },
+     {
+      "src": 53,
+      "dst": 55,
+      "kind": "TRUE"
+     },
+     {
+      "src": 55,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 55,
+      "dst": 54,
+      "kind": "SEQ"
+     },
+     {
+      "src": 53,
+      "dst": 56,
+      "kind": "FALSE"
+     },
+     {
+      "src": 56,
+      "dst": 57,
+      "kind": "SEQ"
+     },
+     {
+      "src": 57,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 57,
+      "dst": 58,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 58,
+      "dst": 59,
+      "kind": "TRUE"
+     },
+     {
+      "src": 59,
+      "dst": 60,
+      "kind": "SEQ"
+     },
+     {
+      "src": 58,
+      "dst": 60,
+      "kind": "FALSE"
+     },
+     {
+      "src": 60,
+      "dst": 61,
+      "kind": "SEQ"
+     },
+     {
+      "src": 61,
+      "dst": 62,
+      "kind": "TRUE"
+     },
+     {
+      "src": 62,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 61,
+      "dst": 63,
+      "kind": "FALSE"
+     },
+     {
+      "src": 63,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 62,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 63,
+      "dst": 64,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 65,
+      "kind": "TRUE"
+     },
+     {
+      "src": 65,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 65,
+      "dst": 66,
+      "kind": "SEQ"
+     },
+     {
+      "src": 64,
+      "dst": 66,
+      "kind": "FALSE"
+     },
+     {
+      "src": 66,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 67,
+     "n_edges": 112,
+     "cyclomatic_graph": 47,
+     "cyclomatic_decisions": 29,
+     "n_predicates": 16,
+     "n_loops": 4,
+     "n_returns": 8,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 31,
+     "n_back_edges": 4,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1499": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1500": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1501": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1502": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1503": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1506": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "1509": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "1510": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1511": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1514": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "1515": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1518": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1519": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1520": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1521": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1524": [
+     16,
+     0,
+     6,
+     0
+    ],
+    "1525": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1526": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1527": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1530": [
+     8,
+     0,
+     4,
+     0
+    ],
+    "1531": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1532": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "1533": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1536": [
+     32,
+     0,
+     12,
+     0
+    ],
+    "1538": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1539": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "1540": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "1541": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "1542": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1546": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1548": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1549": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1550": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1551": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1552": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1554": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "1555": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "1557": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1561": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "1562": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "1563": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "1564": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1565": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "1570": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1571": [
+     0,
+     15,
+     0,
+     0
+    ],
+    "1575": [
+     0,
+     17,
+     0,
+     0
+    ],
+    "1576": [
+     1,
+     10,
+     1,
+     1
+    ],
+    "1578": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "1580": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1584": [
+     0,
+     7,
+     1,
+     1
+    ],
+    "1585": [
+     0,
+     11,
+     0,
+     0
+    ],
+    "1587": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "1590": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "1591": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "1594": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, generated in the campaign session S2 from prompts_math.json only"
+}

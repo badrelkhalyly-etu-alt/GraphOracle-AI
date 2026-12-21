@@ -1,0 +1,476 @@
+{
+ "bug": "Lang-26",
+ "class": "org.apache.commons.lang3.time.FastDateFormatLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-26:LLM:epochIsoDate@1",
+   "project": "Lang",
+   "bug": "Lang-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.lang3.time.FastDateFormatLLMTest",
+   "test_method": "epochIsoDate",
+   "assert_id": "epochIsoDate@1",
+   "variant": "llm",
+   "parent": "epochIsoDate@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"1970-01-01\", FastDateFormat.getInstance(\"yyyy-MM-dd\", UTC).format(new Date(0L)));",
+   "expected": "\"1970-01-01\"",
+   "actual": "FastDateFormat.getInstance(\"yyyy-MM-dd\", UTC).format(new Date(0L))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "format",
+    "signature": "FastDateFormat.format(long millis)",
+    "start_line": 809,
+    "end_line": 811,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Formats a millisecond <code>long</code> value.</p>\n@param millis  the millisecond value to format\n@return the formatted string\n@since 2.1",
+   "method_source": "    public String format(long millis) {\n        return format(new Date(millis));\n    }",
+   "cfg": {
+    "method": "FastDateFormat.format(long millis)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return format(new Date(millis));",
+      "start_line": 810,
+      "end_line": 810,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "810": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-26:LLM:timeOfDay@1",
+   "project": "Lang",
+   "bug": "Lang-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.lang3.time.FastDateFormatLLMTest",
+   "test_method": "timeOfDay",
+   "assert_id": "timeOfDay@1",
+   "variant": "llm",
+   "parent": "timeOfDay@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"01:00\", FastDateFormat.getInstance(\"HH:mm\", UTC).format(new Date(3600000L)));",
+   "expected": "\"01:00\"",
+   "actual": "FastDateFormat.getInstance(\"HH:mm\", UTC).format(new Date(3600000L))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "format",
+    "signature": "FastDateFormat.format(long millis)",
+    "start_line": 809,
+    "end_line": 811,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Formats a millisecond <code>long</code> value.</p>\n@param millis  the millisecond value to format\n@return the formatted string\n@since 2.1",
+   "method_source": "    public String format(long millis) {\n        return format(new Date(millis));\n    }",
+   "cfg": {
+    "method": "FastDateFormat.format(long millis)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return format(new Date(millis));",
+      "start_line": 810,
+      "end_line": 810,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "810": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-26:LLM:monthName@1",
+   "project": "Lang",
+   "bug": "Lang-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.lang3.time.FastDateFormatLLMTest",
+   "test_method": "monthName",
+   "assert_id": "monthName@1",
+   "variant": "llm",
+   "parent": "monthName@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"January\", FastDateFormat.getInstance(\"MMMM\", UTC, Locale.ENGLISH).format(new Date(0L)));",
+   "expected": "\"January\"",
+   "actual": "FastDateFormat.getInstance(\"MMMM\", UTC, Locale.ENGLISH).format(new Date(0L))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "format",
+    "signature": "FastDateFormat.format(long millis)",
+    "start_line": 809,
+    "end_line": 811,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Formats a millisecond <code>long</code> value.</p>\n@param millis  the millisecond value to format\n@return the formatted string\n@since 2.1",
+   "method_source": "    public String format(long millis) {\n        return format(new Date(millis));\n    }",
+   "cfg": {
+    "method": "FastDateFormat.format(long millis)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return format(new Date(millis));",
+      "start_line": 810,
+      "end_line": 810,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "810": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-26:LLM:germanWeekOfYear@1",
+   "project": "Lang",
+   "bug": "Lang-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.lang3.time.FastDateFormatLLMTest",
+   "test_method": "germanWeekOfYear",
+   "assert_id": "germanWeekOfYear@1",
+   "variant": "llm",
+   "parent": "germanWeekOfYear@1",
+   "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"53\", FastDateFormat.getInstance(\"ww\", UTC, Locale.GERMANY).format(d));",
+   "expected": "\"53\"",
+   "actual": "FastDateFormat.getInstance(\"ww\", UTC, Locale.GERMANY).format(d)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/time/FastDateFormat.java",
+    "class": "FastDateFormat",
+    "method": "format",
+    "signature": "FastDateFormat.format(long millis)",
+    "start_line": 809,
+    "end_line": 811,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>Formats a millisecond <code>long</code> value.</p>\n@param millis  the millisecond value to format\n@return the formatted string\n@since 2.1",
+   "method_source": "    public String format(long millis) {\n        return format(new Date(millis));\n    }",
+   "cfg": {
+    "method": "FastDateFormat.format(long millis)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return format(new Date(millis));",
+      "start_line": 810,
+      "end_line": 810,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "810": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "generator": "Claude Opus 5.5 (Anthropic), single zero-shot completion per prompt, temperature not controllable"
+}

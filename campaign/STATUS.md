@@ -1,30 +1,21 @@
 # Campaign status — IEEE Access consolidation
 
-**Current phase:** end of Day 2 activities (session S2, 2026-12-21). The planned 72-hour structure is a planning target; measured compute in S2 ≈ 25 min of experiments and data construction.
+**Current phase:** after S3 (2026-12-21). Day-3 activities done except the manuscript rewrite and the two external (Colab) runs. Measured compute in S3 ≈ 45 min (E5 build ≈ 20 min, SOEG study ≈ 15 min).
 
-## Completed in S2
-- Audits: mutation baseline (root cause found), graph evidence (root cause found: site-level indistinguishability), crc-form rule (formalised; joint vs selective risk; no guarantee), primary endpoint on development data (FAR at coverage 0.40 with CIs).
-- GitBug-Java adapter (E1) with assertion- vs method-level granularity rules, provenance, inclusion log, tests; E4 constructed challenge population; E3b genuine LLM corpus on Commons Math (executed).
-- Candidate frozen (FROZEN.json, tag `campaign-s2-frozen`) **before** the single external evaluation EXP-S2-05.
-- Notebooks 09 (encoder) and 10 (open-weight generation) prepared; 09 dry-run verified; neither executed.
+## Completed in S3
+Type-aware focal resolution (tests; before/after counts) · SOEG representation and A–F comparison · threshold-transfer diagnosis and dev selection · mutation-paradox formalisation · notebooks 09/10 upgraded to a Colab Pro pathway (not executed) · E5 and E6 pre-registered · S3 candidate frozen · E5 built and opened once.
 
 ## Key measurements
-- Development (GO-D4J): FAR@0.40 0.058 (F_simplex) vs 0.093 (v1), paired Δ −0.058 [−0.106; 0.000] — borderline.
-- External E1 (1,150 valid, 32 projects): no model rejects valid oracles; candidate decides 17 % vs 65 % for v1 (worse workload).
-- External E3b (65 genuine LLM oracles, 0 invalid): pass/fail rejects 23 % of valid oracles; candidate FRR 0.015.
-- External E4 (constructed, no execution evidence): AURC ≈ 0.46 for all models (no discrimination).
-- Genuine invalid LLM oracles: 3 / 213 executed LLM assertions.
+- E5 (fresh, confirmatory): GraphOracle-AI (any version) vs pass/fail — FAR −0.15 to −0.18, FRR −0.35 to −0.43, bug-revealing preservation +0.81 to +1.00 (all CIs exclude 0). S3 vs v1: inconclusive.
+- Development: SOEG is a real but largely redundant semantic signal; CFG representations carry no label information on constructed populations; thresholds fail to transfer because of channel compression and missing evidence.
 
-## Files created / modified in S2
-campaign: EXPERIMENT_LOG.csv, LIMITATIONS.md, DECISIONS.md, RESEARCH_EVIDENCE.md, STATUS.md, NEXT_RUN.md, SUBMISSION_READINESS.md, NOTEBOOK_STATUS.md, docs/decision_rules_formal.md, experiments/{fusionlib.py, exp_s2_*.py, freeze_candidate.py}, models/{FROZEN.json, *.pkl}, results/EXP-S2-0{1..5};
-datasets/adapters/gitbug_java/{select_sample.py, sample_E1.json, adapter.py, make_e4_challenge.py, inclusion_log.json, e4_log.json, README.md, tests/}; datasets/processed/{external_gitbug, external_gitbug_e4, llm_math};
-experiments/llm_corpus/{make_prompts.py, run_llm_corpus.py (Math support; excluded-oracle outcomes recorded), prompts_math.json, generated_math/};
-decision-engine/goengine/models.py (z_oof stored; C_graphAll view); notebooks/09, 10; scripts/make_colab_notebooks.py.
+## Files created / modified in S3
+java-analyzer/goanalyzer/{resolve.py, semantic_graph.py}, java-analyzer/tests/test_resolve.py; experiments/build_dataset.py (new projects, GO_MUTANTS, GO_TYPE_AWARE), experiments/llm_corpus/{run_llm_corpus.py, make_prompts.py, prompts_{cli,csv,codec}.json}; datasets/adapters/gitbug_java/adapter.py (type-aware), inclusion_log_v{1,2}.json; datasets/processed/{external_gitbug_v2, llm_lang_v2, llm_math_v2}; datasets/processed_e5/; campaign/{preregistration/, docs/mutation_paradox.md, experiments/{exp_s3_*.py, freeze_s3.py, fusionlib.py}, models/{FROZEN_S3.json, candidate_S3_*.pkl}, results/EXP-S3-0{1..5}}; notebooks 09, 10; scripts/make_colab_notebooks.py.
 
-## Unresolved scientific questions
-1. Can any evidence channel discriminate wrong expected values without execution (E4)? Encoder channel (notebook 09) is the next test.
-2. Does the graph channel help catch *genuine* wrong LLM oracles? Needs a corpus with enough of them.
-3. How to transfer abstention thresholds to new projects without labels?
+## Unresolved questions
+1. Genuine invalid LLM oracles at scale (E6, needs Colab).
+2. Do code encoders / NLI probes separate wrong expected values without execution (notebook 09)?
+3. Detecting oracles that encode the bug ('obs') without access to the fixed version — likely out of reach for implementation-side evidence.
 
-## Technical blockers
-Hugging Face / Ollama (encoders, open-weight LLMs), Maven Central (OpenMRS, HAPI FHIR, GHRB, GitBug-Java builds), Docker Hub.
+## Blockers
+Model hubs (09, 10), Maven Central (OpenMRS, HAPI FHIR, GHRB), Docker Hub.

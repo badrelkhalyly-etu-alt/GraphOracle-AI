@@ -1,10 +1,7 @@
-# NEXT_RUN — session S3 (on "CONTINUE")
+# NEXT_RUN — session S4 (on "CONTINUE")
 
-Phase: Day 3 — consolidation of evidence and manuscript, with no further opening of E1 / E3b / E4 (they are now inspected).
-
-1. **Label-free threshold transfer** (L6): study on *development* data only (leave-one-component-out on GO-D4J, and Math-dev as a second development project): (a) coverage-targeted thresholds set on unlabelled target scores, (b) quantile-matched recalibration of the fusion output. Pre-declare before running; any confirmatory claim needs a new, unopened population.
-2. **Type-aware focal resolution** (L15): resolve receivers with declared local types / fields (tree-sitter) to reduce E1 and E3b exclusions; re-run adapters as a *data* change, report the before/after exclusion counts, do not re-evaluate E1/E3b/E4 except as clearly labelled post-hoc analyses.
-3. **Statistics** for the manuscript: seed sensitivity (5 seeds × 3×5 CV for F_simplex vs B7), learning curve (25/50/75/100 % of training components), effect sizes; Holm correction over the declared comparison family.
-4. **Manuscript update (IEEE Access, ≤ 20 pages)**: late-fusion architecture and its formalisation (Eq. H = αH_s+βH_g+γH_e on calibrated decision values, α+β+γ=1); decision rules section from docs/decision_rules_formal.md; new results tables (development: S1/S2; external: EXP-S2-05 with all negative findings); reframed LLM-oracle contribution (D14); graph-evidence root-cause analysis (D13); mutation finding; limitations L1–L15.
-5. If the user runs notebooks 09/10 and returns their outputs: evaluate encoder channel and open-weight corpora as new populations (E3c...), opened once, with the frozen candidate and its pre-declared alternatives.
-6. Update all checkpoint files; deliver campaign_S3_checkpoint.zip and the revised manuscript.
+1. **Manuscript reframing (IEEE Access, ≤ 20 pages)** around D20: contribution = verdict/action separation + calibrated abstention, confirmed against pass/fail on a fresh cross-project population (E5); development insights as findings (graph indistinguishability, SOEG limits, threshold-transfer root cause, mutation site-selection effect, scarcity of genuine invalid LLM oracles, red-but-valid preservation). Report S2/S3 refinements as not confirmed. Update title/abstract accordingly; add E5 pre-registration and confirmatory table; keep limitations L1–L17.
+2. If the user returns Colab outputs: (a) notebook 09 → evaluate encoder/probe channels on development data only; (b) notebook 10 → execute E6 here (JDK 8 + Defects4J), score E6-dev for development and E6-conf once with the S3-frozen model (or a newly frozen one, frozen before opening).
+3. Statistics for the paper: seed sensitivity (5 seeds) and learning curve for v1 vs S3 on GO-D4J (development); per-project E5 table.
+4. Optional data work: interprocedural slicing is NOT planned (no evidence it would help); E1 assertion-level outcomes could be obtained only by running GitBug-Java (not feasible here).
+5. Update checkpoint files; deliver campaign_S4_checkpoint.zip and the revised manuscript PDF + sources.
