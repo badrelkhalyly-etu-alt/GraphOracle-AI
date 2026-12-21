@@ -1,0 +1,28 @@
+{
+ "project": "Codec",
+ "bug": 9,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.Base64Test::testCodec112": "ERROR:java.lang.IllegalArgumentException"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64Test::testCodec112": "ERROR:java.lang.IllegalArgumentException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.Base64Test::testCodec112": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64Test::testCodec112": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CODEC-112",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-112",
+ "revision_buggy": "b396c535ff143cf94ea0d11f50739da1709ec290",
+ "revision_fixed": "c5291ab1ca4d4d7a041874a66b1c05b7d5c02ccb"
+}

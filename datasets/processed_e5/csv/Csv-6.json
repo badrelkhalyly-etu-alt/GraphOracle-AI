@@ -1,0 +1,28 @@
+{
+ "project": "Csv",
+ "bug": 6,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithShortRecord": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   },
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithShortRecord": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithShortRecord": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithShortRecord": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CSV-111",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-111",
+ "revision_buggy": "a84668e0eafc96b88fe133cf4225a586986a5255",
+ "revision_fixed": "9f03b06a1ec8cb2cb64aec6068d2a6c1f663fbc9"
+}

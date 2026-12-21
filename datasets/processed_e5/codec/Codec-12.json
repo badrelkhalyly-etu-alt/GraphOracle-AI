@@ -1,0 +1,3767 @@
+{
+ "project": "Codec",
+ "bug": 12,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipToEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testCodec130": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipWrongArgument": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testAvailable": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipPastEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipBig": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipToEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec130": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipWrongArgument": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testAvailable": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipPastEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipBig": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipToEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testCodec130": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipWrongArgument": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testAvailable": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipPastEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipBig": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipToEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec130": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipWrongArgument": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testAvailable": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipPastEnd": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipBig": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipToEnd": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testCodec130": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipWrongArgument": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testAvailable": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipPastEnd": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipBig": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipToEnd": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec130": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipWrongArgument": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testAvailable": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipPastEnd": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipBig": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipToEnd": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testCodec130": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipWrongArgument": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testAvailable": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipPastEnd": "PASS",
+    "org.apache.commons.codec.binary.Base32InputStreamTest::testSkipBig": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipToEnd": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec130": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipWrongArgument": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testAvailable": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipPastEnd": "PASS",
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testSkipBig": "PASS"
+   }
+  ]
+ },
+ "n_instances": 16,
+ "n_dev_assertions": 32,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 2,
+  "unresolved_focal": 36
+ },
+ "seconds": 13.0,
+ "instances": [
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testCodec130@1",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testCodec130",
+   "assert_id": "testCodec130@1",
+   "variant": "dev",
+   "parent": "testCodec130@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(STRING_FIXTURE.substring(1), str);",
+   "expected": "STRING_FIXTURE.substring(1)",
+   "actual": "str",
+   "message": "",
+   "traced_from": "StringUtils.newStringUtf8(decodedBytes)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf8",
+    "signature": "StringUtils.newStringUtf8(byte[] bytes)",
+    "start_line": 282,
+    "end_line": 284,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-8 charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-8 charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws IllegalStateException\nThrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the\ncharset is required.",
+   "method_source": "    public static String newStringUtf8(byte[] bytes) {\n        return StringUtils.newString(bytes, CharEncoding.UTF_8);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf8(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newString(bytes, CharEncoding.UTF_8);",
+      "start_line": 283,
+      "end_line": 283,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "283": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testAvailable@4",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testAvailable",
+   "assert_id": "testAvailable@4",
+   "variant": "dev",
+   "parent": "testAvailable@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testAvailable@5",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testAvailable",
+   "assert_id": "testAvailable@5",
+   "variant": "dev",
+   "parent": "testAvailable@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testSkipBig@2",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testSkipBig",
+   "assert_id": "testSkipBig@2",
+   "variant": "dev",
+   "parent": "testSkipBig@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testSkipBig@3",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testSkipBig",
+   "assert_id": "testSkipBig@3",
+   "variant": "dev",
+   "parent": "testSkipBig@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testSkipPastEnd@2",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testSkipPastEnd",
+   "assert_id": "testSkipPastEnd@2",
+   "variant": "dev",
+   "parent": "testSkipPastEnd@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testSkipPastEnd@3",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testSkipPastEnd",
+   "assert_id": "testSkipPastEnd@3",
+   "variant": "dev",
+   "parent": "testSkipPastEnd@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base32InputStreamTest:testSkipToEnd@3",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base32InputStreamTest",
+   "test_method": "testSkipToEnd",
+   "assert_id": "testSkipToEnd@3",
+   "variant": "dev",
+   "parent": "testSkipToEnd@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b32stream.read());",
+   "expected": "-1",
+   "actual": "b32stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "59": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "60": [
+     1,
+     7,
+     1,
+     1
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testCodec130@1",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testCodec130",
+   "assert_id": "testCodec130@1",
+   "variant": "dev",
+   "parent": "testCodec130@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(STRING_FIXTURE.substring(1), str);",
+   "expected": "STRING_FIXTURE.substring(1)",
+   "actual": "str",
+   "message": "",
+   "traced_from": "StringUtils.newStringUtf8(decodedBytes)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf8",
+    "signature": "StringUtils.newStringUtf8(byte[] bytes)",
+    "start_line": 282,
+    "end_line": 284,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-8 charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-8 charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws IllegalStateException\nThrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the\ncharset is required.",
+   "method_source": "    public static String newStringUtf8(byte[] bytes) {\n        return StringUtils.newString(bytes, CharEncoding.UTF_8);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf8(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newString(bytes, CharEncoding.UTF_8);",
+      "start_line": 283,
+      "end_line": 283,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "283": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testAvailable@4",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testAvailable",
+   "assert_id": "testAvailable@4",
+   "variant": "dev",
+   "parent": "testAvailable@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testAvailable@5",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testAvailable",
+   "assert_id": "testAvailable@5",
+   "variant": "dev",
+   "parent": "testAvailable@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testSkipBig@2",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testSkipBig",
+   "assert_id": "testSkipBig@2",
+   "variant": "dev",
+   "parent": "testSkipBig@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testSkipBig@3",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testSkipBig",
+   "assert_id": "testSkipBig@3",
+   "variant": "dev",
+   "parent": "testSkipBig@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testSkipPastEnd@2",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testSkipPastEnd",
+   "assert_id": "testSkipPastEnd@2",
+   "variant": "dev",
+   "parent": "testSkipPastEnd@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testSkipPastEnd@3",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testSkipPastEnd",
+   "assert_id": "testSkipPastEnd@3",
+   "variant": "dev",
+   "parent": "testSkipPastEnd@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "59": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "60": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-12:Base64InputStreamTest:testSkipToEnd@3",
+   "project": "Codec",
+   "bug": "Codec-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamTest",
+   "test_method": "testSkipToEnd",
+   "assert_id": "testSkipToEnd@3",
+   "variant": "dev",
+   "parent": "testSkipToEnd@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, b64stream.read());",
+   "expected": "-1",
+   "actual": "b64stream.read()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/BaseNCodecInputStream.java",
+    "class": "BaseNCodecInputStream",
+    "method": "read",
+    "signature": "BaseNCodecInputStream.read()",
+    "start_line": 52,
+    "end_line": 63,
+    "resolution": "type-aware"
+   },
+   "requirement": "Reads one <code>byte</code> from this input stream.\n@return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached.\n@throws IOException\nif an I/O error occurs.",
+   "method_source": "    @Override\n    public int read() throws IOException {\n        int r = read(singleByte, 0, 1);\n        while (r == 0) {\n            r = read(singleByte, 0, 1);\n        }\n        if (r > 0) {\n            final byte b = singleByte[0];\n            return b < 0 ? 256 + b : b;\n        }\n        return EOF;\n    }",
+   "cfg": {
+    "method": "BaseNCodecInputStream.read()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int r = read(singleByte, 0, 1);",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (r == 0)",
+      "start_line": 55,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "r = read(singleByte, 0, 1);",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (r > 0)",
+      "start_line": 58,
+      "end_line": 61,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "final byte b = singleByte[0];",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return b < 0 ? 256 + b : b;",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return EOF;",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "55": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "56": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "59": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "60": [
+     1,
+     7,
+     1,
+     1
+    ],
+    "62": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "report_id": "CODEC-130",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-130",
+ "revision_buggy": "caa142d0399f10ce3ec6fb843e679e2d8c07c43f",
+ "revision_fixed": "1fc451c79779bdbf788e8bfbec6dc031a47495d8"
+}

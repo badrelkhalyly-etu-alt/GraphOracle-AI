@@ -1,0 +1,42 @@
+{
+ "project": "Csv",
+ "bug": 13,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullOutput": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullStringDefault": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullOutput": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullStringDefault": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullOutput": "PASS",
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullStringDefault": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullOutput": "PASS",
+    "org.apache.commons.csv.CSVPrinterTest::testMySqlNullStringDefault": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 19,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 20
+ },
+ "seconds": 8.4,
+ "instances": [],
+ "report_id": "CSV-168",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-168",
+ "revision_buggy": "913e4a8b97fc4ef6a860cd94a996442ec86cc3a9",
+ "revision_fixed": "f8b80e83417c3c7eeed1282118f64fa0e85c4787"
+}

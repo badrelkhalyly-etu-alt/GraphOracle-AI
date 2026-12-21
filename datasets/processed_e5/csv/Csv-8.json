@@ -1,0 +1,28 @@
+{
+ "project": "Csv",
+ "bug": 8,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVFormatTest::testDuplicateHeaderElements": "ERROR:java.lang.Exception"
+   },
+   {
+    "org.apache.commons.csv.CSVFormatTest::testDuplicateHeaderElements": "ERROR:java.lang.Exception"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVFormatTest::testDuplicateHeaderElements": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVFormatTest::testDuplicateHeaderElements": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CSV-114",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-114",
+ "revision_buggy": "692a1e362dfab949006d3419d1addbfe12552c73",
+ "revision_fixed": "35d101c2adecd51730f88e43941d85d16034886f"
+}

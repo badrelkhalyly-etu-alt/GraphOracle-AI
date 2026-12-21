@@ -1,0 +1,1298 @@
+{
+ "project": "Codec",
+ "bug": 11,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSkipNotEncodedCRLF": "ERROR:org.apache.commons.codec.DecoderException",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakDecode": "ERROR:org.apache.commons.codec.DecoderException",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakEncode": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testUltimateSoftBreak": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testTrailingSpecial": "FAIL:org.junit.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSkipNotEncodedCRLF": "ERROR:org.apache.commons.codec.DecoderException",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakDecode": "ERROR:org.apache.commons.codec.DecoderException",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakEncode": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testUltimateSoftBreak": "FAIL:org.junit.ComparisonFailure",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testTrailingSpecial": "FAIL:org.junit.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSkipNotEncodedCRLF": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakDecode": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakEncode": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testUltimateSoftBreak": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testTrailingSpecial": "PASS"
+   },
+   {
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSkipNotEncodedCRLF": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakDecode": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testSoftLineBreakEncode": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testUltimateSoftBreak": "PASS",
+    "org.apache.commons.codec.net.QuotedPrintableCodecTest::testTrailingSpecial": "PASS"
+   }
+  ]
+ },
+ "n_instances": 11,
+ "n_dev_assertions": 12,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 7.1,
+ "instances": [
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testSoftLineBreakDecode@1",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testSoftLineBreakDecode",
+   "assert_id": "testSoftLineBreakDecode@1",
+   "variant": "dev",
+   "parent": "testSoftLineBreakDecode@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.decode(qpdata));",
+   "expected": "expected",
+   "actual": "qpcodec.decode(qpdata)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "decode",
+    "signature": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "start_line": 274,
+    "end_line": 276,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Decodes an array of quoted-printable characters into an array of original bytes. Escaped characters are converted\nback to their original representation.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #2)\nas defined in RFC 1521.\n</p>\n@param bytes\narray of quoted-printable characters\n@return array of original bytes\n@throws DecoderException\nThrown if quoted-printable decoding is unsuccessful",
+   "method_source": "    public byte[] decode(byte[] bytes) throws DecoderException {\n        return decodeQuotedPrintable(bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return decodeQuotedPrintable(bytes);",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "275": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testSoftLineBreakDecode@2",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testSoftLineBreakDecode",
+   "assert_id": "testSoftLineBreakDecode@2",
+   "variant": "dev",
+   "parent": "testSoftLineBreakDecode@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.decode(encoded));",
+   "expected": "expected",
+   "actual": "qpcodec.decode(encoded)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "decode",
+    "signature": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "start_line": 274,
+    "end_line": 276,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Decodes an array of quoted-printable characters into an array of original bytes. Escaped characters are converted\nback to their original representation.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #2)\nas defined in RFC 1521.\n</p>\n@param bytes\narray of quoted-printable characters\n@return array of original bytes\n@throws DecoderException\nThrown if quoted-printable decoding is unsuccessful",
+   "method_source": "    public byte[] decode(byte[] bytes) throws DecoderException {\n        return decodeQuotedPrintable(bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return decodeQuotedPrintable(bytes);",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "275": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testSoftLineBreakEncode@1",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testSoftLineBreakEncode",
+   "assert_id": "testSoftLineBreakEncode@1",
+   "variant": "dev",
+   "parent": "testSoftLineBreakEncode@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(qpdata, qpcodec.encode(expected));",
+   "expected": "qpdata",
+   "actual": "qpcodec.encode(expected)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testSkipNotEncodedCRLF@1",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testSkipNotEncodedCRLF",
+   "assert_id": "testSkipNotEncodedCRLF@1",
+   "variant": "dev",
+   "parent": "testSkipNotEncodedCRLF@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.decode(qpdata));",
+   "expected": "expected",
+   "actual": "qpcodec.decode(qpdata)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "decode",
+    "signature": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "start_line": 274,
+    "end_line": 276,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Decodes an array of quoted-printable characters into an array of original bytes. Escaped characters are converted\nback to their original representation.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #2)\nas defined in RFC 1521.\n</p>\n@param bytes\narray of quoted-printable characters\n@return array of original bytes\n@throws DecoderException\nThrown if quoted-printable decoding is unsuccessful",
+   "method_source": "    public byte[] decode(byte[] bytes) throws DecoderException {\n        return decodeQuotedPrintable(bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return decodeQuotedPrintable(bytes);",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "275": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testSkipNotEncodedCRLF@2",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testSkipNotEncodedCRLF",
+   "assert_id": "testSkipNotEncodedCRLF@2",
+   "variant": "dev",
+   "parent": "testSkipNotEncodedCRLF@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.decode(encoded));",
+   "expected": "expected",
+   "actual": "qpcodec.decode(encoded)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "decode",
+    "signature": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "start_line": 274,
+    "end_line": 276,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Decodes an array of quoted-printable characters into an array of original bytes. Escaped characters are converted\nback to their original representation.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #2)\nas defined in RFC 1521.\n</p>\n@param bytes\narray of quoted-printable characters\n@return array of original bytes\n@throws DecoderException\nThrown if quoted-printable decoding is unsuccessful",
+   "method_source": "    public byte[] decode(byte[] bytes) throws DecoderException {\n        return decodeQuotedPrintable(bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.decode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return decodeQuotedPrintable(bytes);",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "275": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testTrailingSpecial@1",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testTrailingSpecial",
+   "assert_id": "testTrailingSpecial@1",
+   "variant": "dev",
+   "parent": "testTrailingSpecial@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.encode(plain));",
+   "expected": "expected",
+   "actual": "qpcodec.encode(plain)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testTrailingSpecial@2",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testTrailingSpecial",
+   "assert_id": "testTrailingSpecial@2",
+   "variant": "dev",
+   "parent": "testTrailingSpecial@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.encode(plain));",
+   "expected": "expected",
+   "actual": "qpcodec.encode(plain)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testUltimateSoftBreak@1",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testUltimateSoftBreak",
+   "assert_id": "testUltimateSoftBreak@1",
+   "variant": "dev",
+   "parent": "testUltimateSoftBreak@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.encode(plain));",
+   "expected": "expected",
+   "actual": "qpcodec.encode(plain)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testUltimateSoftBreak@2",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testUltimateSoftBreak",
+   "assert_id": "testUltimateSoftBreak@2",
+   "variant": "dev",
+   "parent": "testUltimateSoftBreak@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.encode(plain));",
+   "expected": "expected",
+   "actual": "qpcodec.encode(plain)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testUltimateSoftBreak@3",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testUltimateSoftBreak",
+   "assert_id": "testUltimateSoftBreak@3",
+   "variant": "dev",
+   "parent": "testUltimateSoftBreak@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.encode(plain));",
+   "expected": "expected",
+   "actual": "qpcodec.encode(plain)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-11:QuotedPrintableCodecTest:testUltimateSoftBreak@4",
+   "project": "Codec",
+   "bug": "Codec-11",
+   "bug_num": 11,
+   "test_class": "org.apache.commons.codec.net.QuotedPrintableCodecTest",
+   "test_method": "testUltimateSoftBreak",
+   "assert_id": "testUltimateSoftBreak@4",
+   "variant": "dev",
+   "parent": "testUltimateSoftBreak@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, qpcodec.encode(plain));",
+   "expected": "expected",
+   "actual": "qpcodec.encode(plain)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+    "class": "QuotedPrintableCodec",
+    "method": "encode",
+    "signature": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "start_line": 255,
+    "end_line": 257,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an array of bytes into an array of quoted-printable 7-bit characters. Unsafe characters are escaped.\n<p>\nThis function fully implements the quoted-printable encoding specification (rule #1 through rule #5)\nas defined in RFC 1521 and is suitable for encoding binary data and unformatted text.\n</p>\n@param bytes\narray of bytes to be encoded\n@return array of bytes containing quoted-printable data",
+   "method_source": "    public byte[] encode(byte[] bytes) {\n        return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);\n    }",
+   "cfg": {
+    "method": "QuotedPrintableCodec.encode(byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return encodeQuotedPrintable(PRINTABLE_CHARS, bytes);",
+      "start_line": 256,
+      "end_line": 256,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "256": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  }
+ ],
+ "report_id": "CODEC-121",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-121",
+ "revision_buggy": "9999937922dc0ebe50f913fbbfb147a19eb8c0f3",
+ "revision_fixed": "7e8c20bd1b0593c3496a168be573aed40609a433"
+}

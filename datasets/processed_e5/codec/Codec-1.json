@@ -1,0 +1,44 @@
+{
+ "project": "Codec",
+ "bug": 1,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testLocaleIndependence": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.language.DoubleMetaphoneTest::testLocaleIndependence": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.language.MetaphoneTest::testLocaleIndependence": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.language.RefinedSoundexTest::testLocaleIndependence": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.codec.language.SoundexTest::testLocaleIndependence": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testLocaleIndependence": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.language.DoubleMetaphoneTest::testLocaleIndependence": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.language.MetaphoneTest::testLocaleIndependence": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.language.RefinedSoundexTest::testLocaleIndependence": "FAIL:junit.framework.AssertionFailedError",
+    "org.apache.commons.codec.language.SoundexTest::testLocaleIndependence": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.DoubleMetaphoneTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.MetaphoneTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.RefinedSoundexTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.SoundexTest::testLocaleIndependence": "PASS"
+   },
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.DoubleMetaphoneTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.MetaphoneTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.RefinedSoundexTest::testLocaleIndependence": "PASS",
+    "org.apache.commons.codec.language.SoundexTest::testLocaleIndependence": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CODEC-65",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-65",
+ "revision_buggy": "9c0cabead7cf075308b11362172ae1a48d41321c",
+ "revision_fixed": "52d82d1dfff8c2b2ded9d843e0b03017af6d747c"
+}

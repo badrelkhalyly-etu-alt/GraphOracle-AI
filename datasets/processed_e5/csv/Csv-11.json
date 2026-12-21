@@ -1,0 +1,28 @@
+{
+ "project": "Csv",
+ "bug": 11,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVParserTest::testHeaderMissingWithNull": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.csv.CSVParserTest::testHeaderMissingWithNull": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVParserTest::testHeaderMissingWithNull": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVParserTest::testHeaderMissingWithNull": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CSV-122",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-122",
+ "revision_buggy": "d3afa156e4ddf8ec76847504988e7979146d9fd6",
+ "revision_fixed": "b67524da7fd146634c7112b23e95d1d45c398b82"
+}

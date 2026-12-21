@@ -1,0 +1,4337 @@
+{
+ "project": "Codec",
+ "bug": 7,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.Base64Test::testByteToStringVariations": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.binary.Base64Test::testRfc4648Section10Encode": "FAIL:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64Test::testByteToStringVariations": "FAIL:junit.framework.ComparisonFailure",
+    "org.apache.commons.codec.binary.Base64Test::testRfc4648Section10Encode": "FAIL:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.Base64Test::testByteToStringVariations": "PASS",
+    "org.apache.commons.codec.binary.Base64Test::testRfc4648Section10Encode": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64Test::testByteToStringVariations": "PASS",
+    "org.apache.commons.codec.binary.Base64Test::testRfc4648Section10Encode": "PASS"
+   }
+  ]
+ },
+ "n_instances": 38,
+ "n_dev_assertions": 16,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 9.3,
+ "instances": [
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@1",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@1",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"\")));",
+   "expected": "\"\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@2",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@2",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zg==\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\")));",
+   "expected": "\"Zg==\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@3",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@3",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm8=\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\")));",
+   "expected": "\"Zm8=\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@4",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@4",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9v\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foo\")));",
+   "expected": "\"Zm9v\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foo\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@5",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@5",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYg==\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foob\")));",
+   "expected": "\"Zm9vYg==\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foob\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@6",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@6",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYmE=\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fooba\")));",
+   "expected": "\"Zm9vYmE=\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fooba\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@7",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@7",
+   "variant": "dev",
+   "parent": "testRfc4648Section10Encode@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYmFy\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foobar\")));",
+   "expected": "\"Zm9vYmFy\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foobar\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@1",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@1",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString Hello World\", \"SGVsbG8gV29ybGQ=\", base64.encodeToString(b1));",
+   "expected": "\"SGVsbG8gV29ybGQ=\"",
+   "actual": "base64.encodeToString(b1)",
+   "message": "\"byteToString Hello World\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@2",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@2",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static Hello World\", \"SGVsbG8gV29ybGQ=\", Base64.encodeBase64String(b1));",
+   "expected": "\"SGVsbG8gV29ybGQ=\"",
+   "actual": "Base64.encodeBase64String(b1)",
+   "message": "\"byteToString static Hello World\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@3",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@3",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString \\\"\\\"\", \"\", base64.encodeToString(b2));",
+   "expected": "\"\"",
+   "actual": "base64.encodeToString(b2)",
+   "message": "\"byteToString \\\"\\\"\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@4",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@4",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static \\\"\\\"\", \"\", Base64.encodeBase64String(b2));",
+   "expected": "\"\"",
+   "actual": "Base64.encodeBase64String(b2)",
+   "message": "\"byteToString static \\\"\\\"\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@5",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@5",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString null\", null, base64.encodeToString(b3));",
+   "expected": "null",
+   "actual": "base64.encodeToString(b3)",
+   "message": "\"byteToString null\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@6",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@6",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static null\", null, Base64.encodeBase64String(b3));",
+   "expected": "null",
+   "actual": "Base64.encodeBase64String(b3)",
+   "message": "\"byteToString static null\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@7",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@7",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString UUID\", \"K/fMJwH+Q5e0nr7tWsxwkA==\", base64.encodeToString(b4));",
+   "expected": "\"K/fMJwH+Q5e0nr7tWsxwkA==\"",
+   "actual": "base64.encodeToString(b4)",
+   "message": "\"byteToString UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@8",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@8",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static UUID\", \"K/fMJwH+Q5e0nr7tWsxwkA==\", Base64.encodeBase64String(b4));",
+   "expected": "\"K/fMJwH+Q5e0nr7tWsxwkA==\"",
+   "actual": "Base64.encodeBase64String(b4)",
+   "message": "\"byteToString static UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@9",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@9",
+   "variant": "dev",
+   "parent": "testByteToStringVariations@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static-url-safe UUID\", \"K_fMJwH-Q5e0nr7tWsxwkA\", Base64.encodeBase64URLSafeString(b4));",
+   "expected": "\"K_fMJwH-Q5e0nr7tWsxwkA\"",
+   "actual": "Base64.encodeBase64URLSafeString(b4)",
+   "message": "\"byteToString static-url-safe UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64URLSafeString",
+    "signature": "Base64.encodeBase64URLSafeString(byte[] binaryData)",
+    "start_line": 695,
+    "end_line": 697,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using a URL-safe variation of the base64 algorithm but does not chunk the output. The\nurl-safe variation emits - and _ instead of + and / characters.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters\n@since 1.4",
+   "method_source": "    public static String encodeBase64URLSafeString(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, false, true));\n    }    ",
+   "cfg": {
+    "method": "Base64.encodeBase64URLSafeString(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, false, true));",
+      "start_line": 696,
+      "end_line": 696,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "696": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@1#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@1#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYmFy\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"\")));",
+   "expected": "\"Zm9vYmFy\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@2#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@2#obs",
+   "variant": "obs",
+   "parent": "testRfc4648Section10Encode@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zg==\\r\\n\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\")));",
+   "expected": "\"Zg==\\r\\n\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@2#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@2#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9v\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\")));",
+   "expected": "\"Zm9v\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@3#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@3#obs",
+   "variant": "obs",
+   "parent": "testRfc4648Section10Encode@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm8=\\r\\n\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\")));",
+   "expected": "\"Zm8=\\r\\n\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@3#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@3#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zg==\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\")));",
+   "expected": "\"Zg==\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@4#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@4#obs",
+   "variant": "obs",
+   "parent": "testRfc4648Section10Encode@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9v\\r\\n\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foo\")));",
+   "expected": "\"Zm9v\\r\\n\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foo\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@4#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@4#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYmFy\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foo\")));",
+   "expected": "\"Zm9vYmFy\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foo\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@5#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@5#obs",
+   "variant": "obs",
+   "parent": "testRfc4648Section10Encode@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYg==\\r\\n\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foob\")));",
+   "expected": "\"Zm9vYg==\\r\\n\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foob\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@5#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@5#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"K/fMJwH+Q5e0nr7tWsxwkA==\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foob\")));",
+   "expected": "\"K/fMJwH+Q5e0nr7tWsxwkA==\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foob\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@6#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@6#obs",
+   "variant": "obs",
+   "parent": "testRfc4648Section10Encode@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYmE=\\r\\n\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fooba\")));",
+   "expected": "\"Zm9vYmE=\\r\\n\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fooba\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@6#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@6#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm8=\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fooba\")));",
+   "expected": "\"Zm8=\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fooba\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@7#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@7#obs",
+   "variant": "obs",
+   "parent": "testRfc4648Section10Encode@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Zm9vYmFy\\r\\n\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foobar\")));",
+   "expected": "\"Zm9vYmFy\\r\\n\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foobar\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testRfc4648Section10Encode@7#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testRfc4648Section10Encode",
+   "assert_id": "testRfc4648Section10Encode@7#swap",
+   "variant": "swap",
+   "parent": "testRfc4648Section10Encode@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"K_fMJwH-Q5e0nr7tWsxwkA\", Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foobar\")));",
+   "expected": "\"K_fMJwH-Q5e0nr7tWsxwkA\"",
+   "actual": "Base64.encodeBase64String(StringUtils.getBytesUtf8(\"foobar\"))",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@1#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@1#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString Hello World\", \"Zm9vYmE=\", base64.encodeToString(b1));",
+   "expected": "\"Zm9vYmE=\"",
+   "actual": "base64.encodeToString(b1)",
+   "message": "\"byteToString Hello World\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@2#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@2#obs",
+   "variant": "obs",
+   "parent": "testByteToStringVariations@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static Hello World\", \"SGVsbG8gV29ybGQ=\\r\\n\", Base64.encodeBase64String(b1));",
+   "expected": "\"SGVsbG8gV29ybGQ=\\r\\n\"",
+   "actual": "Base64.encodeBase64String(b1)",
+   "message": "\"byteToString static Hello World\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@2#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@2#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static Hello World\", \"Zm9vYg==\", Base64.encodeBase64String(b1));",
+   "expected": "\"Zm9vYg==\"",
+   "actual": "Base64.encodeBase64String(b1)",
+   "message": "\"byteToString static Hello World\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@3#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@3#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString \\\"\\\"\", \"Zm9vYmE=\", base64.encodeToString(b2));",
+   "expected": "\"Zm9vYmE=\"",
+   "actual": "base64.encodeToString(b2)",
+   "message": "\"byteToString \\\"\\\"\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@4#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@4#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static \\\"\\\"\", \"SGVsbG8gV29ybGQ=\", Base64.encodeBase64String(b2));",
+   "expected": "\"SGVsbG8gV29ybGQ=\"",
+   "actual": "Base64.encodeBase64String(b2)",
+   "message": "\"byteToString static \\\"\\\"\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@7#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@7#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString UUID\", \"Zm8=\", base64.encodeToString(b4));",
+   "expected": "\"Zm8=\"",
+   "actual": "base64.encodeToString(b4)",
+   "message": "\"byteToString UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeToString",
+    "signature": "Base64.encodeToString(byte[] pArray)",
+    "start_line": 933,
+    "end_line": 935,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet.\n@param pArray\na byte array containing binary data\n@return A String containing only Base64 character data\n@since 1.4",
+   "method_source": "    public String encodeToString(byte[] pArray) {\n        return StringUtils.newStringUtf8(encode(pArray));\n    }",
+   "cfg": {
+    "method": "Base64.encodeToString(byte[] pArray)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encode(pArray));",
+      "start_line": 934,
+      "end_line": 934,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "934": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@8#obs",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@8#obs",
+   "variant": "obs",
+   "parent": "testByteToStringVariations@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static UUID\", \"K/fMJwH+Q5e0nr7tWsxwkA==\\r\\n\", Base64.encodeBase64String(b4));",
+   "expected": "\"K/fMJwH+Q5e0nr7tWsxwkA==\\r\\n\"",
+   "actual": "Base64.encodeBase64String(b4)",
+   "message": "\"byteToString static UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@8#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@8#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static UUID\", \"Zm9vYmE=\", Base64.encodeBase64String(b4));",
+   "expected": "\"Zm9vYmE=\"",
+   "actual": "Base64.encodeBase64String(b4)",
+   "message": "\"byteToString static UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-7:Base64Test:testByteToStringVariations@9#swap",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64Test",
+   "test_method": "testByteToStringVariations",
+   "assert_id": "testByteToStringVariations@9#swap",
+   "variant": "swap",
+   "parent": "testByteToStringVariations@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"byteToString static-url-safe UUID\", \"Zm8=\", Base64.encodeBase64URLSafeString(b4));",
+   "expected": "\"Zm8=\"",
+   "actual": "Base64.encodeBase64URLSafeString(b4)",
+   "message": "\"byteToString static-url-safe UUID\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64URLSafeString",
+    "signature": "Base64.encodeBase64URLSafeString(byte[] binaryData)",
+    "start_line": 695,
+    "end_line": 697,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using a URL-safe variation of the base64 algorithm but does not chunk the output. The\nurl-safe variation emits - and _ instead of + and / characters.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters\n@since 1.4",
+   "method_source": "    public static String encodeBase64URLSafeString(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, false, true));\n    }    ",
+   "cfg": {
+    "method": "Base64.encodeBase64URLSafeString(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, false, true));",
+      "start_line": 696,
+      "end_line": 696,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "696": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CODEC-99",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-99",
+ "revision_buggy": "f7966c1b374ebdd3fccb28370d9cb80a2115d807",
+ "revision_fixed": "954d995c5603b616c3c4a9ffb1823f36dd7ebcb0"
+}

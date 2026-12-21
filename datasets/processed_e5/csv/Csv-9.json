@@ -1,0 +1,38 @@
+{
+ "project": "Csv",
+ "bug": 9,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithNoHeader": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithNoHeader": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithNoHeader": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVRecordTest::testToMapWithNoHeader": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 4,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 6.2,
+ "instances": [],
+ "report_id": "CSV-118",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-118",
+ "revision_buggy": "0331565fbaf33fab24bfd588948e653475e795d9",
+ "revision_fixed": "2480dffa6d8343b189c6fb57b88b325c45f0b83f"
+}

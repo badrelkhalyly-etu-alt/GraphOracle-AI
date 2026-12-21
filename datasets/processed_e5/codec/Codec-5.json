@@ -1,0 +1,42 @@
+{
+ "project": "Codec",
+ "bug": 5,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec98NPE": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.codec.binary.Base64OutputStreamTest::testCodec98NPE": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec98NPE": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.codec.binary.Base64OutputStreamTest::testCodec98NPE": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec98NPE": "PASS",
+    "org.apache.commons.codec.binary.Base64OutputStreamTest::testCodec98NPE": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec98NPE": "PASS",
+    "org.apache.commons.codec.binary.Base64OutputStreamTest::testCodec98NPE": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 2,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 6.7,
+ "instances": [],
+ "report_id": "CODEC-98",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-98",
+ "revision_buggy": "4c6eea410d34d7ff4aa5c30fb7a2fa7c349dae18",
+ "revision_fixed": "800f0531068ebaf2f2d257bb1bd805781ddd4760"
+}

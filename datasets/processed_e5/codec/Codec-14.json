@@ -1,0 +1,28 @@
+{
+ "project": "Codec",
+ "bug": 14,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.language.bm.PhoneticEngineRegressionTest::testCompatibilityWithOriginalVersion": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.codec.language.bm.PhoneticEngineRegressionTest::testCompatibilityWithOriginalVersion": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.language.bm.PhoneticEngineRegressionTest::testCompatibilityWithOriginalVersion": "ERROR:java.lang.ExceptionInInitializerError"
+   },
+   {
+    "org.apache.commons.codec.language.bm.PhoneticEngineRegressionTest::testCompatibilityWithOriginalVersion": "ERROR:java.lang.ExceptionInInitializerError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "CODEC-187",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-187",
+ "revision_buggy": "50a1d17b5402accbdd59e62e68fa96172c9e3764",
+ "revision_fixed": "39d5df29fb768fd257f9d328b99f00bc69ec864a"
+}

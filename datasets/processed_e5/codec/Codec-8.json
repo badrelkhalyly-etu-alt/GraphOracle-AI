@@ -1,0 +1,28 @@
+{
+ "project": "Codec",
+ "bug": 8,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec105": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec105": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec105": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.Base64InputStreamTest::testCodec105": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CODEC-105",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-105",
+ "revision_buggy": "931e25921dc0ec705a0055655aa2b2237a0888d7",
+ "revision_fixed": "2c13032a16e37b7bc9e0272d25fc185b5c82b42e"
+}

@@ -1,0 +1,28 @@
+{
+ "project": "Codec",
+ "bug": 10,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testEndMb": "FAIL:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testEndMb": "FAIL:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testEndMb": "PASS"
+   },
+   {
+    "org.apache.commons.codec.language.CaverphoneTest::testEndMb": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "CODEC-117",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-117",
+ "revision_buggy": "2a8fd84f1f380fc472ecf415b771cb5fd789719b",
+ "revision_fixed": "41c68e9ef470696009d72133c7f05a20e2728e34"
+}

@@ -1,0 +1,1395 @@
+{
+ "project": "Codec",
+ "bug": 17,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.StringUtilsTest::testNewStringNullInput_CODEC229": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.codec.binary.StringUtilsTest::testNewStringNullInput_CODEC229": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.StringUtilsTest::testNewStringNullInput_CODEC229": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.StringUtilsTest::testNewStringNullInput_CODEC229": "PASS"
+   }
+  ]
+ },
+ "n_instances": 12,
+ "n_dev_assertions": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 4.0,
+ "instances": [
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@1",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@1",
+   "variant": "dev",
+   "parent": "testNewStringNullInput_CODEC229@1",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(StringUtils.newStringUtf8(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf8(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf8",
+    "signature": "StringUtils.newStringUtf8(final byte[] bytes)",
+    "start_line": 418,
+    "end_line": 420,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-8 charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-8 charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_8} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf8(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_8);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf8(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_8);",
+      "start_line": 419,
+      "end_line": 419,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "419": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@2",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@2",
+   "variant": "dev",
+   "parent": "testNewStringNullInput_CODEC229@2",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(StringUtils.newStringIso8859_1(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringIso8859_1(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringIso8859_1",
+    "signature": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "start_line": 338,
+    "end_line": 340,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset.\n@param bytes\nThe bytes to be decoded into characters, may be <code>null</code>\n@return A new <code>String</code> decoded from the specified array of bytes using the ISO-8859-1 charset, or\n<code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#ISO_8859_1} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringIso8859_1(final byte[] bytes) {\n        return new String(bytes, Charsets.ISO_8859_1);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(bytes, Charsets.ISO_8859_1);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "339": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@3",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@3",
+   "variant": "dev",
+   "parent": "testNewStringNullInput_CODEC229@3",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(StringUtils.newStringUsAscii(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUsAscii(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUsAscii",
+    "signature": "StringUtils.newStringUsAscii(final byte[] bytes)",
+    "start_line": 354,
+    "end_line": 356,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the US-ASCII charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the US-ASCII charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#US_ASCII} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUsAscii(final byte[] bytes) {\n        return newString(bytes, Charsets.US_ASCII);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUsAscii(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.US_ASCII);",
+      "start_line": 355,
+      "end_line": 355,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "355": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@4",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@4",
+   "variant": "dev",
+   "parent": "testNewStringNullInput_CODEC229@4",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(StringUtils.newStringUtf16(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf16(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf16",
+    "signature": "StringUtils.newStringUtf16(final byte[] bytes)",
+    "start_line": 370,
+    "end_line": 372,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16 charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-16 charset\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_16} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf16(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_16);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf16(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_16);",
+      "start_line": 371,
+      "end_line": 371,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "371": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@5",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@5",
+   "variant": "dev",
+   "parent": "testNewStringNullInput_CODEC229@5",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(StringUtils.newStringUtf16Be(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf16Be(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf16Be",
+    "signature": "StringUtils.newStringUtf16Be(final byte[] bytes)",
+    "start_line": 386,
+    "end_line": 388,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16BE charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-16BE charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_16BE} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf16Be(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_16BE);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf16Be(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_16BE);",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "387": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@6",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@6",
+   "variant": "dev",
+   "parent": "testNewStringNullInput_CODEC229@6",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(StringUtils.newStringUtf16Le(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf16Le(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf16Le",
+    "signature": "StringUtils.newStringUtf16Le(final byte[] bytes)",
+    "start_line": 402,
+    "end_line": 404,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16LE charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-16LE charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_16LE} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf16Le(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_16LE);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf16Le(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_16LE);",
+      "start_line": 403,
+      "end_line": 403,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "403": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@1#flip",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@1#flip",
+   "variant": "flip",
+   "parent": "testNewStringNullInput_CODEC229@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.newStringUtf8(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf8(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf8",
+    "signature": "StringUtils.newStringUtf8(final byte[] bytes)",
+    "start_line": 418,
+    "end_line": 420,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-8 charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-8 charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_8} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf8(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_8);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf8(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_8);",
+      "start_line": 419,
+      "end_line": 419,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "419": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@2#flip",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@2#flip",
+   "variant": "flip",
+   "parent": "testNewStringNullInput_CODEC229@2",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.newStringIso8859_1(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringIso8859_1(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringIso8859_1",
+    "signature": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "start_line": 338,
+    "end_line": 340,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset.\n@param bytes\nThe bytes to be decoded into characters, may be <code>null</code>\n@return A new <code>String</code> decoded from the specified array of bytes using the ISO-8859-1 charset, or\n<code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#ISO_8859_1} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringIso8859_1(final byte[] bytes) {\n        return new String(bytes, Charsets.ISO_8859_1);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(bytes, Charsets.ISO_8859_1);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "339": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@3#flip",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@3#flip",
+   "variant": "flip",
+   "parent": "testNewStringNullInput_CODEC229@3",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.newStringUsAscii(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUsAscii(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUsAscii",
+    "signature": "StringUtils.newStringUsAscii(final byte[] bytes)",
+    "start_line": 354,
+    "end_line": 356,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the US-ASCII charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the US-ASCII charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#US_ASCII} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUsAscii(final byte[] bytes) {\n        return newString(bytes, Charsets.US_ASCII);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUsAscii(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.US_ASCII);",
+      "start_line": 355,
+      "end_line": 355,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "355": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@4#flip",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@4#flip",
+   "variant": "flip",
+   "parent": "testNewStringNullInput_CODEC229@4",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.newStringUtf16(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf16(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf16",
+    "signature": "StringUtils.newStringUtf16(final byte[] bytes)",
+    "start_line": 370,
+    "end_line": 372,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16 charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-16 charset\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_16} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf16(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_16);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf16(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_16);",
+      "start_line": 371,
+      "end_line": 371,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "371": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@5#flip",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@5#flip",
+   "variant": "flip",
+   "parent": "testNewStringNullInput_CODEC229@5",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.newStringUtf16Be(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf16Be(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf16Be",
+    "signature": "StringUtils.newStringUtf16Be(final byte[] bytes)",
+    "start_line": 386,
+    "end_line": 388,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16BE charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-16BE charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_16BE} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf16Be(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_16BE);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf16Be(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_16BE);",
+      "start_line": 387,
+      "end_line": 387,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "387": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-17:StringUtilsTest:testNewStringNullInput_CODEC229@6#flip",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsTest",
+   "test_method": "testNewStringNullInput_CODEC229",
+   "assert_id": "testNewStringNullInput_CODEC229@6#flip",
+   "variant": "flip",
+   "parent": "testNewStringNullInput_CODEC229@6",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(StringUtils.newStringUtf16Le(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringUtf16Le(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringUtf16Le",
+    "signature": "StringUtils.newStringUtf16Le(final byte[] bytes)",
+    "start_line": 402,
+    "end_line": 404,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16LE charset.\n@param bytes\nThe bytes to be decoded into characters\n@return A new <code>String</code> decoded from the specified array of bytes using the UTF-16LE charset,\nor <code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#UTF_16LE} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringUtf16Le(final byte[] bytes) {\n        return newString(bytes, Charsets.UTF_16LE);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringUtf16Le(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return newString(bytes, Charsets.UTF_16LE);",
+      "start_line": 403,
+      "end_line": 403,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "403": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CODEC-229",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-229",
+ "revision_buggy": "1a4d9cc2572d220664f1b7c377cd318cd253052e",
+ "revision_fixed": "d2f27093d7d95a07da901902f894d88b4ecc3e95"
+}

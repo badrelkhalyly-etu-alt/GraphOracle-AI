@@ -1,0 +1,1443 @@
+{
+ "project": "Codec",
+ "bug": 15,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.language.SoundexTest::testHWRuleEx1": "FAIL:org.junit.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.codec.language.SoundexTest::testHWRuleEx1": "FAIL:org.junit.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.language.SoundexTest::testHWRuleEx1": "PASS"
+   },
+   {
+    "org.apache.commons.codec.language.SoundexTest::testHWRuleEx1": "PASS"
+   }
+  ]
+ },
+ "n_instances": 9,
+ "n_dev_assertions": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 4.3,
+ "instances": [
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@1",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@1",
+   "variant": "dev",
+   "parent": "testHWRuleEx1@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"A261\", this.getStringEncoder().encode(\"Ashcraft\"));",
+   "expected": "\"A261\"",
+   "actual": "this.getStringEncoder().encode(\"Ashcraft\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@2",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@2",
+   "variant": "dev",
+   "parent": "testHWRuleEx1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"A261\", this.getStringEncoder().encode(\"Ashcroft\"));",
+   "expected": "\"A261\"",
+   "actual": "this.getStringEncoder().encode(\"Ashcroft\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@3",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@3",
+   "variant": "dev",
+   "parent": "testHWRuleEx1@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"Y330\", this.getStringEncoder().encode(\"yehudit\"));",
+   "expected": "\"Y330\"",
+   "actual": "this.getStringEncoder().encode(\"yehudit\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@4",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@4",
+   "variant": "dev",
+   "parent": "testHWRuleEx1@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"Y330\", this.getStringEncoder().encode(\"yhwdyt\"));",
+   "expected": "\"Y330\"",
+   "actual": "this.getStringEncoder().encode(\"yhwdyt\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@1#swap",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@1#swap",
+   "variant": "swap",
+   "parent": "testHWRuleEx1@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"Y330\", this.getStringEncoder().encode(\"Ashcraft\"));",
+   "expected": "\"Y330\"",
+   "actual": "this.getStringEncoder().encode(\"Ashcraft\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@2#swap",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@2#swap",
+   "variant": "swap",
+   "parent": "testHWRuleEx1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"Y330\", this.getStringEncoder().encode(\"Ashcroft\"));",
+   "expected": "\"Y330\"",
+   "actual": "this.getStringEncoder().encode(\"Ashcroft\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@3#swap",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@3#swap",
+   "variant": "swap",
+   "parent": "testHWRuleEx1@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"A261\", this.getStringEncoder().encode(\"yehudit\"));",
+   "expected": "\"A261\"",
+   "actual": "this.getStringEncoder().encode(\"yehudit\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@4#obs",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@4#obs",
+   "variant": "obs",
+   "parent": "testHWRuleEx1@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"Y300\", this.getStringEncoder().encode(\"yhwdyt\"));",
+   "expected": "\"Y300\"",
+   "actual": "this.getStringEncoder().encode(\"yhwdyt\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Codec-15:SoundexTest:testHWRuleEx1@4#swap",
+   "project": "Codec",
+   "bug": "Codec-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.codec.language.SoundexTest",
+   "test_method": "testHWRuleEx1",
+   "assert_id": "testHWRuleEx1@4#swap",
+   "variant": "swap",
+   "parent": "testHWRuleEx1@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(\"A261\", this.getStringEncoder().encode(\"yhwdyt\"));",
+   "expected": "\"A261\"",
+   "actual": "this.getStringEncoder().encode(\"yhwdyt\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/language/Soundex.java",
+    "class": "Soundex",
+    "method": "encode",
+    "signature": "Soundex.encode(final Object obj)",
+    "start_line": 148,
+    "end_line": 154,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the soundex algorithm. This method is provided in order to satisfy the requirements of\nthe Encoder interface, and will throw an EncoderException if the supplied object is not of type java.lang.String.\n@param obj\nObject to encode\n@return An object (or type java.lang.String) containing the soundex code which corresponds to the String\nsupplied.\n@throws EncoderException\nif the parameter supplied is not of type java.lang.String\n@throws IllegalArgumentException\nif a character is not mapped",
+   "method_source": "    @Override\n    public Object encode(final Object obj) throws EncoderException {\n        if (!(obj instanceof String)) {\n            throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.lang.String\");\n        }\n        return soundex((String) obj);\n    }",
+   "cfg": {
+    "method": "Soundex.encode(final Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(obj instanceof String))",
+      "start_line": 150,
+      "end_line": 152,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Soundex encode is not of type java.la...",
+      "start_line": 151,
+      "end_line": 151,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return soundex((String) obj);",
+      "start_line": 153,
+      "end_line": 153,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "150": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "151": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "153": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "report_id": "CODEC-199",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-199",
+ "revision_buggy": "8fc193527df27beeeb638e6e812e8c4df6c72f46",
+ "revision_fixed": "28b7b958d39730fc278fd1919bf335c52133a1a2"
+}

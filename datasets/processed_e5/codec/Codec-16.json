@@ -1,0 +1,38 @@
+{
+ "project": "Codec",
+ "bug": 16,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.codec.binary.Base32Test::testCodec200": "ERROR:java.lang.IllegalArgumentException"
+   },
+   {
+    "org.apache.commons.codec.binary.Base32Test::testCodec200": "ERROR:java.lang.IllegalArgumentException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.codec.binary.Base32Test::testCodec200": "PASS"
+   },
+   {
+    "org.apache.commons.codec.binary.Base32Test::testCodec200": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 2,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 4.4,
+ "instances": [],
+ "report_id": "CODEC-200",
+ "report_url": "https://issues.apache.org/jira/browse/CODEC-200",
+ "revision_buggy": "38357dffa2dd39c91c4523beade08c12e8009acb",
+ "revision_fixed": "c82fe35c48bd0082c16644d16d82d1be79d6b9d1"
+}

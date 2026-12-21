@@ -1,0 +1,38 @@
+{
+ "project": "Csv",
+ "bug": 10,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testHeader": "FAIL:org.junit.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testHeader": "FAIL:org.junit.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testHeader": "PASS"
+   },
+   {
+    "org.apache.commons.csv.CSVPrinterTest::testHeader": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 7.2,
+ "instances": [],
+ "report_id": "CSV-120",
+ "report_url": "https://issues.apache.org/jira/browse/CSV-120",
+ "revision_buggy": "65f110ec14b9e7f202bb1a696c4c58560cfca48c",
+ "revision_fixed": "1282503fb97d621b4225bd031757adbfada66181"
+}
