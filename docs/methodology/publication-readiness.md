@@ -2,7 +2,7 @@
 
 | Item | Status |
 |---|---|
-| Research gap supported by verified literature | done — 40 references; DOIs checked against Crossref, arXiv entries against the arXiv API; 2 entries corrected, 1 claim narrowed (see `docs/manuscript/CHANGELOG.md`); authors' prior work cited (6 DOI-verified items) |
+| Research gap supported by verified literature | done — 54 references (22 from 2025–2026, 15 recent indexed items added for IEEE Access); DOIs checked against Crossref, arXiv entries against the arXiv API; 2 entries corrected, 1 claim narrowed (see `docs/manuscript/CHANGELOG.md`); authors' prior work cited (6 DOI-verified items) |
 | Originality identified and justified | done — gaps G1–G5 (Tables I–II), contributions C1–C6 (Table XIV, `docs/manuscript/CONTRIBUTION_TRACEABILITY.md`) |
 | Method mathematically defined | done — Definitions 1–3, Eqs. (1)–(11), notation (Table III), Algorithms 1–6 |
 | Implementation functional | done — 34 Python tests, 3 Node tests, frontend builds; native end-to-end run of API + PostgreSQL + engine + UI |
@@ -19,4 +19,4 @@
 | Notebooks execute | done — 8/8 executed from clean kernels |
 | Manuscript consistent with results | done — numbers generated from `results/` (regeneration gives identical macros) |
 | Docker | compose file valid; images not built here (registry unreachable) |
-| **Open before submission** | authors' and affiliations' confirmation by every author; OpenMRS / HAPI FHIR bugs not supplied; Docker build on a networked machine; target-journal template; repository URL for notebooks (`GRAPHORACLE_REPO_URL`) |
+| **Open before submission** | authors' and affiliations' confirmation by every author; OpenMRS / HAPI FHIR bugs not supplied; Docker build on a networked machine; IEEE Access template applied (author photos, three biographies and funding statement to complete); repository URL for notebooks (`GRAPHORACLE_REPO_URL`) |
