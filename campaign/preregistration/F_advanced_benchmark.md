@@ -96,3 +96,14 @@ f86cb2c1fa58255f8052cc32aeede1b7482d4361) run with llama.cpp (llama-cpp-python 0
 256 new tokens, context 4,096, the same chat template, prompt and strict parser. Everything else as in A1
 (c* on the fixed stratified 200-oracle development subsample; E5 scored once; E7 scored once after it is built).
 The 7B judges and E6 generation remain GPU workloads (notebooks 10, 11).
+
+## Amendment A3 (2026-12-22, before any corpus II prediction of the fine-tuned encoder exists)
+
+Notebook 11 (Colab, NVIDIA A100-SXM4-80GB) scored the fine-tuned UniXcoder competitor (B5 fine-tuned) on corpus I
+only: the harness did not keep the model weights and had no corpus II path. To score corpus II once, the final model
+is retrained with exactly the registered procedure (all 803 development oracles, seed 20261221, 3 epochs, lr 2e-5,
+batch 16, length 512) by `experiments/advanced/finetune_score_e7.py`, on a GPU, and applied to corpus II with the
+development threshold already stored (tau_dev = 0.76). Nothing is fitted or selected on corpus II. The retrained model
+also re-predicts corpus I; that file (`e5_recheck_predictions.csv`) is a reproducibility check only, and the
+benchmark keeps the original corpus I predictions. The 7-8B judges were scored on both corpora by notebook 11 as
+registered (4-bit NF4, greedy, 256 tokens, development-selected c*).
