@@ -107,3 +107,11 @@ development threshold already stored (tau_dev = 0.76). Nothing is fitted or sele
 also re-predicts corpus I; that file (`e5_recheck_predictions.csv`) is a reproducibility check only, and the
 benchmark keeps the original corpus I predictions. The 7-8B judges were scored on both corpora by notebook 11 as
 registered (4-bit NF4, greedy, 256 tokens, development-selected c*).
+
+### Amendment A3b (2026-12-22 17:10 UTC, before any corpus II prediction of the fine-tuned encoder exists)
+
+No GPU run of A3 was returned. The same script, unchanged, is executed once on the project's CPU workspace
+(2 cores, torch 2.5.1 CPU, transformers 4.46.3, float32). Procedure, seed, hyper-parameters, development threshold and
+the reporting rules of A3 are unchanged; only the device differs, and it is recorded in RUN_INFO.json. The corpus I
+re-prediction quantifies the effect of the device change against the original A100 predictions. If the run does not
+complete, the fine-tuned encoder is reported as not evaluated on the second cross-project population.
