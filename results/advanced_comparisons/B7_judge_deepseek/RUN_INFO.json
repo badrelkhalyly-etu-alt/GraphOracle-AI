@@ -1,0 +1,21 @@
+{
+ "model_id": "deepseek-ai/deepseek-coder-6.7b-instruct",
+ "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+ "generation": {
+  "do_sample": false,
+  "max_new_tokens": 256
+ },
+ "c_star_dev": 0.95,
+ "unparsable_dev": 0,
+ "unparsable_e5": 2,
+ "n_dev": 803,
+ "n_e5": 210,
+ "limited_debug_run": false,
+ "backend": "hf",
+ "cpu_amendment": null,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "vram_gb": 79.3,
+ "torch": "2.5.1+cu124",
+ "transformers": "4.46.3",
+ "repo_revision": "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168"
+}

@@ -1,0 +1,19 @@
+{
+ "method": "finetuned",
+ "seed": 20261221,
+ "model_id": "microsoft/unixcoder-base",
+ "revision": "5604afdc964f6c53782a6813140ade5216b99006",
+ "epochs": 3,
+ "lr": 2e-05,
+ "batch": 16,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "tau_dev": 0.76,
+ "seconds_total": 251.14123759500012,
+ "n_dev": 803,
+ "n_e5": 210,
+ "backend": "hf",
+ "vram_gb": 79.3,
+ "torch": "2.5.1+cu124",
+ "transformers": "4.46.3",
+ "repo_revision": "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168"
+}
