@@ -7,15 +7,13 @@
 ## 1. Abstract
 
 LLM-based test generators produce assertions (test *oracles*) that may encode the behaviour of the code as written
-instead of the intended behaviour. The usual safeguard — keep the tests that pass, drop the ones that fail — accepts
-wrong oracles that agree with a bug and discards the failing tests that are the only evidence of one.
-GraphOracle-AI verifies each oracle **independently of the generator** from four evidence channels (requirement,
-assertion, control-flow / semantic oracle evidence graph, execution outcome), returns a calibrated probability that the
-oracle is valid, and turns it into an operational action — `ACCEPT`, `REJECT`, `BUG_FINDING` or `HUMAN_REVIEW` —
-under an explicit cost model. On a pre-registered confirmatory corpus (Apache Commons CLI, CSV and Codec; 210 oracles,
-52 bug-revealing; 89 invalid oracles derived from developer assertions) every GraphOracle-AI configuration lowers false acceptances and false rejections relative
-to pass/fail filtering, at the price of human review; whether that price is worth paying is characterised as a
-region of hypothetical cost ratios, not asserted.
+instead of the intended behaviour. Pass/fail filtering accepts wrong oracles that agree with a bug and discards the
+failing tests that are the only evidence of one. GraphOracle-AI verifies each oracle **independently of the generator**
+from the requirement (Javadoc), the assertion, an assertion-level Semantic Oracle Evidence Graph and the execution
+outcome, returns a calibrated probability that the oracle is valid, and maps it to `ACCEPT`, `REJECT`, `BUG_FINDING` or
+`HUMAN_REVIEW` under an explicit cost model. Frozen on a development corpus (Apache Commons Lang), it was evaluated once
+on two pre-registered corpora from six projects never used for development, against filtering baselines, a pretrained
+code encoder, an entailment verifier and an open-weight LLM judge.
 
 ## 2. Architecture
 
@@ -40,60 +38,52 @@ consolidation campaign).
 
 ## 3. Research contributions
 
-* **C1 — Verification separated from decision.** The semantic verdict (VALID/INVALID/UNKNOWN) is computed apart from the
-  action, so the same verifier serves different cost regimes.
-* **C2 — Probabilistic verification with abstention.** Calibrated probabilities, matched-coverage evaluation, class-specific
-  operating points.
-* **C3 — Cost-sensitive conditional decision analysis.** J = c_FA·N_FA + c_FR·N_FR + c_HR·N_HR; closed-form break-even
-  boundaries and bootstrap probability-of-advantage maps.
-* **C4 — Preservation of bug-revealing tests.** Valid oracles that fail on the buggy version are kept (100 % on E5) instead
-  of being discarded by pass/fail filtering.
-* **C5 — Cross-project confirmatory validation** on a corpus built and pre-registered after the models were frozen.
-* **C6 — Datasets, adapters and reproducibility**: GO-D4J, external adapters, notebooks, raw predictions.
+* **C1 — Verdict separated from action**: a failing but correct oracle is kept as a bug finding instead of being discarded.
+* **C2 — Probabilistic verification with abstention** over requirement, assertion, assertion-level semantic evidence and execution.
+* **C3 — Cost-sensitive decision analysis**: J = c_FA·N_FA + c_FR·N_FR + c_HR·N_HR, closed-form break-even conditions.
+* **C4 — Two independent confirmatory corpora** showing lower false acceptance and false rejection than pass/fail,
+  coverage- and mutation-based filtering, with every bug-revealing oracle preserved.
+* **C5 — Controlled comparison with pretrained and LLM-based verifiers** (identical information, development thresholds,
+  pre-registered superiority margins), negative and inconclusive results included.
+* **C6 — Open datasets, adapters, frozen models, raw predictions, notebooks.**
 
-## 4. Main verified results (E5 confirmatory corpus, frozen models, nothing tuned on E5)
+## 4. Main verified results (frozen models, scored once)
 
-| Configuration | FAR@0.40 ↓ | FAR at operating point | FRR | Review rate | Bug-revealing kept | AURC ↓ | MCC (full coverage) |
-|---|---|---|---|---|---|---|---|
-| Pass/fail filtering | — | 0.202 | 0.430 | 0 | 0 % | — | 0.369 |
-| Concatenated verifier (original) | 0.045 | 0.000 | 0.000 | 0.957 | 100 % | **0.134** | **0.541** |
-| Late-fusion verifier | 0.034 | 0.011 | 0.008 | 0.900 | 98 % | 0.178 | 0.417 |
-| Semantic-evidence verifier | **0.022** | 0.034 | 0.000 | 0.705 | 100 % | 0.176 | 0.494 |
+Corpus I = Commons CLI, CSV, Codec (210 oracles, 89 invalid, 52 bug-revealing). Corpus II = Gson, Jackson-Core,
+Commons Compress (231 oracles, 83 invalid, 51 bug-revealing; projects never used before). SEV = recommended
+semantic-evidence verifier.
 
-* Versus pass/fail, the semantic-evidence verifier lowers FAR by 0.17 [0.05; 0.27] and FRR by 0.43 [0.32; 0.55]
-  (bug-cluster bootstrap, Holm-adjusted p ≤ 0.004).
-* It is **cheaper than pass/fail iff 15·c_FA + 52·c_FR > 148·c_HR** (hypothetical costs). It is *not* cheaper when
-  review is expensive relative to errors (e.g. c_FA = 2, c_FR = 1: ΔJ = +0.32 per oracle [0.14; 0.52]).
-* Between GraphOracle-AI configurations nothing is conclusive on E5: FAR@0.40 −0.022 [−0.071; 0.030] versus the original;
-  the original has the **lower** AURC. On the development corpus the semantic-evidence verifier is better in all five
-  seeds (AURC d_z = −1.96). Neither configuration dominates; both are kept.
-* Genuine LLM-generated oracles (E3, E3b): 1 invalid oracle per population after deduplication — FAR is not estimable;
-  these populations show lower false rejection and full preservation of bug-revealing tests.
-* Advanced competitors (code encoder, NLI, open-weight LLM judges): see §12 and `campaign/results/EXP-F-01/summary.json`
-  for their execution status. No competitor number is reported unless its run is recorded with `backend: hf`.
+| Method | FAR (I / II) | FRR (I / II) | Review (I / II) | Bug-revealing kept | FAR@0.40 (I / II) | AURC (I / II) |
+|---|---|---|---|---|---|---|
+| Pass/fail (= coverage, mutation filters) | 0.202 / 0.277 | 0.430 / 0.345 | 0 / 0 | 0 % | — | — |
+| Pass/fail + review of failing | 0.202 / 0.277 | 0 / 0 | 0.586 / 0.481 | 100 % | — | — |
+| Concatenated verifier | 0.000 / 0.024 | 0 / 0 | 0.957 / 0.758 | 100 % | 0.045 / 0.048 | **0.134 / 0.155** |
+| **Semantic-evidence verifier (SEV)** | 0.034 / 0.048 | **0 / 0** | **0.705 / 0.671** | **100 %** | **0.022 / 0.012** | 0.176 / 0.190 |
+| UniXcoder + head | 0.011 / 0.000 | 0.041 / 0.054 | 0.829 / 0.900 | 98 % / 92 % | 0.056 / 0.036 | 0.320 / 0.466 |
+| DeBERTa-v3 NLI | 0 / 0 | 0 / 0 | 1.000 / 1.000 | 100 % | 0.034 / 0.024 | 0.455 / 0.509 |
+| LLM judge (Qwen2.5-Coder-1.5B, CPU) | 0.124 / 0.241 | 0.215 / 0.020 | 0.457 / 0.511 | 56 % / 94 % | 0.112 / 0.205 | 0.318 / 0.304 |
 
-Full evidence: [`campaign/RESEARCH_EVIDENCE.md`](campaign/RESEARCH_EVIDENCE.md).
+* **vs filtering** (both corpora): SEV lowers FAR by 0.17/0.23 and FRR by 0.43/0.35 (bug-cluster bootstrap, Holm p ≤ 0.028)
+  and is cheaper iff 15·c_FA + 52·c_FR > 148·c_HR (I) or 19·c_FA + 51·c_FR > 155·c_HR (II) — i.e. when an error costs
+  more than ≈ 2.2 reviews. Costs are hypothetical.
+* **vs pretrained competitors**: SEV needs significantly less review than UniXcoder and NLI on both corpora and ranks
+  oracles better at lower cost on corpus II; vs the LLM judge it has lower FRR, cost, AURC and higher MCC on corpus I
+  (the judge discards 44 % of bug-revealing oracles) and a lower FAR on corpus II that is not significant after Holm.
+  FAR at matched coverage 0.40 is **not** significantly better than any competitor.
+* **Negative results kept**: a requirement–assertion NLI channel (RAC) and a cost-aware Bayes rule improved development
+  results but did not replicate on corpus II and are not part of the recommended configuration; genuine invalid
+  LLM-generated oracles were too rare (1 per population) to estimate false acceptance.
+* Full matrix: [`campaign/SUPERIORITY_MATRIX.csv`](campaign/SUPERIORITY_MATRIX.csv); evidence: `campaign/results/BENCH-e5`, `BENCH-e7`.
 
 ## 5. Scope and limitations
 
-Defects4J-style Java libraries only; small number of genuine invalid LLM oracles; development and confirmatory labels
-come from differential execution (a pass on the fixed version is not proof of full semantic correctness); E5 labels
-were opened for the GraphOracle-AI configurations before the competitor protocol was frozen; costs are hypothetical;
-the graph channel gives no measurable gain on its own (oracles of the same method share the same CFG).
-See [`campaign/LIMITATIONS.md`](campaign/LIMITATIONS.md).
+Defects4J Java libraries with Javadoc; invalid oracles of the confirmatory corpora are derived from developer assertions;
+labels from differential execution; 67–71 % of oracles go to review; oracles that copy the buggy output are detected at
+chance level; fine-tuned encoders and 7B judges not executed (GPU). See [`campaign/LIMITATIONS.md`](campaign/LIMITATIONS.md).
 
 ## 6. Datasets
 
-| Population | Role | Size | Labels | Redistributed |
-|---|---|---|---|---|
-| GO-D4J Lang | development | 803 oracles, 41 bugs | differential execution | yes |
-| GO-D4J Math | external (same schema) | 49 | differential execution | yes |
-| E1 GitBug-Java | external, valid only | see `datasets/README.md` | developer tests | yes (adapter output) |
-| E2 Molinelli et al. (ASE 2025) | external, constructed | — | constructed | **no** (no licence) — adapter only |
-| E3 / E3b genuine LLM | genuine generation (Lang, Math) | 105 / 94 | differential execution | yes |
-| E4 challenge | constructed from E1 | 606 | constructed | yes |
-| E5 Cli/Csv/Codec | **confirmatory, pre-registered** | 210 (89 invalid) | differential execution | yes |
-| E6 open-weight generation | pre-registered, **not executed** | 102 prompts × 3 models | — | — |
+See [`docs/cards/DATASET_CARD.md`](docs/cards/DATASET_CARD.md) and [`datasets/README.md`](datasets/README.md).
 
 ## 7. External adapters
 
@@ -104,7 +94,7 @@ adapter's README; licences in [`datasets/README.md`](datasets/README.md).
 ## 8. Installation
 
 ```bash
-git clone <REPOSITORY_URL> graphoracle-ai && cd graphoracle-ai
+git clone https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI.git graphoracle-ai && cd graphoracle-ai
 python3 -m pip install -r requirements.txt          # CPU; exact versions: requirements.lock
 make test                                           # unit and regression tests
 ```
@@ -121,8 +111,9 @@ docker compose up --build        # PostgreSQL + decision engine (FastAPI) + Node
 
 ```python
 from goengine import models as M
-m = M.ProbModel.load("models/tier1_b7_full.pkl")           # original verifier
-p = m.predict_proba([instance])                              # instance: one record of datasets/processed_e5/*/*.json
+import pickle  # recommended semantic-evidence verifier (frozen)
+m = pickle.load(open("campaign/models/candidate_S3_text_soeg_exec.pkl", "rb"))
+p = m.predict_proba([instance])  # instance: one record of datasets/processed_e7/*/*.json
 ```
 Or open the platform and load the stored demo snapshot (no backend needed: `frontend/public/demo/`).
 
@@ -148,13 +139,13 @@ after publication to replace them, then open each link to verify it.
 | 04 | Baseline training | CPU | GO-D4J | models/ | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/04_baseline_training.ipynb) |
 | 05 | Comparative evaluation | CPU | GO-D4J | results/ | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/05_comparative_evaluation.ipynb) |
 | 06 | Ablation and statistics | CPU | results/ | tables | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/06_ablation_and_statistical_analysis.ipynb) |
-| 07 | External validation and adapters | CPU | E1, E2, Math | results/external_validation | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/07_external_validation_and_adapters.ipynb) |
+| 07 | External validation and adapters | CPU | GitBug-Java, Molinelli, Math | results/external_validation | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/07_external_validation_and_adapters.ipynb) |
 | 08 | Interactive demonstration | CPU | frozen models | screens | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/08_interactive_demonstration.ipynb) |
 | 09 | Semantic encoder channel | GPU (T4) | GO-D4J | campaign/results/EXP-COLAB-01 | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/09_semantic_encoder_colab.ipynb) |
-| 10 | Open-weight LLM generation (E6) | GPU ≥ 22 GB + CPU | 102 prompts × 3 = 306 classes | results/genuine_llm_generation | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/10_open_weight_llm_generation_colab.ipynb) |
-| 11 | Advanced competitors B5–B7 | GPU | GO-D4J, E5 | results/advanced_comparisons | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/11_advanced_llm_judges.ipynb) |
-| 12 | Genuine invalid-oracle analysis | CPU | E3, E3b (E6) | results/genuine_llm_generation/analysis | executed (E3/E3b) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/12_genuine_invalid_oracle_analysis.ipynb) |
-| 13 | Cost-sensitive conditional advantage | CPU | E5 predictions | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/13_cost_sensitive_superiority.ipynb) |
+| 10 | Open-weight LLM test generation | GPU ≥ 22 GB + CPU | 102 prompts × 3 = 306 classes | results/genuine_llm_generation | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/10_open_weight_llm_generation_colab.ipynb) |
+| 11 | Advanced competitors (fine-tuned encoder, 7B judges) | GPU | GO-D4J, corpora I/II | results/advanced_comparisons | **prepared, not executed** (CPU competitors run locally, see §4) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/11_advanced_llm_judges.ipynb) |
+| 12 | Genuine invalid-oracle analysis | CPU | LLM-generated Lang/Math oracles | results/genuine_llm_generation/analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/12_genuine_invalid_oracle_analysis.ipynb) |
+| 13 | Confirmatory benchmark and cost analysis | CPU | frozen predictions, both corpora | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/13_cost_sensitive_superiority.ipynb) |
 | 14 | Publication figures and tables | CPU | results | results/publication_figures | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/14_publication_figures_and_tables.ipynb) |
 | 15 | Complete reproducibility pipeline | CPU | repository | checks + results | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/15_complete_reproducibility_pipeline.ipynb) |
 
@@ -163,43 +154,36 @@ Exact Colab procedure (single authorised campaign): [`docs/COLAB_EXECUTION.md`](
 
 ## 13. Trained models
 
-| File | Configuration | Training data | sha256 (prefix) |
-|---|---|---|---|
-| `models/tier1_b7_full.pkl` | concatenated verifier (original) | GO-D4J Lang | see `campaign/models/` |
-| `campaign/models/candidate_F_simplex.pkl` | late-fusion verifier | GO-D4J Lang | `FROZEN.json` |
-| `campaign/models/candidate_S3_text_soeg_exec.pkl` | semantic-evidence verifier | GO-D4J Lang | `FROZEN_S3.json` |
-
-Pickles are scikit-learn objects: load only files from this repository.
+See [`docs/cards/MODEL_CARD.md`](docs/cards/MODEL_CARD.md). Recommended: `campaign/models/candidate_S3_text_soeg_exec.pkl`
+(checksum in `campaign/models/FROZEN_S3.json`). Pickles are scikit-learn objects: load only files from this repository.
 
 ## 14. Citation
 
-See [`CITATION.cff`](CITATION.cff). Manuscript under submission to IEEE Access.
+See [`CITATION.cff`](CITATION.cff). An associated article is under review; its reference will be added on publication.
 
 ## 15. Authors
 
 Meryem Bensaid (IPSS, Mohammed V University in Rabat) · Badr El Khalyly (Faculty of Sciences Ben M'Sik, Hassan II
 University of Casablanca) · Younesse Ouahbi (Mohammadia School of Engineers, Mohammed V University) · Kamal Najem,
 Moulay Lekbir Tahiri Alaoui, Meryem Ennakri (SMARTiLab, EMSI Rabat) · Chaymae Talbi (IPSS, Mohammed V University).
-Affiliations and the corresponding author are **pending confirmation by each author**; contribution statements (CRediT)
-will be added once confirmed.
 
 ## 16. Licence and data availability
 
-Code: MIT. GO-D4J and derived populations: built from Defects4J (MIT) projects under Apache-2.0. The Molinelli et al.
+Code: MIT. GO-D4J and derived populations are built from Defects4J (MIT) projects under Apache-2.0. The Molinelli et al.
 dataset is not redistributed (no licence); the adapter recreates it from the authors' release.
 
 ## 17. Research artifact status
 
 | Item | Status |
 |---|---|
-| CPU experiments, notebooks 01–08, 12–15 | executed, outputs committed |
-| Notebooks 09–11 (encoder, E6 generation, judges) | prepared and validated (syntax, drivers, export round trip); **not executed** |
-| Submission status | **NOT READY — essential evidence missing** until the Colab campaign is imported (rule in `campaign/SUBMISSION_READINESS.md`) |
-| Public repository / release / DOI | **not published** (requires the authors' authorisation) |
-| Colab links | placeholders (see §12) |
+| CPU experiments; notebooks 01–08, 12–15 | executed |
+| Pretrained competitors (UniXcoder head, DeBERTa NLI, Qwen2.5-Coder-1.5B judge) | executed on CPU, pinned revisions |
+| Notebooks 09–11 (encoder channel, open-weight generation, GPU competitors) | prepared and validated; **not executed** |
+| Pre-registrations and freeze points | `campaign/preregistration/`, git tags |
 
 ## Integrity notes
 
 The local engine is inspired by typed decision models such as TypeSafe's Jev; it shares no code, weights, data or
-interface with Jev and makes no claim about it. Genuine LLM oracles of E3/E3b were generated by Claude Opus 5.5 (k = 1;
-Defects4J is likely in its training data). No result is ever produced by a mock backend.
+interface with Jev and makes no claim about it. One population of LLM-generated oracles was generated by Claude Opus 5.5
+(one completion per prompt; Defects4J is likely in its training data). No result is produced by a mock backend.
+Internal population identifiers used in logs and pre-registrations are mapped in `docs/cards/DATASET_CARD.md`.

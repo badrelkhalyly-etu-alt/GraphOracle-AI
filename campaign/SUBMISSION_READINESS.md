@@ -55,3 +55,24 @@ mission of the final directive, so the manuscript cannot yet carry the comparati
   one B7 family (results reported whatever their direction), and E6 is either reported or its non-execution stated.
 * NOT READY remains if notebook 11 cannot be executed.
 The Colab results cannot change any already reported number; the GraphOracle-AI models stay frozen.
+
+## Final status after the consolidation campaign (2026-12-22)
+
+**READY FOR SUBMISSION — CONDITIONAL EMPIRICAL CONTRIBUTION** (pending the authors' confirmations listed below).
+
+Decision by the rule fixed on 2026-12-22 before the competitors were run: ADVANCED status required a Holm-significant
+advantage on FAR@0.40 or FAR at the operating point against **every** executed competitor. Measured: against UniXcoder
+head (ENC), DeBERTa NLI and the Qwen2.5-Coder-1.5B judge, FAR@0.40 and FAR are inconclusive on both corpora
+(closest: judge on corpus II, ΔFAR@0.40 −0.193 [−0.345; −0.033], Holm p = 0.091). → not ADVANCED.
+CONDITIONAL criteria met: ENC, NLI and one judge family executed with pinned revisions; results reported whatever their direction.
+
+| Criterion | Assessment (measured evidence only) |
+|---|---|
+| ORIGINALITY | Verdict/action separation with cost-sensitive break-even analysis, assertion-level semantic evidence graph, pre-registered two-corpus evaluation of oracle verification against pretrained and LLM verifiers. Building blocks (late fusion, calibration, NLI) are standard and not claimed as novel. |
+| EFFECTIVENESS | vs pass/fail, coverage and mutation filtering on both corpora: FAR −0.17/−0.23, FRR −0.43/−0.35, J(5,5) −0.89/−0.84, 100 % bug-revealing oracles kept (Holm p ≤ 0.028). Review rate 0.71/0.67. |
+| SUPERIORITY | Conditional: cheaper than filtering iff errors cost > ≈2.2 reviews; vs ENC/NLI superior on review (both), AURC and J (corpus II); vs judge superior on FRR, J, AURC, MCC (corpus I); no superiority at matched coverage over any competitor; no significant difference between GraphOracle-AI configurations except lower review for SEV. |
+| ROBUSTNESS | Two pre-registered corpora, 6 unseen projects, seeds 5/5 on development; RAC and Bayes rule did not replicate (negative results reported); genuine invalid LLM oracles too rare (1 per population). |
+| REPRODUCIBILITY | Pinned packages and model revisions, frozen models with checksums, write-once predictions, 102/102 manuscript numbers verified against outputs, notebooks 01–08 and 12–15 executed, tests pass. GPU notebooks 09–11 prepared, not executed. |
+
+**Authors must confirm before submission:** author list, affiliations, corresponding author, biographies and photos
+(two photos are low resolution); the generative-AI disclosure paragraph; the LICENSE holder line; push of the repository.
