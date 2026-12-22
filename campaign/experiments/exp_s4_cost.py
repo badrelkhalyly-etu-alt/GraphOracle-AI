@@ -7,7 +7,7 @@ Expected operational cost of a policy pi on a corpus:
 For two policies, J(a) < J(b)  <=>  c_FA (FA_b - FA_a) + c_FR (FR_b - FR_a) > c_HR (HR_a - HR_b).
 Outputs: policy counts, break-even boundaries, cost-regime map (cost-optimal policy per (c_FA, c_FR) with c_HR = 1),
 probability-of-advantage maps from a bug-cluster bootstrap, Pareto frontier in (FA, FR, HR), review-budget curves,
-and figures (paper/figures/cost_*.pdf).
+and figures (results/publication_figures/cost_*.pdf).
 
 Configurations (paper names): CV = concatenated verifier (original); LFV = late-fusion verifier;
 SEV = semantic-evidence verifier. Policies:

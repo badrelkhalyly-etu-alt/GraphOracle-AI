@@ -105,14 +105,14 @@ NB["14_publication_figures_and_tables.ipynb"] = nb([
         obj="Regenerate every campaign figure of the manuscript from stored results.",
         dep="matplotlib, numpy, pandas", hw="CPU, < 1 min",
         inp="campaign/results/EXP-S4-01, EXP-S3-05 (and competitor predictions if present)",
-        out="paper/figures/{cost_regimes,cost_surface3d,cost_budget,e5_risk_coverage}.pdf → results/publication_figures/",
+        out="results/publication_figures/{cost_regimes,cost_surface3d,cost_budget,e5_risk_coverage}.pdf → results/publication_figures/",
         status="Executed in the build environment.")),
     ("code", SETUP),
     ("code", run("campaign/experiments/make_cost_figures.py")),
     ("code", run("campaign/experiments/make_final_figures.py")),
     ("code", '''import shutil
 dst = ROOT / "results/publication_figures"; dst.mkdir(parents=True, exist_ok=True)
-for f in (ROOT / "paper/figures").glob("*.pdf"): shutil.copy2(f, dst / f.name)
+for f in (ROOT / "results/publication_figures").glob("*.pdf"): shutil.copy2(f, dst / f.name)
 print(sorted(p.name for p in dst.iterdir()))'''),
 ])
 

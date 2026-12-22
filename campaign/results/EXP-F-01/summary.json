@@ -7,9 +7,9 @@
   "SEV": "executed (local, frozen)",
   "RR": "executed (local, frozen)",
   "PF+R": "executed (local, frozen)",
-  "B5_encoder_frozen_head": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B5_encoder_frozen_head": "executed (Colab), read from results/advanced_comparisons/B5_encoder_frozen_head/e5_predictions.csv",
   "B5_encoder_finetuned": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
-  "B6_nli": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B6_nli": "executed (Colab), read from results/advanced_comparisons/B6_nli/e5_predictions.csv",
   "B7_judge_qwen": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
   "B7_judge_deepseek": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
   "B7_judge_granite": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
@@ -23,9 +23,11 @@
  "n_bugs": 26,
  "bootstrap": 2000,
  "latency_ms": {
-  "CV": 0.09385254761907293,
-  "LFV": 0.1267247476190072,
-  "SEV": 0.2607749857142088
+  "CV": 0.09132267619060301,
+  "LFV": 0.15851970952369465,
+  "SEV": 0.3350239761906388,
+  "B5_encoder_frozen_head": 323.63621382527145,
+  "B6_nli": 441.079827
  },
  "note": "B2 mutation scores were not computed for E5 (GO_MUTANTS=0 at build; documented in protocol)."
 }

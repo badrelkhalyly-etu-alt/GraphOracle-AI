@@ -1,0 +1,30 @@
+{
+ "candidate_RAC_SEV": {
+  "file": "candidate_RAC_SEV.pkl",
+  "sha256": "f91a28118739713ae9d7c223d44f498aadf35dad59c86e1e9ae975b18e8ad3e1",
+  "channels": [
+   "B5_text",
+   "SOEG",
+   "RAC (cross-encoder/nli-deberta-v3-base@6c749ce)",
+   "X_execOnly"
+  ],
+  "weights": [
+   0.19926625172923162,
+   0.2756578567488554,
+   0.21333799440280238,
+   0.3117378971191106
+  ],
+  "tau_V": 0.7083,
+  "tau_I": 1.0,
+  "soeg_family": "hgb",
+  "rac_family": "lr",
+  "cost_aware_mode": "Bayes action on p when (c_FA, c_FR, c_HR) are supplied"
+ },
+ "selection_evidence": [
+  "EXP-C1-02/03: AURC -0.011 [-0.029; -0.001] vs SEV (raw p 0.044, Holm 0.18); AUC among failing oracles +0.055",
+  "EXP-C3-01: review rate 0.608 vs 0.645 under the frozen rule, bug-revealing kept 0.963 vs 0.960",
+  "EXP-C2-01: Bayes cost rule lowest development J in 3 of 4 cost profiles"
+ ],
+ "frozen_at": "2026-12-22 01:25:35",
+ "seconds": 4.8
+}

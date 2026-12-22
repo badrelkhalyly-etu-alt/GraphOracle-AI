@@ -197,3 +197,49 @@ class SOEGFusionModel:
     def predict_proba(self, insts):
         Z = self.decision_values(insts)
         return self.fusion.predict(Z, np.zeros((len(Z), 1)))
+
+
+class RACSEVFusionModel:
+    """Semantic-evidence verifier augmented with the requirement–assertion consistency (RAC) channel:
+    late fusion of text (B5_text), SOEG, RAC (pretrained NLI entailment/contradiction features) and execution.
+    Thresholds: class-specific (tau_V, tau_I) from inner OOF values, same rule as SOEGFusionModel.
+    Optional cost-aware decision: Bayes action argmin{(1-p) c_FA, p c_FR, c_HR} when costs are supplied."""
+
+    def fit(self, insts, y, groups, seed, rac_cache):
+        from goanalyzer.semantic_graph import soeg_features, SOEG_KEYS
+        from goengine.semantic_nli import RAC
+        from exp_s3_soeg import fit_channel
+        self.keys = list(SOEG_KEYS)
+        self.rac_cache = str(rac_cache)
+        self.ms = M.ProbModel(view="B5_text").fit(insts, y, groups, seed=seed)
+        self.me = M.ProbModel(view="X_execOnly").fit(insts, y, groups, seed=seed)
+        S = np.array([[soeg_features(i)[k] for k in self.keys] for i in insts], float)
+        N = RAC(rac_cache).features(insts)
+        self.md, zd, self.soeg_family = fit_channel(S, y, groups, seed, family="both")
+        self.mr, zr, self.rac_family = fit_channel(N, y, groups, seed, family="both")
+        Zin = np.column_stack([self.ms.z_oof, zd, zr, self.me.z_oof])
+        ok = ~np.isnan(Zin).any(1)
+        self.fusion = Fusion("simplex").fit(Zin[ok], np.zeros((ok.sum(), 1)), y[ok])
+        p_in = self.fusion.predict(Zin[ok], np.zeros((ok.sum(), 1)))
+        self.tau_V, self.tau_I = classwise_thresholds(p_in, y[ok])
+        self.weights = self.fusion.weights(Zin[:1], np.zeros((1, 1)))[0].tolist()
+        return self
+
+    def decision_values(self, insts, rac_cache=None):
+        from goanalyzer.semantic_graph import soeg_features
+        from goengine.semantic_nli import RAC
+        from exp_s3_soeg import dec
+        S = np.array([[soeg_features(i)[k] for k in self.keys] for i in insts], float)
+        N = RAC(rac_cache or self.rac_cache).features(insts)
+        zs = self.ms.clf.decision_function(M._dense(self.ms.family, self.ms._matrix(insts, fit=False)))
+        ze = self.me.clf.decision_function(M._dense(self.me.family, self.me._matrix(insts, fit=False)))
+        return np.column_stack([zs, dec(self.md, S), dec(self.mr, N), ze])
+
+    def predict_proba(self, insts, rac_cache=None):
+        Z = self.decision_values(insts, rac_cache)
+        return self.fusion.predict(Z, np.zeros((len(Z), 1)))
+
+    @staticmethod
+    def bayes_decision(p, c_fa, c_fr, c_hr=1.0):
+        ea, er = (1 - p) * c_fa, p * c_fr
+        return np.where((ea <= er) & (ea <= c_hr), 1.0, np.where((er < ea) & (er <= c_hr), 0.0, np.nan))

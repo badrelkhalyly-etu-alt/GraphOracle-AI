@@ -335,7 +335,7 @@ for tag, cmd, need_gb in JOBS:
     r = subprocess.run([sys.executable, s], capture_output=True, text=True); print(r.stdout[-8000:], r.stderr[-1500:])
 persist("campaign/results/EXP-F-01")'''),
     ("code", export_cell("colab_11_competitors", ["results/advanced_comparisons", "campaign/results/EXP-F-01",
-                                                  "paper/figures/e5_risk_coverage.pdf"])),
+                                                  "results/publication_figures/e5_risk_coverage.pdf"])),
 ])
 
 for name, n in (("09_semantic_encoder_colab.ipynb", n09), ("10_open_weight_llm_generation_colab.ipynb", n10),

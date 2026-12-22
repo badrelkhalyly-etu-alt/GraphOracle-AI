@@ -11,6 +11,7 @@ MOCK_NOT_A_RESULT and are refused by the evaluation harness.
 """
 import argparse
 import hashlib
+import os
 import json
 import re
 import sys
@@ -27,7 +28,9 @@ sys.path.insert(0, str(ROOT / "experiments/advanced"))
 from model_registry import rev  # noqa: E402
 MODELS = {"qwen": "Qwen/Qwen2.5-Coder-7B-Instruct", "deepseek": "deepseek-ai/deepseek-coder-6.7b-instruct",
           "granite": "ibm-granite/granite-8b-code-instruct-4k",
-          "qwen_small_cpu": "Qwen/Qwen2.5-Coder-1.5B-Instruct"}   # amendment A1 (CPU, no quantisation)
+          "qwen_small_cpu": "Qwen/Qwen2.5-Coder-1.5B-Instruct"}   # amendment A2: run through the official GGUF build
+GGUF = {"qwen_small_cpu": ("Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF", "qwen2.5-coder-1.5b-instruct-q8_0.gguf",
+                           "f86cb2c1fa58255f8052cc32aeede1b7482d4361")}
 GEN = {"do_sample": False, "max_new_tokens": 256}
 OUTCOME = {"P": "the assertion passes", "F": "the assertion fails", "E": "an exception is raised"}
 JSON_RE = re.compile(r"\{[^{}]*\}", re.S)
@@ -89,6 +92,21 @@ class HFBackend:
         return self.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
 
 
+class GGUFBackend:
+    """llama.cpp inference of an official GGUF build (amendment A2): greedy, same prompt and chat template."""
+    def __init__(self, repo, fname, revision, threads=2):
+        from huggingface_hub import hf_hub_download
+        from llama_cpp import Llama
+        path = hf_hub_download(repo, fname, revision=revision)
+        self.llm = Llama(model_path=path, n_ctx=4096, n_threads=threads, seed=20261221, verbose=False)
+        self.revision = f"{repo}@{revision}/{fname}"
+
+    def __call__(self, prompt):
+        out = self.llm.create_chat_completion(messages=[{"role": "user", "content": prompt}], temperature=0.0,
+                                              top_p=1.0, top_k=1, max_tokens=GEN["max_new_tokens"], seed=20261221)
+        return out["choices"][0]["message"]["content"]
+
+
 class MockBackend:
     """Deterministic fake used ONLY for unit tests of the bookkeeping; never a result."""
     revision = "mock"
@@ -148,7 +166,8 @@ def main():
         be = MockBackend()
     else:
         out = ROOT / f"results/advanced_comparisons/B7_judge_{a.family}"
-        be = HFBackend(MODELS[a.family], cpu=a.family.endswith("_cpu"))
+        be = (GGUFBackend(*GGUF[a.family], threads=int(os.environ.get("GO_THREADS", "2"))) if a.family in GGUF
+              else HFBackend(MODELS[a.family], cpu=a.family.endswith("_cpu")))
     dev, _ = load([ROOT / "datasets/processed/lang"]); dev, _ = dedupe(dev)
     e5, _ = load([ROOT / "datasets/processed_e5" / p for p in ("cli", "csv", "codec")]); e5, _ = dedupe(e5)
     if a.limit:
@@ -166,7 +185,7 @@ def main():
     info = {"model_id": MODELS[a.family], "revision": be.revision, "generation": GEN, "c_star_dev": cstar,
             "unparsable_dev": int((D.verdict == "UNPARSABLE").sum()), "unparsable_e5": int((E.verdict == "UNPARSABLE").sum()),
             "n_dev": len(D), "n_e5": len(E), "limited_debug_run": bool(a.limit), "backend": a.backend,
-            "cpu_amendment_A1": a.family.endswith("_cpu")}
+            "cpu_amendment": "A2 (GGUF q8_0, llama.cpp)" if a.family in GGUF else None}
     try:
         import torch
         info["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None

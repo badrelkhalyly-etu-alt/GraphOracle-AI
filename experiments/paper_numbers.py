@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes paper/results_macros.tex and copies tables/figures into paper/ so that every number
+"""Writes results_macros.tex and copies tables/figures into the manuscript project (GO_MANUSCRIPT_DIR; the manuscript is not part of this repository) so that every number
 in the manuscript is produced from results/ (no hand-typed results)."""
 import json
 import re
@@ -9,7 +9,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RES, PAP = ROOT / "results", ROOT / "paper"
+import os
+RES, PAP = ROOT / "results", Path(os.environ.get("GO_MANUSCRIPT_DIR", ROOT.parent / "graphoracle-paper"))
 s = pd.read_csv(RES / "tables/summary_mean.csv").set_index("method")
 ci = pd.read_csv(RES / "tables/bootstrap_ci_repeat0.csv").set_index("method")
 ds = json.loads((RES / "processed/dataset_summary.json").read_text())

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Import a Colab results archive: every sha256 is checked and only these prefixes are accepted:
-results/, campaign/results/, experiments/llm_corpus/generated_<family>/, paper/figures/."""
+results/, campaign/results/, experiments/llm_corpus/generated_<family>/."""
 import hashlib, json, sys, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-OK = ("results/", "campaign/results/", "experiments/llm_corpus/generated_", "paper/figures/")
+OK = ("results/", "campaign/results/", "experiments/llm_corpus/generated_")
 z = zipfile.ZipFile(sys.argv[1]); man = json.loads(z.read("MANIFEST.json"))
 for rel, h in man["files"].items():
     p = Path(rel)

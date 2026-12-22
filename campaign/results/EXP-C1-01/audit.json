@@ -1,0 +1,40 @@
+{
+ "HRR": 0.4989622249896222,
+ "share_of_reviews_that_are_green_valid": 0.14891846921797006,
+ "share_of_reviews_that_are_red_valid": 0.19633943427620631,
+ "share_of_reviews_that_are_invalid": 0.6547420965058236,
+ "p_quantiles_green_valid": [
+  0.675,
+  0.702,
+  0.901,
+  0.95,
+  0.986
+ ],
+ "p_quantiles_green_invalid": [
+  0.647,
+  0.68,
+  0.736,
+  0.927,
+  0.989
+ ],
+ "green_invalid_by_variant": {
+  "obs": 61.0
+ },
+ "accepted_invalid_by_variant": {
+  "obs": 43.0,
+  "swap": 2.6666666666666665
+ },
+ "corr_text_soeg": 0.9059977771207908,
+ "corr_text_globalcfg": 0.8781914683787542,
+ "obs_auc": {
+  "A_globalCFG+exec": 0.494,
+  "B_assertCFG+exec": 0.26,
+  "C_deps+exec": 0.418,
+  "D_SOEG+E_text(no exec)": 0.683,
+  "D_SOEG+exec": 0.607,
+  "E_text+exec": 0.576,
+  "F+_integrated(E+D+G+exec)": 0.613,
+  "F_integrated(E+D+exec)": 0.611,
+  "S2_candidate(E+G+exec)": 0.578
+ }
+}

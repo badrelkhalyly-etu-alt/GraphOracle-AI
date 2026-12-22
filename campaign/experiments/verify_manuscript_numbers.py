@@ -8,7 +8,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-TEX = "\n".join((ROOT / "paper" / f).read_text() for f in sorted(p.name for p in (ROOT / "paper").glob("acc_*.tex")))
+import os
+MAN = Path(os.environ.get("GO_MANUSCRIPT_DIR", ROOT.parent / "graphoracle-paper"))
+TEX = "\n".join(p.read_text() for p in sorted(MAN.glob("acc_*.tex")))
 R = ROOT / "campaign/results"
 fails, n = [], 0
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Figures for EXP-S4-01 (cost-sensitive conditional advantage on the fresh confirmatory corpus).
-Plain matplotlib; writes vector PDFs to paper/figures/. All cost coefficients are hypothetical (c_HR = 1)."""
+Plain matplotlib; writes vector PDFs to results/publication_figures/. All cost coefficients are hypothetical (c_HR = 1)."""
 import sys
 from pathlib import Path
 
@@ -13,7 +13,7 @@ from matplotlib.colors import ListedColormap, BoundaryNorm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 R = ROOT / "campaign/results/EXP-S4-01"
-FIG = ROOT / "paper/figures"
+FIG = ROOT / "results/publication_figures"
 FIG.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 8,
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.spines.top": False,

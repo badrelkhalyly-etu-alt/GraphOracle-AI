@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Risk-coverage figure on the confirmatory corpus E5 (frozen predictions of EXP-S3-05) with competitor curves added
 automatically when notebook outputs exist (results/advanced_comparisons/<tag>/e5_predictions.csv with a valid
-RUN_INFO.json). Writes paper/figures/e5_risk_coverage.pdf."""
+RUN_INFO.json). Writes results/publication_figures/e5_risk_coverage.pdf."""
 import json
 from pathlib import Path
 
@@ -12,7 +12,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-FIG = ROOT / "paper/figures"
+FIG = ROOT / "results/publication_figures"
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 7,
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.spines.top": False,
                      "axes.spines.right": False, "pdf.fonttype": 42, "savefig.bbox": "tight",
