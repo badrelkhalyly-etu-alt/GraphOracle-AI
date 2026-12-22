@@ -1,359 +1,373 @@
 population,A,B,endpoint,delta,lo,hi,p_holm,verdict,p_raw
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,FAR,-0.1685,-0.2752,-0.05,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,FRR,-0.4298,-0.5591,-0.3243,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,HRR,0.7048,0.6039,0.7893,0.005,A inferior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,"J(5,5)",-0.8905,-1.3254,-0.5071,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,MCC,0.1251,0.0434,0.2211,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,FAR,-0.1685,-0.2752,-0.05,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,HRR,0.119,0.0232,0.1882,0.069,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,"J(5,5)",-0.2381,-0.4822,0.0113,0.1359,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,MCC,0.4943,0.3031,0.6764,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,FAR,-0.1685,-0.2752,-0.05,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,FRR,-0.4298,-0.5591,-0.3243,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,HRR,0.7048,0.6039,0.7893,0.005,A inferior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,"J(5,5)",-0.8905,-1.3254,-0.5071,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,MCC,0.1251,0.0434,0.2211,0.005,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,FAR@0.40,-0.0225,-0.0706,0.0299,0.9895,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,FAR,0.0337,0.0,0.0893,0.5047,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,HRR,-0.2524,-0.3556,-0.1683,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,"J(5,5)",-0.181,-0.2983,-0.0674,0.018,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,AURC,0.0415,-0.0081,0.0699,0.5047,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,MCC,-0.0468,-0.1516,0.0264,0.6627,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,FAR@0.40,-0.0112,-0.0354,0.0469,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,FAR,0.0225,0.0,0.0727,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,FRR,-0.0083,-0.0294,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,HRR,-0.1952,-0.2786,-0.1228,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,"J(5,5)",-0.1714,-0.2908,-0.0547,0.03,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,AURC,-0.0023,-0.081,0.0459,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,MCC,0.0772,-0.0045,0.2032,0.4198,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,FAR@0.40,-0.0225,-0.1177,0.0471,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,FAR,-0.0337,-0.1642,0.0694,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,HRR,-0.081,-0.1818,0.0358,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,"J(5,5)",-0.1524,-0.3412,0.0208,0.6717,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,AURC,-0.016,-0.1164,0.0374,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,MCC,0.0284,-0.1519,0.2401,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",FAR@0.40,-0.0225,-0.1177,0.0471,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",FAR,-0.0112,-0.0988,0.0694,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",FRR,-0.0579,-0.1442,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",HRR,0.0,-0.15,0.1237,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)","J(5,5)",-0.1905,-0.3514,0.0076,0.4898,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",AURC,-0.016,-0.1164,0.0374,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",MCC,0.0284,-0.1519,0.2401,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",FAR,0.0337,0.0,0.0893,0.5047,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",FRR,-0.0579,-0.1442,0.0,0.9435,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",HRR,-0.1619,-0.3026,-0.0264,0.078,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)","J(5,5)",-0.2571,-0.4106,-0.0732,0.042,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",AURC,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",MCC,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,FAR@0.40,-0.0337,-0.125,0.0597,0.9335,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,FAR,0.0225,-0.0154,0.0889,0.9335,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,FRR,-0.0413,-0.1075,0.0,0.8516,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,HRR,-0.1238,-0.2308,-0.0337,0.021,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,"J(5,5)",-0.1952,-0.387,0.0,0.2799,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,AURC,-0.1443,-0.2715,-0.0339,0.078,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,MCC,0.2182,-0.1021,0.4692,0.8516,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,FAR@0.40,0.0225,-0.0633,0.0667,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,FAR,0.0337,0.0,0.0893,0.7066,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,FRR,-0.0083,-0.0294,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,HRR,0.1333,-0.1182,0.4055,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,"J(5,5)",0.181,-0.0952,0.464,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,AURC,0.0924,-0.0399,0.1749,0.9415,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,MCC,-0.0998,-0.3375,0.1276,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,FAR@0.40,-0.0112,-0.092,0.05,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,FAR,0.0337,0.0,0.0893,0.3028,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,HRR,-0.2952,-0.3961,-0.2107,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,"J(5,5)",-0.2238,-0.3427,-0.0996,0.01,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,AURC,-0.2791,-0.4459,-0.1688,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,MCC,0.4517,0.1872,0.7096,0.02,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,FAR@0.40,0.0225,0.0,0.0625,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,FAR,0.0337,0.0,0.0893,0.3028,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,HRR,-0.2952,-0.3961,-0.2107,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,"J(5,5)",-0.2238,-0.3427,-0.0996,0.01,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,AURC,-0.3542,-0.4828,-0.2113,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,MCC,0.2244,0.0463,0.417,0.044,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,FAR@0.40,-0.191,-0.2936,-0.0495,0.012,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,FAR,-0.2022,-0.2955,-0.0899,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,FRR,-0.0413,-0.0943,0.0,0.077,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,HRR,0.2,0.0651,0.3608,0.02,A inferior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,"J(5,5)",-0.3476,-0.6008,-0.0556,0.036,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,AURC,-0.1073,-0.2089,-0.0262,0.02,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,MCC,0.168,0.0516,0.28,0.027,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,FAR@0.40,0.0112,-0.0345,0.0612,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,FAR,0.0225,-0.0253,0.0822,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,HRR,-0.2286,-0.3174,-0.1493,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,"J(5,5)",-0.181,-0.2932,-0.0617,0.02,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,AURC,-0.2995,-0.4423,-0.1796,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,MCC,0.335,0.163,0.5242,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,FAR@0.40,-0.0899,-0.2021,0.0274,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,FAR,-0.0899,-0.2052,0.0,1.0,inconclusive,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,FRR,-0.2149,-0.3806,-0.0825,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,HRR,0.2476,0.0957,0.3819,0.007,A inferior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,"J(5,5)",-0.5619,-0.8829,-0.2596,0.007,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,AURC,-0.1421,-0.3167,-0.0522,0.012,A superior,
-"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,MCC,0.2268,0.1083,0.3492,0.012,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,FAR,-0.241,-0.43,-0.0454,0.014,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,FRR,-0.3446,-0.5263,-0.2222,0.005,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,HRR,0.71,0.5943,0.7995,0.005,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,"J(5,5)",-0.8268,-1.5972,-0.2383,0.006,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,MCC,0.0034,-0.0833,0.128,0.9395,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,FAR,-0.241,-0.43,-0.0454,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,HRR,0.2294,0.1173,0.2971,0.01,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,"J(5,5)",-0.2035,-0.6172,0.1357,0.7696,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,MCC,0.3667,0.0755,0.6277,0.033,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,FAR,-0.241,-0.43,-0.0454,0.014,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,FRR,-0.3446,-0.5263,-0.2222,0.005,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,HRR,0.71,0.5943,0.7995,0.005,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,"J(5,5)",-0.8268,-1.5972,-0.2383,0.006,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,MCC,0.0034,-0.0833,0.128,0.9395,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,FAR@0.40,-0.0361,-0.1129,0.0,0.5397,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,FAR,0.012,-0.0294,0.0702,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,HRR,-0.0476,-0.1154,0.0123,0.5397,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,"J(5,5)",-0.026,-0.1105,0.0599,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,AURC,0.034,-0.004,0.0728,0.5397,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,MCC,-0.0746,-0.1584,0.0019,0.4058,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,FAR@0.40,0.0,-0.072,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,FAR,0.0241,0.0,0.087,0.9195,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,FRR,-0.0541,-0.1057,0.0,0.5317,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,HRR,-0.0216,-0.1529,0.0953,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,"J(5,5)",-0.1515,-0.2735,0.0154,0.5317,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,AURC,0.0059,-0.0307,0.0436,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,MCC,-0.0748,-0.1515,0.007,0.5317,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,FAR@0.40,0.0,0.0,0.0105,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,FAR,-0.012,-0.0536,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,HRR,0.039,-0.0049,0.0932,0.7556,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,"J(5,5)",0.0173,-0.0506,0.0693,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,AURC,-0.0013,-0.0392,0.0255,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,MCC,-0.0534,-0.1228,0.0395,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",FAR,0.0241,0.0,0.087,0.9195,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",FRR,-0.1284,-0.2338,-0.037,0.014,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",HRR,0.1688,0.0457,0.2607,0.096,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)","J(5,5)",-0.1991,-0.4381,0.0654,0.6897,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",AURC,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",MCC,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0105,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",FAR,0.0241,0.0,0.087,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",FRR,-0.0473,-0.0993,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",HRR,-0.0216,-0.1354,0.0701,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)","J(5,5)",-0.1299,-0.2689,0.0361,0.8536,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",AURC,-0.0013,-0.0392,0.0255,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",MCC,-0.0534,-0.1228,0.0395,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,FAR,-0.241,-0.43,-0.0454,0.014,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,FRR,-0.3446,-0.5263,-0.2222,0.005,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,HRR,0.71,0.5943,0.7995,0.005,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,"J(5,5)",-0.8268,-1.5972,-0.2383,0.006,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,MCC,0.0034,-0.0833,0.128,0.9395,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,FAR@0.40,-0.0241,-0.0968,0.0435,0.8336,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,FAR,0.0361,0.0,0.1035,0.1399,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,FRR,-0.0541,-0.1225,-0.007,0.1,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,HRR,-0.1905,-0.3469,-0.0609,0.015,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,"J(5,5)",-0.2987,-0.4571,-0.1548,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,AURC,-0.2771,-0.389,-0.168,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,MCC,0.2526,0.0289,0.4692,0.1,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,FAR@0.40,-0.012,-0.0455,0.0357,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,FAR,0.0361,0.0,0.1035,0.2799,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,HRR,-0.29,-0.4057,-0.2005,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,"J(5,5)",-0.2251,-0.335,-0.1165,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,AURC,-0.32,-0.507,-0.1468,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,MCC,0.1326,-0.1924,0.4778,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,FAR@0.40,0.012,-0.0204,0.0465,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,FAR,0.0361,0.0,0.1035,0.2399,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,HRR,-0.29,-0.4057,-0.2005,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,"J(5,5)",-0.2251,-0.335,-0.1165,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,AURC,-0.4833,-0.6147,-0.3019,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,MCC,0.2869,-0.0078,0.5733,0.2399,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,FAR@0.40,-0.2289,-0.4037,-0.0339,0.1749,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,FAR,-0.2169,-0.4035,0.0,0.3418,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,HRR,0.1126,-0.0184,0.205,0.3498,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,"J(5,5)",-0.2771,-0.6402,0.0139,0.3498,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,AURC,-0.1292,-0.2176,0.0081,0.3498,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,MCC,0.1179,-0.0174,0.2609,0.3498,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,FAR@0.40,-0.0361,-0.125,0.0303,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,FAR,-0.012,-0.1013,0.079,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,HRR,-0.1645,-0.2594,-0.0876,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,"J(5,5)",-0.1861,-0.3122,-0.0592,0.024,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,AURC,-0.179,-0.2864,-0.0816,0.025,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,MCC,0.0699,-0.2365,0.3679,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,FAR@0.40,-0.1928,-0.3445,-0.0328,0.065,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,FAR,-0.2048,-0.3448,-0.0454,0.042,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,FRR,-0.0203,-0.0575,0.0,0.3478,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,HRR,0.1991,0.0892,0.2786,0.014,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,"J(5,5)",-0.2338,-0.5744,0.0468,0.3868,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,AURC,-0.1151,-0.1888,0.0446,0.5797,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,MCC,0.0527,-0.0496,0.1967,0.5797,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,FAR,-0.2289,-0.4167,-0.0238,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,FRR,-0.3446,-0.5263,-0.2222,0.005,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,HRR,0.671,0.5429,0.7712,0.005,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,"J(5,5)",-0.8442,-1.5878,-0.2767,0.006,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,MCC,0.0568,0.0069,0.1424,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,FAR,-0.2289,-0.4167,-0.0238,0.081,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,HRR,0.1905,0.0612,0.2723,0.03,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,"J(5,5)",-0.2208,-0.6332,0.1144,0.6137,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,MCC,0.4201,0.102,0.6799,0.03,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,FAR,-0.2289,-0.4167,-0.0238,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,FRR,-0.3446,-0.5263,-0.2222,0.005,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,HRR,0.671,0.5429,0.7712,0.005,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,"J(5,5)",-0.8442,-1.5878,-0.2767,0.006,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,MCC,0.0568,0.0069,0.1424,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,FAR@0.40,-0.0361,-0.1143,0.0,0.4598,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,FAR,0.0241,-0.0204,0.1,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,HRR,-0.0866,-0.162,-0.0319,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,"J(5,5)",-0.0433,-0.1304,0.0487,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,AURC,0.0354,0.0035,0.0757,0.1619,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,MCC,-0.0212,-0.1047,0.0377,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,FAR@0.40,0.0,-0.0732,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,FAR,0.0361,0.0,0.1163,0.5037,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,FRR,-0.0541,-0.1057,0.0,0.5037,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,HRR,-0.0606,-0.2252,0.0735,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,"J(5,5)",-0.1688,-0.2941,0.0,0.3988,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,AURC,0.0072,-0.0193,0.0458,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,MCC,-0.0214,-0.085,0.0218,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",FAR@0.40,0.0,-0.0105,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",FAR,0.0361,0.0,0.1163,0.5217,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",FRR,-0.1284,-0.2338,-0.037,0.014,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",HRR,0.1299,-0.0168,0.2369,0.5217,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)","J(5,5)",-0.2165,-0.4454,0.036,0.5217,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",AURC,0.0013,-0.0255,0.0392,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",MCC,0.0534,-0.0395,0.1228,0.6477,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",FAR,0.0361,0.0,0.1163,0.6087,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",FRR,-0.0473,-0.0993,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",HRR,-0.0606,-0.1921,0.0485,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)","J(5,5)",-0.1472,-0.2808,0.0204,0.6087,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",AURC,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",MCC,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,FAR,-0.2289,-0.4167,-0.0238,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,FRR,-0.3446,-0.5263,-0.2222,0.005,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,HRR,0.671,0.5429,0.7712,0.005,A inferior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,"J(5,5)",-0.8442,-1.5878,-0.2767,0.006,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,MCC,0.0568,0.0069,0.1424,0.028,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,FAR@0.40,-0.0241,-0.0968,0.0392,0.8286,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,FAR,0.0482,0.0102,0.1333,0.088,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,FRR,-0.0541,-0.1225,-0.007,0.088,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,HRR,-0.2294,-0.4,-0.0876,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,"J(5,5)",-0.316,-0.4789,-0.1558,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,AURC,-0.2758,-0.4139,-0.1403,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,MCC,0.306,0.0357,0.5433,0.088,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,FAR@0.40,-0.012,-0.0455,0.0323,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,FAR,0.0482,0.0102,0.1333,0.096,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,HRR,-0.329,-0.4571,-0.2288,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,"J(5,5)",-0.2424,-0.3663,-0.1067,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,AURC,-0.3187,-0.5163,-0.1179,0.01,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,MCC,0.186,-0.1529,0.5225,0.8876,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,FAR@0.40,0.012,-0.0208,0.0435,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,FAR,0.0482,0.0102,0.1333,0.096,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,HRR,-0.329,-0.4571,-0.2288,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,"J(5,5)",-0.2424,-0.3663,-0.1067,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,AURC,-0.4819,-0.6284,-0.2734,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,MCC,0.3403,0.0242,0.6472,0.1109,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,FAR@0.40,-0.2289,-0.4037,-0.0357,0.1679,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,FAR,-0.2048,-0.394,0.0267,0.3448,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,HRR,0.0736,-0.0738,0.1776,0.6337,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,"J(5,5)",-0.2944,-0.6528,0.0172,0.3238,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,AURC,-0.1279,-0.2085,0.0011,0.2799,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,MCC,0.1713,0.018,0.2976,0.1679,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,FAR@0.40,-0.0361,-0.125,0.0297,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,FAR,0.0,-0.0935,0.1034,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,FRR,0.0,0.0,0.0,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,HRR,-0.2035,-0.2937,-0.135,0.007,A superior,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,"J(5,5)",-0.2035,-0.359,-0.0474,0.065,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,AURC,-0.1777,-0.2956,-0.0601,0.054,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,MCC,0.1233,-0.2105,0.426,1.0,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,FAR@0.40,-0.1928,-0.3448,-0.0328,0.091,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,FAR,-0.1928,-0.3333,-0.0238,0.1079,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,FRR,-0.0203,-0.0575,0.0,0.2609,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,HRR,0.1602,0.0311,0.2471,0.1,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,"J(5,5)",-0.2511,-0.575,0.0235,0.2609,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,AURC,-0.1138,-0.1837,0.0408,0.2629,inconclusive,
-"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,MCC,0.1061,0.0261,0.2161,0.091,inconclusive,
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF,HRR,0.8252,0.1667,0.9508,0.0025,A inferior,0.0005
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF,"J(5,5)",0.9223,0.5348,1.0682,0.006,A inferior,0.0015
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF,MCC,-0.0602,-0.3305,0.0,0.7046,inconclusive,0.2349
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF+R,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF+R,HRR,0.0097,-0.0952,0.0484,1.0,inconclusive,0.6807
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF+R,"J(5,5)",0.1068,0.0256,0.5485,0.8816,inconclusive,0.2204
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,PF+R,MCC,0.9398,0.6695,1.0,0.0025,A superior,0.0005
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,HRR,-0.1165,-0.7,-0.0076,1.0,inconclusive,0.3918
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,"J(5,5)",-0.0194,-0.32,0.1649,1.0,inconclusive,0.7966
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,MCC,0.0528,0.0,0.1294,1.0,inconclusive,0.2009
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,AURC,-0.0123,-0.0284,0.0893,1.0,inconclusive,0.3968
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,CV,FAR@0.40,-0.0119,-0.029,0.1111,1.0,inconclusive,0.3153
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,HRR,-0.0874,-0.5938,0.0,1.0,inconclusive,0.4513
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,"J(5,5)",0.0097,-0.2814,0.2787,1.0,inconclusive,0.8921
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,MCC,0.0997,0.0,0.579,1.0,inconclusive,0.3738
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,AURC,-0.0002,-0.021,0.0733,1.0,inconclusive,0.9905
-"E6-conf (Cli, Csv, Codec; bugs not in corpus I)",SEV,LFV,FAR@0.40,0.0,0.0,0.1667,1.0,inconclusive,1.0
-E6-conf overlap (bugs also in corpus I),SEV,PF,FAR,0.1818,0.025,0.5833,0.3823,inconclusive,0.1274
-E6-conf overlap (bugs also in corpus I),SEV,PF,FRR,-0.15,-0.35,-0.0351,0.2299,inconclusive,0.0575
-E6-conf overlap (bugs also in corpus I),SEV,PF,HRR,0.378,0.1731,0.6575,0.02,A inferior,0.004
-E6-conf overlap (bugs also in corpus I),SEV,PF,"J(5,5)",0.0732,-0.4344,0.6286,1.0,inconclusive,0.7676
-E6-conf overlap (bugs also in corpus I),SEV,PF,MCC,-0.0507,-0.3245,0.1121,1.0,inconclusive,0.5962
-E6-conf overlap (bugs also in corpus I),SEV,PF+R,FAR,0.1818,0.025,0.5833,0.3823,inconclusive,0.1274
-E6-conf overlap (bugs also in corpus I),SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-E6-conf overlap (bugs also in corpus I),SEV,PF+R,HRR,0.0122,-0.0851,0.0645,1.0,inconclusive,0.7341
-E6-conf overlap (bugs also in corpus I),SEV,PF+R,"J(5,5)",0.2561,0.0594,0.5884,0.2959,inconclusive,0.074
-E6-conf overlap (bugs also in corpus I),SEV,PF+R,MCC,0.6894,0.3357,0.8901,0.0025,A superior,0.0005
-E6-conf overlap (bugs also in corpus I),SEV,CV,FAR,0.2273,0.0555,0.6429,0.4558,inconclusive,0.076
-E6-conf overlap (bugs also in corpus I),SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-E6-conf overlap (bugs also in corpus I),SEV,CV,HRR,-0.3171,-0.5,-0.1122,0.0035,A superior,0.0005
-E6-conf overlap (bugs also in corpus I),SEV,CV,"J(5,5)",-0.0122,-0.2162,0.3684,1.0,inconclusive,0.941
-E6-conf overlap (bugs also in corpus I),SEV,CV,MCC,0.0259,0.0,0.0968,1.0,inconclusive,0.4883
-E6-conf overlap (bugs also in corpus I),SEV,CV,AURC,0.0144,0.0006,0.0451,0.7796,inconclusive,0.1559
-E6-conf overlap (bugs also in corpus I),SEV,CV,FAR@0.40,0.0,0.0,0.1053,1.0,inconclusive,1.0
-E6-conf overlap (bugs also in corpus I),SEV,LFV,FAR,0.2273,0.0555,0.6429,0.4558,inconclusive,0.076
-E6-conf overlap (bugs also in corpus I),SEV,LFV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-E6-conf overlap (bugs also in corpus I),SEV,LFV,HRR,-0.4146,-0.6667,-0.1549,0.0035,A superior,0.0005
-E6-conf overlap (bugs also in corpus I),SEV,LFV,"J(5,5)",-0.1098,-0.3678,0.2813,1.0,inconclusive,0.4988
-E6-conf overlap (bugs also in corpus I),SEV,LFV,MCC,0.3058,-0.0546,0.8825,1.0,inconclusive,0.2529
-E6-conf overlap (bugs also in corpus I),SEV,LFV,AURC,-0.0259,-0.1805,0.0442,1.0,inconclusive,0.5672
-E6-conf overlap (bugs also in corpus I),SEV,LFV,FAR@0.40,0.0,-0.15,0.1035,1.0,inconclusive,1.0
-"E6-dev (Lang, Math; development data)",SEV,PF,FAR,0.0196,0.0,0.1,0.5277,inconclusive,0.5277
-"E6-dev (Lang, Math; development data)",SEV,PF,FRR,-0.0573,-0.1627,0.0,0.5187,inconclusive,0.2179
-"E6-dev (Lang, Math; development data)",SEV,PF,HRR,0.5288,0.2601,0.7746,0.0025,A inferior,0.0005
-"E6-dev (Lang, Math; development data)",SEV,PF,"J(5,5)",0.3365,-0.0098,0.6758,0.2219,inconclusive,0.0555
-"E6-dev (Lang, Math; development data)",SEV,PF,MCC,-0.0564,-0.1243,0.0,0.5187,inconclusive,0.1729
-"E6-dev (Lang, Math; development data)",SEV,PF+R,FAR,0.0196,0.0,0.1,1.0,inconclusive,0.5277
-"E6-dev (Lang, Math; development data)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-dev (Lang, Math; development data)",SEV,PF+R,HRR,0.2596,0.075,0.4634,0.018,A inferior,0.006
-"E6-dev (Lang, Math; development data)",SEV,PF+R,"J(5,5)",0.2837,0.1052,0.4899,0.01,A inferior,0.0025
-"E6-dev (Lang, Math; development data)",SEV,PF+R,MCC,0.7818,0.6538,0.9146,0.0025,A superior,0.0005
-"E6-dev (Lang, Math; development data)",SEV,CV,FAR,0.098,0.0,0.32,0.9925,inconclusive,0.2424
-"E6-dev (Lang, Math; development data)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-dev (Lang, Math; development data)",SEV,CV,HRR,-0.3365,-0.597,-0.1188,0.0525,inconclusive,0.0075
-"E6-dev (Lang, Math; development data)",SEV,CV,"J(5,5)",-0.2163,-0.5162,0.0968,0.9925,inconclusive,0.1919
-"E6-dev (Lang, Math; development data)",SEV,CV,MCC,0.01,-0.0946,0.1754,1.0,inconclusive,0.8166
-"E6-dev (Lang, Math; development data)",SEV,CV,AURC,0.0326,-0.0079,0.0865,0.9925,inconclusive,0.1654
-"E6-dev (Lang, Math; development data)",SEV,CV,FAR@0.40,0.0,-0.1273,0.0455,1.0,inconclusive,1.0
-"E6-dev (Lang, Math; development data)",SEV,LFV,FAR,0.098,0.0,0.32,1.0,inconclusive,0.2424
-"E6-dev (Lang, Math; development data)",SEV,LFV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
-"E6-dev (Lang, Math; development data)",SEV,LFV,HRR,-0.2308,-0.558,0.0842,1.0,inconclusive,0.1794
-"E6-dev (Lang, Math; development data)",SEV,LFV,"J(5,5)",-0.1106,-0.4714,0.2487,1.0,inconclusive,0.5887
-"E6-dev (Lang, Math; development data)",SEV,LFV,MCC,0.0372,-0.0197,0.1589,1.0,inconclusive,0.3548
-"E6-dev (Lang, Math; development data)",SEV,LFV,AURC,0.035,-0.0207,0.1049,1.0,inconclusive,0.2184
-"E6-dev (Lang, Math; development data)",SEV,LFV,FAR@0.40,0.0,0.0,0.075,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,FAR,-0.1685393258426966,-0.2752326818242255,-0.05,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,FRR,-0.4297520661157025,-0.5590617910049379,-0.3243180680680681,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,HRR,0.7047619047619048,0.6038539499174859,0.7892616354936929,0.0049975012493753,A inferior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,"J(5,5)",-0.8904761904761905,-1.325397957305852,-0.5070976076555029,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF,MCC,0.1251405588792996,0.0433530572936307,0.2211302351396028,0.0049975012493753,A superior,0.0029985007496251
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,FAR,-0.1685393258426966,-0.2752326818242255,-0.05,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,HRR,0.119047619047619,0.0232208666920829,0.1881720430107527,0.0689655172413793,inconclusive,0.0229885057471264
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,"J(5,5)",-0.238095238095238,-0.4822139403302503,0.0112861820075896,0.1359320339830085,inconclusive,0.0679660169915042
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,PF+R,MCC,0.4943086890154073,0.3030955663331866,0.6764115189353862,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,FAR,-0.1685393258426966,-0.2752326818242255,-0.05,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,FRR,-0.4297520661157025,-0.5590617910049379,-0.3243180680680681,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,HRR,0.7047619047619048,0.6038539499174859,0.7892616354936929,0.0049975012493753,A inferior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,"J(5,5)",-0.8904761904761905,-1.325397957305852,-0.5070976076555029,0.0049975012493753,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,COV,MCC,0.1251405588792996,0.0433530572936307,0.2211302351396028,0.0049975012493753,A superior,0.0029985007496251
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,FAR@0.40,-0.0224719101123595,-0.0705898337595908,0.0298544776119402,0.9895052473763118,inconclusive,0.4947526236881559
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,FAR,0.0337078651685393,0.0,0.0892857142857142,0.5047476261869065,inconclusive,0.1009495252373813
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,HRR,-0.2523809523809524,-0.355559284116331,-0.1682525120139799,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,"J(5,5)",-0.1809523809523809,-0.2983436553199073,-0.0673661305100275,0.0179910044977511,A superior,0.0029985007496251
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,AURC,0.041491879280806,-0.008081486843833,0.0699491422247761,0.5047476261869065,inconclusive,0.1059470264867566
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,CV,MCC,-0.0467754170107061,-0.1516343527673871,0.026357832536463,0.6626686656671664,inconclusive,0.2208895552223888
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,FAR@0.40,-0.0112359550561797,-0.0354061314791403,0.046875,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,FAR,0.0224719101123595,0.0,0.0727272727272727,1.0,inconclusive,0.2708645677161419
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,FRR,-0.0082644628099173,-0.0294117647058823,0.0,1.0,inconclusive,0.7476261869065467
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,HRR,-0.1952380952380952,-0.2785743559718969,-0.1228054341630249,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,"J(5,5)",-0.1714285714285713,-0.290802304964539,-0.0546808567176871,0.0299850074962518,A superior,0.0049975012493753
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,AURC,-0.00226917502253,-0.0810194150856425,0.0458651938229278,1.0,inconclusive,0.944527736131934
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,LFV,MCC,0.0771783083221082,-0.0045493219959323,0.2031997969195903,0.4197901049475262,inconclusive,0.0839580209895052
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,FAR@0.40,-0.0224719101123595,-0.117662871600253,0.0470588235294117,1.0,inconclusive,0.5807096451774113
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,FAR,-0.0337078651685393,-0.1642412935323383,0.0694444444444444,1.0,inconclusive,0.7296351824087957
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,HRR,-0.0809523809523808,-0.1818181818181817,0.0357589285714283,1.0,inconclusive,0.175912043978011
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,"J(5,5)",-0.1523809523809524,-0.3412380071668016,0.0208360602094241,0.671664167916042,inconclusive,0.095952023988006
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,AURC,-0.0159725790807189,-0.1164439382265994,0.0373787471597572,1.0,inconclusive,0.5657171414292853
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,RAC-SEV,MCC,0.0283627216828029,-0.1519382490956693,0.2400624438451364,1.0,inconclusive,0.8085957021489255
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",FAR@0.40,-0.0224719101123595,-0.117662871600253,0.0470588235294117,1.0,inconclusive,0.5807096451774113
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",FAR,-0.0112359550561797,-0.0987715438210487,0.0694444444444444,1.0,inconclusive,0.9665167416291854
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",FRR,-0.0578512396694214,-0.1441532573035463,0.0,1.0,inconclusive,0.2358820589705147
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",HRR,0.0,-0.1500064766839378,0.1237435567010307,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)","J(5,5)",-0.1904761904761904,-0.3513690656949083,0.007595377332219,0.4897551224387806,inconclusive,0.0699650174912543
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",AURC,-0.0159725790807189,-0.1164439382265994,0.0373787471597572,1.0,inconclusive,0.5657171414292853
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"RAC-SEV-Bayes(5,5)",MCC,0.0283627216828029,-0.1519382490956693,0.2400624438451364,1.0,inconclusive,0.8085957021489255
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",FAR,0.0337078651685393,0.0,0.0892857142857142,0.5047476261869065,inconclusive,0.1009495252373813
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",FRR,-0.0578512396694214,-0.1441532573035463,0.0,0.9435282358820588,inconclusive,0.2358820589705147
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",HRR,-0.1619047619047618,-0.3026372180451128,-0.0263835998984514,0.0779610194902548,inconclusive,0.0129935032483758
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)","J(5,5)",-0.2571428571428572,-0.4105727351916376,-0.0731662809328823,0.0419790104947526,A superior,0.0059970014992503
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",AURC,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,"SEV-Bayes(5,5)",MCC,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,FAR@0.40,-0.0337078651685393,-0.1250246062992126,0.0597014925373134,0.9335332333833084,inconclusive,0.7296351824087957
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,FAR,0.0224719101123595,-0.0153968253968253,0.0888988095238094,0.9335332333833084,inconclusive,0.4667666166916541
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,FRR,-0.0413223140495867,-0.1075347881087919,0.0,0.8515742128935532,inconclusive,0.2438780609695152
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,HRR,-0.1238095238095238,-0.2307795698924731,-0.0337031573661415,0.0209895052473763,A superior,0.0029985007496251
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,"J(5,5)",-0.1952380952380952,-0.3869764862466726,0.0,0.2798600699650175,inconclusive,0.0559720139930035
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,AURC,-0.1442677394406712,-0.2715312460087588,-0.0339054740248552,0.0779610194902548,inconclusive,0.0129935032483758
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_frozen_head,MCC,0.2181883388811983,-0.1020728159824703,0.4692243350733945,0.8515742128935532,inconclusive,0.2128935532233883
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,FAR@0.40,0.0224719101123595,-0.0632961623467952,0.0666666666666666,1.0,inconclusive,0.6786606696651675
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,FAR,0.0337078651685393,0.0,0.0892857142857142,0.7066466766616691,inconclusive,0.1009495252373813
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,FRR,-0.0082644628099173,-0.0294117647058823,0.0,1.0,inconclusive,0.7136431784107946
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,HRR,0.1333333333333334,-0.1182370376555064,0.4055305939580133,1.0,inconclusive,0.3588205897051474
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,"J(5,5)",0.1809523809523809,-0.0952475811041548,0.4639762392724477,1.0,inconclusive,0.2258870564717641
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,AURC,0.0924366595668434,-0.0398739905332232,0.1748608394235832,0.9415292353823088,inconclusive,0.1569215392303848
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B5_encoder_finetuned,MCC,-0.0998131638488199,-0.3375303108113052,0.1275844261090641,1.0,inconclusive,0.3348325837081459
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,FAR@0.40,-0.0112359550561797,-0.091966096783541,0.05001582278481,1.0,inconclusive,0.7796101949025487
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,FAR,0.0337078651685393,0.0,0.0892857142857142,0.3028485757121439,inconclusive,0.1009495252373813
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,HRR,-0.2952380952380952,-0.3961460500825141,-0.2107383645063071,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,"J(5,5)",-0.2238095238095238,-0.3427006420545745,-0.0996109088312986,0.0099950024987506,A superior,0.0019990004997501
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,AURC,-0.2790724864472192,-0.445903482838101,-0.1688439290340721,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B6_nli,MCC,0.4517252965384176,0.1872102622062449,0.7095957040886078,0.0199900049975012,A superior,0.0049975012493753
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,FAR@0.40,0.0224719101123595,0.0,0.0625,1.0,inconclusive,0.7076461769115442
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,FAR,0.0337078651685393,0.0,0.0892857142857142,0.3028485757121439,inconclusive,0.1009495252373813
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,HRR,-0.2952380952380952,-0.3961460500825141,-0.2107383645063071,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,"J(5,5)",-0.2238095238095238,-0.3427006420545745,-0.0996109088312986,0.0099950024987506,A superior,0.0019990004997501
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,AURC,-0.3542234421305887,-0.4827958297811924,-0.2112516655571819,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen,MCC,0.2243876440604021,0.0463120433327211,0.416953519773562,0.0439780109945027,A superior,0.0109945027486256
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,FAR@0.40,-0.1910112359550561,-0.2935914732865623,-0.0494868389277953,0.0119940029985007,A superior,0.0019990004997501
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,FAR,-0.2022471910112359,-0.2954755892255892,-0.0898876404494382,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,FRR,-0.0413223140495867,-0.0943396226415094,0.0,0.0769615192403798,inconclusive,0.0769615192403798
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,HRR,0.2,0.06508316008316,0.3608345419622907,0.0199900049975012,A inferior,0.0049975012493753
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,"J(5,5)",-0.3476190476190476,-0.6007687672712918,-0.0555555555555555,0.0359820089955022,A superior,0.0179910044977511
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,AURC,-0.1072991839536169,-0.2088983488966968,-0.0261626069807295,0.0199900049975012,A superior,0.0039980009995002
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_deepseek,MCC,0.1679977399044609,0.0515696196249034,0.2799691158929756,0.0269865067466266,A superior,0.0089955022488755
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,FAR@0.40,0.0112359550561797,-0.0344827586206896,0.0612323390894819,1.0,inconclusive,0.9775112443778112
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,FAR,0.0224719101123595,-0.0253164556962025,0.082220319634703,1.0,inconclusive,0.463768115942029
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,HRR,-0.2285714285714285,-0.3173695263501432,-0.1493137254901961,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,"J(5,5)",-0.1809523809523809,-0.2932405640968091,-0.0617254695453747,0.0199900049975012,A superior,0.0049975012493753
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,AURC,-0.299495948922902,-0.4422761380766575,-0.1795790874406488,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_granite,MCC,0.3349808339470385,0.1630216870257027,0.5241597972337134,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,FAR@0.40,-0.0898876404494382,-0.2021339918946302,0.0274067732115676,1.0,inconclusive,0.5817091454272864
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,FAR,-0.0898876404494382,-0.2051612903225806,0.0,1.0,inconclusive,0.672663668165917
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,FRR,-0.2148760330578512,-0.380553781589271,-0.0824615514618895,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,HRR,0.2476190476190476,0.0957121749408983,0.3819173646007817,0.0069965017491254,A inferior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,"J(5,5)",-0.5619047619047618,-0.8829004953590152,-0.2596393806141241,0.0069965017491254,A superior,0.000999500249875
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,AURC,-0.1421363235034412,-0.3166515016607488,-0.0521924213464627,0.0119940029985007,A superior,0.0039980009995002
+"Commons cross-project benchmark (CLI, CSV, Codec)",SEV,B7_judge_qwen_small_cpu,MCC,0.2267952533450595,0.1083050272198748,0.3492080590329492,0.0119940029985007,A superior,0.0029985007496251
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,FAR,-0.2409638554216867,-0.4300298165137615,-0.0454211229946526,0.0139930034982508,A superior,0.0069965017491254
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,FRR,-0.3445945945945945,-0.5263245614035087,-0.2222222222222222,0.0049975012493753,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,HRR,0.70995670995671,0.5942590799031477,0.7995250206512757,0.0049975012493753,A inferior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,"J(5,5)",-0.8268398268398268,-1.597214285714286,-0.2383080889461812,0.0059970014992503,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF,MCC,0.0033991232721848,-0.0833408425233583,0.1280420506317101,0.9395302348825588,inconclusive,0.9395302348825588
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,FAR,-0.2409638554216867,-0.4300298165137615,-0.0454211229946526,0.0279860069965017,A superior,0.0069965017491254
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,HRR,0.2294372294372295,0.1172815393518518,0.2971039829735482,0.0099950024987506,A inferior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,"J(5,5)",-0.2034632034632034,-0.6172417247289806,0.1356855549678215,0.769615192403798,inconclusive,0.384807596201899
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,PF+R,MCC,0.3666867916307881,0.0754871377717194,0.6277299607989885,0.032983508245877,A superior,0.0109945027486256
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,FAR,-0.2409638554216867,-0.4300298165137615,-0.0454211229946526,0.0139930034982508,A superior,0.0069965017491254
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,FRR,-0.3445945945945945,-0.5263245614035087,-0.2222222222222222,0.0049975012493753,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,HRR,0.70995670995671,0.5942590799031477,0.7995250206512757,0.0049975012493753,A inferior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,"J(5,5)",-0.8268398268398268,-1.597214285714286,-0.2383080889461812,0.0059970014992503,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,COV,MCC,0.0033991232721848,-0.0833408425233583,0.1280420506317101,0.9395302348825588,inconclusive,0.9395302348825588
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,FAR@0.40,-0.036144578313253,-0.1129108338405356,0.0,0.5397301349325337,inconclusive,0.0999500249875062
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,FAR,0.0120481927710843,-0.0294227392449517,0.0701754385964912,1.0,inconclusive,0.7866066966516742
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,HRR,-0.0476190476190475,-0.1153901734104046,0.0123188307458472,0.5397301349325337,inconclusive,0.1229385307346326
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,"J(5,5)",-0.0259740259740259,-0.1105281348532622,0.0598832335329341,1.0,inconclusive,0.5327336331834083
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,AURC,0.0340358390435454,-0.0039756251143331,0.0727649302186301,0.5397301349325337,inconclusive,0.0899550224887556
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,CV,MCC,-0.0746116977273579,-0.1583527045613103,0.0019446208187676,0.4057971014492754,inconclusive,0.0579710144927536
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,FAR@0.40,0.0,-0.0720292682926829,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,FAR,0.0240963855421686,0.0,0.0869565217391304,0.9195402298850576,inconclusive,0.2298850574712643
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,FRR,-0.054054054054054,-0.105730759264058,0.0,0.5317341329335332,inconclusive,0.0839580209895052
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,HRR,-0.0216450216450215,-0.1528779193205945,0.09527027027027,1.0,inconclusive,0.7626186906546727
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,"J(5,5)",-0.1515151515151516,-0.2734862356157417,0.0154010695187165,0.5317341329335332,inconclusive,0.0759620189905047
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,AURC,0.0058816907124957,-0.0307021519375629,0.0435530340434808,1.0,inconclusive,0.7876061969015492
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,LFV,MCC,-0.0747518428619223,-0.1515076936563098,0.007024423437775,0.5317341329335332,inconclusive,0.0829585207396301
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,FAR@0.40,0.0,0.0,0.0105319750990378,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,FAR,-0.0120481927710843,-0.0535834942084942,0.0,1.0,inconclusive,0.6986506746626686
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,HRR,0.0389610389610389,-0.0048612148369429,0.0932249953436394,0.7556221889055472,inconclusive,0.1079460269865067
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,"J(5,5)",0.0173160173160172,-0.0505667883419837,0.0693083614719853,1.0,inconclusive,0.623688155922039
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,AURC,-0.0013211878830981,-0.0391678794702459,0.0254957848173469,1.0,inconclusive,0.929535232383808
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,SEV,MCC,-0.0534011045083695,-0.1228471109476892,0.0394612773858344,1.0,inconclusive,0.2158920539730135
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",FAR,0.0240963855421686,0.0,0.0869565217391304,0.9195402298850576,inconclusive,0.2298850574712643
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",FRR,-0.1283783783783783,-0.2337814529220779,-0.0370285423037717,0.0139930034982508,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",HRR,0.1688311688311689,0.0457296380090497,0.2606927710843372,0.095952023988006,inconclusive,0.015992003998001
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)","J(5,5)",-0.1991341991341991,-0.4381207169214549,0.0653727770177837,0.6896551724137931,inconclusive,0.1379310344827586
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",AURC,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"RAC-SEV-Bayes(5,5)",MCC,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0105319750990378,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",FAR,0.0240963855421686,0.0,0.0869565217391304,1.0,inconclusive,0.2298850574712643
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",FRR,-0.0472972972972973,-0.0993396847527206,0.0,1.0,inconclusive,0.2578710644677661
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",HRR,-0.0216450216450215,-0.1354183467741935,0.0701032360327719,1.0,inconclusive,0.6856571714142928
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)","J(5,5)",-0.1298701298701299,-0.2688809202926454,0.036061061061061,0.8535732133933034,inconclusive,0.1219390304847576
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",AURC,-0.0013211878830981,-0.0391678794702459,0.0254957848173469,1.0,inconclusive,0.929535232383808
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,"SEV-Bayes(5,5)",MCC,-0.0534011045083695,-0.1228471109476892,0.0394612773858344,1.0,inconclusive,0.2158920539730135
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,FAR,-0.2409638554216867,-0.4300298165137615,-0.0454211229946526,0.0139930034982508,A superior,0.0069965017491254
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,FRR,-0.3445945945945945,-0.5263245614035087,-0.2222222222222222,0.0049975012493753,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,HRR,0.70995670995671,0.5942590799031477,0.7995250206512757,0.0049975012493753,A inferior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,"J(5,5)",-0.8268398268398268,-1.597214285714286,-0.2383080889461812,0.0059970014992503,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,MUT,MCC,0.0033991232721848,-0.0833408425233583,0.1280420506317101,0.9395302348825588,inconclusive,0.9395302348825588
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,FAR@0.40,-0.0240963855421686,-0.0967741935483871,0.0434782608695652,0.8335832083958021,inconclusive,0.8335832083958021
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,FAR,0.036144578313253,0.0,0.1034662356321838,0.1399300349825087,inconclusive,0.0699650174912543
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,FRR,-0.054054054054054,-0.1224699468828627,-0.0069917929292929,0.0999500249875062,inconclusive,0.0249875062468765
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,HRR,-0.1904761904761904,-0.346938775510204,-0.060929514698066,0.0149925037481259,A superior,0.0029985007496251
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,"J(5,5)",-0.2987012987012988,-0.457149263292761,-0.1547978055728656,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,AURC,-0.2771485397586012,-0.389015190226592,-0.1679942864205929,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_frozen_head,MCC,0.2525593485417697,0.0289193699803665,0.4692255432068132,0.0999500249875062,inconclusive,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,FAR@0.40,-0.0481927710843373,-0.109789972899729,0.0,1.0,inconclusive,0.255872063968016
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,FAR,0.0120481927710843,-0.0270362828582006,0.0769230769230769,1.0,inconclusive,0.768615692153923
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,HRR,-0.1471861471861471,-0.25,-0.0518958589128251,0.0629685157421289,inconclusive,0.0089955022488755
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,"J(5,5)",-0.1255411255411256,-0.2410109532952415,0.0227487135506002,0.4677661169415292,inconclusive,0.0779610194902548
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,AURC,-0.0489988982924609,-0.1677905996061048,0.0724362665651074,1.0,inconclusive,0.4177911044477761
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B5_encoder_finetuned,MCC,-0.0593252105420702,-0.3353239714609319,0.1840593852040623,1.0,inconclusive,0.671664167916042
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,FAR@0.40,-0.0120481927710843,-0.0454545454545454,0.0357305194805193,1.0,inconclusive,0.8605697151424287
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,FAR,0.036144578313253,0.0,0.1034662356321838,0.2798600699650175,inconclusive,0.0699650174912543
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,HRR,-0.29004329004329,-0.4057409200968522,-0.2004749793487243,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,"J(5,5)",-0.2251082251082251,-0.3350100931677018,-0.116486969851814,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,AURC,-0.3199934494429628,-0.5070431937711664,-0.1467998586882876,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B6_nli,MCC,0.1326077953929293,-0.1924292499456649,0.4777996884006994,1.0,inconclusive,0.4457771114442778
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,FAR@0.40,0.0120481927710843,-0.0204081632653061,0.0465170615083677,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,FAR,0.036144578313253,0.0,0.1034662356321838,0.239880059970015,inconclusive,0.0699650174912543
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,HRR,-0.29004329004329,-0.4057409200968522,-0.2004749793487243,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,"J(5,5)",-0.2251082251082251,-0.3350100931677018,-0.116486969851814,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,AURC,-0.4832696568414302,-0.6146960139890387,-0.3019078881403505,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen,MCC,0.2869378163666369,-0.0078040580060832,0.5732831784212576,0.239880059970015,inconclusive,0.0599700149925037
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,FAR@0.40,-0.2289156626506024,-0.403690341201938,-0.0338983050847457,0.1749125437281359,inconclusive,0.0249875062468765
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,FAR,-0.216867469879518,-0.403522062732589,0.0,0.3418290854572713,inconclusive,0.0569715142428785
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,HRR,0.1125541125541126,-0.0184129901960784,0.2050236026177448,0.3498250874562719,inconclusive,0.096951524237881
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,"J(5,5)",-0.2770562770562771,-0.6401976626749385,0.0138971169036335,0.3498250874562719,inconclusive,0.0839580209895052
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,AURC,-0.1292355322275173,-0.2175955283745817,0.0080916951539382,0.3498250874562719,inconclusive,0.0699650174912543
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_deepseek,MCC,0.1179463414209222,-0.0173618949957422,0.2608777907182995,0.3498250874562719,inconclusive,0.0979510244877561
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,FAR@0.40,-0.036144578313253,-0.125,0.0303030303030303,1.0,inconclusive,0.5077461269365318
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,FAR,-0.0120481927710843,-0.1012851976233531,0.0789578111946532,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,HRR,-0.1645021645021644,-0.2594371347556969,-0.0876215504434339,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,"J(5,5)",-0.1861471861471861,-0.3122311479657942,-0.059170140204623,0.0239880059970015,A superior,0.0039980009995002
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,AURC,-0.1790318582345073,-0.2863825380121026,-0.0815792705465399,0.0249875062468765,A superior,0.0049975012493753
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_granite,MCC,0.0699182942723066,-0.2364514932627402,0.3678511602516236,1.0,inconclusive,0.6446776611694153
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,FAR@0.40,-0.1927710843373493,-0.3445450594030715,-0.032760863908405,0.064967516241879,inconclusive,0.0129935032483758
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,FAR,-0.2048192771084337,-0.3448378489326765,-0.0454211229946526,0.0419790104947526,A superior,0.0069965017491254
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,FRR,-0.0202702702702702,-0.0574767904509283,0.0,0.3478260869565217,inconclusive,0.0869565217391304
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,HRR,0.1991341991341991,0.0891535595129771,0.2786390397401411,0.0139930034982508,A inferior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,"J(5,5)",-0.2337662337662337,-0.5743806306306305,0.0467905056759545,0.3868065967016492,inconclusive,0.128935532233883
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,AURC,-0.1150932261936732,-0.1888067164815371,0.0446150068711798,0.5797101449275363,inconclusive,0.2898550724637681
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",RAC-SEV,B7_judge_qwen_small_cpu,MCC,0.0526591505159794,-0.0495623745921644,0.1966625095104554,0.5797101449275363,inconclusive,0.3638180909545227
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,FAR,-0.2289156626506024,-0.4166830708661417,-0.0238095238095238,0.0279860069965017,A superior,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,FRR,-0.3445945945945945,-0.5263245614035087,-0.2222222222222222,0.0049975012493753,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,HRR,0.670995670995671,0.5428571428571428,0.7712377875074087,0.0049975012493753,A inferior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,"J(5,5)",-0.8441558441558441,-1.5877917008152524,-0.2767230854605994,0.0059970014992503,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF,MCC,0.0568002277805544,0.0068764691551823,0.1424459590493817,0.0279860069965017,A superior,0.0139930034982508
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,FAR,-0.2289156626506024,-0.4166830708661417,-0.0238095238095238,0.08095952023988,inconclusive,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,HRR,0.1904761904761905,0.0612090290661718,0.272343060404453,0.0299850074962518,A inferior,0.0059970014992503
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,"J(5,5)",-0.2207792207792207,-0.6331947319890744,0.1144139936820363,0.6136931534232883,inconclusive,0.3068465767116441
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,PF+R,MCC,0.4200878961391576,0.1019634530979827,0.6798984470803511,0.0299850074962518,A superior,0.0059970014992503
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,FAR,-0.2289156626506024,-0.4166830708661417,-0.0238095238095238,0.0279860069965017,A superior,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,FRR,-0.3445945945945945,-0.5263245614035087,-0.2222222222222222,0.0049975012493753,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,HRR,0.670995670995671,0.5428571428571428,0.7712377875074087,0.0049975012493753,A inferior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,"J(5,5)",-0.8441558441558441,-1.5877917008152524,-0.2767230854605994,0.0059970014992503,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,COV,MCC,0.0568002277805544,0.0068764691551823,0.1424459590493817,0.0279860069965017,A superior,0.0139930034982508
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,FAR@0.40,-0.036144578313253,-0.1142857142857142,0.0,0.4597701149425287,inconclusive,0.0919540229885057
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,FAR,0.0240963855421686,-0.0204187925170068,0.1,1.0,inconclusive,0.4237881059470265
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,HRR,-0.0865800865800865,-0.1620437027341478,-0.0318593962707166,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,"J(5,5)",-0.0432900432900432,-0.1304461643523788,0.0486812424084677,1.0,inconclusive,0.3578210894552723
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,AURC,0.0353570269266436,0.0034860821455965,0.0756908358462724,0.1619190404797601,inconclusive,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,CV,MCC,-0.0212105932189883,-0.1047119913828395,0.0376682608843559,1.0,inconclusive,0.4407796101949025
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,FAR@0.40,0.0,-0.0732106222931388,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,FAR,0.036144578313253,0.0,0.1162790697674418,0.5037481259370316,inconclusive,0.0869565217391304
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,FRR,-0.054054054054054,-0.105730759264058,0.0,0.5037481259370316,inconclusive,0.0839580209895052
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,HRR,-0.0606060606060605,-0.2251968011995502,0.0734677859677857,1.0,inconclusive,0.4567716141929036
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,"J(5,5)",-0.1688311688311689,-0.2941235768500949,0.0,0.3988005997001499,inconclusive,0.0569715142428785
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,AURC,0.0072028785955939,-0.0192507368321901,0.0457776201563463,1.0,inconclusive,0.6526736631684158
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,LFV,MCC,-0.0213507383535527,-0.0850285273015866,0.0217642063407288,1.0,inconclusive,0.3638180909545227
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",FAR@0.40,0.0,-0.0105319750990379,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",FAR,0.036144578313253,0.0,0.1162790697674418,0.5217391304347826,inconclusive,0.0869565217391304
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",FRR,-0.1283783783783783,-0.2337814529220779,-0.0370285423037717,0.0139930034982508,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",HRR,0.1298701298701299,-0.0168431756264148,0.2368734335839597,0.5217391304347826,inconclusive,0.0879560219890055
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)","J(5,5)",-0.2164502164502164,-0.4453577124629756,0.0359509927513392,0.5217391304347826,inconclusive,0.1069465267366316
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",AURC,0.0013211878830981,-0.0254957848173469,0.0391678794702458,1.0,inconclusive,0.929535232383808
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"RAC-SEV-Bayes(5,5)",MCC,0.0534011045083695,-0.0394612773858344,0.1228471109476892,0.6476761619190405,inconclusive,0.2158920539730135
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",FAR@0.40,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",FAR,0.036144578313253,0.0,0.1162790697674418,0.6086956521739131,inconclusive,0.0869565217391304
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",FRR,-0.0472972972972973,-0.0993396847527206,0.0,1.0,inconclusive,0.2578710644677661
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",HRR,-0.0606060606060605,-0.192143936849177,0.0484685005465204,1.0,inconclusive,0.3118440779610195
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)","J(5,5)",-0.1471861471861472,-0.2808238417731261,0.0204152005629837,0.6086956521739131,inconclusive,0.0939530234882558
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",AURC,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,"SEV-Bayes(5,5)",MCC,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,FAR,-0.2289156626506024,-0.4166830708661417,-0.0238095238095238,0.0279860069965017,A superior,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,FRR,-0.3445945945945945,-0.5263245614035087,-0.2222222222222222,0.0049975012493753,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,HRR,0.670995670995671,0.5428571428571428,0.7712377875074087,0.0049975012493753,A inferior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,"J(5,5)",-0.8441558441558441,-1.5877917008152524,-0.2767230854605994,0.0059970014992503,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,MUT,MCC,0.0568002277805544,0.0068764691551823,0.1424459590493817,0.0279860069965017,A superior,0.0139930034982508
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,FAR@0.40,-0.0240963855421686,-0.0967741935483871,0.0392221362229101,0.8285857071464268,inconclusive,0.8285857071464268
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,FAR,0.0481927710843373,0.0101965043443119,0.1333333333333333,0.0879560219890055,inconclusive,0.0239880059970015
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,FRR,-0.054054054054054,-0.1224699468828627,-0.0069917929292929,0.0879560219890055,inconclusive,0.0249875062468765
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,HRR,-0.2294372294372294,-0.3999999999999999,-0.0875848659675516,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,"J(5,5)",-0.3160173160173161,-0.4788956281038833,-0.1558369408369409,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,AURC,-0.2758273518755031,-0.4139101424123853,-0.1403496972813918,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_frozen_head,MCC,0.3059604530501393,0.0356510074372456,0.5433208315533478,0.0879560219890055,inconclusive,0.0219890054972513
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,FAR@0.40,-0.0481927710843373,-0.1123630617977528,0.0,1.0,inconclusive,0.2548725637181409
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,FAR,0.0240963855421686,-0.0200050505050505,0.1071428571428571,1.0,inconclusive,0.4347826086956521
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,HRR,-0.186147186147186,-0.2832635908440629,-0.0964827935222672,0.0209895052473763,A superior,0.0029985007496251
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,"J(5,5)",-0.1428571428571429,-0.2564207650273223,0.0,0.3298350824587706,inconclusive,0.0549725137431284
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,AURC,-0.0476777104093627,-0.1790882901836835,0.0952201898157412,1.0,inconclusive,0.5007496251874063
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B5_encoder_finetuned,MCC,-0.0059241060337006,-0.3148193834395206,0.2734587389622273,1.0,inconclusive,0.9825087456271864
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,FAR@0.40,-0.0120481927710843,-0.0454545454545454,0.032258064516129,1.0,inconclusive,0.8465767116441779
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,FAR,0.0481927710843373,0.0101965043443119,0.1333333333333333,0.095952023988006,inconclusive,0.0239880059970015
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,HRR,-0.3290043290043289,-0.4571428571428572,-0.2287622124925913,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,"J(5,5)",-0.2424242424242424,-0.36628050886484,-0.1067003900217262,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,AURC,-0.3186722615598646,-0.5162890795683173,-0.1178783869844194,0.0099950024987506,A superior,0.0019990004997501
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B6_nli,MCC,0.1860088999012989,-0.1529345499659078,0.5225385467776626,0.8875562218890555,inconclusive,0.2958520739630185
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,FAR@0.40,0.0120481927710843,-0.0208333333333333,0.0434782608695652,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,FAR,0.0481927710843373,0.0101965043443119,0.1333333333333333,0.095952023988006,inconclusive,0.0239880059970015
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,HRR,-0.3290043290043289,-0.4571428571428572,-0.2287622124925913,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,"J(5,5)",-0.2424242424242424,-0.36628050886484,-0.1067003900217262,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,AURC,-0.481948468958332,-0.6283876268292676,-0.2734422903285595,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen,MCC,0.3403389208750065,0.0242259782415497,0.6471520834830117,0.1109445277361319,inconclusive,0.0369815092453773
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,FAR@0.40,-0.2289156626506024,-0.403690341201938,-0.035703781512605,0.1679160419790105,inconclusive,0.0239880059970015
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,FAR,-0.2048192771084337,-0.39395329441201,0.0266756756756756,0.3448275862068966,inconclusive,0.1149425287356321
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,HRR,0.0735930735930736,-0.0738317176236639,0.1776352339181287,0.6336831584207896,inconclusive,0.3168415792103948
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,"J(5,5)",-0.2943722943722944,-0.6527671354875568,0.0172489413188141,0.3238380809595202,inconclusive,0.08095952023988
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,AURC,-0.1279143443444192,-0.2085419167322497,0.0011268106847112,0.2798600699650175,inconclusive,0.0559720139930035
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_deepseek,MCC,0.1713474459292918,0.0180312152113116,0.2976062251877036,0.1679160419790105,inconclusive,0.0239880059970015
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,FAR@0.40,-0.036144578313253,-0.125,0.0297103960396039,1.0,inconclusive,0.5017491254372813
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,FAR,0.0,-0.0934652453271028,0.1034482758620689,1.0,inconclusive,0.9905047476261868
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,HRR,-0.2034632034632034,-0.2936554953735048,-0.135045728145618,0.0069965017491254,A superior,0.000999500249875
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,"J(5,5)",-0.2034632034632034,-0.3589857651245552,-0.0473804058056873,0.064967516241879,inconclusive,0.0129935032483758
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,AURC,-0.1777106703514091,-0.2956001335645959,-0.0601418716368096,0.0539730134932533,inconclusive,0.0089955022488755
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_granite,MCC,0.1233193987806761,-0.2105254511914599,0.4260430496414069,1.0,inconclusive,0.4677661169415292
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,FAR@0.40,-0.1927710843373493,-0.3448488718603661,-0.0327868852459016,0.0909545227386306,inconclusive,0.0129935032483758
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,FAR,-0.1927710843373494,-0.3333333333333333,-0.0238095238095238,0.1079460269865067,inconclusive,0.0269865067466266
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,FRR,-0.0202702702702702,-0.0574767904509283,0.0,0.2608695652173913,inconclusive,0.0869565217391304
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,HRR,0.1601731601731602,0.0310684565865913,0.2471493570299483,0.0999500249875062,inconclusive,0.0199900049975012
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,"J(5,5)",-0.251082251082251,-0.5750429894179895,0.0235364145658262,0.2608695652173913,inconclusive,0.0929535232383808
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,AURC,-0.113772038310575,-0.1836578398854076,0.0408414107177215,0.2628685657171414,inconclusive,0.2628685657171414
+"Unseen-ecosystem validation (Gson, Jackson-Core, Compress)",SEV,B7_judge_qwen_small_cpu,MCC,0.1060602550243489,0.0261266739675913,0.2160544377413516,0.0909545227386306,inconclusive,0.0129935032483758
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF,HRR,0.8252,0.1667,0.9508,0.0025,A inferior,0.0005
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF,"J(5,5)",0.9223,0.5348,1.0682,0.006,A inferior,0.0015
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF,MCC,-0.0602,-0.3305,0.0,0.7046,inconclusive,0.2349
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF+R,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF+R,HRR,0.0097,-0.0952,0.0484,1.0,inconclusive,0.6807
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF+R,"J(5,5)",0.1068,0.0256,0.5485,0.8816,inconclusive,0.2204
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,PF+R,MCC,0.9398,0.6695,1.0,0.0025,A superior,0.0005
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,HRR,-0.1165,-0.7,-0.0076,1.0,inconclusive,0.3918
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,"J(5,5)",-0.0194,-0.32,0.1649,1.0,inconclusive,0.7966
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,MCC,0.0528,0.0,0.1294,1.0,inconclusive,0.2009
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,AURC,-0.0123,-0.0284,0.0893,1.0,inconclusive,0.3968
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,CV,FAR@0.40,-0.0119,-0.029,0.1111,1.0,inconclusive,0.3153
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,FAR,0.0238,0.0,0.4545,1.0,inconclusive,0.8216
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,HRR,-0.0874,-0.5938,0.0,1.0,inconclusive,0.4513
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,"J(5,5)",0.0097,-0.2814,0.2787,1.0,inconclusive,0.8921
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,MCC,0.0997,0.0,0.579,1.0,inconclusive,0.3738
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,AURC,-0.0002,-0.021,0.0733,1.0,inconclusive,0.9905
+"LLM-written oracles, CLI/CSV/Codec bugs not in the Commons benchmark",SEV,LFV,FAR@0.40,0.0,0.0,0.1667,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF,FAR,0.1818,0.025,0.5833,0.3823,inconclusive,0.1274
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF,FRR,-0.15,-0.35,-0.0351,0.2299,inconclusive,0.0575
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF,HRR,0.378,0.1731,0.6575,0.02,A inferior,0.004
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF,"J(5,5)",0.0732,-0.4344,0.6286,1.0,inconclusive,0.7676
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF,MCC,-0.0507,-0.3245,0.1121,1.0,inconclusive,0.5962
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF+R,FAR,0.1818,0.025,0.5833,0.3823,inconclusive,0.1274
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF+R,HRR,0.0122,-0.0851,0.0645,1.0,inconclusive,0.7341
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF+R,"J(5,5)",0.2561,0.0594,0.5884,0.2959,inconclusive,0.074
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,PF+R,MCC,0.6894,0.3357,0.8901,0.0025,A superior,0.0005
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,FAR,0.2273,0.0555,0.6429,0.4558,inconclusive,0.076
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,HRR,-0.3171,-0.5,-0.1122,0.0035,A superior,0.0005
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,"J(5,5)",-0.0122,-0.2162,0.3684,1.0,inconclusive,0.941
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,MCC,0.0259,0.0,0.0968,1.0,inconclusive,0.4883
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,AURC,0.0144,0.0006,0.0451,0.7796,inconclusive,0.1559
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,CV,FAR@0.40,0.0,0.0,0.1053,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,FAR,0.2273,0.0555,0.6429,0.4558,inconclusive,0.076
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,HRR,-0.4146,-0.6667,-0.1549,0.0035,A superior,0.0005
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,"J(5,5)",-0.1098,-0.3678,0.2813,1.0,inconclusive,0.4988
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,MCC,0.3058,-0.0546,0.8825,1.0,inconclusive,0.2529
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,AURC,-0.0259,-0.1805,0.0442,1.0,inconclusive,0.5672
+"LLM-written oracles, CLI/CSV/Codec bugs shared with the Commons benchmark",SEV,LFV,FAR@0.40,0.0,-0.15,0.1035,1.0,inconclusive,1.0
+"LLM-written oracles, Lang/Math (development side)",SEV,PF,FAR,0.0196,0.0,0.1,0.5277,inconclusive,0.5277
+"LLM-written oracles, Lang/Math (development side)",SEV,PF,FRR,-0.0573,-0.1627,0.0,0.5187,inconclusive,0.2179
+"LLM-written oracles, Lang/Math (development side)",SEV,PF,HRR,0.5288,0.2601,0.7746,0.0025,A inferior,0.0005
+"LLM-written oracles, Lang/Math (development side)",SEV,PF,"J(5,5)",0.3365,-0.0098,0.6758,0.2219,inconclusive,0.0555
+"LLM-written oracles, Lang/Math (development side)",SEV,PF,MCC,-0.0564,-0.1243,0.0,0.5187,inconclusive,0.1729
+"LLM-written oracles, Lang/Math (development side)",SEV,PF+R,FAR,0.0196,0.0,0.1,1.0,inconclusive,0.5277
+"LLM-written oracles, Lang/Math (development side)",SEV,PF+R,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, Lang/Math (development side)",SEV,PF+R,HRR,0.2596,0.075,0.4634,0.018,A inferior,0.006
+"LLM-written oracles, Lang/Math (development side)",SEV,PF+R,"J(5,5)",0.2837,0.1052,0.4899,0.01,A inferior,0.0025
+"LLM-written oracles, Lang/Math (development side)",SEV,PF+R,MCC,0.7818,0.6538,0.9146,0.0025,A superior,0.0005
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,FAR,0.098,0.0,0.32,0.9925,inconclusive,0.2424
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,HRR,-0.3365,-0.597,-0.1188,0.0525,inconclusive,0.0075
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,"J(5,5)",-0.2163,-0.5162,0.0968,0.9925,inconclusive,0.1919
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,MCC,0.01,-0.0946,0.1754,1.0,inconclusive,0.8166
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,AURC,0.0326,-0.0079,0.0865,0.9925,inconclusive,0.1654
+"LLM-written oracles, Lang/Math (development side)",SEV,CV,FAR@0.40,0.0,-0.1273,0.0455,1.0,inconclusive,1.0
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,FAR,0.098,0.0,0.32,1.0,inconclusive,0.2424
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,FRR,0.0,0.0,0.0,1.0,inconclusive,1.0
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,HRR,-0.2308,-0.558,0.0842,1.0,inconclusive,0.1794
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,"J(5,5)",-0.1106,-0.4714,0.2487,1.0,inconclusive,0.5887
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,MCC,0.0372,-0.0197,0.1589,1.0,inconclusive,0.3548
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,AURC,0.035,-0.0207,0.1049,1.0,inconclusive,0.2184
+"LLM-written oracles, Lang/Math (development side)",SEV,LFV,FAR@0.40,0.0,0.0,0.075,1.0,inconclusive,1.0

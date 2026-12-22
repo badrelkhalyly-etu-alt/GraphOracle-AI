@@ -18,6 +18,7 @@ Recommended configuration: semantic-evidence verifier (SEV).
 | Unseen ecosystem (Gson, Jackson-Core, Compress) | FAR | −0.229 [−0.417; −0.024] | 0.028 |
 | | FRR | −0.345 [−0.526; −0.222] | 0.005 |
 | | J (5,5) | −0.844 [−1.588; −0.277] | 0.006 |
+| | MCC | +0.057 [0.007; 0.142] | 0.028 |
 | | Review rate | +0.671 (inferior) | 0.005 |
 
 Bug-revealing oracles kept: 52/52 and 51/51 (pass/fail: 0). Coverage and mutation filters coincide with pass/fail.
@@ -31,7 +32,7 @@ Bug-revealing oracles kept: 52/52 and 51/51 (pass/fail: 0). Coverage and mutatio
 | Granite-8B-Code judge | review −0.229, J −0.181, AURC −0.299, MCC +0.335 (p≤0.020); unseen: review −0.203 (p=0.007) | FAR endpoints inconclusive |
 | Qwen2.5-Coder-1.5B judge | FRR −0.215, J −0.562, AURC −0.142, MCC +0.227 (p≤0.012) | review +0.248 (inferior); unseen: all inconclusive |
 | UniXcoder + head | review −0.124 (p=0.021); unseen: review −0.229, J −0.316, AURC −0.276 (p=0.007) | FAR endpoints inconclusive |
-| UniXcoder fine-tuned | review rate on the unseen ecosystem (−18.6 points, Holm p = 0.021) | all other endpoints inconclusive on both benchmarks (notebook 16, D42) |
+| UniXcoder fine-tuned | unseen ecosystem: review 67.1 % vs 85.7 % (−0.186 [−0.283; −0.096], Holm p = 0.021, Cohen's h = −0.45; 155 vs 198 reviews, 43 avoided, −21.7 % relative) | all other endpoints inconclusive on both benchmarks; unseen: FAR@0.40 0.012 vs 0.060, AURC 0.190 vs 0.238, J 0.758 vs 0.900 (SEV ahead, n.s.), FAR 0.048 vs 0.024 (encoder ahead, n.s.), MCC 0.420 vs 0.426; both keep 51/51 bug-revealing (notebook 16, D42) |
 | DeBERTa-v3 NLI | AURC −0.279, review −0.295, J −0.224, MCC +0.452 (p≤0.020); unseen: AURC, review, J (p≤0.010) | FAR endpoints inconclusive |
 
 Full matrix: `campaign/SUPERIORITY_MATRIX.csv`, `campaign/results/BENCH-e5/`, `campaign/results/BENCH-e7/`.
@@ -52,5 +53,9 @@ and SEV; SEV's seven other false acceptances are failing oracles that it would r
 * Notebook 09 (T4), 10 (L4), 11 (A100): archives verified against their SHA-256 manifests; the genuine-oracle analysis
   recomputed locally is byte-identical to the Colab output; the Colab benchmark tables are recomputed locally from the
   raw predictions.
+* Notebook 16 (Colab Pro, Tesla T4, High-RAM 51 GB, 8 CPU cores): archive verified; the head-to-head analysis recomputed
+  locally from the imported predictions is identical to the Colab tables; re-running the registered benchmark with the
+  new competitor leaves every earlier row unchanged. The retrained encoder reproduces 98.6 % of the A100 decisions on
+  the Commons benchmark (max |Δp| = 0.080); the original predictions are kept for that benchmark.
 * Manuscript numbers: `campaign/experiments/verify_manuscript_numbers.py` regenerates the three result tables and checks
-  the quoted figures (41/41 checks pass).
+  the quoted figures (69/69 checks pass).

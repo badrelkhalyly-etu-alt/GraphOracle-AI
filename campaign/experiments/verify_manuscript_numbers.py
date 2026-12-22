@@ -81,6 +81,25 @@ for b in ("B7_judge_qwen", "B7_judge_deepseek"):  # ends of the AURC range quote
 check("e7 Δ SEV-ENC AURC", delta("e7", "B5_encoder_frozen_head", "AURC").delta)
 check("e7 Δ SEV-ENC J", delta("e7", "B5_encoder_frozen_head", "J(5,5)").delta)
 check("e5 ENC-FT AURC", M["e5"].at["B5_encoder_finetuned", "AURC"]); check("e5 ENC-FT MCC", M["e5"].at["B5_encoder_finetuned", "MCC"])
+# fine-tuned UniXcoder on the unseen projects (notebook 16) and the break-even thresholds
+d = delta("e7", "B5_encoder_finetuned", "HRR")
+check("e7 Δ SEV-ENC-FT review", d.delta); check("  lo", d.lo); check("  hi", d.hi)
+check("e7 ENC-FT review", M["e7"].at["B5_encoder_finetuned", "HRR"]); check("e7 SEV review", M["e7"].at["SEV", "HRR"])
+check("e7 ENC-FT reviews", M["e7"].at["B5_encoder_finetuned", "HR"], ("int",)); check("e7 SEV reviews", M["e7"].at["SEV", "HR"], ("int",))
+check("e7 reviews avoided", M["e7"].at["B5_encoder_finetuned", "HR"] - M["e7"].at["SEV", "HR"], ("int",))
+check("e7 relative review reduction", (M["e7"].at["B5_encoder_finetuned", "HR"] - M["e7"].at["SEV", "HR"]) / M["e7"].at["B5_encoder_finetuned", "HR"])
+for k in ("FAR@0.40", "AURC", "MCC"):
+    check(f"e7 ENC-FT {k}", M["e7"].at["B5_encoder_finetuned", k]); check(f"e7 SEV {k}", M["e7"].at["SEV", k])
+check("e7 ENC-FT FAR", M["e7"].at["B5_encoder_finetuned", "FAR"])
+check("e7 ENC-FT J", M["e7"].at["B5_encoder_finetuned", "J(5,5)"]); check("e7 SEV J", M["e7"].at["SEV", "J(5,5)"])
+for p in ("e5", "e7"):
+    pf, sv = M[p].loc["PF"], M[p].loc["SEV"]
+    for lab, v in (("ΔFA", pf.FA - sv.FA), ("ΔFR", pf.FR - sv.FR), ("ΔHR", sv.HR - pf.HR)):
+        check(f"{p} break-even {lab}", v, ("int",))
+    check(f"{p} equal-cost break-even", (sv.HR - pf.HR) / ((pf.FA - sv.FA) + (pf.FR - sv.FR)), ("2",))
+import json
+ri = json.loads((ROOT / "results/advanced_comparisons/B5_encoder_finetuned/RUN_INFO.json").read_text())["e7_run"]
+check("retrain decision agreement", ri["e5_recheck_decision_agreement"]); check("retrain max |Δp|", ri["e5_recheck_max_abs_diff"])
 E6 = pd.read_csv(R / "EXP-E6-CONF/metrics.csv")
 nb = E6[E6.method == "PF"]
 check("E6 oracles", nb.n.sum(), ("int",)); check("E6 invalid", nb.n_invalid.sum(), ("int",))

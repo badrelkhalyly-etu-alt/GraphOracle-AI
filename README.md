@@ -6,10 +6,10 @@
 
 **Repository:** [https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI](https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI)
 
-**Open in Colab:** [01 Dataset](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/01_dataset_collection.ipynb) ·
-[05 Comparative evaluation](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/05_comparative_evaluation.ipynb) ·
-[13 Confirmatory benchmark](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/13_cost_sensitive_superiority.ipynb) ·
-[15 Reproducibility pipeline](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/15_complete_reproducibility_pipeline.ipynb) · [16 UniXcoder confirmatory comparison](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/main/notebooks/16_unixcoder_confirmatory_comparison.ipynb) ·
+**Open in Colab:** [01 Dataset](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/01_dataset_collection.ipynb) ·
+[05 Comparative evaluation](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/05_comparative_evaluation.ipynb) ·
+[13 Confirmatory benchmark](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/13_cost_sensitive_superiority.ipynb) ·
+[15 Reproducibility pipeline](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/15_complete_reproducibility_pipeline.ipynb) · [16 UniXcoder confirmatory comparison](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/16_unixcoder_confirmatory_comparison.ipynb) ·
 [all notebooks](#12-google-colab-notebooks)
 
 ## 1. Abstract
@@ -46,13 +46,13 @@ consolidation campaign).
 
 ## 3. Research contributions
 
-* **C1 — Oracle validity separated from test outcome**: a failing but correct oracle is kept as a bug finding.
-* **C2 — Uncertainty-aware, execution-grounded verification** over requirement, assertion, assertion-level semantic evidence and execution, with class-specific thresholds for accept / reject / review.
-* **C3 — Fewer false acceptances and false rejections, every bug-revealing test preserved** on two independent cross-project benchmarks.
-* **C4 — Demonstrated advantages over advanced competitors**: 7–8B LLM judges (Qwen2.5-Coder, DeepSeek-Coder, Granite-Code), UniXcoder, DeBERTa NLI.
-* **C5 — Explicit cost theory**: J = c_FA·N_FA + c_FR·N_FR + c_HR·N_HR with closed-form break-even conditions.
-* **C6 — Empirical characterisation of applicability**, including oracles written by open-weight LLMs.
-* **C7 — Reproducible open framework**: benchmarks, adapters, frozen models, raw predictions, pre-registrations, executed notebooks.
+* **C1 — Oracle validity separated from test outcome**: a correct oracle that fails on defective code is kept as a bug finding instead of being discarded.
+* **C2 — Multi-level evidence integration**: requirement, assertion, assertion-level Semantic Oracle Evidence Graph and differential execution fused into one calibrated probability.
+* **C3 — Uncertainty-aware decisions**: class-specific acceptance and rejection thresholds; abstention to human review otherwise.
+* **C4 — Bug-revealing tests preserved with fewer unsafe acceptances**: −17 to −23 points of false acceptance, −35 to −43 points of false rejection versus pass/fail filtering; 103 of 103 bug-revealing oracles kept.
+* **C5 — Explicit cost theory**: J = c_FA·N_FA + c_FR·N_FR + c_HR·N_HR with closed-form break-even inequalities instantiated on the benchmarks.
+* **C6 — Comparative characterisation against advanced competitors**: filters, frozen and fine-tuned UniXcoder, DeBERTa NLI, four open-weight LLM judges, and oracles written by open-weight LLMs.
+* **C7 — Reproducible open framework**: benchmarks, adapters, frozen models, raw predictions, pre-registrations, 16 notebooks.
 
 ## 4. Main verified results (frozen models, scored once)
 
@@ -80,11 +80,12 @@ SEV = recommended semantic-evidence configuration. Values: Commons / unseen ecos
   On the unseen ecosystem the DeepSeek difference has the same sign and size (−22.9 points) but is not significant (p = 0.17).
 * **vs encoders / entailment**: less review than UniXcoder + head and DeBERTa NLI on both benchmarks; better AURC and cost
   on the unseen ecosystem. UniXcoder fine-tuned: no significant difference on the Commons benchmark; on the unseen ecosystem
-  SEV needs 18.6 points less review (Holm p = 0.021), every other endpoint is inconclusive and both keep all
+  SEV needs 18.6 points less review (155 vs 198 of 231 oracles, 43 fewer inspections, Holm p = 0.021), every other endpoint is inconclusive and both keep all
   bug-revealing tests (notebook 16, `campaign/results/UNIXCODER-H2H/`).
 * **Oracles written by open-weight LLMs** (notebook 10): 152 of 157 invalid oracles fail on both code versions, so
   pass/fail filtering already removes them; GraphOracle-AI's benefit there is the preservation of bug-revealing tests
-  (18 of 18 kept, filtering keeps none), at a high review rate.
+  (18 of 18 kept, filtering keeps none), at a high review rate; it accepts 12 invalid oracles against 5 for filtering
+  (seven of them reported as false bug findings), a difference that is not significant.
 * Full matrix: [`campaign/SUPERIORITY_MATRIX.csv`](campaign/SUPERIORITY_MATRIX.csv); evidence: `campaign/results/BENCH-e5`,
   `BENCH-e7`, `EXP-E6-CONF`; statistical report: [`docs/STATISTICAL_EVIDENCE_REPORT.md`](docs/STATISTICAL_EVIDENCE_REPORT.md).
 
@@ -155,29 +156,29 @@ Experiment log: `campaign/EXPERIMENT_LOG.csv`.
 
 ## 12. Google Colab notebooks
 
-Links open the notebooks at the published commit `caad08d4336938dae85d03348c714b528860cb9b` (immutable). "executed" means the notebook was run end to end
+Links open the notebooks at the published commit `cbc05786c0d00c009d0f59002482f38c542d6d43` (immutable). "executed" means the notebook was run end to end
 (01–08, 12–15 on CPU with stored outputs; 09–11 on Google Colab Pro GPUs, results imported with checksums); "prepared, not executed" means it has never been run and no result is
 claimed from it. Notebooks 09–11 clone the code at commit `14b9fe4` (same code; only notebook parameters and this
 README changed afterwards).
 
 | Notebook | Purpose | CPU/GPU | Input | Output | Execution status | Open in Colab |
 |---|---|---|---|---|---|---|
-| 01 | Dataset collection | CPU | Defects4J manifests | datasets/processed | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/01_dataset_collection.ipynb) |
-| 02 | Bug reproduction and ground truth | CPU (+JDK 8 to rebuild) | GO-D4J | labels, inclusion log | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/02_bug_reproduction_and_ground_truth.ipynb) |
-| 03 | CFG and semantic graph extraction | CPU | GO-D4J | features | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/03_cfg_and_semantic_graph_extraction.ipynb) |
-| 04 | Baseline training | CPU | GO-D4J | models/ | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/04_baseline_training.ipynb) |
-| 05 | Comparative evaluation | CPU | GO-D4J | results/ | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/05_comparative_evaluation.ipynb) |
-| 06 | Ablation and statistics | CPU | results/ | tables | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/06_ablation_and_statistical_analysis.ipynb) |
-| 07 | External validation and adapters | CPU | GitBug-Java, Molinelli, Math | results/external_validation | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/07_external_validation_and_adapters.ipynb) |
-| 08 | Interactive demonstration | CPU | frozen models | screens | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/08_interactive_demonstration.ipynb) |
-| 09 | Semantic encoder channel | GPU (T4) | GO-D4J | campaign/results/EXP-COLAB-01 | **executed on Colab T4 (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/09_semantic_encoder_colab.ipynb) |
-| 10 | Open-weight LLM test generation | GPU ≥ 22 GB + CPU | 102 prompts × 3 = 306 classes | results/genuine_llm_generation | **executed on Colab Pro, NVIDIA L4 (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/10_open_weight_llm_generation_colab.ipynb) |
-| 11 | Advanced competitors (fine-tuned encoder, 7B judges) | GPU | GO-D4J, both cross-project benchmarks | results/advanced_comparisons | **executed on Colab Pro, A100 80 GB (2026-12-22)**, results imported (fine-tuned encoder: first benchmark only) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/11_advanced_llm_judges.ipynb) |
-| 12 | Genuine invalid-oracle analysis | CPU | LLM-generated Lang/Math oracles | results/genuine_llm_generation/analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/12_genuine_invalid_oracle_analysis.ipynb) |
-| 13 | Confirmatory benchmark and cost analysis | CPU | frozen predictions, both corpora | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/13_cost_sensitive_superiority.ipynb) |
-| 14 | Publication figures and tables | CPU | results | results/publication_figures | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/14_publication_figures_and_tables.ipynb) |
-| 15 | Complete reproducibility pipeline | CPU | repository | checks + results | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/15_complete_reproducibility_pipeline.ipynb) |
-| 16 | Confirmatory comparison: fine-tuned UniXcoder vs frozen GraphOracle-AI | GPU + High-RAM | frozen predictions, both cross-project benchmarks | campaign/results/UNIXCODER-H2H | **executed on Colab Pro, Tesla T4 + High-RAM (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/main/notebooks/16_unixcoder_confirmatory_comparison.ipynb) |
+| 01 | Dataset collection | CPU | Defects4J manifests | datasets/processed | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/01_dataset_collection.ipynb) |
+| 02 | Bug reproduction and ground truth | CPU (+JDK 8 to rebuild) | GO-D4J | labels, inclusion log | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/02_bug_reproduction_and_ground_truth.ipynb) |
+| 03 | CFG and semantic graph extraction | CPU | GO-D4J | features | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/03_cfg_and_semantic_graph_extraction.ipynb) |
+| 04 | Baseline training | CPU | GO-D4J | models/ | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/04_baseline_training.ipynb) |
+| 05 | Comparative evaluation | CPU | GO-D4J | results/ | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/05_comparative_evaluation.ipynb) |
+| 06 | Ablation and statistics | CPU | results/ | tables | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/06_ablation_and_statistical_analysis.ipynb) |
+| 07 | External validation and adapters | CPU | GitBug-Java, Molinelli, Math | results/external_validation | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/07_external_validation_and_adapters.ipynb) |
+| 08 | Interactive demonstration | CPU | frozen models | screens | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/08_interactive_demonstration.ipynb) |
+| 09 | Semantic encoder channel | GPU (T4) | GO-D4J | campaign/results/EXP-COLAB-01 | **executed on Colab T4 (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/09_semantic_encoder_colab.ipynb) |
+| 10 | Open-weight LLM test generation | GPU ≥ 22 GB + CPU | 102 prompts × 3 = 306 classes | results/genuine_llm_generation | **executed on Colab Pro, NVIDIA L4 (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/10_open_weight_llm_generation_colab.ipynb) |
+| 11 | Advanced competitors (fine-tuned encoder, 7B judges) | GPU | GO-D4J, both cross-project benchmarks | results/advanced_comparisons | **executed on Colab Pro, A100 80 GB (2026-12-22)**, results imported (fine-tuned encoder: first benchmark only) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/11_advanced_llm_judges.ipynb) |
+| 12 | Genuine invalid-oracle analysis | CPU | LLM-generated Lang/Math oracles | results/genuine_llm_generation/analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/12_genuine_invalid_oracle_analysis.ipynb) |
+| 13 | Confirmatory benchmark and cost analysis | CPU | frozen predictions, both corpora | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/13_cost_sensitive_superiority.ipynb) |
+| 14 | Publication figures and tables | CPU | results | results/publication_figures | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/14_publication_figures_and_tables.ipynb) |
+| 15 | Complete reproducibility pipeline | CPU | repository | checks + results | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/15_complete_reproducibility_pipeline.ipynb) |
+| 16 | Confirmatory comparison: fine-tuned UniXcoder vs frozen GraphOracle-AI | GPU + High-RAM | frozen predictions, both cross-project benchmarks | campaign/results/UNIXCODER-H2H | **executed on Colab Pro, Tesla T4 + High-RAM (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/cbc05786c0d00c009d0f59002482f38c542d6d43/notebooks/16_unixcoder_confirmatory_comparison.ipynb) |
 
 Exact Colab procedure (single authorised campaign): [`docs/COLAB_EXECUTION.md`](docs/COLAB_EXECUTION.md). Colab outputs are packed with `scripts/export_colab_results.py` and imported (checksums verified) with
 `scripts/import_colab_results.py colab_results_*.zip`.
