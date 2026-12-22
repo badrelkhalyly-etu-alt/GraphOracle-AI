@@ -28,6 +28,10 @@ USE_DRIVE_CHECKPOINTS = False      # True mirrors outputs to Google Drive (some 
 
 P2 = r'''import os, sys, subprocess, json, platform, datetime, shutil, importlib, hashlib, random
 from pathlib import Path
+# parameters survive a runtime restart even if cell 1 is not run again
+GRAPHORACLE_REPO_URL = globals().get("GRAPHORACLE_REPO_URL", "https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI.git")
+GRAPHORACLE_REVISION = globals().get("GRAPHORACLE_REVISION", "__REV__")
+USE_DRIVE_CHECKPOINTS = globals().get("USE_DRIVE_CHECKPOINTS", False)
 IN_COLAB = "google.colab" in sys.modules
 BASE = Path("/content") if IN_COLAB else Path.cwd().parent
 REPO = BASE / "graphoracle-ai"
@@ -179,6 +183,8 @@ def main():
         "campaign/results/EXP-E7-00/e7_predictions.csv.gz",
         "results/advanced_comparisons/B5_encoder_finetuned/e5_predictions.csv",
         "results/advanced_comparisons/B5_encoder_frozen_head/e7_predictions.csv")}
+    global P2
+    P2 = P2.replace("__REV__", REV)
     p3 = P3.replace("__EXPECTED__", json.dumps(exp, indent=1))
     cells = [("markdown", MD0), ("code", P1), ("code", P2), ("code", p3), ("code", P5), ("code", P6), ("code", P7),
              ("code", P8)]
