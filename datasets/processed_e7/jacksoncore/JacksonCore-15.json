@@ -1,0 +1,38 @@
+{
+ "project": "JacksonCore",
+ "bug": 15,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatches": "FAIL:junit.framework.ComparisonFailure"
+   },
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatches": "FAIL:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatches": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatches": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 15.1,
+ "instances": [],
+ "report_id": "209",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/209",
+ "revision_buggy": "df96e221d14616b532e45657d584d2fc4b42df03",
+ "revision_fixed": "ecf088c391de0deb5a4297e51e9ce960b3924e09"
+}

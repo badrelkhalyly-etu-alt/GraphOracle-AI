@@ -85,3 +85,14 @@ own names and never substituted for the GPU entries:
 * `B7_judge_qwen_small_cpu`: `Qwen/Qwen2.5-Coder-1.5B-Instruct`, float32 on CPU, same prompt, greedy decoding,
   256 new tokens; c* selected on a fixed stratified subsample of 200 development oracles (seed 20261221) instead
   of all 803, for runtime. The 7B judges and E6 generation remain on Colab (4-bit loading requires a GPU).
+
+## Amendment A2 (2026-12-22, before any judge prediction is used)
+
+Runtime test of A1: float32 Qwen2.5-Coder-1.5B on 2 CPU cores took ≈ 10 min for the first response (prompt prefill
+dominates), i.e. > 2 days for 410 oracles. That pilot (1 development response) was stopped and discarded; it is not a
+result. Replacement, registered before any judge output is analysed: **B7-small-cpu** = official GGUF build
+`Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF` (`qwen2.5-coder-1.5b-instruct-q8_0.gguf`, repo revision
+f86cb2c1fa58255f8052cc32aeede1b7482d4361) run with llama.cpp (llama-cpp-python 0.3.16), greedy decoding (temperature 0),
+256 new tokens, context 4,096, the same chat template, prompt and strict parser. Everything else as in A1
+(c* on the fixed stratified 200-oracle development subsample; E5 scored once; E7 scored once after it is built).
+The 7B judges and E6 generation remain GPU workloads (notebooks 10, 11).

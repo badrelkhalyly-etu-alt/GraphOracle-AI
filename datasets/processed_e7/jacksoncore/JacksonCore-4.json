@@ -1,0 +1,28 @@
+{
+ "project": "JacksonCore",
+ "bug": 4,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testExpand": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testExpand": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testExpand": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testExpand": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "152",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/152",
+ "revision_buggy": "7317dc95b0c9d09b94f37c8ae3a48de8b37729cc",
+ "revision_fixed": "3baa7d6742f7460bfb0af8edf48bf1575658109a"
+}

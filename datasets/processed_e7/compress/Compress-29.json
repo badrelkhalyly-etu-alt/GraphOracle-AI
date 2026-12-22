@@ -1,0 +1,36 @@
+{
+ "project": "Compress",
+ "bug": 29,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStream": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStreamAutodetect": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingOutputStream": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStream": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStreamAutodetect": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingOutputStream": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStream": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStreamAutodetect": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingOutputStream": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStream": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingInputStreamAutodetect": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::testEncodingOutputStream": "PASS"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-306",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-306",
+ "revision_buggy": "66338dd9c4bf1e76be830749d9bc93c7be35cb2a",
+ "revision_fixed": "d50feb67569fb5881b8a2ff5996f656c5f207c2e"
+}

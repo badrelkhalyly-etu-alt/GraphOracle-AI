@@ -1,0 +1,38 @@
+{
+ "project": "Gson",
+ "bug": 18,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.functional.CollectionTest::testIssue1107": "ERROR:java.lang.ClassCastException"
+   },
+   {
+    "com.google.gson.functional.CollectionTest::testIssue1107": "ERROR:java.lang.ClassCastException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.functional.CollectionTest::testIssue1107": "PASS"
+   },
+   {
+    "com.google.gson.functional.CollectionTest::testIssue1107": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 3,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 8.8,
+ "instances": [],
+ "report_id": "1107",
+ "report_url": "https://github.com/google/gson/issues/1107",
+ "revision_buggy": "08bbb226f11a1f7f76835f953e700d905e1fab4d",
+ "revision_fixed": "b1fb9ca9a1bea5440bc6a5b506ccf67236b08243"
+}

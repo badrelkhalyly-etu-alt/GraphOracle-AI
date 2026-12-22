@@ -35,3 +35,13 @@ has been run on Colab before E7 is opened, otherwise reported as not executed.
   resamples by bug, p-values (1 + #extreme)/(B + 1).
 
 **Status at registration.** Not built.
+
+**Addendum 1 (2026-12-22, before any E7 label is inspected).** JacksonCore bugs failed to compile because the source
+tree contains a Maven-filtered template (`PackageVersion.java.in`) that the project's own build turns into a Java file.
+The builder now generates such files (placeholder version) as the project's build does. JacksonCore records that
+failed for this reason were deleted and rebuilt; Gson records are unaffected (no template). Only build status and counts
+were seen.
+
+**Build completed (2026-12-22).** All active bugs attempted (no `not_attempted` entry); per-bug records in
+`datasets/processed_e7/`. Only build status and oracle counts have been seen; labels are unopened until the
+configurations of the final development cycles are frozen (tag `cycles-frozen`).

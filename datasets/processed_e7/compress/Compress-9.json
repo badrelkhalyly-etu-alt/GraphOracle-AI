@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 9,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveOutputStreamTest::testCount": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveOutputStreamTest::testCount": "ERROR:java.io.FileNotFoundException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveOutputStreamTest::testCount": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveOutputStreamTest::testCount": "ERROR:java.io.FileNotFoundException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-160",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-160",
+ "revision_buggy": "ec0db741b7e53d6fbe3887f8720f76a625d2277f",
+ "revision_fixed": "fdac1475918e93444b08a024d096b4ec39d6733d"
+}

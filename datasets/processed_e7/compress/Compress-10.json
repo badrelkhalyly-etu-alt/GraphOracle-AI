@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 10,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.zip.UTF8ZipFilesTest::testReadWinZipArchive": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.UTF8ZipFilesTest::testReadWinZipArchive": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.zip.UTF8ZipFilesTest::testReadWinZipArchive": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.UTF8ZipFilesTest::testReadWinZipArchive": "ERROR:java.lang.NullPointerException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-164",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-164",
+ "revision_buggy": "8cece7223349341d5ab44234d1f62897cb849511",
+ "revision_fixed": "347660646cfad588481c13058842d49fa3779f84"
+}

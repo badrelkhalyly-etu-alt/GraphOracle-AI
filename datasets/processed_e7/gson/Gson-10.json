@@ -1,0 +1,38 @@
+{
+ "project": "Gson",
+ "bug": 10,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.functional.JsonAdapterAnnotationOnFieldsTest::testPrimitiveFieldAnnotationTakesPrecedenceOverDefault": "ERROR:junit.framework.ComparisonFailure"
+   },
+   {
+    "com.google.gson.functional.JsonAdapterAnnotationOnFieldsTest::testPrimitiveFieldAnnotationTakesPrecedenceOverDefault": "ERROR:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.functional.JsonAdapterAnnotationOnFieldsTest::testPrimitiveFieldAnnotationTakesPrecedenceOverDefault": "PASS"
+   },
+   {
+    "com.google.gson.functional.JsonAdapterAnnotationOnFieldsTest::testPrimitiveFieldAnnotationTakesPrecedenceOverDefault": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 1,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 10.1,
+ "instances": [],
+ "report_id": "831",
+ "report_url": "https://github.com/google/gson/issues/831",
+ "revision_buggy": "ecda3582a6527d5be2c200fe72b04fe2ae30624f",
+ "revision_fixed": "bb451eac43313ae08b30ac0916718ca00c39656d"
+}

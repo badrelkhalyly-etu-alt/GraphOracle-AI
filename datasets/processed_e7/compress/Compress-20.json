@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 20,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.cpio.CpioArchiveInputStreamTest::testCpioUnarchiveCreatedByRedlineRpm": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.cpio.CpioArchiveInputStreamTest::testCpioUnarchiveCreatedByRedlineRpm": "ERROR:java.io.FileNotFoundException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.cpio.CpioArchiveInputStreamTest::testCpioUnarchiveCreatedByRedlineRpm": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.cpio.CpioArchiveInputStreamTest::testCpioUnarchiveCreatedByRedlineRpm": "ERROR:java.io.FileNotFoundException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-236",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-236",
+ "revision_buggy": "a671a703fe86b69adb8c61495a915065c186362d",
+ "revision_fixed": "040e42d0f0bebc15ca80cb80fb6db53804b2e082"
+}

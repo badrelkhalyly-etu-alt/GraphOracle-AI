@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 14,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::workaroundForBrokenTimeHeader": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::workaroundForBrokenTimeHeader": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::workaroundForBrokenTimeHeader": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::workaroundForBrokenTimeHeader": "ERROR:java.lang.NullPointerException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-181",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-181",
+ "revision_buggy": "d39ba76c50f65698213787901ec8dffbda77e43a",
+ "revision_fixed": "40f2e6380094ebfdc73e4adaf4059b80e1327aad"
+}

@@ -1,0 +1,3149 @@
+{
+ "project": "Compress",
+ "bug": 27,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "ERROR:java.lang.IllegalArgumentException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "ERROR:java.lang.IllegalArgumentException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "<-><= @L107",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "0->1 @L111",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "==->!= @L129",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 5
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "+->- @L108",
+   "op": "AOR",
+   "status": "stillborn"
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "==->!= @L133",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 5
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "1->2 @L131",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+   "mutant": "+->- @L104",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 5
+  }
+ ],
+ "n_instances": 5,
+ "n_dev_assertions": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 3,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 29.2,
+ "instances": [
+  {
+   "instance_id": "Compress-27:TarUtilsTest:testParseOctal@1",
+   "project": "Compress",
+   "bug": "Compress-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.compress.archivers.tar.TarUtilsTest",
+   "test_method": "testParseOctal",
+   "assert_id": "testParseOctal@1",
+   "variant": "dev",
+   "parent": "testParseOctal@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(MAX_OCTAL_OVERFLOW, value);",
+   "expected": "MAX_OCTAL_OVERFLOW",
+   "actual": "value",
+   "message": "",
+   "traced_from": "TarUtils.parseOctal(buffer,0, buffer.length)",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+    "class": "TarUtils",
+    "method": "parseOctal",
+    "signature": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "start_line": 102,
+    "end_line": 150,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Parse an octal string from a buffer.\n<p>Leading spaces are ignored.\nThe buffer must contain a trailing space or NUL,\nand may contain an additional trailing space or NUL.</p>\n<p>The input buffer is allowed to contain all NULs,\nin which case the method returns 0L\n(this allows for missing fields).</p>\n<p>To work-around some tar implementations that insert a\nleading NUL this method returns 0 if it detects a leading NUL\nsince Commons Compress 1.4.</p>\n@param buffer The buffer from which to parse.\n@param offset The offset into the buffer from which to parse.\n@param length The maximum number of bytes to parse - must be at least 2 bytes.\n@return The long value of the octal string.\n@throws IllegalArgumentException if the trailing space/NUL is missing or if a invalid byte is detected.",
+   "method_source": "    public static long parseOctal(final byte[] buffer, final int offset, final int length) {\n        long    result = 0;\n        int     end = offset + length;\n        int     start = offset;\n\n        if (length < 2){\n            throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");\n        }\n\n        if (buffer[start] == 0) {\n            return 0L;\n        }\n\n        // Skip leading spaces\n        while (start < end){\n            if (buffer[start] == ' '){\n                start++;\n            } else {\n                break;\n            }\n        }\n\n        // Trim all trailing NULs and spaces.\n        // The ustar and POSIX tar specs require a trailing NUL or\n        // space but some implementations use the extra digit for big\n        // sizes/uids/gids ...\n        byte trailer = buffer[end - 1];\n        while (start < end && (trailer == 0 || trailer == ' ')) {\n            end--;\n            trailer = buffer[end - 1];\n        }\n        if (start == end) {\n            throw new IllegalArgumentException(\n                    exceptionMessage(buffer, offset, length, start, trailer));\n        }\n\n        for ( ;start < end; start++) {\n            final byte currentByte = buffer[start];\n            // CheckStyle:MagicNumber OFF\n            if (currentByte < '0' || currentByte > '7'){\n                throw new IllegalArgumentException(\n                        exceptionMessage(buffer, offset, length, start, currentByte));\n            }\n            result = (result << 3) + (currentByte - '0'); // convert from ASCII\n            // CheckStyle:MagicNumber ON\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long result = 0;",
+      "start_line": 103,
+      "end_line": 103,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int end = offset + length;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = offset;",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (length < 2)",
+      "start_line": 107,
+      "end_line": 109,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");",
+      "start_line": 108,
+      "end_line": 108,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (buffer[start] == 0)",
+      "start_line": 111,
+      "end_line": 113,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return 0L;",
+      "start_line": 112,
+      "end_line": 112,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while (start < end)",
+      "start_line": 116,
+      "end_line": 122,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (buffer[start] == ' ')",
+      "start_line": 117,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 118,
+      "end_line": 118,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "byte trailer = buffer[end - 1];",
+      "start_line": 128,
+      "end_line": 128,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while (start < end && (trailer == 0 || trailer == ' '))",
+      "start_line": 129,
+      "end_line": 132,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "end--;",
+      "start_line": 130,
+      "end_line": 130,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "trailer = buffer[end - 1];",
+      "start_line": 131,
+      "end_line": 131,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (start == end)",
+      "start_line": 133,
+      "end_line": 136,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, tra...",
+      "start_line": 134,
+      "end_line": 135,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 20,
+      "kind": "LOOP",
+      "label": "for (start < end)",
+      "start_line": 138,
+      "end_line": 147,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "update: start++",
+      "start_line": 138,
+      "end_line": 138,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "final byte currentByte = buffer[start];",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "COND",
+      "label": "if (currentByte < '0' || currentByte > '7')",
+      "start_line": 141,
+      "end_line": 144,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 24,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, cur...",
+      "start_line": 142,
+      "end_line": 143,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "result = (result << 3) + (currentByte - '0');",
+      "start_line": 145,
+      "end_line": 145,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 149,
+      "end_line": 149,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "BREAK"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 20,
+      "kind": "BACK"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "TRUE"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 23,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 27,
+     "n_edges": 38,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 8,
+     "n_loops": 3,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 8,
+     "n_back_edges": 3,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "103": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "104": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "105": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "107": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "108": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "112": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "117": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "118": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "128": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "129": [
+     0,
+     8,
+     0,
+     6
+    ],
+    "130": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "131": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "133": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "134": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "135": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "138": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "142": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.5,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-27:TarUtilsTest:testParseOctal@2",
+   "project": "Compress",
+   "bug": "Compress-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.compress.archivers.tar.TarUtilsTest",
+   "test_method": "testParseOctal",
+   "assert_id": "testParseOctal@2",
+   "variant": "dev",
+   "parent": "testParseOctal@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(MAX_OCTAL, value);",
+   "expected": "MAX_OCTAL",
+   "actual": "value",
+   "message": "",
+   "traced_from": "TarUtils.parseOctal(buffer,0, buffer.length)",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+    "class": "TarUtils",
+    "method": "parseOctal",
+    "signature": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "start_line": 102,
+    "end_line": 150,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Parse an octal string from a buffer.\n<p>Leading spaces are ignored.\nThe buffer must contain a trailing space or NUL,\nand may contain an additional trailing space or NUL.</p>\n<p>The input buffer is allowed to contain all NULs,\nin which case the method returns 0L\n(this allows for missing fields).</p>\n<p>To work-around some tar implementations that insert a\nleading NUL this method returns 0 if it detects a leading NUL\nsince Commons Compress 1.4.</p>\n@param buffer The buffer from which to parse.\n@param offset The offset into the buffer from which to parse.\n@param length The maximum number of bytes to parse - must be at least 2 bytes.\n@return The long value of the octal string.\n@throws IllegalArgumentException if the trailing space/NUL is missing or if a invalid byte is detected.",
+   "method_source": "    public static long parseOctal(final byte[] buffer, final int offset, final int length) {\n        long    result = 0;\n        int     end = offset + length;\n        int     start = offset;\n\n        if (length < 2){\n            throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");\n        }\n\n        if (buffer[start] == 0) {\n            return 0L;\n        }\n\n        // Skip leading spaces\n        while (start < end){\n            if (buffer[start] == ' '){\n                start++;\n            } else {\n                break;\n            }\n        }\n\n        // Trim all trailing NULs and spaces.\n        // The ustar and POSIX tar specs require a trailing NUL or\n        // space but some implementations use the extra digit for big\n        // sizes/uids/gids ...\n        byte trailer = buffer[end - 1];\n        while (start < end && (trailer == 0 || trailer == ' ')) {\n            end--;\n            trailer = buffer[end - 1];\n        }\n        if (start == end) {\n            throw new IllegalArgumentException(\n                    exceptionMessage(buffer, offset, length, start, trailer));\n        }\n\n        for ( ;start < end; start++) {\n            final byte currentByte = buffer[start];\n            // CheckStyle:MagicNumber OFF\n            if (currentByte < '0' || currentByte > '7'){\n                throw new IllegalArgumentException(\n                        exceptionMessage(buffer, offset, length, start, currentByte));\n            }\n            result = (result << 3) + (currentByte - '0'); // convert from ASCII\n            // CheckStyle:MagicNumber ON\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long result = 0;",
+      "start_line": 103,
+      "end_line": 103,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int end = offset + length;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = offset;",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (length < 2)",
+      "start_line": 107,
+      "end_line": 109,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");",
+      "start_line": 108,
+      "end_line": 108,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (buffer[start] == 0)",
+      "start_line": 111,
+      "end_line": 113,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return 0L;",
+      "start_line": 112,
+      "end_line": 112,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while (start < end)",
+      "start_line": 116,
+      "end_line": 122,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (buffer[start] == ' ')",
+      "start_line": 117,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 118,
+      "end_line": 118,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "byte trailer = buffer[end - 1];",
+      "start_line": 128,
+      "end_line": 128,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while (start < end && (trailer == 0 || trailer == ' '))",
+      "start_line": 129,
+      "end_line": 132,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "end--;",
+      "start_line": 130,
+      "end_line": 130,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "trailer = buffer[end - 1];",
+      "start_line": 131,
+      "end_line": 131,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (start == end)",
+      "start_line": 133,
+      "end_line": 136,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, tra...",
+      "start_line": 134,
+      "end_line": 135,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 20,
+      "kind": "LOOP",
+      "label": "for (start < end)",
+      "start_line": 138,
+      "end_line": 147,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "update: start++",
+      "start_line": 138,
+      "end_line": 138,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "final byte currentByte = buffer[start];",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "COND",
+      "label": "if (currentByte < '0' || currentByte > '7')",
+      "start_line": 141,
+      "end_line": 144,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 24,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, cur...",
+      "start_line": 142,
+      "end_line": 143,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "result = (result << 3) + (currentByte - '0');",
+      "start_line": 145,
+      "end_line": 145,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 149,
+      "end_line": 149,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "BREAK"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 20,
+      "kind": "BACK"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "TRUE"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 23,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 27,
+     "n_edges": 38,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 8,
+     "n_loops": 3,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 8,
+     "n_back_edges": 3,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "103": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "104": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "105": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "107": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "108": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "112": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "117": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "118": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "128": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "129": [
+     0,
+     8,
+     0,
+     6
+    ],
+    "130": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "131": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "133": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "134": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "135": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "138": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "142": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.5,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-27:TarUtilsTest:testParseOctal@3",
+   "project": "Compress",
+   "bug": "Compress-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.compress.archivers.tar.TarUtilsTest",
+   "test_method": "testParseOctal",
+   "assert_id": "testParseOctal@3",
+   "variant": "dev",
+   "parent": "testParseOctal@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(MAX_OCTAL, value);",
+   "expected": "MAX_OCTAL",
+   "actual": "value",
+   "message": "",
+   "traced_from": "TarUtils.parseOctal(buffer,0, buffer.length)",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+    "class": "TarUtils",
+    "method": "parseOctal",
+    "signature": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "start_line": 102,
+    "end_line": 150,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Parse an octal string from a buffer.\n<p>Leading spaces are ignored.\nThe buffer must contain a trailing space or NUL,\nand may contain an additional trailing space or NUL.</p>\n<p>The input buffer is allowed to contain all NULs,\nin which case the method returns 0L\n(this allows for missing fields).</p>\n<p>To work-around some tar implementations that insert a\nleading NUL this method returns 0 if it detects a leading NUL\nsince Commons Compress 1.4.</p>\n@param buffer The buffer from which to parse.\n@param offset The offset into the buffer from which to parse.\n@param length The maximum number of bytes to parse - must be at least 2 bytes.\n@return The long value of the octal string.\n@throws IllegalArgumentException if the trailing space/NUL is missing or if a invalid byte is detected.",
+   "method_source": "    public static long parseOctal(final byte[] buffer, final int offset, final int length) {\n        long    result = 0;\n        int     end = offset + length;\n        int     start = offset;\n\n        if (length < 2){\n            throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");\n        }\n\n        if (buffer[start] == 0) {\n            return 0L;\n        }\n\n        // Skip leading spaces\n        while (start < end){\n            if (buffer[start] == ' '){\n                start++;\n            } else {\n                break;\n            }\n        }\n\n        // Trim all trailing NULs and spaces.\n        // The ustar and POSIX tar specs require a trailing NUL or\n        // space but some implementations use the extra digit for big\n        // sizes/uids/gids ...\n        byte trailer = buffer[end - 1];\n        while (start < end && (trailer == 0 || trailer == ' ')) {\n            end--;\n            trailer = buffer[end - 1];\n        }\n        if (start == end) {\n            throw new IllegalArgumentException(\n                    exceptionMessage(buffer, offset, length, start, trailer));\n        }\n\n        for ( ;start < end; start++) {\n            final byte currentByte = buffer[start];\n            // CheckStyle:MagicNumber OFF\n            if (currentByte < '0' || currentByte > '7'){\n                throw new IllegalArgumentException(\n                        exceptionMessage(buffer, offset, length, start, currentByte));\n            }\n            result = (result << 3) + (currentByte - '0'); // convert from ASCII\n            // CheckStyle:MagicNumber ON\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long result = 0;",
+      "start_line": 103,
+      "end_line": 103,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int end = offset + length;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = offset;",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (length < 2)",
+      "start_line": 107,
+      "end_line": 109,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");",
+      "start_line": 108,
+      "end_line": 108,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (buffer[start] == 0)",
+      "start_line": 111,
+      "end_line": 113,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return 0L;",
+      "start_line": 112,
+      "end_line": 112,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while (start < end)",
+      "start_line": 116,
+      "end_line": 122,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (buffer[start] == ' ')",
+      "start_line": 117,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 118,
+      "end_line": 118,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "byte trailer = buffer[end - 1];",
+      "start_line": 128,
+      "end_line": 128,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while (start < end && (trailer == 0 || trailer == ' '))",
+      "start_line": 129,
+      "end_line": 132,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "end--;",
+      "start_line": 130,
+      "end_line": 130,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "trailer = buffer[end - 1];",
+      "start_line": 131,
+      "end_line": 131,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (start == end)",
+      "start_line": 133,
+      "end_line": 136,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, tra...",
+      "start_line": 134,
+      "end_line": 135,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 20,
+      "kind": "LOOP",
+      "label": "for (start < end)",
+      "start_line": 138,
+      "end_line": 147,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "update: start++",
+      "start_line": 138,
+      "end_line": 138,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "final byte currentByte = buffer[start];",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "COND",
+      "label": "if (currentByte < '0' || currentByte > '7')",
+      "start_line": 141,
+      "end_line": 144,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 24,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, cur...",
+      "start_line": 142,
+      "end_line": 143,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "result = (result << 3) + (currentByte - '0');",
+      "start_line": 145,
+      "end_line": 145,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 149,
+      "end_line": 149,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "BREAK"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 20,
+      "kind": "BACK"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "TRUE"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 23,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 27,
+     "n_edges": 38,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 8,
+     "n_loops": 3,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 8,
+     "n_back_edges": 3,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "103": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "104": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "105": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "107": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "108": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "112": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "117": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "118": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "128": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "129": [
+     0,
+     8,
+     0,
+     6
+    ],
+    "130": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "131": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "133": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "134": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "135": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "138": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "142": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.5,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-27:TarUtilsTest:testParseOctal@4",
+   "project": "Compress",
+   "bug": "Compress-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.compress.archivers.tar.TarUtilsTest",
+   "test_method": "testParseOctal",
+   "assert_id": "testParseOctal@4",
+   "variant": "dev",
+   "parent": "testParseOctal@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, value);",
+   "expected": "0",
+   "actual": "value",
+   "message": "",
+   "traced_from": "TarUtils.parseOctal(buffer,0, buffer.length)",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+    "class": "TarUtils",
+    "method": "parseOctal",
+    "signature": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "start_line": 102,
+    "end_line": 150,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Parse an octal string from a buffer.\n<p>Leading spaces are ignored.\nThe buffer must contain a trailing space or NUL,\nand may contain an additional trailing space or NUL.</p>\n<p>The input buffer is allowed to contain all NULs,\nin which case the method returns 0L\n(this allows for missing fields).</p>\n<p>To work-around some tar implementations that insert a\nleading NUL this method returns 0 if it detects a leading NUL\nsince Commons Compress 1.4.</p>\n@param buffer The buffer from which to parse.\n@param offset The offset into the buffer from which to parse.\n@param length The maximum number of bytes to parse - must be at least 2 bytes.\n@return The long value of the octal string.\n@throws IllegalArgumentException if the trailing space/NUL is missing or if a invalid byte is detected.",
+   "method_source": "    public static long parseOctal(final byte[] buffer, final int offset, final int length) {\n        long    result = 0;\n        int     end = offset + length;\n        int     start = offset;\n\n        if (length < 2){\n            throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");\n        }\n\n        if (buffer[start] == 0) {\n            return 0L;\n        }\n\n        // Skip leading spaces\n        while (start < end){\n            if (buffer[start] == ' '){\n                start++;\n            } else {\n                break;\n            }\n        }\n\n        // Trim all trailing NULs and spaces.\n        // The ustar and POSIX tar specs require a trailing NUL or\n        // space but some implementations use the extra digit for big\n        // sizes/uids/gids ...\n        byte trailer = buffer[end - 1];\n        while (start < end && (trailer == 0 || trailer == ' ')) {\n            end--;\n            trailer = buffer[end - 1];\n        }\n        if (start == end) {\n            throw new IllegalArgumentException(\n                    exceptionMessage(buffer, offset, length, start, trailer));\n        }\n\n        for ( ;start < end; start++) {\n            final byte currentByte = buffer[start];\n            // CheckStyle:MagicNumber OFF\n            if (currentByte < '0' || currentByte > '7'){\n                throw new IllegalArgumentException(\n                        exceptionMessage(buffer, offset, length, start, currentByte));\n            }\n            result = (result << 3) + (currentByte - '0'); // convert from ASCII\n            // CheckStyle:MagicNumber ON\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long result = 0;",
+      "start_line": 103,
+      "end_line": 103,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int end = offset + length;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = offset;",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (length < 2)",
+      "start_line": 107,
+      "end_line": 109,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");",
+      "start_line": 108,
+      "end_line": 108,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (buffer[start] == 0)",
+      "start_line": 111,
+      "end_line": 113,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return 0L;",
+      "start_line": 112,
+      "end_line": 112,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while (start < end)",
+      "start_line": 116,
+      "end_line": 122,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (buffer[start] == ' ')",
+      "start_line": 117,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 118,
+      "end_line": 118,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "byte trailer = buffer[end - 1];",
+      "start_line": 128,
+      "end_line": 128,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while (start < end && (trailer == 0 || trailer == ' '))",
+      "start_line": 129,
+      "end_line": 132,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "end--;",
+      "start_line": 130,
+      "end_line": 130,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "trailer = buffer[end - 1];",
+      "start_line": 131,
+      "end_line": 131,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (start == end)",
+      "start_line": 133,
+      "end_line": 136,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, tra...",
+      "start_line": 134,
+      "end_line": 135,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 20,
+      "kind": "LOOP",
+      "label": "for (start < end)",
+      "start_line": 138,
+      "end_line": 147,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "update: start++",
+      "start_line": 138,
+      "end_line": 138,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "final byte currentByte = buffer[start];",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "COND",
+      "label": "if (currentByte < '0' || currentByte > '7')",
+      "start_line": 141,
+      "end_line": 144,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 24,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, cur...",
+      "start_line": 142,
+      "end_line": 143,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "result = (result << 3) + (currentByte - '0');",
+      "start_line": 145,
+      "end_line": 145,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 149,
+      "end_line": 149,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "BREAK"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 20,
+      "kind": "BACK"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "TRUE"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 23,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 27,
+     "n_edges": 38,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 8,
+     "n_loops": 3,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 8,
+     "n_back_edges": 3,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "103": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "104": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "105": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "107": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "108": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "112": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "117": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "118": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "128": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "129": [
+     0,
+     8,
+     0,
+     6
+    ],
+    "130": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "131": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "133": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "134": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "135": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "138": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "142": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.8333333333333334,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-27:TarUtilsTest:testParseOctal@5",
+   "project": "Compress",
+   "bug": "Compress-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.compress.archivers.tar.TarUtilsTest",
+   "test_method": "testParseOctal",
+   "assert_id": "testParseOctal@5",
+   "variant": "dev",
+   "parent": "testParseOctal@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, value);",
+   "expected": "0",
+   "actual": "value",
+   "message": "",
+   "traced_from": "TarUtils.parseOctal(buffer,0, buffer.length)",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/tar/TarUtils.java",
+    "class": "TarUtils",
+    "method": "parseOctal",
+    "signature": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "start_line": 102,
+    "end_line": 150,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Parse an octal string from a buffer.\n<p>Leading spaces are ignored.\nThe buffer must contain a trailing space or NUL,\nand may contain an additional trailing space or NUL.</p>\n<p>The input buffer is allowed to contain all NULs,\nin which case the method returns 0L\n(this allows for missing fields).</p>\n<p>To work-around some tar implementations that insert a\nleading NUL this method returns 0 if it detects a leading NUL\nsince Commons Compress 1.4.</p>\n@param buffer The buffer from which to parse.\n@param offset The offset into the buffer from which to parse.\n@param length The maximum number of bytes to parse - must be at least 2 bytes.\n@return The long value of the octal string.\n@throws IllegalArgumentException if the trailing space/NUL is missing or if a invalid byte is detected.",
+   "method_source": "    public static long parseOctal(final byte[] buffer, final int offset, final int length) {\n        long    result = 0;\n        int     end = offset + length;\n        int     start = offset;\n\n        if (length < 2){\n            throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");\n        }\n\n        if (buffer[start] == 0) {\n            return 0L;\n        }\n\n        // Skip leading spaces\n        while (start < end){\n            if (buffer[start] == ' '){\n                start++;\n            } else {\n                break;\n            }\n        }\n\n        // Trim all trailing NULs and spaces.\n        // The ustar and POSIX tar specs require a trailing NUL or\n        // space but some implementations use the extra digit for big\n        // sizes/uids/gids ...\n        byte trailer = buffer[end - 1];\n        while (start < end && (trailer == 0 || trailer == ' ')) {\n            end--;\n            trailer = buffer[end - 1];\n        }\n        if (start == end) {\n            throw new IllegalArgumentException(\n                    exceptionMessage(buffer, offset, length, start, trailer));\n        }\n\n        for ( ;start < end; start++) {\n            final byte currentByte = buffer[start];\n            // CheckStyle:MagicNumber OFF\n            if (currentByte < '0' || currentByte > '7'){\n                throw new IllegalArgumentException(\n                        exceptionMessage(buffer, offset, length, start, currentByte));\n            }\n            result = (result << 3) + (currentByte - '0'); // convert from ASCII\n            // CheckStyle:MagicNumber ON\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "TarUtils.parseOctal(final byte[] buffer, final int offset, final int length)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long result = 0;",
+      "start_line": 103,
+      "end_line": 103,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int end = offset + length;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = offset;",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (length < 2)",
+      "start_line": 107,
+      "end_line": 109,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Length \"+length+\" must be at least 2\");",
+      "start_line": 108,
+      "end_line": 108,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (buffer[start] == 0)",
+      "start_line": 111,
+      "end_line": 113,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return 0L;",
+      "start_line": 112,
+      "end_line": 112,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "while (start < end)",
+      "start_line": 116,
+      "end_line": 122,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (buffer[start] == ' ')",
+      "start_line": 117,
+      "end_line": 121,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 118,
+      "end_line": 118,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 120,
+      "end_line": 120,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "byte trailer = buffer[end - 1];",
+      "start_line": 128,
+      "end_line": 128,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "LOOP",
+      "label": "while (start < end && (trailer == 0 || trailer == ' '))",
+      "start_line": 129,
+      "end_line": 132,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "end--;",
+      "start_line": 130,
+      "end_line": 130,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "trailer = buffer[end - 1];",
+      "start_line": 131,
+      "end_line": 131,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (start == end)",
+      "start_line": 133,
+      "end_line": 136,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, tra...",
+      "start_line": 134,
+      "end_line": 135,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 20,
+      "kind": "LOOP",
+      "label": "for (start < end)",
+      "start_line": 138,
+      "end_line": 147,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "update: start++",
+      "start_line": 138,
+      "end_line": 138,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "final byte currentByte = buffer[start];",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "COND",
+      "label": "if (currentByte < '0' || currentByte > '7')",
+      "start_line": 141,
+      "end_line": 144,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 24,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException( exceptionMessage(buffer, offset, length, start, cur...",
+      "start_line": 142,
+      "end_line": 143,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "result = (result << 3) + (currentByte - '0');",
+      "start_line": 145,
+      "end_line": 145,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 149,
+      "end_line": 149,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "BREAK"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "TRUE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "BACK"
+     },
+     {
+      "src": 15,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 18,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 20,
+      "kind": "BACK"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "TRUE"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 23,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 26,
+      "kind": "FALSE"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 27,
+     "n_edges": 38,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 8,
+     "n_loops": 3,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 8,
+     "n_back_edges": 3,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "103": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "104": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "105": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "107": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "108": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "111": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "112": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "116": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "117": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "118": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "128": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "129": [
+     0,
+     8,
+     0,
+     6
+    ],
+    "130": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "131": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "133": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "134": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "135": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "138": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "139": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "142": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "149": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.8333333333333334,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "COMPRESS-278",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-278",
+ "revision_buggy": "383d90399e3e2284bca4836197eb92b126095479",
+ "revision_fixed": "1ea7e01eb6776071eddf60f7783d650ec7d60e74"
+}

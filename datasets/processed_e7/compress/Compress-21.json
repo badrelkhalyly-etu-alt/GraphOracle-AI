@@ -1,0 +1,56 @@
+{
+ "project": "Compress",
+ "bug": 21,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenEmptyFiles": "ERROR:java.io.IOException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightFilesSomeNotEmpty": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixEmptyFiles": "ERROR:java.io.IOException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightEmptyFiles": "ERROR:java.io.IOException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineEmptyFiles": "ERROR:java.lang.ArrayIndexOutOfBoundsException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError"
+   },
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenEmptyFiles": "ERROR:java.io.IOException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightFilesSomeNotEmpty": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixEmptyFiles": "ERROR:java.io.IOException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightEmptyFiles": "ERROR:java.io.IOException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineEmptyFiles": "ERROR:java.lang.ArrayIndexOutOfBoundsException",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightFilesSomeNotEmpty": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError"
+   },
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightFilesSomeNotEmpty": "ERROR:java.lang.ExceptionInInitializerError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testEightEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineEmptyFiles": "PASS",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSixFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testNineFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError",
+    "org.apache.commons.compress.archivers.sevenz.SevenZOutputFileTest::testSevenFilesSomeNotEmpty": "ERROR:java.lang.NoClassDefFoundError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-252",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-252",
+ "revision_buggy": "afce414fb9351fba7e68dc5e77e2e144c3c59722",
+ "revision_fixed": "5c2d32b322fa797cf428b35c4c5998173d6403d5"
+}

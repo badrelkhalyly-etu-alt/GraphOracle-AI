@@ -1,0 +1,483 @@
+{
+ "project": "Compress",
+ "bug": 39,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.ArchiveUtilsTest::sanitizeShortensString": "FAIL:org.junit.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.compress.ArchiveUtilsTest::sanitizeShortensString": "FAIL:org.junit.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.ArchiveUtilsTest::sanitizeShortensString": "PASS"
+   },
+   {
+    "org.apache.commons.compress.ArchiveUtilsTest::sanitizeShortensString": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/utils/ArchiveUtils.java",
+   "mutant": "!=->== @L280",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/utils/ArchiveUtils.java",
+   "mutant": "!=->== @L280",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/utils/ArchiveUtils.java",
+   "mutant": "&&->|| @L280",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/utils/ArchiveUtils.java",
+   "mutant": "0->1 @L276",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/utils/ArchiveUtils.java",
+   "mutant": "negate condition @L280",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/utils/ArchiveUtils.java",
+   "mutant": "negate condition @L278",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 1,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 67.9,
+ "instances": [
+  {
+   "instance_id": "Compress-39:ArchiveUtilsTest:sanitizeShortensString@1",
+   "project": "Compress",
+   "bug": "Compress-39",
+   "bug_num": 39,
+   "test_class": "org.apache.commons.compress.ArchiveUtilsTest",
+   "test_method": "sanitizeShortensString",
+   "assert_id": "sanitizeShortensString@1",
+   "variant": "dev",
+   "parent": "sanitizeShortensString@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, ArchiveUtils.sanitize(input));",
+   "expected": "expected",
+   "actual": "ArchiveUtils.sanitize(input)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/utils/ArchiveUtils.java",
+    "class": "ArchiveUtils",
+    "method": "sanitize",
+    "signature": "ArchiveUtils.sanitize(String s)",
+    "start_line": 272,
+    "end_line": 288,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Returns a \"sanitized\" version of the string given as arguments,\nwhere sanitized means non-printable characters have been\nreplaced with a question mark and the outcome is not longer\nthan 255 chars.\n<p>This method is used to clean up file names when they are\nused in exception messages as they may end up in log files or\nas console output and may have been read from a corrupted\ninput.</p>\n@param s the string to sanitize\n@return a sanitized version of the argument\n@since Compress 1.12",
+   "method_source": "    public static String sanitize(String s) {\n        final char[] chars = s.toCharArray();\n        final int len = chars.length;\n        final StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < len; i++) {\n            final char c = chars[i];\n            if (!Character.isISOControl(c)) {\n                Character.UnicodeBlock block = Character.UnicodeBlock.of(c);\n                if (block != null && block != Character.UnicodeBlock.SPECIALS) {\n                    sb.append(c);\n                    continue;\n                }\n            }\n            sb.append('?');\n        }\n        return sb.toString();\n    }",
+   "cfg": {
+    "method": "ArchiveUtils.sanitize(String s)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final char[] chars = s.toCharArray();",
+      "start_line": 273,
+      "end_line": 273,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final int len = chars.length;",
+      "start_line": 274,
+      "end_line": 274,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "final StringBuilder sb = new StringBuilder();",
+      "start_line": 275,
+      "end_line": 275,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 276,
+      "end_line": 276,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "LOOP",
+      "label": "for (i < len)",
+      "start_line": 276,
+      "end_line": 286,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 276,
+      "end_line": 276,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "final char c = chars[i];",
+      "start_line": 277,
+      "end_line": 277,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (!Character.isISOControl(c))",
+      "start_line": 278,
+      "end_line": 284,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "Character.UnicodeBlock block = Character.UnicodeBlock.of(c);",
+      "start_line": 279,
+      "end_line": 279,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (block != null && block != Character.UnicodeBlock.SPECIALS)",
+      "start_line": 280,
+      "end_line": 283,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "sb.append(c);",
+      "start_line": 281,
+      "end_line": 281,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "continue;",
+      "start_line": 282,
+      "end_line": 282,
+      "stmt_type": "continue_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "sb.append('?');",
+      "start_line": 285,
+      "end_line": 285,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return sb.toString();",
+      "start_line": 287,
+      "end_line": 287,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 7,
+      "kind": "BACK"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 8,
+      "kind": "CONTINUE"
+     },
+     {
+      "src": 12,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 26,
+     "cyclomatic_graph": 11,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 3,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 8,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "273": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "274": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "275": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "276": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "277": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "278": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "279": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "280": [
+     0,
+     5,
+     2,
+     2
+    ],
+    "281": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "282": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "285": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "287": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "COMPRESS-351",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-351",
+ "revision_buggy": "593339ab62ce5db71fd42501a9ddea9fe698b9ca",
+ "revision_fixed": "11840dfde044fec90b0cb4a715ce9d213acea3ca"
+}

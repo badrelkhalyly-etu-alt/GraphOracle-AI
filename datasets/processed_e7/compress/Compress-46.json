@@ -1,0 +1,38 @@
+{
+ "project": "Compress",
+ "bug": 46,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.zip.X5455_ExtendedTimestampTest::testGettersSetters": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.X5455_ExtendedTimestampTest::testGettersSetters": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.zip.X5455_ExtendedTimestampTest::testGettersSetters": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.X5455_ExtendedTimestampTest::testGettersSetters": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 60,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 102,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 34.9,
+ "instances": [],
+ "report_id": "COMPRESS-416",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-416",
+ "revision_buggy": "d0595b7121f57f1f49fe7fdc384479dd73ad64f5",
+ "revision_fixed": "cd1d329dba95dae161317c123269c24282001a66"
+}

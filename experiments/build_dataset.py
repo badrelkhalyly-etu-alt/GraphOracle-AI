@@ -43,7 +43,9 @@ import os
 D4J = Path(os.environ.get("GO_D4J", "/opt/data/defects4j/framework/projects"))
 _TP = Path(os.environ.get("GO_THIRD_PARTY", "/opt/data"))
 REPOS = {"Lang": _TP / "commons-lang", "Math": _TP / "commons-math", "Cli": _TP / "commons-cli",
-         "Csv": _TP / "commons-csv", "Codec": _TP / "commons-codec"}
+         "Csv": _TP / "commons-csv", "Codec": _TP / "commons-codec",
+         # E7 (pre-registered unseen projects)
+         "Gson": _TP / "gson", "JacksonCore": _TP / "jackson-core", "Compress": _TP / "commons-compress"}
 
 
 def sh(cmd, **kw):
@@ -74,6 +76,16 @@ def materialise(repo: Path, rev: str, dst: Path):
     r = sh(f"git -C {repo} archive {rev} | tar -x -C {dst}")
     if r.returncode != 0:
         raise RuntimeError("archive failed: " + r.stderr)
+    # Maven-filtered sources (e.g. Jackson's PackageVersion.java.in): generate them as the projects' builds do
+    for tpl in dst.rglob("*.java.in"):
+        if "/src/main/" not in str(tpl):
+            continue
+        pkg = ".".join(tpl.relative_to(dst).parts[tpl.relative_to(dst).parts.index("java") + 1:-1])
+        txt = tpl.read_text(errors="replace")
+        for k, v in {"@package@": pkg, "@projectversion@": "0.0.0-SNAPSHOT", "@projectgroupid@": "com.fasterxml.jackson.core",
+                     "@projectartifactid@": "jackson-core"}.items():
+            txt = txt.replace(k, v)
+        tpl.with_suffix("").write_text(txt)
 
 
 class SourceIndex:
@@ -398,9 +410,14 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     work_root = Path(args.work)
     work_root.mkdir(parents=True, exist_ok=True)
+    import time as _t
+    t_start, budget = _t.time(), float(os.environ.get("GO_BUDGET_MIN", "0")) * 60
     for r in rows:
         bid = int(r["bug.id"])
         if sel and bid not in sel:
+            continue
+        if budget and _t.time() - t_start > budget:   # pre-registered wall-clock budget: remaining bugs not attempted
+            (out_dir / f"{args.project}-{bid}.not_attempted").write_text("wall-clock budget exhausted\n")
             continue
         dst = out_dir / f"{args.project}-{bid}.json"
         if dst.exists():

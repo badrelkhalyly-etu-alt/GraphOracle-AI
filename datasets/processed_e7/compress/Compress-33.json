@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 33,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.compressors.DetectCompressorTestCase::testDetection": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.compressors.DetectCompressorTestCase::testDetection": "ERROR:java.io.FileNotFoundException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.compressors.DetectCompressorTestCase::testDetection": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.compressors.DetectCompressorTestCase::testDetection": "ERROR:java.io.FileNotFoundException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-316",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-316",
+ "revision_buggy": "9b3e389fc692513cc701b886a9dcdab6ebf32453",
+ "revision_fixed": "b72b5c716ac18150396d05988d9eab745bea02b9"
+}

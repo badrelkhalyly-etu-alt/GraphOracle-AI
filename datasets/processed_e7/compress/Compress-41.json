@@ -1,0 +1,11 @@
+{
+ "project": "Compress",
+ "bug": 41,
+ "status": "excluded",
+ "reason": "compilation failed (buggy)",
+ "detail": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41037 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n/tmp/go-e7/Compress-41/buggy/src/main/java/org/apache/commons/compress/archivers/sevenz/LZMADecoder.java:106: error: unreported exception UnsupportedOptionsException; must be caught or declared to be thrown\n        final LZMA2Options options = new LZMA2Options();\n                                     ^\nNote: /tmp/go-e7/Compress-41/buggy/src/main/java/org/apache/commons/compress/utils/Sets.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n",
+ "report_id": "COMPRESS-367",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-367",
+ "revision_buggy": "e0c83d24ed5a59911b0ee59a72104410b91a7c0d",
+ "revision_fixed": "f015344879f1bc3505bc616fc7ae517cf9f60838"
+}

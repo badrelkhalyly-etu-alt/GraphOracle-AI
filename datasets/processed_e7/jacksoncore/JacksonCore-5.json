@@ -1,0 +1,38 @@
+{
+ "project": "JacksonCore",
+ "bug": 5,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.TestJsonPointer::testWonkyNumber173": "ERROR:java.lang.NumberFormatException"
+   },
+   {
+    "com.fasterxml.jackson.core.TestJsonPointer::testWonkyNumber173": "ERROR:java.lang.NumberFormatException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.TestJsonPointer::testWonkyNumber173": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.TestJsonPointer::testWonkyNumber173": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 2,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 8.7,
+ "instances": [],
+ "report_id": "173",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/173",
+ "revision_buggy": "bfdc2852923f671452c66ddf261c87e7e2e5b497",
+ "revision_fixed": "0d9cd9fa434c0070638332b7f2243af0277461eb"
+}

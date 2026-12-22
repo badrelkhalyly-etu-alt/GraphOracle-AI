@@ -1,0 +1,38 @@
+{
+ "project": "Compress",
+ "bug": 32,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::shouldReadBigGid": "ERROR:java.lang.NumberFormatException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::shouldReadBigGid": "ERROR:java.lang.NumberFormatException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::shouldReadBigGid": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::shouldReadBigGid": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 2,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 27.4,
+ "instances": [],
+ "report_id": "COMPRESS-314",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-314",
+ "revision_buggy": "24a3100e9897837b513a0d9f2ae26fd02ec91246",
+ "revision_fixed": "3c4a09bf28e7cd600b919b8c799fbbfd19a94c0b"
+}

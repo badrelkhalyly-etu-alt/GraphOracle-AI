@@ -1,0 +1,1183 @@
+{
+ "project": "Compress",
+ "bug": 47,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+   "mutant": "negate condition @L412",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+   "mutant": "&&->|| @L414",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 3
+  }
+ ],
+ "n_instances": 6,
+ "n_dev_assertions": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 45.7,
+ "instances": [
+  {
+   "instance_id": "Compress-47:ZipArchiveInputStreamTest:properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@1",
+   "project": "Compress",
+   "bug": "Compress-47",
+   "bug_num": 47,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest",
+   "test_method": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown",
+   "assert_id": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@1",
+   "variant": "dev",
+   "parent": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@1",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(zis.canReadEntryData(e));",
+   "expected": "",
+   "actual": "zis.canReadEntryData(e)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+    "class": "ZipArchiveInputStream",
+    "method": "canReadEntryData",
+    "signature": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "start_line": 410,
+    "end_line": 418,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Whether this class is able to read the given entry.\n<p>May return false if it is set up to use encryption or a\ncompression method that hasn't been implemented yet.</p>\n@since 1.1",
+   "method_source": "    @Override\n    public boolean canReadEntryData(final ArchiveEntry ae) {\n        if (ae instanceof ZipArchiveEntry) {\n            final ZipArchiveEntry ze = (ZipArchiveEntry) ae;\n            return ZipUtil.canHandleEntryData(ze)\n                && supportsDataDescriptorFor(ze);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (ae instanceof ZipArchiveEntry)",
+      "start_line": 412,
+      "end_line": 416,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final ZipArchiveEntry ze = (ZipArchiveEntry) ae;",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ZipUtil.canHandleEntryData(ze) && supportsDataDescriptorFor(ze);",
+      "start_line": 414,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 417,
+      "end_line": 417,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "412": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "413": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "414": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "415": [
+     1,
+     4,
+     1,
+     1
+    ],
+    "417": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.5,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Compress-47:ZipArchiveInputStreamTest:properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@2",
+   "project": "Compress",
+   "bug": "Compress-47",
+   "bug_num": 47,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest",
+   "test_method": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown",
+   "assert_id": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@2",
+   "variant": "dev",
+   "parent": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@2",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(zis.canReadEntryData(e));",
+   "expected": "",
+   "actual": "zis.canReadEntryData(e)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+    "class": "ZipArchiveInputStream",
+    "method": "canReadEntryData",
+    "signature": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "start_line": 410,
+    "end_line": 418,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Whether this class is able to read the given entry.\n<p>May return false if it is set up to use encryption or a\ncompression method that hasn't been implemented yet.</p>\n@since 1.1",
+   "method_source": "    @Override\n    public boolean canReadEntryData(final ArchiveEntry ae) {\n        if (ae instanceof ZipArchiveEntry) {\n            final ZipArchiveEntry ze = (ZipArchiveEntry) ae;\n            return ZipUtil.canHandleEntryData(ze)\n                && supportsDataDescriptorFor(ze);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (ae instanceof ZipArchiveEntry)",
+      "start_line": 412,
+      "end_line": 416,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final ZipArchiveEntry ze = (ZipArchiveEntry) ae;",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ZipUtil.canHandleEntryData(ze) && supportsDataDescriptorFor(ze);",
+      "start_line": 414,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 417,
+      "end_line": 417,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "412": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "413": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "414": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "415": [
+     1,
+     4,
+     1,
+     1
+    ],
+    "417": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.5,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Compress-47:ZipArchiveInputStreamTest:properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@3",
+   "project": "Compress",
+   "bug": "Compress-47",
+   "bug_num": 47,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest",
+   "test_method": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown",
+   "assert_id": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@3",
+   "variant": "dev",
+   "parent": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@3",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(zis.canReadEntryData(e));",
+   "expected": "",
+   "actual": "zis.canReadEntryData(e)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+    "class": "ZipArchiveInputStream",
+    "method": "canReadEntryData",
+    "signature": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "start_line": 410,
+    "end_line": 418,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Whether this class is able to read the given entry.\n<p>May return false if it is set up to use encryption or a\ncompression method that hasn't been implemented yet.</p>\n@since 1.1",
+   "method_source": "    @Override\n    public boolean canReadEntryData(final ArchiveEntry ae) {\n        if (ae instanceof ZipArchiveEntry) {\n            final ZipArchiveEntry ze = (ZipArchiveEntry) ae;\n            return ZipUtil.canHandleEntryData(ze)\n                && supportsDataDescriptorFor(ze);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (ae instanceof ZipArchiveEntry)",
+      "start_line": 412,
+      "end_line": 416,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final ZipArchiveEntry ze = (ZipArchiveEntry) ae;",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ZipUtil.canHandleEntryData(ze) && supportsDataDescriptorFor(ze);",
+      "start_line": 414,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 417,
+      "end_line": 417,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "412": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "413": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "414": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "415": [
+     1,
+     4,
+     1,
+     1
+    ],
+    "417": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.5,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Compress-47:ZipArchiveInputStreamTest:properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@1#flip",
+   "project": "Compress",
+   "bug": "Compress-47",
+   "bug_num": 47,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest",
+   "test_method": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown",
+   "assert_id": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@1#flip",
+   "variant": "flip",
+   "parent": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@1",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(zis.canReadEntryData(e));",
+   "expected": "",
+   "actual": "zis.canReadEntryData(e)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+    "class": "ZipArchiveInputStream",
+    "method": "canReadEntryData",
+    "signature": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "start_line": 410,
+    "end_line": 418,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Whether this class is able to read the given entry.\n<p>May return false if it is set up to use encryption or a\ncompression method that hasn't been implemented yet.</p>\n@since 1.1",
+   "method_source": "    @Override\n    public boolean canReadEntryData(final ArchiveEntry ae) {\n        if (ae instanceof ZipArchiveEntry) {\n            final ZipArchiveEntry ze = (ZipArchiveEntry) ae;\n            return ZipUtil.canHandleEntryData(ze)\n                && supportsDataDescriptorFor(ze);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (ae instanceof ZipArchiveEntry)",
+      "start_line": 412,
+      "end_line": 416,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final ZipArchiveEntry ze = (ZipArchiveEntry) ae;",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ZipUtil.canHandleEntryData(ze) && supportsDataDescriptorFor(ze);",
+      "start_line": 414,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 417,
+      "end_line": 417,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "412": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "413": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "414": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "415": [
+     1,
+     4,
+     1,
+     1
+    ],
+    "417": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 0.5,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Compress-47:ZipArchiveInputStreamTest:properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@2#flip",
+   "project": "Compress",
+   "bug": "Compress-47",
+   "bug_num": 47,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest",
+   "test_method": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown",
+   "assert_id": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@2#flip",
+   "variant": "flip",
+   "parent": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@2",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(zis.canReadEntryData(e));",
+   "expected": "",
+   "actual": "zis.canReadEntryData(e)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+    "class": "ZipArchiveInputStream",
+    "method": "canReadEntryData",
+    "signature": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "start_line": 410,
+    "end_line": 418,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Whether this class is able to read the given entry.\n<p>May return false if it is set up to use encryption or a\ncompression method that hasn't been implemented yet.</p>\n@since 1.1",
+   "method_source": "    @Override\n    public boolean canReadEntryData(final ArchiveEntry ae) {\n        if (ae instanceof ZipArchiveEntry) {\n            final ZipArchiveEntry ze = (ZipArchiveEntry) ae;\n            return ZipUtil.canHandleEntryData(ze)\n                && supportsDataDescriptorFor(ze);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (ae instanceof ZipArchiveEntry)",
+      "start_line": 412,
+      "end_line": 416,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final ZipArchiveEntry ze = (ZipArchiveEntry) ae;",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ZipUtil.canHandleEntryData(ze) && supportsDataDescriptorFor(ze);",
+      "start_line": 414,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 417,
+      "end_line": 417,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "412": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "413": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "414": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "415": [
+     1,
+     4,
+     1,
+     1
+    ],
+    "417": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 0.5,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "Compress-47:ZipArchiveInputStreamTest:properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@3#obs",
+   "project": "Compress",
+   "bug": "Compress-47",
+   "bug_num": 47,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest",
+   "test_method": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown",
+   "assert_id": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@3#obs",
+   "variant": "obs",
+   "parent": "properlyMarksEntriesAsUnreadableIfUncompressedSizeIsUnknown@3",
+   "assert_kind": "assertTrue",
+   "assert_text": "org.junit.Assert.assertTrue(zis.canReadEntryData(e));",
+   "expected": "",
+   "actual": "zis.canReadEntryData(e)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+    "class": "ZipArchiveInputStream",
+    "method": "canReadEntryData",
+    "signature": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "start_line": 410,
+    "end_line": 418,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Whether this class is able to read the given entry.\n<p>May return false if it is set up to use encryption or a\ncompression method that hasn't been implemented yet.</p>\n@since 1.1",
+   "method_source": "    @Override\n    public boolean canReadEntryData(final ArchiveEntry ae) {\n        if (ae instanceof ZipArchiveEntry) {\n            final ZipArchiveEntry ze = (ZipArchiveEntry) ae;\n            return ZipUtil.canHandleEntryData(ze)\n                && supportsDataDescriptorFor(ze);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "ZipArchiveInputStream.canReadEntryData(final ArchiveEntry ae)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (ae instanceof ZipArchiveEntry)",
+      "start_line": 412,
+      "end_line": 416,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "final ZipArchiveEntry ze = (ZipArchiveEntry) ae;",
+      "start_line": 413,
+      "end_line": 413,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return ZipUtil.canHandleEntryData(ze) && supportsDataDescriptorFor(ze);",
+      "start_line": 414,
+      "end_line": 415,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 417,
+      "end_line": 417,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "412": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "413": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "414": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "415": [
+     1,
+     4,
+     1,
+     1
+    ],
+    "417": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": 0.5,
+   "n_mutants": 2
+  }
+ ],
+ "report_id": "COMPRESS-436",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-436",
+ "revision_buggy": "a12adc3627ae39baecd132906c05484fee40efe8",
+ "revision_fixed": "c66db899cb061c79934986f0efa19a50ca33703f"
+}

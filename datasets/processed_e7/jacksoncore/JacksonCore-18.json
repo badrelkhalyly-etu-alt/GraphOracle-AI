@@ -1,0 +1,28 @@
+{
+ "project": "JacksonCore",
+ "bug": 18,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.TestJsonGeneratorFeatures::testTooBigBigDecimal": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.json.TestJsonGeneratorFeatures::testTooBigBigDecimal": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.TestJsonGeneratorFeatures::testTooBigBigDecimal": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.TestJsonGeneratorFeatures::testTooBigBigDecimal": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "315",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/315",
+ "revision_buggy": "956e0ce3e982947385a71f3e64748a2a6404cb4f",
+ "revision_fixed": "96642978dcf1b69cba68ec72cb2f652d59a8b5be"
+}

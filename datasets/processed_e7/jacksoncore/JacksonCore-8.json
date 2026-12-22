@@ -1,0 +1,1179 @@
+{
+ "project": "JacksonCore",
+ "bug": 8,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testEmpty": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testEmpty": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testEmpty": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.util.TestTextBuffer::testEmpty": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "com/fasterxml/jackson/core/util/TextBuffer.java",
+   "mutant": "negate condition @L303",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "com/fasterxml/jackson/core/util/TextBuffer.java",
+   "mutant": "negate condition @L301",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "com/fasterxml/jackson/core/util/TextBuffer.java",
+   "mutant": "!=->== @L303",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "com/fasterxml/jackson/core/util/TextBuffer.java",
+   "mutant": "!=->== @L302",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "com/fasterxml/jackson/core/util/TextBuffer.java",
+   "mutant": ">=->> @L301",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "com/fasterxml/jackson/core/util/TextBuffer.java",
+   "mutant": "negate condition @L307",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 2
+  }
+ ],
+ "n_instances": 4,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 18.9,
+ "instances": [
+  {
+   "instance_id": "JacksonCore-8:TestTextBuffer:testEmpty@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-8",
+   "bug_num": 8,
+   "test_class": "com.fasterxml.jackson.core.util.TestTextBuffer",
+   "test_method": "testEmpty",
+   "assert_id": "testEmpty@1",
+   "variant": "dev",
+   "parent": "testEmpty@1",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(tb.getTextBuffer().length == 0);",
+   "expected": "",
+   "actual": "tb.getTextBuffer().length == 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/util/TextBuffer.java",
+    "class": "TextBuffer",
+    "method": "getTextBuffer",
+    "signature": "TextBuffer.getTextBuffer()",
+    "start_line": 298,
+    "end_line": 310,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    public char[] getTextBuffer()\n    {\n        // Are we just using shared input buffer?\n        if (_inputStart >= 0) return _inputBuffer;\n        if (_resultArray != null)  return _resultArray;\n        if (_resultString != null) {\n            return (_resultArray = _resultString.toCharArray());\n        }\n        // Nope; but does it fit in just one segment?\n        if (!_hasSegments)  return _currentSegment;\n        // Nope, need to have/create a non-segmented array and return it\n        return contentsAsArray();\n    }",
+   "cfg": {
+    "method": "TextBuffer.getTextBuffer()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (_inputStart >= 0)",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return _inputBuffer;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (_resultArray != null)",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return _resultArray;",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (_resultString != null)",
+      "start_line": 303,
+      "end_line": 305,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return (_resultArray = _resultString.toCharArray());",
+      "start_line": 304,
+      "end_line": 304,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (!_hasSegments)",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return _currentSegment;",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return contentsAsArray();",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 12,
+     "n_edges": 16,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "301": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "302": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "303": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "304": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "307": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "309": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.8333333333333334,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "JacksonCore-8:TestTextBuffer:testEmpty@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-8",
+   "bug_num": 8,
+   "test_class": "com.fasterxml.jackson.core.util.TestTextBuffer",
+   "test_method": "testEmpty",
+   "assert_id": "testEmpty@2",
+   "variant": "dev",
+   "parent": "testEmpty@2",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(tb.getTextBuffer().length == 0);",
+   "expected": "",
+   "actual": "tb.getTextBuffer().length == 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/util/TextBuffer.java",
+    "class": "TextBuffer",
+    "method": "getTextBuffer",
+    "signature": "TextBuffer.getTextBuffer()",
+    "start_line": 298,
+    "end_line": 310,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    public char[] getTextBuffer()\n    {\n        // Are we just using shared input buffer?\n        if (_inputStart >= 0) return _inputBuffer;\n        if (_resultArray != null)  return _resultArray;\n        if (_resultString != null) {\n            return (_resultArray = _resultString.toCharArray());\n        }\n        // Nope; but does it fit in just one segment?\n        if (!_hasSegments)  return _currentSegment;\n        // Nope, need to have/create a non-segmented array and return it\n        return contentsAsArray();\n    }",
+   "cfg": {
+    "method": "TextBuffer.getTextBuffer()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (_inputStart >= 0)",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return _inputBuffer;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (_resultArray != null)",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return _resultArray;",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (_resultString != null)",
+      "start_line": 303,
+      "end_line": 305,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return (_resultArray = _resultString.toCharArray());",
+      "start_line": 304,
+      "end_line": 304,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (!_hasSegments)",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return _currentSegment;",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return contentsAsArray();",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 12,
+     "n_edges": 16,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "301": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "302": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "303": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "304": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "307": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "309": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "JacksonCore-8:TestTextBuffer:testEmpty@1#flip",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-8",
+   "bug_num": 8,
+   "test_class": "com.fasterxml.jackson.core.util.TestTextBuffer",
+   "test_method": "testEmpty",
+   "assert_id": "testEmpty@1#flip",
+   "variant": "flip",
+   "parent": "testEmpty@1",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(tb.getTextBuffer().length == 0);",
+   "expected": "",
+   "actual": "tb.getTextBuffer().length == 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/util/TextBuffer.java",
+    "class": "TextBuffer",
+    "method": "getTextBuffer",
+    "signature": "TextBuffer.getTextBuffer()",
+    "start_line": 298,
+    "end_line": 310,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    public char[] getTextBuffer()\n    {\n        // Are we just using shared input buffer?\n        if (_inputStart >= 0) return _inputBuffer;\n        if (_resultArray != null)  return _resultArray;\n        if (_resultString != null) {\n            return (_resultArray = _resultString.toCharArray());\n        }\n        // Nope; but does it fit in just one segment?\n        if (!_hasSegments)  return _currentSegment;\n        // Nope, need to have/create a non-segmented array and return it\n        return contentsAsArray();\n    }",
+   "cfg": {
+    "method": "TextBuffer.getTextBuffer()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (_inputStart >= 0)",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return _inputBuffer;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (_resultArray != null)",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return _resultArray;",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (_resultString != null)",
+      "start_line": 303,
+      "end_line": 305,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return (_resultArray = _resultString.toCharArray());",
+      "start_line": 304,
+      "end_line": 304,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (!_hasSegments)",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return _currentSegment;",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return contentsAsArray();",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 12,
+     "n_edges": 16,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "301": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "302": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "303": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "304": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "307": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "309": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "JacksonCore-8:TestTextBuffer:testEmpty@2#flip",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-8",
+   "bug_num": 8,
+   "test_class": "com.fasterxml.jackson.core.util.TestTextBuffer",
+   "test_method": "testEmpty",
+   "assert_id": "testEmpty@2#flip",
+   "variant": "flip",
+   "parent": "testEmpty@2",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(tb.getTextBuffer().length == 0);",
+   "expected": "",
+   "actual": "tb.getTextBuffer().length == 0",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/util/TextBuffer.java",
+    "class": "TextBuffer",
+    "method": "getTextBuffer",
+    "signature": "TextBuffer.getTextBuffer()",
+    "start_line": 298,
+    "end_line": 310,
+    "resolution": "type-aware"
+   },
+   "requirement": "",
+   "method_source": "    public char[] getTextBuffer()\n    {\n        // Are we just using shared input buffer?\n        if (_inputStart >= 0) return _inputBuffer;\n        if (_resultArray != null)  return _resultArray;\n        if (_resultString != null) {\n            return (_resultArray = _resultString.toCharArray());\n        }\n        // Nope; but does it fit in just one segment?\n        if (!_hasSegments)  return _currentSegment;\n        // Nope, need to have/create a non-segmented array and return it\n        return contentsAsArray();\n    }",
+   "cfg": {
+    "method": "TextBuffer.getTextBuffer()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (_inputStart >= 0)",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return _inputBuffer;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (_resultArray != null)",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return _resultArray;",
+      "start_line": 302,
+      "end_line": 302,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (_resultString != null)",
+      "start_line": 303,
+      "end_line": 305,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return (_resultArray = _resultString.toCharArray());",
+      "start_line": 304,
+      "end_line": 304,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (!_hasSegments)",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return _currentSegment;",
+      "start_line": 307,
+      "end_line": 307,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return contentsAsArray();",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 12,
+     "n_edges": 16,
+     "cyclomatic_graph": 6,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "301": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "302": [
+     3,
+     3,
+     1,
+     1
+    ],
+    "303": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "304": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "307": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "309": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "182",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/182",
+ "revision_buggy": "ac6d8e22847c19b2695cbd7d1f418e07a9a3dbb2",
+ "revision_fixed": "11f0b4090937b2aa998734aa2bf032ee8c428e84"
+}

@@ -1,0 +1,38 @@
+{
+ "project": "Gson",
+ "bug": 2,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.functional.DefaultTypeAdaptersTest::testJsonElementTypeMismatch": "ERROR:java.lang.ClassCastException"
+   },
+   {
+    "com.google.gson.functional.DefaultTypeAdaptersTest::testJsonElementTypeMismatch": "ERROR:java.lang.ClassCastException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.functional.DefaultTypeAdaptersTest::testJsonElementTypeMismatch": "PASS"
+   },
+   {
+    "com.google.gson.functional.DefaultTypeAdaptersTest::testJsonElementTypeMismatch": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 16.3,
+ "instances": [],
+ "report_id": "719",
+ "report_url": "https://github.com/google/gson/pull/719",
+ "revision_buggy": "10714ef0427536b679e9677f8417807e4cce017d",
+ "revision_fixed": "fe101c10bc3597d8e715a31d94d2cc0cc54b660f"
+}

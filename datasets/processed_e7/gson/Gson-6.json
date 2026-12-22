@@ -1,0 +1,42 @@
+{
+ "project": "Gson",
+ "bug": 6,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugDeserialize": "ERROR:java.lang.NullPointerException",
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugSerialize": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugDeserialize": "ERROR:java.lang.NullPointerException",
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugSerialize": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugDeserialize": "PASS",
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugSerialize": "PASS"
+   },
+   {
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugDeserialize": "PASS",
+    "com.google.gson.regression.JsonAdapterNullSafeTest::testNullSafeBugSerialize": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 11.5,
+ "instances": [],
+ "report_id": "800",
+ "report_url": "https://github.com/google/gson/pull/800",
+ "revision_buggy": "67bd3a2cf6f9c9c6e7f615969b1918f68e03932d",
+ "revision_fixed": "dea305503ad8827121e8212248c271f1f2f90048"
+}

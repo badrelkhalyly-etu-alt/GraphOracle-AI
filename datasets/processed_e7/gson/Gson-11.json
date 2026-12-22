@@ -1,0 +1,38 @@
+{
+ "project": "Gson",
+ "bug": 11,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.functional.PrimitiveTest::testNumberAsStringDeserialization": "ERROR:com.google.gson.JsonSyntaxException"
+   },
+   {
+    "com.google.gson.functional.PrimitiveTest::testNumberAsStringDeserialization": "ERROR:com.google.gson.JsonSyntaxException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.functional.PrimitiveTest::testNumberAsStringDeserialization": "PASS"
+   },
+   {
+    "com.google.gson.functional.PrimitiveTest::testNumberAsStringDeserialization": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 1,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 15.8,
+ "instances": [],
+ "report_id": "964",
+ "report_url": "https://github.com/google/gson/pull/964",
+ "revision_buggy": "791236ac79e535146b07a7dd5c85ab168554f5ff",
+ "revision_fixed": "44cad04a639b3a53f4205f93acda37b3f7d10871"
+}

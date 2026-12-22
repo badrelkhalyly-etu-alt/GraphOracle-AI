@@ -1,0 +1,179 @@
+{
+ "project": "JacksonCore",
+ "bug": 14,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.io.TestIOContext::testAllocations": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.io.TestIOContext::testAllocations": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.io.TestIOContext::testAllocations": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.io.TestIOContext::testAllocations": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 1,
+ "n_dev_assertions": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 5,
+  "not_reached": 4,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 15.8,
+ "instances": [
+  {
+   "instance_id": "JacksonCore-14:TestIOContext:testAllocations@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-14",
+   "bug_num": 14,
+   "test_class": "com.fasterxml.jackson.core.io.TestIOContext",
+   "test_method": "testAllocations",
+   "assert_id": "testAllocations@1",
+   "variant": "dev",
+   "parent": "testAllocations@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(ctxt.allocReadIOBuffer());",
+   "expected": "",
+   "actual": "ctxt.allocReadIOBuffer()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/io/IOContext.java",
+    "class": "IOContext",
+    "method": "allocReadIOBuffer",
+    "signature": "IOContext.allocReadIOBuffer()",
+    "start_line": 145,
+    "end_line": 148,
+    "resolution": "type-aware"
+   },
+   "requirement": "<p>\nNote: the method can only be called once during its life cycle.\nThis is to protect against accidental sharing.",
+   "method_source": "    public byte[] allocReadIOBuffer() {\n        _verifyAlloc(_readIOBuffer);\n        return (_readIOBuffer = _bufferRecycler.allocByteBuffer(BufferRecycler.BYTE_READ_IO_BUFFER));\n    }",
+   "cfg": {
+    "method": "IOContext.allocReadIOBuffer()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "_verifyAlloc(_readIOBuffer);",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return (_readIOBuffer = _bufferRecycler.allocByteBuffer(BufferRecycler.BYTE_READ_IO_BUF...",
+      "start_line": 147,
+      "end_line": 147,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "146": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "147": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "255",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/255",
+ "revision_buggy": "383f63242c59628d7bcef15a73eb1c9d44d7fb56",
+ "revision_fixed": "3c2c9610b6c76e2b348eb057d0a8268681d573a6"
+}

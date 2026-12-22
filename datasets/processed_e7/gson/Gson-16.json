@@ -1,0 +1,42 @@
+{
+ "project": "Gson",
+ "bug": 16,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve12": "ERROR:java.lang.StackOverflowError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve1": "ERROR:java.lang.StackOverflowError"
+   },
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve12": "ERROR:java.lang.StackOverflowError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve1": "ERROR:java.lang.StackOverflowError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve12": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve1": "PASS"
+   },
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve12": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveTypeVariablesResolve1": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 4,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 9.5,
+ "instances": [],
+ "report_id": "1128",
+ "report_url": "https://github.com/google/gson/pull/1128",
+ "revision_buggy": "ee691fba43663d1715752a7642f4b4ece1738567",
+ "revision_fixed": "03a72e752ef68269990f984c9fd613cfd59224bc"
+}

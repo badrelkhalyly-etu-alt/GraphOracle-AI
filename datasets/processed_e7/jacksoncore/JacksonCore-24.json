@@ -1,0 +1,698 @@
+{
+ "project": "JacksonCore",
+ "bug": 24,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToLongFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToIntFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToLongFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToIntFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousLongOverflow": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testSimpleLongOverflow": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousIntOverflow": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberParsingTest::testSimpleLong": "ERROR:com.fasterxml.jackson.core.JsonParseException"
+   },
+   {
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToLongFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToIntFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToLongFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToIntFailing": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousLongOverflow": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testSimpleLongOverflow": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousIntOverflow": "ERROR:com.fasterxml.jackson.core.JsonParseException",
+    "com.fasterxml.jackson.core.read.NumberParsingTest::testSimpleLong": "ERROR:com.fasterxml.jackson.core.JsonParseException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToLongFailing": "PASS",
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToIntFailing": "PASS",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToLongFailing": "PASS",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToIntFailing": "PASS",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousLongOverflow": "PASS",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testSimpleLongOverflow": "PASS",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousIntOverflow": "PASS",
+    "com.fasterxml.jackson.core.read.NumberParsingTest::testSimpleLong": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToLongFailing": "PASS",
+    "com.fasterxml.jackson.core.json.async.AsyncNumberCoercionTest::testToIntFailing": "PASS",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToLongFailing": "PASS",
+    "com.fasterxml.jackson.core.read.NumberCoercionTest::testToIntFailing": "PASS",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousLongOverflow": "PASS",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testSimpleLongOverflow": "PASS",
+    "com.fasterxml.jackson.core.read.NumberOverflowTest::testMaliciousIntOverflow": "PASS",
+    "com.fasterxml.jackson.core.read.NumberParsingTest::testSimpleLong": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 7,
+ "n_dev_assertions": 61,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 50,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 4
+ },
+ "seconds": 27.6,
+ "instances": [
+  {
+   "instance_id": "JacksonCore-24:NumberCoercionTest:testToIntFailing@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberCoercionTest",
+   "test_method": "testToIntFailing",
+   "assert_id": "testToIntFailing@1",
+   "variant": "dev",
+   "parent": "testToIntFailing@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(big, p.getLongValue());",
+   "expected": "big",
+   "actual": "p.getLongValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getLongValue",
+    "signature": "JsonParser.getLongValue()",
+    "start_line": 1351,
+    "end_line": 1351,
+    "resolution": "type-aware"
+   },
+   "requirement": "Numeric accessor that can be called when the current\ntoken is of type {@link JsonToken#VALUE_NUMBER_INT} and\nit can be expressed as a Java long primitive type.\nIt can also be called for {@link JsonToken#VALUE_NUMBER_FLOAT};\nif so, it is equivalent to calling {@link #getDoubleValue}\nand then casting to int; except for possible overflow/underflow\nexception.\n<p>\nNote: if the token is an integer, but its value falls\noutside of range of Java long, a {@link JsonParseException}\nmay be thrown to indicate numeric overflow/underflow.",
+   "method_source": "    public abstract long getLongValue() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getLongValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-24:NumberCoercionTest:testToLongFailing@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberCoercionTest",
+   "test_method": "testToLongFailing",
+   "assert_id": "testToLongFailing@1",
+   "variant": "dev",
+   "parent": "testToLongFailing@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(NumberType.BIG_INTEGER, p.getNumberType());",
+   "expected": "NumberType.BIG_INTEGER",
+   "actual": "p.getNumberType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getNumberType",
+    "signature": "JsonParser.getNumberType()",
+    "start_line": 1275,
+    "end_line": 1275,
+    "resolution": "type-aware"
+   },
+   "requirement": "If current token is of type\n{@link JsonToken#VALUE_NUMBER_INT} or\n{@link JsonToken#VALUE_NUMBER_FLOAT}, returns\none of {@link NumberType} constants; otherwise returns null.",
+   "method_source": "    public abstract NumberType getNumberType() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getNumberType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-24:NumberCoercionTest:testToLongFailing@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberCoercionTest",
+   "test_method": "testToLongFailing",
+   "assert_id": "testToLongFailing@2",
+   "variant": "dev",
+   "parent": "testToLongFailing@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(big, p.getBigIntegerValue());",
+   "expected": "big",
+   "actual": "p.getBigIntegerValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getBigIntegerValue",
+    "signature": "JsonParser.getBigIntegerValue()",
+    "start_line": 1362,
+    "end_line": 1362,
+    "resolution": "type-aware"
+   },
+   "requirement": "Numeric accessor that can be called when the current\ntoken is of type {@link JsonToken#VALUE_NUMBER_INT} and\nit can not be used as a Java long primitive type due to its\nmagnitude.\nIt can also be called for {@link JsonToken#VALUE_NUMBER_FLOAT};\nif so, it is equivalent to calling {@link #getDecimalValue}\nand then constructing a {@link BigInteger} from that value.",
+   "method_source": "    public abstract BigInteger getBigIntegerValue() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getBigIntegerValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-24:NumberCoercionTest:testToLongFailing@3",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberCoercionTest",
+   "test_method": "testToLongFailing",
+   "assert_id": "testToLongFailing@3",
+   "variant": "dev",
+   "parent": "testToLongFailing@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(big, p.getNumberValue());",
+   "expected": "big",
+   "actual": "p.getNumberValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getNumberValue",
+    "signature": "JsonParser.getNumberValue()",
+    "start_line": 1267,
+    "end_line": 1267,
+    "resolution": "type-aware"
+   },
+   "requirement": "Generic number value accessor method that will work for\nall kinds of numeric values. It will return the optimal\n(simplest/smallest possible) wrapper object that can\nexpress the numeric value just parsed.",
+   "method_source": "    public abstract Number getNumberValue() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getNumberValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-24:NumberParsingTest:_testSimpleLong@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberParsingTest",
+   "test_method": "_testSimpleLong",
+   "assert_id": "_testSimpleLong@1",
+   "variant": "dev",
+   "parent": "_testSimpleLong@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonParser.NumberType.LONG, p.getNumberType());",
+   "expected": "JsonParser.NumberType.LONG",
+   "actual": "p.getNumberType()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getNumberType",
+    "signature": "JsonParser.getNumberType()",
+    "start_line": 1275,
+    "end_line": 1275,
+    "resolution": "type-aware"
+   },
+   "requirement": "If current token is of type\n{@link JsonToken#VALUE_NUMBER_INT} or\n{@link JsonToken#VALUE_NUMBER_FLOAT}, returns\none of {@link NumberType} constants; otherwise returns null.",
+   "method_source": "    public abstract NumberType getNumberType() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getNumberType()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-24:NumberParsingTest:_testSimpleLong@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberParsingTest",
+   "test_method": "_testSimpleLong",
+   "assert_id": "_testSimpleLong@2",
+   "variant": "dev",
+   "parent": "_testSimpleLong@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\"+EXP_L, p.getText());",
+   "expected": "\"\"+EXP_L",
+   "actual": "p.getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getText",
+    "signature": "JsonParser.getText()",
+    "start_line": 1162,
+    "end_line": 1162,
+    "resolution": "type-aware"
+   },
+   "requirement": "Method for accessing textual representation of the current token;\nif no current token (before first call to {@link #nextToken}, or\nafter encountering end-of-input), returns null.\nMethod can be called for any token type.",
+   "method_source": "    public abstract String getText() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getText()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-24:NumberParsingTest:_testSimpleLong@3",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-24",
+   "bug_num": 24,
+   "test_class": "com.fasterxml.jackson.core.read.NumberParsingTest",
+   "test_method": "_testSimpleLong",
+   "assert_id": "_testSimpleLong@3",
+   "variant": "dev",
+   "parent": "_testSimpleLong@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(EXP_L, p.getLongValue());",
+   "expected": "EXP_L",
+   "actual": "p.getLongValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getLongValue",
+    "signature": "JsonParser.getLongValue()",
+    "start_line": 1351,
+    "end_line": 1351,
+    "resolution": "type-aware"
+   },
+   "requirement": "Numeric accessor that can be called when the current\ntoken is of type {@link JsonToken#VALUE_NUMBER_INT} and\nit can be expressed as a Java long primitive type.\nIt can also be called for {@link JsonToken#VALUE_NUMBER_FLOAT};\nif so, it is equivalent to calling {@link #getDoubleValue}\nand then casting to int; except for possible overflow/underflow\nexception.\n<p>\nNote: if the token is an integer, but its value falls\noutside of range of Java long, a {@link JsonParseException}\nmay be thrown to indicate numeric overflow/underflow.",
+   "method_source": "    public abstract long getLongValue() throws IOException;",
+   "cfg": {
+    "method": "JsonParser.getLongValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "508",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/508",
+ "revision_buggy": "35f3ab4d0512edc2d1ce13a7f43cd75b3c63c797",
+ "revision_fixed": "c4dd84e4d505baa90d8d1675c1f60f8d6ce90db8"
+}

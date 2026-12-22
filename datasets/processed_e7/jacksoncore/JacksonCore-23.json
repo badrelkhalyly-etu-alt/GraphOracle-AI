@@ -1,0 +1,28 @@
+{
+ "project": "JacksonCore",
+ "bug": 23,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.util.TestDefaultPrettyPrinter::testInvalidSubClass": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.util.TestDefaultPrettyPrinter::testInvalidSubClass": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.util.TestDefaultPrettyPrinter::testInvalidSubClass": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.util.TestDefaultPrettyPrinter::testInvalidSubClass": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "502",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/502",
+ "revision_buggy": "dc5c82e4af87577ac1b540b3f7e9279159185278",
+ "revision_fixed": "157f2c490003c7494af8ecb7d57880cda1fde736"
+}

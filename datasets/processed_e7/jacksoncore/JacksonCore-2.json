@@ -1,0 +1,32 @@
+{
+ "project": "JacksonCore",
+ "bug": 2,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersBytes": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersChars": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersBytes": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersChars": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersBytes": "PASS",
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersChars": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersBytes": "PASS",
+    "com.fasterxml.jackson.core.json.TestParserErrorHandling::testMangledNumbersChars": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "105",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/105",
+ "revision_buggy": "098ece8564ed5d37f483c3bfb45be897ed8974cd",
+ "revision_fixed": "38d6e35d1f1a9b48193804925517500de8efee1f"
+}

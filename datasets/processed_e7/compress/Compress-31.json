@@ -1,0 +1,32 @@
+{
+ "project": "Compress",
+ "bug": 31,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.TarTestCase::testCOMPRESS178": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctalInvalid": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.TarTestCase::testCOMPRESS178": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctalInvalid": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.TarTestCase::testCOMPRESS178": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctalInvalid": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.TarTestCase::testCOMPRESS178": "ERROR:java.io.FileNotFoundException",
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctalInvalid": "PASS"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-301",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-301",
+ "revision_buggy": "4355c0d224342b5c94881b7aabb441f765867dfe",
+ "revision_fixed": "f8bf45444c49053a92f6f560c5008d5ac43aa27f"
+}

@@ -1,0 +1,4778 @@
+{
+ "project": "JacksonCore",
+ "bug": 12,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.LocationInObjectTest::testOffsetWithObjectFieldsUsingReader": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.json.LocationInObjectTest::testOffsetWithObjectFieldsUsingReader": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.LocationInObjectTest::testOffsetWithObjectFieldsUsingReader": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.LocationInObjectTest::testOffsetWithObjectFieldsUsingReader": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "com/fasterxml/jackson/core/JsonParser.java",
+   "mutant": "==->!= @L655",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 0
+  }
+ ],
+ "n_instances": 45,
+ "n_dev_assertions": 28,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 17.3,
+ "instances": [
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@1",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.START_OBJECT, p.nextToken());",
+   "expected": "JsonToken.START_OBJECT",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@2",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.FIELD_NAME, p.nextToken());",
+   "expected": "JsonToken.FIELD_NAME",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@3",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@3",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1L, p.getTokenLocation().getCharOffset());",
+   "expected": "1L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@4",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@4",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.VALUE_STRING, p.nextToken());",
+   "expected": "JsonToken.VALUE_STRING",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@5",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@5",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(6L, p.getTokenLocation().getCharOffset());",
+   "expected": "6L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@6",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@6",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@6",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"f2\", p.nextFieldName());",
+   "expected": "\"f2\"",
+   "actual": "p.nextFieldName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextFieldName",
+    "signature": "JsonParser.nextFieldName()",
+    "start_line": 654,
+    "end_line": 656,
+    "resolution": "type-aware"
+   },
+   "requirement": "Method that fetches next token (as if calling {@link #nextToken}) and\nverifies whether it is {@link JsonToken#FIELD_NAME}; if it is,\nreturns same as {@link #getCurrentName()}, otherwise null.\n@since 2.5",
+   "method_source": "    public String nextFieldName() throws IOException, JsonParseException {\n        return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;\n    }",
+   "cfg": {
+    "method": "JsonParser.nextFieldName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;",
+      "start_line": 655,
+      "end_line": 655,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "655": [
+     9,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@7",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@7",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(11L, p.getTokenLocation().getCharOffset());",
+   "expected": "11L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@8",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@8",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.START_OBJECT, p.nextValue());",
+   "expected": "JsonToken.START_OBJECT",
+   "actual": "p.nextValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextValue",
+    "signature": "JsonParser.nextValue()",
+    "start_line": 627,
+    "end_line": 627,
+    "resolution": "type-aware"
+   },
+   "requirement": "Iteration method that will advance stream enough\nto determine type of the next token that is a value type\n(including JSON Array and Object start/end markers).\nOr put another way, nextToken() will be called once,\nand if {@link JsonToken#FIELD_NAME} is returned, another\ntime to get the value for the field.\nMethod is most useful for iterating over value entries\nof JSON objects; field name will still be available\nby calling {@link #getCurrentName} when parser points to\nthe value.\n@return Next non-field-name token from the stream, if any found,\nor null to indicate end-of-input (or, for non-blocking\nparsers, {@link JsonToken#NOT_AVAILABLE} if no tokens were\navailable yet)",
+   "method_source": "    public abstract JsonToken nextValue() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@9",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@9",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(16L, p.getTokenLocation().getCharOffset());",
+   "expected": "16L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@10",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@10",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@10",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"f3\", p.nextFieldName());",
+   "expected": "\"f3\"",
+   "actual": "p.nextFieldName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextFieldName",
+    "signature": "JsonParser.nextFieldName()",
+    "start_line": 654,
+    "end_line": 656,
+    "resolution": "type-aware"
+   },
+   "requirement": "Method that fetches next token (as if calling {@link #nextToken}) and\nverifies whether it is {@link JsonToken#FIELD_NAME}; if it is,\nreturns same as {@link #getCurrentName()}, otherwise null.\n@since 2.5",
+   "method_source": "    public String nextFieldName() throws IOException, JsonParseException {\n        return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;\n    }",
+   "cfg": {
+    "method": "JsonParser.nextFieldName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;",
+      "start_line": 655,
+      "end_line": 655,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "655": [
+     9,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@11",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@11",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(17L, p.getTokenLocation().getCharOffset());",
+   "expected": "17L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@12",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@12",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.VALUE_STRING, p.nextValue());",
+   "expected": "JsonToken.VALUE_STRING",
+   "actual": "p.nextValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextValue",
+    "signature": "JsonParser.nextValue()",
+    "start_line": 627,
+    "end_line": 627,
+    "resolution": "type-aware"
+   },
+   "requirement": "Iteration method that will advance stream enough\nto determine type of the next token that is a value type\n(including JSON Array and Object start/end markers).\nOr put another way, nextToken() will be called once,\nand if {@link JsonToken#FIELD_NAME} is returned, another\ntime to get the value for the field.\nMethod is most useful for iterating over value entries\nof JSON objects; field name will still be available\nby calling {@link #getCurrentName} when parser points to\nthe value.\n@return Next non-field-name token from the stream, if any found,\nor null to indicate end-of-input (or, for non-blocking\nparsers, {@link JsonToken#NOT_AVAILABLE} if no tokens were\navailable yet)",
+   "method_source": "    public abstract JsonToken nextValue() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@13",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@13",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(22L, p.getTokenLocation().getCharOffset());",
+   "expected": "22L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@14",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@14",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@14",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.END_OBJECT, p.nextToken());",
+   "expected": "JsonToken.END_OBJECT",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@15",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@15",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@15",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"f4\", p.nextFieldName());",
+   "expected": "\"f4\"",
+   "actual": "p.nextFieldName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextFieldName",
+    "signature": "JsonParser.nextFieldName()",
+    "start_line": 654,
+    "end_line": 656,
+    "resolution": "type-aware"
+   },
+   "requirement": "Method that fetches next token (as if calling {@link #nextToken}) and\nverifies whether it is {@link JsonToken#FIELD_NAME}; if it is,\nreturns same as {@link #getCurrentName()}, otherwise null.\n@since 2.5",
+   "method_source": "    public String nextFieldName() throws IOException, JsonParseException {\n        return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;\n    }",
+   "cfg": {
+    "method": "JsonParser.nextFieldName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;",
+      "start_line": 655,
+      "end_line": 655,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "655": [
+     9,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@16",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@16",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@16",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(28L, p.getTokenLocation().getCharOffset());",
+   "expected": "28L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@17",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@17",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@17",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.START_ARRAY, p.nextValue());",
+   "expected": "JsonToken.START_ARRAY",
+   "actual": "p.nextValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextValue",
+    "signature": "JsonParser.nextValue()",
+    "start_line": 627,
+    "end_line": 627,
+    "resolution": "type-aware"
+   },
+   "requirement": "Iteration method that will advance stream enough\nto determine type of the next token that is a value type\n(including JSON Array and Object start/end markers).\nOr put another way, nextToken() will be called once,\nand if {@link JsonToken#FIELD_NAME} is returned, another\ntime to get the value for the field.\nMethod is most useful for iterating over value entries\nof JSON objects; field name will still be available\nby calling {@link #getCurrentName} when parser points to\nthe value.\n@return Next non-field-name token from the stream, if any found,\nor null to indicate end-of-input (or, for non-blocking\nparsers, {@link JsonToken#NOT_AVAILABLE} if no tokens were\navailable yet)",
+   "method_source": "    public abstract JsonToken nextValue() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@18",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@18",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@18",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(33L, p.getTokenLocation().getCharOffset());",
+   "expected": "33L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@19",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@19",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@19",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.VALUE_TRUE, p.nextValue());",
+   "expected": "JsonToken.VALUE_TRUE",
+   "actual": "p.nextValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextValue",
+    "signature": "JsonParser.nextValue()",
+    "start_line": 627,
+    "end_line": 627,
+    "resolution": "type-aware"
+   },
+   "requirement": "Iteration method that will advance stream enough\nto determine type of the next token that is a value type\n(including JSON Array and Object start/end markers).\nOr put another way, nextToken() will be called once,\nand if {@link JsonToken#FIELD_NAME} is returned, another\ntime to get the value for the field.\nMethod is most useful for iterating over value entries\nof JSON objects; field name will still be available\nby calling {@link #getCurrentName} when parser points to\nthe value.\n@return Next non-field-name token from the stream, if any found,\nor null to indicate end-of-input (or, for non-blocking\nparsers, {@link JsonToken#NOT_AVAILABLE} if no tokens were\navailable yet)",
+   "method_source": "    public abstract JsonToken nextValue() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@20",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@20",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@20",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(34L, p.getTokenLocation().getCharOffset());",
+   "expected": "34L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@21",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@21",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@21",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.VALUE_FALSE, p.nextValue());",
+   "expected": "JsonToken.VALUE_FALSE",
+   "actual": "p.nextValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextValue",
+    "signature": "JsonParser.nextValue()",
+    "start_line": 627,
+    "end_line": 627,
+    "resolution": "type-aware"
+   },
+   "requirement": "Iteration method that will advance stream enough\nto determine type of the next token that is a value type\n(including JSON Array and Object start/end markers).\nOr put another way, nextToken() will be called once,\nand if {@link JsonToken#FIELD_NAME} is returned, another\ntime to get the value for the field.\nMethod is most useful for iterating over value entries\nof JSON objects; field name will still be available\nby calling {@link #getCurrentName} when parser points to\nthe value.\n@return Next non-field-name token from the stream, if any found,\nor null to indicate end-of-input (or, for non-blocking\nparsers, {@link JsonToken#NOT_AVAILABLE} if no tokens were\navailable yet)",
+   "method_source": "    public abstract JsonToken nextValue() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextValue()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@22",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@22",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@22",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(39L, p.getTokenLocation().getCharOffset());",
+   "expected": "39L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@23",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@23",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@23",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.END_ARRAY, p.nextToken());",
+   "expected": "JsonToken.END_ARRAY",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@24",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@24",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@24",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"f5\", p.nextFieldName());",
+   "expected": "\"f5\"",
+   "actual": "p.nextFieldName()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextFieldName",
+    "signature": "JsonParser.nextFieldName()",
+    "start_line": 654,
+    "end_line": 656,
+    "resolution": "type-aware"
+   },
+   "requirement": "Method that fetches next token (as if calling {@link #nextToken}) and\nverifies whether it is {@link JsonToken#FIELD_NAME}; if it is,\nreturns same as {@link #getCurrentName()}, otherwise null.\n@since 2.5",
+   "method_source": "    public String nextFieldName() throws IOException, JsonParseException {\n        return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;\n    }",
+   "cfg": {
+    "method": "JsonParser.nextFieldName()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (nextToken() == JsonToken.FIELD_NAME) ? getCurrentName() : null;",
+      "start_line": 655,
+      "end_line": 655,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "655": [
+     9,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@25",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@25",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@25",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(46L, p.getTokenLocation().getCharOffset());",
+   "expected": "46L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@26",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@26",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@26",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.VALUE_NUMBER_INT, p.nextToken());",
+   "expected": "JsonToken.VALUE_NUMBER_INT",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@27",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@27",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@27",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(51L, p.getTokenLocation().getCharOffset());",
+   "expected": "51L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@28",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@28",
+   "variant": "dev",
+   "parent": "testOffsetWithObjectFieldsUsingReader@28",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(JsonToken.END_OBJECT, p.nextToken());",
+   "expected": "JsonToken.END_OBJECT",
+   "actual": "p.nextToken()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "nextToken",
+    "signature": "JsonParser.nextToken()",
+    "start_line": 608,
+    "end_line": 608,
+    "resolution": "type-aware"
+   },
+   "requirement": "Main iteration method, which will advance stream enough\nto determine type of the next token, if any. If none\nremaining (stream has no content other than possible\nwhite space before ending), null will be returned.\n@return Next token from the stream, if any found, or null\nto indicate end-of-input",
+   "method_source": "    public abstract JsonToken nextToken() throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.nextToken()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@3#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@3#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(39L, p.getTokenLocation().getCharOffset());",
+   "expected": "39L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@5#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@5#obs",
+   "variant": "obs",
+   "parent": "testOffsetWithObjectFieldsUsingReader@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1L, p.getTokenLocation().getCharOffset());",
+   "expected": "1L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@5#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@5#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1L, p.getTokenLocation().getCharOffset());",
+   "expected": "1L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@7#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@7#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(51L, p.getTokenLocation().getCharOffset());",
+   "expected": "51L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@9#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@9#obs",
+   "variant": "obs",
+   "parent": "testOffsetWithObjectFieldsUsingReader@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(11L, p.getTokenLocation().getCharOffset());",
+   "expected": "11L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@9#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@9#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(51L, p.getTokenLocation().getCharOffset());",
+   "expected": "51L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@11#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@11#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1L, p.getTokenLocation().getCharOffset());",
+   "expected": "1L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@13#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@13#obs",
+   "variant": "obs",
+   "parent": "testOffsetWithObjectFieldsUsingReader@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(17L, p.getTokenLocation().getCharOffset());",
+   "expected": "17L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@13#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@13#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@13",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(51L, p.getTokenLocation().getCharOffset());",
+   "expected": "51L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@16#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@16#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@16",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(51L, p.getTokenLocation().getCharOffset());",
+   "expected": "51L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@18#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@18#obs",
+   "variant": "obs",
+   "parent": "testOffsetWithObjectFieldsUsingReader@18",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(28L, p.getTokenLocation().getCharOffset());",
+   "expected": "28L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@18#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@18#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@18",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(17L, p.getTokenLocation().getCharOffset());",
+   "expected": "17L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@20#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@20#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@20",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(16L, p.getTokenLocation().getCharOffset());",
+   "expected": "16L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@22#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@22#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@22",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(28L, p.getTokenLocation().getCharOffset());",
+   "expected": "28L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@25#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@25#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@25",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(51L, p.getTokenLocation().getCharOffset());",
+   "expected": "51L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@27#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@27#obs",
+   "variant": "obs",
+   "parent": "testOffsetWithObjectFieldsUsingReader@27",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(46L, p.getTokenLocation().getCharOffset());",
+   "expected": "46L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-12:LocationInObjectTest:testOffsetWithObjectFieldsUsingReader@27#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-12",
+   "bug_num": 12,
+   "test_class": "com.fasterxml.jackson.core.json.LocationInObjectTest",
+   "test_method": "testOffsetWithObjectFieldsUsingReader",
+   "assert_id": "testOffsetWithObjectFieldsUsingReader@27#swap",
+   "variant": "swap",
+   "parent": "testOffsetWithObjectFieldsUsingReader@27",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1L, p.getTokenLocation().getCharOffset());",
+   "expected": "1L",
+   "actual": "p.getTokenLocation().getCharOffset()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonLocation.java",
+    "class": "JsonLocation",
+    "method": "getCharOffset",
+    "signature": "JsonLocation.getCharOffset()",
+    "start_line": 81,
+    "end_line": 81,
+    "resolution": "type-aware"
+   },
+   "requirement": "@return Character offset within underlying stream, reader or writer,\nif available; -1 if not.",
+   "method_source": "    public long getCharOffset() { return _totalChars; }",
+   "cfg": {
+    "method": "JsonLocation.getCharOffset()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _totalChars;",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "81": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "37",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/37",
+ "revision_buggy": "8d200d4ac45a37d4fba68064961b0c68d0f076b2",
+ "revision_fixed": "fede6c9df74d370f2e728b5c46e14bd570abb83c"
+}

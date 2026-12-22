@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 23,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZFileTest::testCompressedHeaderWithNonDefaultDictionarySize": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZFileTest::testCompressedHeaderWithNonDefaultDictionarySize": "ERROR:java.io.FileNotFoundException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZFileTest::testCompressedHeaderWithNonDefaultDictionarySize": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.sevenz.SevenZFileTest::testCompressedHeaderWithNonDefaultDictionarySize": "ERROR:java.io.FileNotFoundException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-256",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-256",
+ "revision_buggy": "71e4eeadcfc5eb390eca1142fc1f6ee5b1b4d5c1",
+ "revision_fixed": "cbb5a1ad9b0b80f717ee71dc0fc765afdc1601c0"
+}

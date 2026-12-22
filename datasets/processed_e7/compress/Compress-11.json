@@ -1,0 +1,38 @@
+{
+ "project": "Compress",
+ "bug": 11,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::shortTextFilesAreNoTARs": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::shortTextFilesAreNoTARs": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::shortTextFilesAreNoTARs": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::shortTextFilesAreNoTARs": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 23.4,
+ "instances": [],
+ "report_id": "COMPRESS-171",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-171",
+ "revision_buggy": "00cc49e76b4cb5837f91bdcae2b3dff6a2809f2a",
+ "revision_fixed": "a933173f486614073b68b6c0a6ef09a9c72c94fc"
+}

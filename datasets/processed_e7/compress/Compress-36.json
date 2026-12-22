@@ -1,0 +1,11 @@
+{
+ "project": "Compress",
+ "bug": 36,
+ "status": "excluded",
+ "reason": "compilation failed (buggy)",
+ "detail": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41037 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n/tmp/go-e7/Compress-36/buggy/src/test/java/org/apache/commons/compress/archivers/sevenz/SevenZFileTest.java:278: error: cannot find symbol\n                    assertNotEquals(-1, b);\n                    ^\n  symbol:   method assertNotEquals(int,int)\n  location: class SevenZFileTest\n1 error\n",
+ "report_id": "COMPRESS-348",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-348",
+ "revision_buggy": "ff5158b1662ad5a67ae6041afc89c5fbfd5ddb1a",
+ "revision_fixed": "d0501577d37b594c3ff59a39ac211f7a1b170fa7"
+}

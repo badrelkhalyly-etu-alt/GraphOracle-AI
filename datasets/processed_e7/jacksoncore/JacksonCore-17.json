@@ -1,0 +1,38 @@
+{
+ "project": "JacksonCore",
+ "bug": 17,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.RawValueWithSurrogatesTest::testRawWithSurrogatesString": "ERROR:com.fasterxml.jackson.core.JsonGenerationException"
+   },
+   {
+    "com.fasterxml.jackson.core.json.RawValueWithSurrogatesTest::testRawWithSurrogatesString": "ERROR:com.fasterxml.jackson.core.JsonGenerationException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.RawValueWithSurrogatesTest::testRawWithSurrogatesString": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.RawValueWithSurrogatesTest::testRawWithSurrogatesString": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 2,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 14.7,
+ "instances": [],
+ "report_id": "307",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/307",
+ "revision_buggy": "d32c85f8081f96d0cccbc9193407601fec95d406",
+ "revision_fixed": "554f8db0f940b2a53f974852a2af194739d65200"
+}

@@ -1,0 +1,11 @@
+{
+ "project": "Compress",
+ "bug": 43,
+ "status": "excluded",
+ "reason": "compilation failed (buggy)",
+ "detail": "roxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n/tmp/go-e7/Compress-43/buggy/src/test/java/org/apache/commons/compress/archivers/zip/DataDescriptorTest.java:36: error: cannot find symbol\nimport static org.junit.Assert.assertNotEquals;\n^\n  symbol:   static assertNotEquals\n  location: class\n/tmp/go-e7/Compress-43/buggy/src/test/java/org/apache/commons/compress/archivers/zip/DataDescriptorTest.java:120: error: cannot find symbol\n        assertNotEquals(ZipLong.DD_SIG, new ZipLong(data, ddStart));\n        ^\n  symbol:   method assertNotEquals(ZipLong,ZipLong)\n  location: class DataDescriptorTest\n/tmp/go-e7/Compress-43/buggy/src/test/java/org/apache/commons/compress/archivers/zip/DataDescriptorTest.java:171: error: cannot find symbol\n        assertNotEquals(ZipLong.DD_SIG, new ZipLong(data, ddStart));\n        ^\n  symbol:   method assertNotEquals(ZipLong,ZipLong)\n  location: class DataDescriptorTest\nNote: /tmp/go-e7/Compress-43/buggy/src/main/java/org/apache/commons/compress/utils/Sets.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n3 errors\n",
+ "report_id": "COMPRESS-394",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-394",
+ "revision_buggy": "12edac73ec454bfbdd634af474e140cca7522774",
+ "revision_fixed": "d75b89856ef29bbec6784cd6aa714eafe0eeb312"
+}

@@ -1,0 +1,675 @@
+{
+ "project": "Compress",
+ "bug": 26,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingRead": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingSkipAndRead": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingRead": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingSkipAndRead": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingRead": "PASS",
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingSkipAndRead": "PASS"
+   },
+   {
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingRead": "PASS",
+    "org.apache.commons.compress.utils.IOUtilsTest::skipUsingSkipAndRead": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/utils/IOUtils.java",
+   "mutant": "==->!= @L98",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/utils/IOUtils.java",
+   "mutant": "negate condition @L96",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/utils/IOUtils.java",
+   "mutant": "0->1 @L96",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/utils/IOUtils.java",
+   "mutant": "negate condition @L98",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/utils/IOUtils.java",
+   "mutant": "-->+ @L104",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/utils/IOUtils.java",
+   "mutant": ">->>= @L96",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 3
+  }
+ ],
+ "n_instances": 3,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 1
+ },
+ "seconds": 140.8,
+ "instances": [
+  {
+   "instance_id": "Compress-26:IOUtilsTest:skip@1",
+   "project": "Compress",
+   "bug": "Compress-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.compress.utils.IOUtilsTest",
+   "test_method": "skip",
+   "assert_id": "skip@1",
+   "variant": "dev",
+   "parent": "skip@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(10, IOUtils.skip(sut, 10));",
+   "expected": "10",
+   "actual": "IOUtils.skip(sut, 10)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/utils/IOUtils.java",
+    "class": "IOUtils",
+    "method": "skip",
+    "signature": "IOUtils.skip(InputStream input, long numToSkip)",
+    "start_line": 94,
+    "end_line": 105,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Skips the given number of bytes by repeatedly invoking skip on\nthe given input stream if necessary.\n<p>In a case where the stream's skip() method returns 0 before\nthe requested number of bytes has been skip this implementation\nwill fall back to using the read() method.</p>\n<p>This method will only skip less than the requested number of\nbytes if the end of the input stream has been reached.</p>\n@param input stream to skip bytes in\n@param numToSkip the number of bytes to skip\n@return the number of bytes actually skipped\n@throws IOException",
+   "method_source": "    public static long skip(InputStream input, long numToSkip) throws IOException {\n        long available = numToSkip;\n        while (numToSkip > 0) {\n            long skipped = input.skip(numToSkip);\n            if (skipped == 0) {\n                break;\n            }\n            numToSkip -= skipped;\n        }\n            \n        return available - numToSkip;\n    }",
+   "cfg": {
+    "method": "IOUtils.skip(InputStream input, long numToSkip)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long available = numToSkip;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (numToSkip > 0)",
+      "start_line": 96,
+      "end_line": 102,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long skipped = input.skip(numToSkip);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (skipped == 0)",
+      "start_line": 98,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "numToSkip -= skipped;",
+      "start_line": 101,
+      "end_line": 101,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return available - numToSkip;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "BREAK"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-26:IOUtilsTest:skip@1#obs",
+   "project": "Compress",
+   "bug": "Compress-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.compress.utils.IOUtilsTest",
+   "test_method": "skip",
+   "assert_id": "skip@1#obs",
+   "variant": "obs",
+   "parent": "skip@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(5, IOUtils.skip(sut, 10));",
+   "expected": "5",
+   "actual": "IOUtils.skip(sut, 10)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/utils/IOUtils.java",
+    "class": "IOUtils",
+    "method": "skip",
+    "signature": "IOUtils.skip(InputStream input, long numToSkip)",
+    "start_line": 94,
+    "end_line": 105,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Skips the given number of bytes by repeatedly invoking skip on\nthe given input stream if necessary.\n<p>In a case where the stream's skip() method returns 0 before\nthe requested number of bytes has been skip this implementation\nwill fall back to using the read() method.</p>\n<p>This method will only skip less than the requested number of\nbytes if the end of the input stream has been reached.</p>\n@param input stream to skip bytes in\n@param numToSkip the number of bytes to skip\n@return the number of bytes actually skipped\n@throws IOException",
+   "method_source": "    public static long skip(InputStream input, long numToSkip) throws IOException {\n        long available = numToSkip;\n        while (numToSkip > 0) {\n            long skipped = input.skip(numToSkip);\n            if (skipped == 0) {\n                break;\n            }\n            numToSkip -= skipped;\n        }\n            \n        return available - numToSkip;\n    }",
+   "cfg": {
+    "method": "IOUtils.skip(InputStream input, long numToSkip)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long available = numToSkip;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (numToSkip > 0)",
+      "start_line": 96,
+      "end_line": 102,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long skipped = input.skip(numToSkip);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (skipped == 0)",
+      "start_line": 98,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "numToSkip -= skipped;",
+      "start_line": 101,
+      "end_line": 101,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return available - numToSkip;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "BREAK"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-26:IOUtilsTest:skip@1#swap",
+   "project": "Compress",
+   "bug": "Compress-26",
+   "bug_num": 26,
+   "test_class": "org.apache.commons.compress.utils.IOUtilsTest",
+   "test_method": "skip",
+   "assert_id": "skip@1#swap",
+   "variant": "swap",
+   "parent": "skip@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(11, IOUtils.skip(sut, 10));",
+   "expected": "11",
+   "actual": "IOUtils.skip(sut, 10)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/utils/IOUtils.java",
+    "class": "IOUtils",
+    "method": "skip",
+    "signature": "IOUtils.skip(InputStream input, long numToSkip)",
+    "start_line": 94,
+    "end_line": 105,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Skips the given number of bytes by repeatedly invoking skip on\nthe given input stream if necessary.\n<p>In a case where the stream's skip() method returns 0 before\nthe requested number of bytes has been skip this implementation\nwill fall back to using the read() method.</p>\n<p>This method will only skip less than the requested number of\nbytes if the end of the input stream has been reached.</p>\n@param input stream to skip bytes in\n@param numToSkip the number of bytes to skip\n@return the number of bytes actually skipped\n@throws IOException",
+   "method_source": "    public static long skip(InputStream input, long numToSkip) throws IOException {\n        long available = numToSkip;\n        while (numToSkip > 0) {\n            long skipped = input.skip(numToSkip);\n            if (skipped == 0) {\n                break;\n            }\n            numToSkip -= skipped;\n        }\n            \n        return available - numToSkip;\n    }",
+   "cfg": {
+    "method": "IOUtils.skip(InputStream input, long numToSkip)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "long available = numToSkip;",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "LOOP",
+      "label": "while (numToSkip > 0)",
+      "start_line": 96,
+      "end_line": 102,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long skipped = input.skip(numToSkip);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (skipped == 0)",
+      "start_line": 98,
+      "end_line": 100,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "break;",
+      "start_line": 99,
+      "end_line": 99,
+      "stmt_type": "break_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "numToSkip -= skipped;",
+      "start_line": 101,
+      "end_line": 101,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return available - numToSkip;",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 4,
+      "kind": "BACK"
+     },
+     {
+      "src": 4,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "BREAK"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "COMPRESS-277",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-277",
+ "revision_buggy": "8af0b6c133fe7d147833b70e731c99d179dc8db9",
+ "revision_fixed": "557800a53cedad99afc951032a11931f3e39bf13"
+}

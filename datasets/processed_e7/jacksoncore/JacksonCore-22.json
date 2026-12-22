@@ -1,0 +1,4704 @@
+{
+ "project": "JacksonCore",
+ "bug": 22,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithPath": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath2": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath2": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath3": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithoutPath": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath2": "FAIL:junit.framework.ComparisonFailure",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath2": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithoutPath": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithPath": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath2": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath2": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath3": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithoutPath": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath2": "FAIL:junit.framework.ComparisonFailure",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath1": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath2": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithoutPath": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithPath": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath3": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithoutPath": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithoutPath": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithPath": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testMultipleMatchFilteringWithPath3": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testSingleMatchFilteringWithoutPath": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testNotAllowMultipleMatchesWithoutPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath1": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testIndexMatchWithPath2": "PASS",
+    "com.fasterxml.jackson.core.filter.BasicParserFilteringTest::testAllowMultipleMatchesWithoutPath": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 42,
+ "n_dev_assertions": 28,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 14
+ },
+ "seconds": 31.9,
+ "instances": [
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testSingleMatchFilteringWithoutPath@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testSingleMatchFilteringWithoutPath",
+   "assert_id": "testSingleMatchFilteringWithoutPath@2",
+   "variant": "dev",
+   "parent": "testSingleMatchFilteringWithoutPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testSingleMatchFilteringWithPath@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testSingleMatchFilteringWithPath",
+   "assert_id": "testSingleMatchFilteringWithPath@2",
+   "variant": "dev",
+   "parent": "testSingleMatchFilteringWithPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testNotAllowMultipleMatchesWithoutPath1@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testNotAllowMultipleMatchesWithoutPath1",
+   "assert_id": "testNotAllowMultipleMatchesWithoutPath1@2",
+   "variant": "dev",
+   "parent": "testNotAllowMultipleMatchesWithoutPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testNotAllowMultipleMatchesWithoutPath2@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testNotAllowMultipleMatchesWithoutPath2",
+   "assert_id": "testNotAllowMultipleMatchesWithoutPath2@2",
+   "variant": "dev",
+   "parent": "testNotAllowMultipleMatchesWithoutPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithoutPath@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithoutPath",
+   "assert_id": "testAllowMultipleMatchesWithoutPath@2",
+   "variant": "dev",
+   "parent": "testAllowMultipleMatchesWithoutPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithPath1@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithPath1",
+   "assert_id": "testAllowMultipleMatchesWithPath1@2",
+   "variant": "dev",
+   "parent": "testAllowMultipleMatchesWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithPath2@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithPath2",
+   "assert_id": "testAllowMultipleMatchesWithPath2@2",
+   "variant": "dev",
+   "parent": "testAllowMultipleMatchesWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath1@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath1",
+   "assert_id": "testMultipleMatchFilteringWithPath1@2",
+   "variant": "dev",
+   "parent": "testMultipleMatchFilteringWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath2@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath2",
+   "assert_id": "testMultipleMatchFilteringWithPath2@2",
+   "variant": "dev",
+   "parent": "testMultipleMatchFilteringWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath3@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath3",
+   "assert_id": "testMultipleMatchFilteringWithPath3@2",
+   "variant": "dev",
+   "parent": "testMultipleMatchFilteringWithPath3@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath1@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath1",
+   "assert_id": "testIndexMatchWithPath1@2",
+   "variant": "dev",
+   "parent": "testIndexMatchWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath1@4",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath1",
+   "assert_id": "testIndexMatchWithPath1@4",
+   "variant": "dev",
+   "parent": "testIndexMatchWithPath1@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath2@2",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath2",
+   "assert_id": "testIndexMatchWithPath2@2",
+   "variant": "dev",
+   "parent": "testIndexMatchWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath2@4",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath2",
+   "assert_id": "testIndexMatchWithPath2@4",
+   "variant": "dev",
+   "parent": "testIndexMatchWithPath2@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testSingleMatchFilteringWithoutPath@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testSingleMatchFilteringWithoutPath",
+   "assert_id": "testSingleMatchFilteringWithoutPath@2#obs",
+   "variant": "obs",
+   "parent": "testSingleMatchFilteringWithoutPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testSingleMatchFilteringWithoutPath@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testSingleMatchFilteringWithoutPath",
+   "assert_id": "testSingleMatchFilteringWithoutPath@2#swap",
+   "variant": "swap",
+   "parent": "testSingleMatchFilteringWithoutPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testSingleMatchFilteringWithPath@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testSingleMatchFilteringWithPath",
+   "assert_id": "testSingleMatchFilteringWithPath@2#obs",
+   "variant": "obs",
+   "parent": "testSingleMatchFilteringWithPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testSingleMatchFilteringWithPath@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testSingleMatchFilteringWithPath",
+   "assert_id": "testSingleMatchFilteringWithPath@2#swap",
+   "variant": "swap",
+   "parent": "testSingleMatchFilteringWithPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testNotAllowMultipleMatchesWithoutPath1@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testNotAllowMultipleMatchesWithoutPath1",
+   "assert_id": "testNotAllowMultipleMatchesWithoutPath1@2#obs",
+   "variant": "obs",
+   "parent": "testNotAllowMultipleMatchesWithoutPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testNotAllowMultipleMatchesWithoutPath1@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testNotAllowMultipleMatchesWithoutPath1",
+   "assert_id": "testNotAllowMultipleMatchesWithoutPath1@2#swap",
+   "variant": "swap",
+   "parent": "testNotAllowMultipleMatchesWithoutPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testNotAllowMultipleMatchesWithoutPath2@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testNotAllowMultipleMatchesWithoutPath2",
+   "assert_id": "testNotAllowMultipleMatchesWithoutPath2@2#obs",
+   "variant": "obs",
+   "parent": "testNotAllowMultipleMatchesWithoutPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testNotAllowMultipleMatchesWithoutPath2@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testNotAllowMultipleMatchesWithoutPath2",
+   "assert_id": "testNotAllowMultipleMatchesWithoutPath2@2#swap",
+   "variant": "swap",
+   "parent": "testNotAllowMultipleMatchesWithoutPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithoutPath@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithoutPath",
+   "assert_id": "testAllowMultipleMatchesWithoutPath@2#obs",
+   "variant": "obs",
+   "parent": "testAllowMultipleMatchesWithoutPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithoutPath@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithoutPath",
+   "assert_id": "testAllowMultipleMatchesWithoutPath@2#swap",
+   "variant": "swap",
+   "parent": "testAllowMultipleMatchesWithoutPath@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, p.getMatchCount());",
+   "expected": "2",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithPath1@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithPath1",
+   "assert_id": "testAllowMultipleMatchesWithPath1@2#obs",
+   "variant": "obs",
+   "parent": "testAllowMultipleMatchesWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithPath1@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithPath1",
+   "assert_id": "testAllowMultipleMatchesWithPath1@2#swap",
+   "variant": "swap",
+   "parent": "testAllowMultipleMatchesWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithPath2@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithPath2",
+   "assert_id": "testAllowMultipleMatchesWithPath2@2#obs",
+   "variant": "obs",
+   "parent": "testAllowMultipleMatchesWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testAllowMultipleMatchesWithPath2@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testAllowMultipleMatchesWithPath2",
+   "assert_id": "testAllowMultipleMatchesWithPath2@2#swap",
+   "variant": "swap",
+   "parent": "testAllowMultipleMatchesWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath1@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath1",
+   "assert_id": "testMultipleMatchFilteringWithPath1@2#obs",
+   "variant": "obs",
+   "parent": "testMultipleMatchFilteringWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath1@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath1",
+   "assert_id": "testMultipleMatchFilteringWithPath1@2#swap",
+   "variant": "swap",
+   "parent": "testMultipleMatchFilteringWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath2@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath2",
+   "assert_id": "testMultipleMatchFilteringWithPath2@2#obs",
+   "variant": "obs",
+   "parent": "testMultipleMatchFilteringWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath2@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath2",
+   "assert_id": "testMultipleMatchFilteringWithPath2@2#swap",
+   "variant": "swap",
+   "parent": "testMultipleMatchFilteringWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath3@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath3",
+   "assert_id": "testMultipleMatchFilteringWithPath3@2#obs",
+   "variant": "obs",
+   "parent": "testMultipleMatchFilteringWithPath3@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testMultipleMatchFilteringWithPath3@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testMultipleMatchFilteringWithPath3",
+   "assert_id": "testMultipleMatchFilteringWithPath3@2#swap",
+   "variant": "swap",
+   "parent": "testMultipleMatchFilteringWithPath3@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath1@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath1",
+   "assert_id": "testIndexMatchWithPath1@2#obs",
+   "variant": "obs",
+   "parent": "testIndexMatchWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath1@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath1",
+   "assert_id": "testIndexMatchWithPath1@2#swap",
+   "variant": "swap",
+   "parent": "testIndexMatchWithPath1@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath1@4#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath1",
+   "assert_id": "testIndexMatchWithPath1@4#obs",
+   "variant": "obs",
+   "parent": "testIndexMatchWithPath1@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath1@4#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath1",
+   "assert_id": "testIndexMatchWithPath1@4#swap",
+   "variant": "swap",
+   "parent": "testIndexMatchWithPath1@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath2@2#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath2",
+   "assert_id": "testIndexMatchWithPath2@2#obs",
+   "variant": "obs",
+   "parent": "testIndexMatchWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath2@2#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath2",
+   "assert_id": "testIndexMatchWithPath2@2#swap",
+   "variant": "swap",
+   "parent": "testIndexMatchWithPath2@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(3, p.getMatchCount());",
+   "expected": "3",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath2@4#obs",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath2",
+   "assert_id": "testIndexMatchWithPath2@4#obs",
+   "variant": "obs",
+   "parent": "testIndexMatchWithPath2@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, p.getMatchCount());",
+   "expected": "0",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-22:BasicParserFilteringTest:testIndexMatchWithPath2@4#swap",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-22",
+   "bug_num": 22,
+   "test_class": "com.fasterxml.jackson.core.filter.BasicParserFilteringTest",
+   "test_method": "testIndexMatchWithPath2",
+   "assert_id": "testIndexMatchWithPath2@4#swap",
+   "variant": "swap",
+   "parent": "testIndexMatchWithPath2@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(1, p.getMatchCount());",
+   "expected": "1",
+   "actual": "p.getMatchCount()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "class": "FilteringParserDelegate",
+    "method": "getMatchCount",
+    "signature": "FilteringParserDelegate.getMatchCount()",
+    "start_line": 138,
+    "end_line": 140,
+    "resolution": "type-aware"
+   },
+   "requirement": "Accessor for finding number of matches, where specific token and sub-tree\nstarting (if structured type) are passed.",
+   "method_source": "    public int getMatchCount() {\n        return _matchCount;\n    }",
+   "cfg": {
+    "method": "FilteringParserDelegate.getMatchCount()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return _matchCount;",
+      "start_line": 139,
+      "end_line": 139,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "208",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/208",
+ "revision_buggy": "74564bfb7ca768067b5554dc7c4373f43b8be94b",
+ "revision_fixed": "6feec20c842586056aa5b19c402b26be08c88ca3"
+}

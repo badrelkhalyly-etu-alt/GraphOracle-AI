@@ -1,0 +1,481 @@
+{
+ "project": "Gson",
+ "bug": 17,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testUnexpectedToken": "ERROR:com.google.gson.JsonParseException",
+    "com.google.gson.DefaultDateTypeAdapterTest::testNullValue": "ERROR:com.google.gson.JsonParseException"
+   },
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testUnexpectedToken": "ERROR:com.google.gson.JsonParseException",
+    "com.google.gson.DefaultDateTypeAdapterTest::testNullValue": "ERROR:com.google.gson.JsonParseException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testUnexpectedToken": "PASS",
+    "com.google.gson.DefaultDateTypeAdapterTest::testNullValue": "PASS"
+   },
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testUnexpectedToken": "PASS",
+    "com.google.gson.DefaultDateTypeAdapterTest::testNullValue": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [],
+ "n_instances": 3,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 9.9,
+ "instances": [
+  {
+   "instance_id": "Gson-17:DefaultDateTypeAdapterTest:testNullValue@1",
+   "project": "Gson",
+   "bug": "Gson-17",
+   "bug_num": 17,
+   "test_class": "com.google.gson.DefaultDateTypeAdapterTest",
+   "test_method": "testNullValue",
+   "assert_id": "testNullValue@1",
+   "variant": "dev",
+   "parent": "testNullValue@1",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(adapter.fromJson(\"null\"));",
+   "expected": "",
+   "actual": "adapter.fromJson(\"null\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/google/gson/TypeAdapter.java",
+    "class": "TypeAdapter",
+    "method": "fromJson",
+    "signature": "TypeAdapter.fromJson(String json)",
+    "start_line": 272,
+    "end_line": 274,
+    "resolution": "type-aware"
+   },
+   "requirement": "Converts the JSON document in {@code json} to a Java object. Unlike Gson's\nsimilar {@link Gson#fromJson(String, Class) fromJson} method, this read is\nstrict. Create a {@link JsonReader#setLenient(boolean) lenient} {@code\nJsonReader} and call {@link #read(JsonReader)} for lenient reading.\n@return the converted Java object. May be null.\n@since 2.2",
+   "method_source": "  public final T fromJson(String json) throws IOException {\n    return fromJson(new StringReader(json));\n  }",
+   "cfg": {
+    "method": "TypeAdapter.fromJson(String json)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return fromJson(new StringReader(json));",
+      "start_line": 273,
+      "end_line": 273,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "273": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Gson-17:DefaultDateTypeAdapterTest:testNullValue@2",
+   "project": "Gson",
+   "bug": "Gson-17",
+   "bug_num": 17,
+   "test_class": "com.google.gson.DefaultDateTypeAdapterTest",
+   "test_method": "testNullValue",
+   "assert_id": "testNullValue@2",
+   "variant": "dev",
+   "parent": "testNullValue@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"null\", adapter.toJson(null));",
+   "expected": "\"null\"",
+   "actual": "adapter.toJson(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/google/gson/TypeAdapter.java",
+    "class": "TypeAdapter",
+    "method": "toJson",
+    "signature": "TypeAdapter.toJson(T value)",
+    "start_line": 214,
+    "end_line": 222,
+    "resolution": "type-aware"
+   },
+   "requirement": "Converts {@code value} to a JSON document. Unlike Gson's similar {@link\nGson#toJson(Object) toJson} method, this write is strict. Create a {@link\nJsonWriter#setLenient(boolean) lenient} {@code JsonWriter} and call\n{@link #write(com.google.gson.stream.JsonWriter, Object)} for lenient\nwriting.\n@param value the Java object to convert. May be null.\n@since 2.2",
+   "method_source": "  public final String toJson(T value) {\n    StringWriter stringWriter = new StringWriter();\n    try {\n      toJson(stringWriter, value);\n    } catch (IOException e) {\n      throw new AssertionError(e); // No I/O writing to a StringWriter.\n    }\n    return stringWriter.toString();\n  }",
+   "cfg": {
+    "method": "TypeAdapter.toJson(T value)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "StringWriter stringWriter = new StringWriter();",
+      "start_line": 215,
+      "end_line": 215,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "CATCH",
+      "label": "catch IOException e",
+      "start_line": 218,
+      "end_line": 220,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "toJson(stringWriter, value);",
+      "start_line": 217,
+      "end_line": 217,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new AssertionError(e);",
+      "start_line": 219,
+      "end_line": 219,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return stringWriter.toString();",
+      "start_line": 221,
+      "end_line": 221,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 4,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 8,
+     "n_edges": 9,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 1,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "215": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "217": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "218": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "219": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "220": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "221": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Gson-17:DefaultDateTypeAdapterTest:testNullValue@1#flip",
+   "project": "Gson",
+   "bug": "Gson-17",
+   "bug_num": 17,
+   "test_class": "com.google.gson.DefaultDateTypeAdapterTest",
+   "test_method": "testNullValue",
+   "assert_id": "testNullValue@1#flip",
+   "variant": "flip",
+   "parent": "testNullValue@1",
+   "assert_kind": "assertNotNull",
+   "assert_text": "org.junit.Assert.assertNotNull(adapter.fromJson(\"null\"));",
+   "expected": "",
+   "actual": "adapter.fromJson(\"null\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/google/gson/TypeAdapter.java",
+    "class": "TypeAdapter",
+    "method": "fromJson",
+    "signature": "TypeAdapter.fromJson(String json)",
+    "start_line": 272,
+    "end_line": 274,
+    "resolution": "type-aware"
+   },
+   "requirement": "Converts the JSON document in {@code json} to a Java object. Unlike Gson's\nsimilar {@link Gson#fromJson(String, Class) fromJson} method, this read is\nstrict. Create a {@link JsonReader#setLenient(boolean) lenient} {@code\nJsonReader} and call {@link #read(JsonReader)} for lenient reading.\n@return the converted Java object. May be null.\n@since 2.2",
+   "method_source": "  public final T fromJson(String json) throws IOException {\n    return fromJson(new StringReader(json));\n  }",
+   "cfg": {
+    "method": "TypeAdapter.fromJson(String json)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return fromJson(new StringReader(json));",
+      "start_line": 273,
+      "end_line": 273,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "273": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "1100",
+ "report_url": "https://github.com/google/gson/pull/1100",
+ "revision_buggy": "f0aa1118e9ef66ed324f9a63cdfb551cb4e9eca5",
+ "revision_fixed": "7a9fd5962dce7f277efa15fcc996606be0733bac"
+}

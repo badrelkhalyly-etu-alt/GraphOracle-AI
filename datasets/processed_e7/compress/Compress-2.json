@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 2,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.ArTestCase::testArDelete": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArTestCase::testArDelete": "ERROR:java.io.FileNotFoundException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.ArTestCase::testArDelete": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArTestCase::testArDelete": "ERROR:java.io.FileNotFoundException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-11",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-11",
+ "revision_buggy": "1cde8827c953a56b2fcabad676f8cf2ddd6ec182",
+ "revision_fixed": "d09177b98f4e956c1d366110f73c3341ea110bee"
+}

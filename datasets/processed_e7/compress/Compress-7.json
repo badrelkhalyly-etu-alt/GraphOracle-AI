@@ -1,0 +1,38 @@
+{
+ "project": "Compress",
+ "bug": 7,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripNames": "ERROR:junit.framework.ComparisonFailure"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripNames": "ERROR:junit.framework.ComparisonFailure"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripNames": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripNames": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 1,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 12.6,
+ "instances": [],
+ "report_id": "COMPRESS-114",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-114",
+ "revision_buggy": "2419bb55d2683142443626482c85d6086ae3bf72",
+ "revision_fixed": "2d858d5c7cc30313c9c3c8ef4a5e8d34d67a395e"
+}

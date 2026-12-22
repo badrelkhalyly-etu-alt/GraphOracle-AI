@@ -1,0 +1,458 @@
+{
+ "project": "Gson",
+ "bug": 5,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testDateDeserializationISO8601": "ERROR:com.google.gson.JsonSyntaxException"
+   },
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testDateDeserializationISO8601": "ERROR:com.google.gson.JsonSyntaxException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testDateDeserializationISO8601": "PASS"
+   },
+   {
+    "com.google.gson.DefaultDateTypeAdapterTest::testDateDeserializationISO8601": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "==->!= @L85",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "negate condition @L87",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "negate condition @L85",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "negate condition @L81",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "+->- @L92",
+   "op": "AOR",
+   "status": "stillborn"
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "+->- @L92",
+   "op": "AOR",
+   "status": "stillborn"
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "==->!= @L89",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 0
+  },
+  {
+   "method": "com/google/gson/DefaultDateTypeAdapter.java",
+   "mutant": "negate condition @L89",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 0
+  }
+ ],
+ "n_instances": 2,
+ "n_dev_assertions": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 24.1,
+ "instances": [
+  {
+   "instance_id": "Gson-5:DefaultDateTypeAdapterTest:assertParsed@1",
+   "project": "Gson",
+   "bug": "Gson-5",
+   "bug_num": 5,
+   "test_class": "com.google.gson.DefaultDateTypeAdapterTest",
+   "test_method": "assertParsed",
+   "assert_id": "assertParsed@1",
+   "variant": "dev",
+   "parent": "assertParsed@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(date, new Date(0), adapter.deserialize(new JsonPrimitive(date), Date.class, null));",
+   "expected": "date",
+   "actual": "new Date(0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/google/gson/DefaultDateTypeAdapter.java",
+    "class": "DefaultDateTypeAdapter",
+    "method": "DefaultDateTypeAdapter",
+    "signature": "DefaultDateTypeAdapter.DefaultDateTypeAdapter(String datePattern)",
+    "start_line": 50,
+    "end_line": 52,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "  DefaultDateTypeAdapter(String datePattern) {\n    this(new SimpleDateFormat(datePattern, Locale.US), new SimpleDateFormat(datePattern));\n  }",
+   "cfg": {
+    "method": "DefaultDateTypeAdapter.DefaultDateTypeAdapter(String datePattern)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(new SimpleDateFormat(datePattern, Locale.US), new SimpleDateFormat(datePattern));",
+      "start_line": 51,
+      "end_line": 51,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Gson-5:DefaultDateTypeAdapterTest:assertParsed@2",
+   "project": "Gson",
+   "bug": "Gson-5",
+   "bug_num": 5,
+   "test_class": "com.google.gson.DefaultDateTypeAdapterTest",
+   "test_method": "assertParsed",
+   "assert_id": "assertParsed@2",
+   "variant": "dev",
+   "parent": "assertParsed@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"ISO 8601\", new Date(0), adapter.deserialize(\n        new JsonPrimitive(\"1970-01-01T00:00:00Z\"), Date.class, null));",
+   "expected": "new Date(0)",
+   "actual": "adapter.deserialize(\n        new JsonPrimitive(\"1970-01-01T00:00:00Z\"), Date.class, null)",
+   "message": "\"ISO 8601\"",
+   "traced_from": "",
+   "focal": {
+    "file": "com/google/gson/DefaultDateTypeAdapter.java",
+    "class": "DefaultDateTypeAdapter",
+    "method": "deserialize",
+    "signature": "DefaultDateTypeAdapter.deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)",
+    "start_line": 78,
+    "end_line": 94,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "  @Override\n  public Date deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)\n      throws JsonParseException {\n    if (!(json instanceof JsonPrimitive)) {\n      throw new JsonParseException(\"The date should be a string value\");\n    }\n    Date date = deserializeToDate(json);\n    if (typeOfT == Date.class) {\n      return date;\n    } else if (typeOfT == Timestamp.class) {\n      return new Timestamp(date.getTime());\n    } else if (typeOfT == java.sql.Date.class) {\n      return new java.sql.Date(date.getTime());\n    } else {\n      throw new IllegalArgumentException(getClass() + \" cannot deserialize to \" + typeOfT);\n    }\n  }",
+   "cfg": {
+    "method": "DefaultDateTypeAdapter.deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(json instanceof JsonPrimitive))",
+      "start_line": 81,
+      "end_line": 83,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new JsonParseException(\"The date should be a string value\");",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "Date date = deserializeToDate(json);",
+      "start_line": 84,
+      "end_line": 84,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (typeOfT == Date.class)",
+      "start_line": 85,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return date;",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (typeOfT == Timestamp.class)",
+      "start_line": 87,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return new Timestamp(date.getTime());",
+      "start_line": 88,
+      "end_line": 88,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (typeOfT == java.sql.Date.class)",
+      "start_line": 89,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return new java.sql.Date(date.getTime());",
+      "start_line": 90,
+      "end_line": 90,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(getClass() + \" cannot deserialize to \" + typeOfT);",
+      "start_line": 92,
+      "end_line": 92,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 8,
+      "dst": 10,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 13,
+     "n_edges": 18,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 3,
+     "n_throws": 2,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.5,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "768",
+ "report_url": "https://github.com/google/gson/issues/768",
+ "revision_buggy": "af68d70cd55826fa7149effd7397d64667ca264c",
+ "revision_fixed": "8383f5c7fa34ae68323fe2816ef8c1307b5d0f84"
+}

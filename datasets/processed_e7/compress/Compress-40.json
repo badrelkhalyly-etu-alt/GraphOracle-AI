@@ -1,0 +1,35 @@
+{
+ "project": "Compress",
+ "bug": 40,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.utils.BitInputStreamTest::littleEndianWithOverflow": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.compress.utils.BitInputStreamTest::bigEndianWithOverflow": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.utils.BitInputStreamTest::littleEndianWithOverflow": "FAIL:java.lang.AssertionError",
+    "org.apache.commons.compress.utils.BitInputStreamTest::bigEndianWithOverflow": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.utils.BitInputStreamTest::littleEndianWithOverflow": "PASS",
+    "org.apache.commons.compress.utils.BitInputStreamTest::bigEndianWithOverflow": "PASS"
+   },
+   {
+    "org.apache.commons.compress.utils.BitInputStreamTest::littleEndianWithOverflow": "PASS",
+    "org.apache.commons.compress.utils.BitInputStreamTest::bigEndianWithOverflow": "PASS"
+   }
+  ]
+ },
+ "compile_errors": {
+  "p2_buggy": "able __go_t) { org.graphoracle.GORec.ko(__go_t); } }  }\n         ^\n/tmp/go-e7/Compress-40/overlay_p2_buggy/org/apache/commons/compress/utils/BitInputStreamTest.java:168: error: 'try' without 'catch', 'finally' or resource declarations\n                     bin.readBits(12)); org.graphoracle.GORec.ok(); } catch (Throwable __go_t) { org.graphoracle.GORec.ko(__go_t); } } { org.graphoracle.GORec.begin(\"bigEndianWithOverflow@3#swap\"); try { assertEquals(1186, // 0001-01001010, bin.readBits(12)); org.graphoracle.GORec.ok(); } catch (Throwable __go_t) { org.graphoracle.GORec.ko(__go_t); } } }\n                                                                                                                                                                                                      ^\n/tmp/go-e7/Compress-40/overlay_p2_buggy/org/apache/commons/compress/utils/BitInputStreamTest.java:172: error: illegal start of expression\n    private ByteArrayInputStream getStream() {\n    ^\n/tmp/go-e7/Compress-40/overlay_p2_buggy/org/apache/commons/compress/utils/BitInputStreamTest.java:172: error: ';' expected\n    private ByteArrayInputStream getStream() {\n                                          ^\n/tmp/go-e7/Compress-40/overlay_p2_buggy/org/apache/commons/compress/utils/BitInputStreamTest.java:180: error: reached end of file while parsing\n}\n ^\n/tmp/go-e7/Compress-40/overlay_p2_buggy/org/apache/commons/compress/utils/BitInputStreamTest.java:181: error: reached end of file while parsing\n25 errors\n"
+ },
+ "reason": "variant compilation failed (buggy)",
+ "report_id": "COMPRESS-363",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-363",
+ "revision_buggy": "32c30f6f072ccfea6ead90f8eef0c205d88d00d3",
+ "revision_fixed": "52dd5908e374973d69c51856b74d4d93d591c90a"
+}

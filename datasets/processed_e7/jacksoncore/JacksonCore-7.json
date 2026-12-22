@@ -1,0 +1,32 @@
+{
+ "project": "JacksonCore",
+ "bug": 7,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameBytes": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameChars": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameBytes": "FAIL:junit.framework.AssertionFailedError",
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameChars": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameBytes": "PASS",
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameChars": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameBytes": "PASS",
+    "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameChars": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "177",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/177",
+ "revision_buggy": "b0ceb4eeb69f20f0e4242736ae3e19ed2b9c5da3",
+ "revision_fixed": "5cddffa133e7de41fa9efb5962cf3d0cff9b3e89"
+}

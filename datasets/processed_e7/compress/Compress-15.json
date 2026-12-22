@@ -1,0 +1,2740 @@
+{
+ "project": "Compress",
+ "bug": 15,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest::testNullCommentEqualsEmptyComment": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest::testNullCommentEqualsEmptyComment": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest::testNullCommentEqualsEmptyComment": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest::testNullCommentEqualsEmptyComment": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+   "mutant": "&&->|| @L675",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+   "mutant": "==->!= @L675",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+   "mutant": "==->!= @L676",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+   "mutant": "&&->|| @L675",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+   "mutant": "==->!= @L682",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 2
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+   "mutant": "negate condition @L672",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 2
+  }
+ ],
+ "n_instances": 5,
+ "n_dev_assertions": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 36.6,
+ "instances": [
+  {
+   "instance_id": "Compress-15:ZipArchiveEntryTest:testNullCommentEqualsEmptyComment@1",
+   "project": "Compress",
+   "bug": "Compress-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest",
+   "test_method": "testNullCommentEqualsEmptyComment",
+   "assert_id": "testNullCommentEqualsEmptyComment@1",
+   "variant": "dev",
+   "parent": "testNullCommentEqualsEmptyComment@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(entry1, entry2);",
+   "expected": "entry1",
+   "actual": "entry2",
+   "message": "",
+   "traced_from": "new ZipArchiveEntry(\"foo\")",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+    "class": "ZipArchiveEntry",
+    "method": "ZipArchiveEntry",
+    "signature": "ZipArchiveEntry.ZipArchiveEntry(String name)",
+    "start_line": 96,
+    "end_line": 99,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Creates a new zip entry with the specified name.\n<p>Assumes the entry represents a directory if and only if the\nname ends with a forward slash \"/\".</p>\n@param name the name of the entry",
+   "method_source": "    public ZipArchiveEntry(String name) {\n        super(name);\n        setName(name);\n    }",
+   "cfg": {
+    "method": "ZipArchiveEntry.ZipArchiveEntry(String name)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "super(name);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "explicit_constructor_invocation"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "setName(name);",
+      "start_line": 98,
+      "end_line": 98,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 5,
+     "n_edges": 5,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "97": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "98": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "99": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-15:ZipArchiveEntryTest:testNullCommentEqualsEmptyComment@2",
+   "project": "Compress",
+   "bug": "Compress-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest",
+   "test_method": "testNullCommentEqualsEmptyComment",
+   "assert_id": "testNullCommentEqualsEmptyComment@2",
+   "variant": "dev",
+   "parent": "testNullCommentEqualsEmptyComment@2",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(entry1.equals(entry3));",
+   "expected": "",
+   "actual": "entry1.equals(entry3)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+    "class": "ZipArchiveEntry",
+    "method": "equals",
+    "signature": "ZipArchiveEntry.equals(Object obj)",
+    "start_line": 648,
+    "end_line": 688,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) {\n            return true;\n        }\n        if (obj == null || getClass() != obj.getClass()) {\n            return false;\n        }\n        ZipArchiveEntry other = (ZipArchiveEntry) obj;\n        String myName = getName();\n        String otherName = other.getName();\n        if (myName == null) {\n            if (otherName != null) {\n                return false;\n            }\n        } else if (!myName.equals(otherName)) {\n            return false;\n        }\n        String myComment = getComment();\n        String otherComment = other.getComment();\n        if (myComment == null) {\n            if (otherComment != null) {\n                return false;\n            }\n        } else if (!myComment.equals(otherComment)) {\n            return false;\n        }\n        return getTime() == other.getTime()\n            && getInternalAttributes() == other.getInternalAttributes()\n            && getPlatform() == other.getPlatform()\n            && getExternalAttributes() == other.getExternalAttributes()\n            && getMethod() == other.getMethod()\n            && getSize() == other.getSize()\n            && getCrc() == other.getCrc()\n            && getCompressedSize() == other.getCompressedSize()\n            && Arrays.equals(getCentralDirectoryExtra(),\n                             other.getCentralDirectoryExtra())\n            && Arrays.equals(getLocalFileDataExtra(),\n                             other.getLocalFileDataExtra())\n            && gpb.equals(other.gpb);\n    }",
+   "cfg": {
+    "method": "ZipArchiveEntry.equals(Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this == obj)",
+      "start_line": 650,
+      "end_line": 652,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 651,
+      "end_line": 651,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (obj == null || getClass() != obj.getClass())",
+      "start_line": 653,
+      "end_line": 655,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 654,
+      "end_line": 654,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "ZipArchiveEntry other = (ZipArchiveEntry) obj;",
+      "start_line": 656,
+      "end_line": 656,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String myName = getName();",
+      "start_line": 657,
+      "end_line": 657,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "String otherName = other.getName();",
+      "start_line": 658,
+      "end_line": 658,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (myName == null)",
+      "start_line": 659,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (otherName != null)",
+      "start_line": 660,
+      "end_line": 662,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 661,
+      "end_line": 661,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (!myName.equals(otherName))",
+      "start_line": 663,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 664,
+      "end_line": 664,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String myComment = getComment();",
+      "start_line": 666,
+      "end_line": 666,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "String otherComment = other.getComment();",
+      "start_line": 667,
+      "end_line": 667,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 17,
+      "kind": "COND",
+      "label": "if (myComment == null)",
+      "start_line": 668,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (otherComment != null)",
+      "start_line": 669,
+      "end_line": 671,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (!myComment.equals(otherComment))",
+      "start_line": 672,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 673,
+      "end_line": 673,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "RETURN",
+      "label": "return getTime() == other.getTime() && getInternalAttributes() == other.getInternalAttr...",
+      "start_line": 675,
+      "end_line": 687,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "TRUE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 23,
+     "n_edges": 38,
+     "cyclomatic_graph": 17,
+     "cyclomatic_decisions": 20,
+     "n_predicates": 8,
+     "n_loops": 0,
+     "n_returns": 7,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "650": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "651": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "653": [
+     0,
+     7,
+     2,
+     2
+    ],
+    "654": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "656": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "657": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "658": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "659": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "660": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "661": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "663": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "664": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "666": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "667": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "668": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "669": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "670": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "672": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "673": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "675": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "676": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "677": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "678": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "679": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "680": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "681": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "682": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "683": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "684": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "685": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "686": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "687": [
+     5,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-15:ZipArchiveEntryTest:testNullCommentEqualsEmptyComment@3",
+   "project": "Compress",
+   "bug": "Compress-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest",
+   "test_method": "testNullCommentEqualsEmptyComment",
+   "assert_id": "testNullCommentEqualsEmptyComment@3",
+   "variant": "dev",
+   "parent": "testNullCommentEqualsEmptyComment@3",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(entry2.equals(entry3));",
+   "expected": "",
+   "actual": "entry2.equals(entry3)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+    "class": "ZipArchiveEntry",
+    "method": "equals",
+    "signature": "ZipArchiveEntry.equals(Object obj)",
+    "start_line": 648,
+    "end_line": 688,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) {\n            return true;\n        }\n        if (obj == null || getClass() != obj.getClass()) {\n            return false;\n        }\n        ZipArchiveEntry other = (ZipArchiveEntry) obj;\n        String myName = getName();\n        String otherName = other.getName();\n        if (myName == null) {\n            if (otherName != null) {\n                return false;\n            }\n        } else if (!myName.equals(otherName)) {\n            return false;\n        }\n        String myComment = getComment();\n        String otherComment = other.getComment();\n        if (myComment == null) {\n            if (otherComment != null) {\n                return false;\n            }\n        } else if (!myComment.equals(otherComment)) {\n            return false;\n        }\n        return getTime() == other.getTime()\n            && getInternalAttributes() == other.getInternalAttributes()\n            && getPlatform() == other.getPlatform()\n            && getExternalAttributes() == other.getExternalAttributes()\n            && getMethod() == other.getMethod()\n            && getSize() == other.getSize()\n            && getCrc() == other.getCrc()\n            && getCompressedSize() == other.getCompressedSize()\n            && Arrays.equals(getCentralDirectoryExtra(),\n                             other.getCentralDirectoryExtra())\n            && Arrays.equals(getLocalFileDataExtra(),\n                             other.getLocalFileDataExtra())\n            && gpb.equals(other.gpb);\n    }",
+   "cfg": {
+    "method": "ZipArchiveEntry.equals(Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this == obj)",
+      "start_line": 650,
+      "end_line": 652,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 651,
+      "end_line": 651,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (obj == null || getClass() != obj.getClass())",
+      "start_line": 653,
+      "end_line": 655,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 654,
+      "end_line": 654,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "ZipArchiveEntry other = (ZipArchiveEntry) obj;",
+      "start_line": 656,
+      "end_line": 656,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String myName = getName();",
+      "start_line": 657,
+      "end_line": 657,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "String otherName = other.getName();",
+      "start_line": 658,
+      "end_line": 658,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (myName == null)",
+      "start_line": 659,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (otherName != null)",
+      "start_line": 660,
+      "end_line": 662,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 661,
+      "end_line": 661,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (!myName.equals(otherName))",
+      "start_line": 663,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 664,
+      "end_line": 664,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String myComment = getComment();",
+      "start_line": 666,
+      "end_line": 666,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "String otherComment = other.getComment();",
+      "start_line": 667,
+      "end_line": 667,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 17,
+      "kind": "COND",
+      "label": "if (myComment == null)",
+      "start_line": 668,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (otherComment != null)",
+      "start_line": 669,
+      "end_line": 671,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (!myComment.equals(otherComment))",
+      "start_line": 672,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 673,
+      "end_line": 673,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "RETURN",
+      "label": "return getTime() == other.getTime() && getInternalAttributes() == other.getInternalAttr...",
+      "start_line": 675,
+      "end_line": 687,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "TRUE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 23,
+     "n_edges": 38,
+     "cyclomatic_graph": 17,
+     "cyclomatic_decisions": 20,
+     "n_predicates": 8,
+     "n_loops": 0,
+     "n_returns": 7,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "650": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "651": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "653": [
+     0,
+     7,
+     2,
+     2
+    ],
+    "654": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "656": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "657": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "658": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "659": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "660": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "661": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "663": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "664": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "666": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "667": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "668": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "669": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "670": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "672": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "673": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "675": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "676": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "677": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "678": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "679": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "680": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "681": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "682": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "683": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "684": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "685": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "686": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "687": [
+     5,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.16666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-15:ZipArchiveEntryTest:testNullCommentEqualsEmptyComment@2#flip",
+   "project": "Compress",
+   "bug": "Compress-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest",
+   "test_method": "testNullCommentEqualsEmptyComment",
+   "assert_id": "testNullCommentEqualsEmptyComment@2#flip",
+   "variant": "flip",
+   "parent": "testNullCommentEqualsEmptyComment@2",
+   "assert_kind": "assertTrue",
+   "assert_text": "org.junit.Assert.assertTrue(entry1.equals(entry3));",
+   "expected": "",
+   "actual": "entry1.equals(entry3)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+    "class": "ZipArchiveEntry",
+    "method": "equals",
+    "signature": "ZipArchiveEntry.equals(Object obj)",
+    "start_line": 648,
+    "end_line": 688,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) {\n            return true;\n        }\n        if (obj == null || getClass() != obj.getClass()) {\n            return false;\n        }\n        ZipArchiveEntry other = (ZipArchiveEntry) obj;\n        String myName = getName();\n        String otherName = other.getName();\n        if (myName == null) {\n            if (otherName != null) {\n                return false;\n            }\n        } else if (!myName.equals(otherName)) {\n            return false;\n        }\n        String myComment = getComment();\n        String otherComment = other.getComment();\n        if (myComment == null) {\n            if (otherComment != null) {\n                return false;\n            }\n        } else if (!myComment.equals(otherComment)) {\n            return false;\n        }\n        return getTime() == other.getTime()\n            && getInternalAttributes() == other.getInternalAttributes()\n            && getPlatform() == other.getPlatform()\n            && getExternalAttributes() == other.getExternalAttributes()\n            && getMethod() == other.getMethod()\n            && getSize() == other.getSize()\n            && getCrc() == other.getCrc()\n            && getCompressedSize() == other.getCompressedSize()\n            && Arrays.equals(getCentralDirectoryExtra(),\n                             other.getCentralDirectoryExtra())\n            && Arrays.equals(getLocalFileDataExtra(),\n                             other.getLocalFileDataExtra())\n            && gpb.equals(other.gpb);\n    }",
+   "cfg": {
+    "method": "ZipArchiveEntry.equals(Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this == obj)",
+      "start_line": 650,
+      "end_line": 652,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 651,
+      "end_line": 651,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (obj == null || getClass() != obj.getClass())",
+      "start_line": 653,
+      "end_line": 655,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 654,
+      "end_line": 654,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "ZipArchiveEntry other = (ZipArchiveEntry) obj;",
+      "start_line": 656,
+      "end_line": 656,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String myName = getName();",
+      "start_line": 657,
+      "end_line": 657,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "String otherName = other.getName();",
+      "start_line": 658,
+      "end_line": 658,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (myName == null)",
+      "start_line": 659,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (otherName != null)",
+      "start_line": 660,
+      "end_line": 662,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 661,
+      "end_line": 661,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (!myName.equals(otherName))",
+      "start_line": 663,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 664,
+      "end_line": 664,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String myComment = getComment();",
+      "start_line": 666,
+      "end_line": 666,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "String otherComment = other.getComment();",
+      "start_line": 667,
+      "end_line": 667,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 17,
+      "kind": "COND",
+      "label": "if (myComment == null)",
+      "start_line": 668,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (otherComment != null)",
+      "start_line": 669,
+      "end_line": 671,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (!myComment.equals(otherComment))",
+      "start_line": 672,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 673,
+      "end_line": 673,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "RETURN",
+      "label": "return getTime() == other.getTime() && getInternalAttributes() == other.getInternalAttr...",
+      "start_line": 675,
+      "end_line": 687,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "TRUE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 23,
+     "n_edges": 38,
+     "cyclomatic_graph": 17,
+     "cyclomatic_decisions": 20,
+     "n_predicates": 8,
+     "n_loops": 0,
+     "n_returns": 7,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "650": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "651": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "653": [
+     0,
+     7,
+     2,
+     2
+    ],
+    "654": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "656": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "657": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "658": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "659": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "660": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "661": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "663": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "664": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "666": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "667": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "668": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "669": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "670": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "672": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "673": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "675": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "676": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "677": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "678": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "679": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "680": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "681": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "682": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "683": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "684": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "685": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "686": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "687": [
+     5,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-15:ZipArchiveEntryTest:testNullCommentEqualsEmptyComment@3#flip",
+   "project": "Compress",
+   "bug": "Compress-15",
+   "bug_num": 15,
+   "test_class": "org.apache.commons.compress.archivers.zip.ZipArchiveEntryTest",
+   "test_method": "testNullCommentEqualsEmptyComment",
+   "assert_id": "testNullCommentEqualsEmptyComment@3#flip",
+   "variant": "flip",
+   "parent": "testNullCommentEqualsEmptyComment@3",
+   "assert_kind": "assertTrue",
+   "assert_text": "org.junit.Assert.assertTrue(entry2.equals(entry3));",
+   "expected": "",
+   "actual": "entry2.equals(entry3)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+    "class": "ZipArchiveEntry",
+    "method": "equals",
+    "signature": "ZipArchiveEntry.equals(Object obj)",
+    "start_line": 648,
+    "end_line": 688,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) {\n            return true;\n        }\n        if (obj == null || getClass() != obj.getClass()) {\n            return false;\n        }\n        ZipArchiveEntry other = (ZipArchiveEntry) obj;\n        String myName = getName();\n        String otherName = other.getName();\n        if (myName == null) {\n            if (otherName != null) {\n                return false;\n            }\n        } else if (!myName.equals(otherName)) {\n            return false;\n        }\n        String myComment = getComment();\n        String otherComment = other.getComment();\n        if (myComment == null) {\n            if (otherComment != null) {\n                return false;\n            }\n        } else if (!myComment.equals(otherComment)) {\n            return false;\n        }\n        return getTime() == other.getTime()\n            && getInternalAttributes() == other.getInternalAttributes()\n            && getPlatform() == other.getPlatform()\n            && getExternalAttributes() == other.getExternalAttributes()\n            && getMethod() == other.getMethod()\n            && getSize() == other.getSize()\n            && getCrc() == other.getCrc()\n            && getCompressedSize() == other.getCompressedSize()\n            && Arrays.equals(getCentralDirectoryExtra(),\n                             other.getCentralDirectoryExtra())\n            && Arrays.equals(getLocalFileDataExtra(),\n                             other.getLocalFileDataExtra())\n            && gpb.equals(other.gpb);\n    }",
+   "cfg": {
+    "method": "ZipArchiveEntry.equals(Object obj)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (this == obj)",
+      "start_line": 650,
+      "end_line": 652,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 651,
+      "end_line": 651,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (obj == null || getClass() != obj.getClass())",
+      "start_line": 653,
+      "end_line": 655,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 654,
+      "end_line": 654,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "ZipArchiveEntry other = (ZipArchiveEntry) obj;",
+      "start_line": 656,
+      "end_line": 656,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String myName = getName();",
+      "start_line": 657,
+      "end_line": 657,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "String otherName = other.getName();",
+      "start_line": 658,
+      "end_line": 658,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "COND",
+      "label": "if (myName == null)",
+      "start_line": 659,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (otherName != null)",
+      "start_line": 660,
+      "end_line": 662,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 661,
+      "end_line": 661,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (!myName.equals(otherName))",
+      "start_line": 663,
+      "end_line": 665,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 664,
+      "end_line": 664,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String myComment = getComment();",
+      "start_line": 666,
+      "end_line": 666,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "String otherComment = other.getComment();",
+      "start_line": 667,
+      "end_line": 667,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 17,
+      "kind": "COND",
+      "label": "if (myComment == null)",
+      "start_line": 668,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (otherComment != null)",
+      "start_line": 669,
+      "end_line": 671,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 20,
+      "kind": "COND",
+      "label": "if (!myComment.equals(otherComment))",
+      "start_line": 672,
+      "end_line": 674,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 21,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 673,
+      "end_line": 673,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 22,
+      "kind": "RETURN",
+      "label": "return getTime() == other.getTime() && getInternalAttributes() == other.getInternalAttr...",
+      "start_line": 675,
+      "end_line": 687,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 10,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 11,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 15,
+      "kind": "FALSE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "TRUE"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 20,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "TRUE"
+     },
+     {
+      "src": 21,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 18,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 20,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 23,
+     "n_edges": 38,
+     "cyclomatic_graph": 17,
+     "cyclomatic_decisions": 20,
+     "n_predicates": 8,
+     "n_loops": 0,
+     "n_returns": 7,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "650": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "651": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "653": [
+     0,
+     7,
+     2,
+     2
+    ],
+    "654": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "656": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "657": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "658": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "659": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "660": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "661": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "663": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "664": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "666": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "667": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "668": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "669": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "670": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "672": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "673": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "675": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "676": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "677": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "678": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "679": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "680": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "681": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "682": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "683": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "684": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "685": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "686": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "687": [
+     5,
+     0,
+     2,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 0.8333333333333334,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "COMPRESS-187",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-187",
+ "revision_buggy": "306b3d6b551b2fc6a3c9729117d47f7d7dea9e89",
+ "revision_fixed": "4becc32881aa983d69359b475892a4f2bc6e5b89"
+}

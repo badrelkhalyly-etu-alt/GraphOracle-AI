@@ -1,0 +1,28 @@
+{
+ "project": "JacksonCore",
+ "bug": 25,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.read.NonStandardUnquotedNamesTest::testUnquotedIssue510": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   },
+   {
+    "com.fasterxml.jackson.core.read.NonStandardUnquotedNamesTest::testUnquotedIssue510": "ERROR:java.lang.ArrayIndexOutOfBoundsException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.read.NonStandardUnquotedNamesTest::testUnquotedIssue510": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.read.NonStandardUnquotedNamesTest::testUnquotedIssue510": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "510",
+ "report_url": "https://github.com/FasterXML/jackson-core/pull/510",
+ "revision_buggy": "3d3dedc656e331ab1a9e28efcde96bf71c347daa",
+ "revision_fixed": "ad47c206f4fbf22f439f3d66871757891f549f6a"
+}

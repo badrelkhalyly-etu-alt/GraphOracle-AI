@@ -1,0 +1,3880 @@
+{
+ "project": "Compress",
+ "bug": 34,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest::testParseReparse": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest::testParseReparse": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest::testParseReparse": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest::testParseReparse": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "&&->|| @L262",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "negate condition @L259",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "==->!= @L262",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "&&->|| @L262",
+   "op": "COR",
+   "status": "run",
+   "oracles_killing": 4
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "+->- @L136",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "+->- @L136",
+   "op": "AOR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "3->4 @L136",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+   "mutant": "0->1 @L193",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 29,
+ "n_dev_assertions": 18,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 71.6,
+ "instances": [
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@1",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@1",
+   "variant": "dev",
+   "parent": "testParseReparse@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(255, xf.getUID());",
+   "expected": "255",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@2",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@2",
+   "variant": "dev",
+   "parent": "testParseReparse@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(128, xf.getGID());",
+   "expected": "128",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "105": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@3",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@3",
+   "variant": "dev",
+   "parent": "testParseReparse@3",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Arrays.equals(EXPECTED_1, xf.getLocalFileDataData()));",
+   "expected": "",
+   "actual": "Arrays.equals(EXPECTED_1, xf.getLocalFileDataData())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "260": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     21,
+     0,
+     6,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@4",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@4",
+   "variant": "dev",
+   "parent": "testParseReparse@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(65535, xf.getUID());",
+   "expected": "65535",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@5",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@5",
+   "variant": "dev",
+   "parent": "testParseReparse@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(513, xf.getGID());",
+   "expected": "513",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "105": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@6",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@6",
+   "variant": "dev",
+   "parent": "testParseReparse@6",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Arrays.equals(EXPECTED_2, xf.getLocalFileDataData()));",
+   "expected": "",
+   "actual": "Arrays.equals(EXPECTED_2, xf.getLocalFileDataData())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "260": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     21,
+     0,
+     6,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@1",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@1",
+   "variant": "dev",
+   "parent": "parseReparse@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expectedUID, xf.getUID());",
+   "expected": "expectedUID",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@2",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@2",
+   "variant": "dev",
+   "parent": "parseReparse@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expectedGID, xf.getGID());",
+   "expected": "expectedGID",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@3",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@3",
+   "variant": "dev",
+   "parent": "parseReparse@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(5, xf.getLocalFileDataLength().getValue());",
+   "expected": "5",
+   "actual": "xf.getLocalFileDataLength().getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getLocalFileDataLength",
+    "signature": "X7875_NewUnix.getLocalFileDataLength()",
+    "start_line": 131,
+    "end_line": 137,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Length of the extra field in the local file data - without\nHeader-ID or length specifier.\n@return a <code>ZipShort</code> for the length of the data of this extra field",
+   "method_source": "    public ZipShort getLocalFileDataLength() {\n        int uidSize = trimLeadingZeroesForceMinLength(uid.toByteArray()).length;\n        int gidSize = trimLeadingZeroesForceMinLength(gid.toByteArray()).length;\n\n        // The 3 comes from:  version=1 + uidsize=1 + gidsize=1\n        return new ZipShort(3 + uidSize + gidSize);\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getLocalFileDataLength()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int uidSize = trimLeadingZeroesForceMinLength(uid.toByteArray()).length;",
+      "start_line": 132,
+      "end_line": 132,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int gidSize = trimLeadingZeroesForceMinLength(gid.toByteArray()).length;",
+      "start_line": 133,
+      "end_line": 133,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return new ZipShort(3 + uidSize + gidSize);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 3
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@4",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@4",
+   "variant": "dev",
+   "parent": "parseReparse@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected.length, xf.getLocalFileDataLength().getValue());",
+   "expected": "expected.length",
+   "actual": "xf.getLocalFileDataLength().getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getLocalFileDataLength",
+    "signature": "X7875_NewUnix.getLocalFileDataLength()",
+    "start_line": 131,
+    "end_line": 137,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Length of the extra field in the local file data - without\nHeader-ID or length specifier.\n@return a <code>ZipShort</code> for the length of the data of this extra field",
+   "method_source": "    public ZipShort getLocalFileDataLength() {\n        int uidSize = trimLeadingZeroesForceMinLength(uid.toByteArray()).length;\n        int gidSize = trimLeadingZeroesForceMinLength(gid.toByteArray()).length;\n\n        // The 3 comes from:  version=1 + uidsize=1 + gidsize=1\n        return new ZipShort(3 + uidSize + gidSize);\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getLocalFileDataLength()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int uidSize = trimLeadingZeroesForceMinLength(uid.toByteArray()).length;",
+      "start_line": 132,
+      "end_line": 132,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int gidSize = trimLeadingZeroesForceMinLength(gid.toByteArray()).length;",
+      "start_line": 133,
+      "end_line": 133,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return new ZipShort(3 + uidSize + gidSize);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 3
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@5",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@5",
+   "variant": "dev",
+   "parent": "parseReparse@5",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Arrays.equals(new byte[]{1,1,0,1,0}, result));",
+   "expected": "",
+   "actual": "Arrays.equals(new byte[]{1,1,0,1,0}, result)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@6",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@6",
+   "variant": "dev",
+   "parent": "parseReparse@6",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Arrays.equals(expected, result));",
+   "expected": "",
+   "actual": "Arrays.equals(expected, result)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@7",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@7",
+   "variant": "dev",
+   "parent": "parseReparse@7",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expectedUID, xf.getUID());",
+   "expected": "expectedUID",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@8",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@8",
+   "variant": "dev",
+   "parent": "parseReparse@8",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expectedGID, xf.getGID());",
+   "expected": "expectedGID",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@9",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@9",
+   "variant": "dev",
+   "parent": "parseReparse@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, xf.getCentralDirectoryLength().getValue());",
+   "expected": "0",
+   "actual": "xf.getCentralDirectoryLength().getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getCentralDirectoryLength",
+    "signature": "X7875_NewUnix.getCentralDirectoryLength()",
+    "start_line": 145,
+    "end_line": 147,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Length of the extra field in the central directory data - without\nHeader-ID or length specifier.\n@return a <code>ZipShort</code> for the length of the data of this extra field",
+   "method_source": "    public ZipShort getCentralDirectoryLength() {\n        return getLocalFileDataLength();\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getCentralDirectoryLength()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return getLocalFileDataLength();",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@10",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@10",
+   "variant": "dev",
+   "parent": "parseReparse@10",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "assertArrayEquals(new byte[0], result);",
+   "expected": "new byte[0]",
+   "actual": "result",
+   "message": "",
+   "traced_from": "xf.getCentralDirectoryData()",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getCentralDirectoryData",
+    "signature": "X7875_NewUnix.getCentralDirectoryData()",
+    "start_line": 192,
+    "end_line": 194,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "The actual data to put into central directory data - without Header-ID\nor length specifier.\n@return get the data",
+   "method_source": "    public byte[] getCentralDirectoryData() {\n        return new byte[0];\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getCentralDirectoryData()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new byte[0];",
+      "start_line": 193,
+      "end_line": 193,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 1
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@11",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@11",
+   "variant": "dev",
+   "parent": "parseReparse@11",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expectedUID, xf.getUID());",
+   "expected": "expectedUID",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@12",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@12",
+   "variant": "dev",
+   "parent": "parseReparse@12",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expectedGID, xf.getGID());",
+   "expected": "expectedGID",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@1#swap",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@1#swap",
+   "variant": "swap",
+   "parent": "testParseReparse@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(65535, xf.getUID());",
+   "expected": "65535",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@2#swap",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@2#swap",
+   "variant": "swap",
+   "parent": "testParseReparse@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(513, xf.getGID());",
+   "expected": "513",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "105": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@3#flip",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@3#flip",
+   "variant": "flip",
+   "parent": "testParseReparse@3",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(Arrays.equals(EXPECTED_1, xf.getLocalFileDataData()));",
+   "expected": "",
+   "actual": "Arrays.equals(EXPECTED_1, xf.getLocalFileDataData())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "260": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     21,
+     0,
+     6,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@4#swap",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@4#swap",
+   "variant": "swap",
+   "parent": "testParseReparse@4",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(5, xf.getUID());",
+   "expected": "5",
+   "actual": "xf.getUID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getUID",
+    "signature": "X7875_NewUnix.getUID()",
+    "start_line": 95,
+    "end_line": 95,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the UID as a long.  UID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the UID value.",
+   "method_source": "    public long getUID() { return ZipUtil.bigToLong(uid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getUID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(uid);",
+      "start_line": 95,
+      "end_line": 95,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "95": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@5#swap",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@5#swap",
+   "variant": "swap",
+   "parent": "testParseReparse@5",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, xf.getGID());",
+   "expected": "0",
+   "actual": "xf.getGID()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getGID",
+    "signature": "X7875_NewUnix.getGID()",
+    "start_line": 105,
+    "end_line": 105,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Gets the GID as a long.  GID is typically a 32 bit unsigned\nvalue on most UNIX systems, so we return a long to avoid\ninteger overflow into the negatives in case values above\nand including 2^31 are being used.\n@return the GID value.",
+   "method_source": "    public long getGID() { return ZipUtil.bigToLong(gid); }",
+   "cfg": {
+    "method": "X7875_NewUnix.getGID()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return ZipUtil.bigToLong(gid);",
+      "start_line": 105,
+      "end_line": 105,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "105": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:testParseReparse@6#flip",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "testParseReparse",
+   "assert_id": "testParseReparse@6#flip",
+   "variant": "flip",
+   "parent": "testParseReparse@6",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(Arrays.equals(EXPECTED_2, xf.getLocalFileDataData()));",
+   "expected": "",
+   "actual": "Arrays.equals(EXPECTED_2, xf.getLocalFileDataData())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "259": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "260": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "262": [
+     21,
+     0,
+     6,
+     0
+    ],
+    "264": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@3#swap",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@3#swap",
+   "variant": "swap",
+   "parent": "parseReparse@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(513, xf.getLocalFileDataLength().getValue());",
+   "expected": "513",
+   "actual": "xf.getLocalFileDataLength().getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getLocalFileDataLength",
+    "signature": "X7875_NewUnix.getLocalFileDataLength()",
+    "start_line": 131,
+    "end_line": 137,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Length of the extra field in the local file data - without\nHeader-ID or length specifier.\n@return a <code>ZipShort</code> for the length of the data of this extra field",
+   "method_source": "    public ZipShort getLocalFileDataLength() {\n        int uidSize = trimLeadingZeroesForceMinLength(uid.toByteArray()).length;\n        int gidSize = trimLeadingZeroesForceMinLength(gid.toByteArray()).length;\n\n        // The 3 comes from:  version=1 + uidsize=1 + gidsize=1\n        return new ZipShort(3 + uidSize + gidSize);\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getLocalFileDataLength()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int uidSize = trimLeadingZeroesForceMinLength(uid.toByteArray()).length;",
+      "start_line": 132,
+      "end_line": 132,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "int gidSize = trimLeadingZeroesForceMinLength(gid.toByteArray()).length;",
+      "start_line": 133,
+      "end_line": 133,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return new ZipShort(3 + uidSize + gidSize);",
+      "start_line": 136,
+      "end_line": 136,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 7,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 3,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 3
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@5#flip",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@5#flip",
+   "variant": "flip",
+   "parent": "parseReparse@5",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(Arrays.equals(new byte[]{1,1,0,1,0}, result));",
+   "expected": "",
+   "actual": "Arrays.equals(new byte[]{1,1,0,1,0}, result)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@6#flip",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@6#flip",
+   "variant": "flip",
+   "parent": "parseReparse@6",
+   "assert_kind": "assertFalse",
+   "assert_text": "org.junit.Assert.assertFalse(Arrays.equals(expected, result));",
+   "expected": "",
+   "actual": "Arrays.equals(expected, result)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "equals",
+    "signature": "X7875_NewUnix.equals(Object o)",
+    "start_line": 257,
+    "end_line": 265,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public boolean equals(Object o) {\n        if (o instanceof X7875_NewUnix) {\n            X7875_NewUnix xf = (X7875_NewUnix) o;\n            // We assume uid and gid can never be null.\n            return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.equals(Object o)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (o instanceof X7875_NewUnix)",
+      "start_line": 259,
+      "end_line": 263,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "X7875_NewUnix xf = (X7875_NewUnix) o;",
+      "start_line": 260,
+      "end_line": 260,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return version == xf.version && uid.equals(xf.uid) && gid.equals(xf.gid);",
+      "start_line": 262,
+      "end_line": 262,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 264,
+      "end_line": 264,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 8,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 4,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 4
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@9#obs",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@9#obs",
+   "variant": "obs",
+   "parent": "parseReparse@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(5, xf.getCentralDirectoryLength().getValue());",
+   "expected": "5",
+   "actual": "xf.getCentralDirectoryLength().getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getCentralDirectoryLength",
+    "signature": "X7875_NewUnix.getCentralDirectoryLength()",
+    "start_line": 145,
+    "end_line": 147,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Length of the extra field in the central directory data - without\nHeader-ID or length specifier.\n@return a <code>ZipShort</code> for the length of the data of this extra field",
+   "method_source": "    public ZipShort getCentralDirectoryLength() {\n        return getLocalFileDataLength();\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getCentralDirectoryLength()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return getLocalFileDataLength();",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "Compress-34:X7875_NewUnixTest:parseReparse@9#swap",
+   "project": "Compress",
+   "bug": "Compress-34",
+   "bug_num": 34,
+   "test_class": "org.apache.commons.compress.archivers.zip.X7875_NewUnixTest",
+   "test_method": "parseReparse",
+   "assert_id": "parseReparse@9#swap",
+   "variant": "swap",
+   "parent": "parseReparse@9",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(128, xf.getCentralDirectoryLength().getValue());",
+   "expected": "128",
+   "actual": "xf.getCentralDirectoryLength().getValue()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/archivers/zip/X7875_NewUnix.java",
+    "class": "X7875_NewUnix",
+    "method": "getCentralDirectoryLength",
+    "signature": "X7875_NewUnix.getCentralDirectoryLength()",
+    "start_line": 145,
+    "end_line": 147,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Length of the extra field in the central directory data - without\nHeader-ID or length specifier.\n@return a <code>ZipShort</code> for the length of the data of this extra field",
+   "method_source": "    public ZipShort getCentralDirectoryLength() {\n        return getLocalFileDataLength();\n    }",
+   "cfg": {
+    "method": "X7875_NewUnix.getCentralDirectoryLength()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return getLocalFileDataLength();",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": null,
+   "n_mutants": 0
+  }
+ ],
+ "report_id": "COMPRESS-321",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-321",
+ "revision_buggy": "1dcab3f854e6fffa16c842b8a10a6fa2163795ea",
+ "revision_fixed": "e6e24766377e705e89358fb9cf6253e2e9e645db"
+}

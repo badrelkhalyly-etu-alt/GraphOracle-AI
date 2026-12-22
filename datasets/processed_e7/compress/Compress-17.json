@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 17,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::testCompress197": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::testCompress197": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::testCompress197": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::testCompress197": "FAIL:java.lang.AssertionError"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-197",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-197",
+ "revision_buggy": "db6dda34281d95d495ff4c935b65cf84310bf6be",
+ "revision_fixed": "ab456436d20f386641e605c17de24cc8cd3c1770"
+}

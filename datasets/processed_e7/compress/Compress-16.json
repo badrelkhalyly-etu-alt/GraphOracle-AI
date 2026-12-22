@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 16,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::aiffFilesAreNoTARs": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::aiffFilesAreNoTARs": "ERROR:java.io.FileNotFoundException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::aiffFilesAreNoTARs": "ERROR:java.io.FileNotFoundException"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveStreamFactoryTest::aiffFilesAreNoTARs": "ERROR:java.io.FileNotFoundException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-191",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-191",
+ "revision_buggy": "811fb4e1f7cb0b87d9af62cc892ac06a413eb560",
+ "revision_fixed": "9bdacbfb9631d3a3710a64f35482c643b78a2e79"
+}

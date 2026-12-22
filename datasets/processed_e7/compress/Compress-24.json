@@ -1,0 +1,38 @@
+{
+ "project": "Compress",
+ "bug": 24,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "ERROR:java.lang.IllegalArgumentException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "ERROR:java.lang.IllegalArgumentException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testParseOctal": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 2,
+  "not_reached": 5,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 13.1,
+ "instances": [],
+ "report_id": "COMPRESS-262",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-262",
+ "revision_buggy": "c2376685ed5cb56833327cb5f54e5f803a8e8fa9",
+ "revision_fixed": "8da377299d085b4ce1f15dbc0732232ea32e601d"
+}

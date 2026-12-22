@@ -1,0 +1,361 @@
+{
+ "project": "JacksonCore",
+ "bug": 1,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.fasterxml.jackson.core.json.TestParserNonStandard::testAllowNaN": "FAIL:junit.framework.AssertionFailedError"
+   },
+   {
+    "com.fasterxml.jackson.core.json.TestParserNonStandard::testAllowNaN": "FAIL:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.fasterxml.jackson.core.json.TestParserNonStandard::testAllowNaN": "PASS"
+   },
+   {
+    "com.fasterxml.jackson.core.json.TestParserNonStandard::testAllowNaN": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "com/fasterxml/jackson/core/JsonFactory.java",
+   "mutant": "0->1 @L481",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "com/fasterxml/jackson/core/JsonFactory.java",
+   "mutant": "!=->== @L481",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 3,
+ "n_dev_assertions": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 2
+ },
+ "seconds": 11.7,
+ "instances": [
+  {
+   "instance_id": "JacksonCore-1:TestParserNonStandard:_testAllowNaN@1",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-1",
+   "bug_num": 1,
+   "test_class": "com.fasterxml.jackson.core.json.TestParserNonStandard",
+   "test_method": "_testAllowNaN",
+   "assert_id": "_testAllowNaN@1",
+   "variant": "dev",
+   "parent": "_testAllowNaN@1",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(f.isEnabled(JsonParser.Feature.ALLOW_NON_NUMERIC_NUMBERS));",
+   "expected": "",
+   "actual": "f.isEnabled(JsonParser.Feature.ALLOW_NON_NUMERIC_NUMBERS)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonFactory.java",
+    "class": "JsonFactory",
+    "method": "isEnabled",
+    "signature": "JsonFactory.isEnabled(JsonFactory.Feature f)",
+    "start_line": 480,
+    "end_line": 482,
+    "resolution": "type-aware"
+   },
+   "requirement": "Checked whether specified parser feature is enabled.",
+   "method_source": "    public final boolean isEnabled(JsonFactory.Feature f) {\n        return (_factoryFeatures & f.getMask()) != 0;\n    }",
+   "cfg": {
+    "method": "JsonFactory.isEnabled(JsonFactory.Feature f)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (_factoryFeatures & f.getMask()) != 0;",
+      "start_line": 481,
+      "end_line": 481,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.0,
+   "n_mutants": 2
+  },
+  {
+   "instance_id": "JacksonCore-1:TestParserNonStandard:_testAllowNaN@3",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-1",
+   "bug_num": 1,
+   "test_class": "com.fasterxml.jackson.core.json.TestParserNonStandard",
+   "test_method": "_testAllowNaN",
+   "assert_id": "_testAllowNaN@3",
+   "variant": "dev",
+   "parent": "_testAllowNaN@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"NaN\", jp.getText());",
+   "expected": "\"NaN\"",
+   "actual": "jp.getText()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonParser.java",
+    "class": "JsonParser",
+    "method": "getText",
+    "signature": "JsonParser.getText()",
+    "start_line": 774,
+    "end_line": 775,
+    "resolution": "type-aware"
+   },
+   "requirement": "Method for accessing textual representation of the current token;\nif no current token (before first call to {@link #nextToken}, or\nafter encountering end-of-input), returns null.\nMethod can be called for any token type.",
+   "method_source": "    public abstract String getText()\n        throws IOException, JsonParseException;",
+   "cfg": {
+    "method": "JsonParser.getText()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 2,
+     "n_edges": 1,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 0,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": null,
+   "n_mutants": 0
+  },
+  {
+   "instance_id": "JacksonCore-1:TestParserNonStandard:_testAllowNaN@1#flip",
+   "project": "JacksonCore",
+   "bug": "JacksonCore-1",
+   "bug_num": 1,
+   "test_class": "com.fasterxml.jackson.core.json.TestParserNonStandard",
+   "test_method": "_testAllowNaN",
+   "assert_id": "_testAllowNaN@1#flip",
+   "variant": "flip",
+   "parent": "_testAllowNaN@1",
+   "assert_kind": "assertTrue",
+   "assert_text": "org.junit.Assert.assertTrue(f.isEnabled(JsonParser.Feature.ALLOW_NON_NUMERIC_NUMBERS));",
+   "expected": "",
+   "actual": "f.isEnabled(JsonParser.Feature.ALLOW_NON_NUMERIC_NUMBERS)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/fasterxml/jackson/core/JsonFactory.java",
+    "class": "JsonFactory",
+    "method": "isEnabled",
+    "signature": "JsonFactory.isEnabled(JsonFactory.Feature f)",
+    "start_line": 480,
+    "end_line": 482,
+    "resolution": "type-aware"
+   },
+   "requirement": "Checked whether specified parser feature is enabled.",
+   "method_source": "    public final boolean isEnabled(JsonFactory.Feature f) {\n        return (_factoryFeatures & f.getMask()) != 0;\n    }",
+   "cfg": {
+    "method": "JsonFactory.isEnabled(JsonFactory.Feature f)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (_factoryFeatures & f.getMask()) != 0;",
+      "start_line": 481,
+      "end_line": 481,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {},
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  }
+ ],
+ "report_id": "98",
+ "report_url": "https://github.com/FasterXML/jackson-core/issues/98",
+ "revision_buggy": "a9e5c9f99bcc16d734251f682758004a3ecc3a1b",
+ "revision_fixed": "b40ac81d4a81736e2b7536b14db4ad070b598d2e"
+}

@@ -1,0 +1,38 @@
+{
+ "project": "Compress",
+ "bug": 22,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.compressors.bzip2.PythonTruncatedBzip2Test::testPartialReadTruncatedData": "ERROR:java.io.IOException"
+   },
+   {
+    "org.apache.commons.compress.compressors.bzip2.PythonTruncatedBzip2Test::testPartialReadTruncatedData": "ERROR:java.io.IOException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.compressors.bzip2.PythonTruncatedBzip2Test::testPartialReadTruncatedData": "PASS"
+   },
+   {
+    "org.apache.commons.compress.compressors.bzip2.PythonTruncatedBzip2Test::testPartialReadTruncatedData": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 1,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 15.0,
+ "instances": [],
+ "report_id": "COMPRESS-253",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-253",
+ "revision_buggy": "ad634c0c24e883ec4ba509122df4679c2245e37b",
+ "revision_fixed": "71e4eeadcfc5eb390eca1142fc1f6ee5b1b4d5c1"
+}

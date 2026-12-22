@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 38,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::survivesPaxHeaderWithNameEndingInSlash": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::survivesPaxHeaderWithNameEndingInSlash": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::survivesPaxHeaderWithNameEndingInSlash": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarArchiveInputStreamTest::survivesPaxHeaderWithNameEndingInSlash": "ERROR:java.lang.NullPointerException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-356",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-356",
+ "revision_buggy": "19a620c904587dc0397b43bfe9071ff60033c097",
+ "revision_fixed": "823cdee9b18508e9e51913d110a20a406f55582b"
+}

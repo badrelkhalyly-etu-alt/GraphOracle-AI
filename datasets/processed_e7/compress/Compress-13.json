@@ -1,0 +1,32 @@
+{
+ "project": "Compress",
+ "bug": 13,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::winzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.compress.archivers.zip.ZipFileTest::testWinzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::winzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.compress.archivers.zip.ZipFileTest::testWinzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::winzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.compress.archivers.zip.ZipFileTest::testWinzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException"
+   },
+   {
+    "org.apache.commons.compress.archivers.zip.ZipArchiveInputStreamTest::winzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException",
+    "org.apache.commons.compress.archivers.zip.ZipFileTest::testWinzipBackSlashWorkaround": "ERROR:java.lang.NullPointerException"
+   }
+  ]
+ },
+ "reason": "trigger tests not reproduced (fail-on-buggy & pass-on-fixed, x2)",
+ "report_id": "COMPRESS-176",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-176",
+ "revision_buggy": "576bd034787ca2f7367127432e4b53737d6e690f",
+ "revision_fixed": "c75c10faae27781aeb51713f42153cad1fd242a4"
+}

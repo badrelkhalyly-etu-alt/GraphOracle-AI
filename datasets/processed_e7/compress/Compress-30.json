@@ -1,0 +1,1394 @@
+{
+ "project": "Compress",
+ "bug": 30,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest::readOfLength0ShouldReturn0": "FAIL:java.lang.AssertionError"
+   },
+   {
+    "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest::readOfLength0ShouldReturn0": "FAIL:java.lang.AssertionError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest::readOfLength0ShouldReturn0": "PASS"
+   },
+   {
+    "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest::readOfLength0ShouldReturn0": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "+->- @L162",
+   "op": "AOR",
+   "status": "stillborn"
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "+->- @L162",
+   "op": "AOR",
+   "status": "stillborn"
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": ">->>= @L161",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "1->2 @L177",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "negate condition @L161",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "negate condition @L158",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 3
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "0->1 @L158",
+   "op": "CRP",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "&&->|| @L172",
+   "op": "COR",
+   "status": "stillborn"
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "+->- @L162",
+   "op": "AOR",
+   "status": "stillborn"
+  },
+  {
+   "method": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+   "mutant": "==->!= @L177",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 2
+  }
+ ],
+ "n_instances": 3,
+ "n_dev_assertions": 3,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 0,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 93.5,
+ "instances": [
+  {
+   "instance_id": "Compress-30:BZip2CompressorInputStreamTest:readOfLength0ShouldReturn0@1",
+   "project": "Compress",
+   "bug": "Compress-30",
+   "bug_num": 30,
+   "test_class": "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest",
+   "test_method": "readOfLength0ShouldReturn0",
+   "assert_id": "readOfLength0ShouldReturn0@1",
+   "variant": "dev",
+   "parent": "readOfLength0ShouldReturn0@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(1024, bzipIn.read(buffer, 0, 1024));",
+   "expected": "1024",
+   "actual": "bzipIn.read(buffer, 0, 1024)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "class": "BZip2CompressorInputStream",
+    "method": "read",
+    "signature": "BZip2CompressorInputStream.read(final byte[] dest, final int offs, final int len)",
+    "start_line": 152,
+    "end_line": 179,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public int read(final byte[] dest, final int offs, final int len)\n        throws IOException {\n        if (offs < 0) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") < 0.\");\n        }\n        if (len < 0) {\n            throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");\n        }\n        if (offs + len > dest.length) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\"\n                                                + len + \") > dest.length(\" + dest.length + \").\");\n        }\n        if (this.in == null) {\n            throw new IOException(\"stream closed\");\n        }\n\n        final int hi = offs + len;\n        int destOffs = offs;\n        int b;\n        while (destOffs < hi && ((b = read0()) >= 0)) {\n            dest[destOffs++] = (byte) b;\n            count(1);\n        }\n\n        int c = (destOffs == offs) ? -1 : (destOffs - offs);\n        return c;\n    }",
+   "cfg": {
+    "method": "BZip2CompressorInputStream.read(final byte[] dest, final int offs, final int len)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (offs < 0)",
+      "start_line": 155,
+      "end_line": 157,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"offs(\" + offs + \") < 0.\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (len < 0)",
+      "start_line": 158,
+      "end_line": 160,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");",
+      "start_line": 159,
+      "end_line": 159,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (offs + len > dest.length)",
+      "start_line": 161,
+      "end_line": 164,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\" + len + \") > dest.lengt...",
+      "start_line": 162,
+      "end_line": 163,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (this.in == null)",
+      "start_line": 165,
+      "end_line": 167,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new IOException(\"stream closed\");",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "final int hi = offs + len;",
+      "start_line": 169,
+      "end_line": 169,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "int destOffs = offs;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int b;",
+      "start_line": 171,
+      "end_line": 171,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "LOOP",
+      "label": "while (destOffs < hi && ((b = read0()) >= 0))",
+      "start_line": 172,
+      "end_line": 175,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "dest[destOffs++] = (byte) b;",
+      "start_line": 173,
+      "end_line": 173,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "count(1);",
+      "start_line": 174,
+      "end_line": 174,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "int c = (destOffs == offs) ? -1 : (destOffs - offs);",
+      "start_line": 177,
+      "end_line": 177,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 18,
+      "kind": "RETURN",
+      "label": "return c;",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 14,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 19,
+     "n_edges": 25,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 4,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "156": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "159": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "161": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "162": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "165": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "166": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "169": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "170": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "172": [
+     0,
+     8,
+     1,
+     3
+    ],
+    "173": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "174": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "177": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "178": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-30:BZip2CompressorInputStreamTest:readOfLength0ShouldReturn0@2",
+   "project": "Compress",
+   "bug": "Compress-30",
+   "bug_num": 30,
+   "test_class": "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest",
+   "test_method": "readOfLength0ShouldReturn0",
+   "assert_id": "readOfLength0ShouldReturn0@2",
+   "variant": "dev",
+   "parent": "readOfLength0ShouldReturn0@2",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(0, bzipIn.read(buffer, 1024, 0));",
+   "expected": "0",
+   "actual": "bzipIn.read(buffer, 1024, 0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "class": "BZip2CompressorInputStream",
+    "method": "read",
+    "signature": "BZip2CompressorInputStream.read(final byte[] dest, final int offs, final int len)",
+    "start_line": 152,
+    "end_line": 179,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public int read(final byte[] dest, final int offs, final int len)\n        throws IOException {\n        if (offs < 0) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") < 0.\");\n        }\n        if (len < 0) {\n            throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");\n        }\n        if (offs + len > dest.length) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\"\n                                                + len + \") > dest.length(\" + dest.length + \").\");\n        }\n        if (this.in == null) {\n            throw new IOException(\"stream closed\");\n        }\n\n        final int hi = offs + len;\n        int destOffs = offs;\n        int b;\n        while (destOffs < hi && ((b = read0()) >= 0)) {\n            dest[destOffs++] = (byte) b;\n            count(1);\n        }\n\n        int c = (destOffs == offs) ? -1 : (destOffs - offs);\n        return c;\n    }",
+   "cfg": {
+    "method": "BZip2CompressorInputStream.read(final byte[] dest, final int offs, final int len)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (offs < 0)",
+      "start_line": 155,
+      "end_line": 157,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"offs(\" + offs + \") < 0.\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (len < 0)",
+      "start_line": 158,
+      "end_line": 160,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");",
+      "start_line": 159,
+      "end_line": 159,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (offs + len > dest.length)",
+      "start_line": 161,
+      "end_line": 164,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\" + len + \") > dest.lengt...",
+      "start_line": 162,
+      "end_line": 163,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (this.in == null)",
+      "start_line": 165,
+      "end_line": 167,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new IOException(\"stream closed\");",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "final int hi = offs + len;",
+      "start_line": 169,
+      "end_line": 169,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "int destOffs = offs;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int b;",
+      "start_line": 171,
+      "end_line": 171,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "LOOP",
+      "label": "while (destOffs < hi && ((b = read0()) >= 0))",
+      "start_line": 172,
+      "end_line": 175,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "dest[destOffs++] = (byte) b;",
+      "start_line": 173,
+      "end_line": 173,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "count(1);",
+      "start_line": 174,
+      "end_line": 174,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "int c = (destOffs == offs) ? -1 : (destOffs - offs);",
+      "start_line": 177,
+      "end_line": 177,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 18,
+      "kind": "RETURN",
+      "label": "return c;",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 14,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 19,
+     "n_edges": 25,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 4,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "156": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "159": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "161": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "162": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "165": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "166": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "169": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "170": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "172": [
+     0,
+     8,
+     1,
+     3
+    ],
+    "173": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "174": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "177": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "178": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP",
+   "mutation_score": 0.8333333333333334,
+   "n_mutants": 6
+  },
+  {
+   "instance_id": "Compress-30:BZip2CompressorInputStreamTest:readOfLength0ShouldReturn0@3",
+   "project": "Compress",
+   "bug": "Compress-30",
+   "bug_num": 30,
+   "test_class": "org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStreamTest",
+   "test_method": "readOfLength0ShouldReturn0",
+   "assert_id": "readOfLength0ShouldReturn0@3",
+   "variant": "dev",
+   "parent": "readOfLength0ShouldReturn0@3",
+   "assert_kind": "assertEquals",
+   "assert_text": "Assert.assertEquals(1024, bzipIn.read(buffer, 0, 1024));",
+   "expected": "1024",
+   "actual": "bzipIn.read(buffer, 0, 1024)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+    "class": "BZip2CompressorInputStream",
+    "method": "read",
+    "signature": "BZip2CompressorInputStream.read(final byte[] dest, final int offs, final int len)",
+    "start_line": 152,
+    "end_line": 179,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "",
+   "method_source": "    @Override\n    public int read(final byte[] dest, final int offs, final int len)\n        throws IOException {\n        if (offs < 0) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") < 0.\");\n        }\n        if (len < 0) {\n            throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");\n        }\n        if (offs + len > dest.length) {\n            throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\"\n                                                + len + \") > dest.length(\" + dest.length + \").\");\n        }\n        if (this.in == null) {\n            throw new IOException(\"stream closed\");\n        }\n\n        final int hi = offs + len;\n        int destOffs = offs;\n        int b;\n        while (destOffs < hi && ((b = read0()) >= 0)) {\n            dest[destOffs++] = (byte) b;\n            count(1);\n        }\n\n        int c = (destOffs == offs) ? -1 : (destOffs - offs);\n        return c;\n    }",
+   "cfg": {
+    "method": "BZip2CompressorInputStream.read(final byte[] dest, final int offs, final int len)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (offs < 0)",
+      "start_line": 155,
+      "end_line": 157,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"offs(\" + offs + \") < 0.\");",
+      "start_line": 156,
+      "end_line": 156,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (len < 0)",
+      "start_line": 158,
+      "end_line": 160,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"len(\" + len + \") < 0.\");",
+      "start_line": 159,
+      "end_line": 159,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (offs + len > dest.length)",
+      "start_line": 161,
+      "end_line": 164,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException(\"offs(\" + offs + \") + len(\" + len + \") > dest.lengt...",
+      "start_line": 162,
+      "end_line": 163,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (this.in == null)",
+      "start_line": 165,
+      "end_line": 167,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "THROW",
+      "label": "throw new IOException(\"stream closed\");",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "final int hi = offs + len;",
+      "start_line": 169,
+      "end_line": 169,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "int destOffs = offs;",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int b;",
+      "start_line": 171,
+      "end_line": 171,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "LOOP",
+      "label": "while (destOffs < hi && ((b = read0()) >= 0))",
+      "start_line": 172,
+      "end_line": 175,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "dest[destOffs++] = (byte) b;",
+      "start_line": 173,
+      "end_line": 173,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "count(1);",
+      "start_line": 174,
+      "end_line": 174,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "int c = (destOffs == offs) ? -1 : (destOffs - offs);",
+      "start_line": 177,
+      "end_line": 177,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 18,
+      "kind": "RETURN",
+      "label": "return c;",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 14,
+      "kind": "BACK"
+     },
+     {
+      "src": 14,
+      "dst": 17,
+      "kind": "FALSE"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 19,
+     "n_edges": 25,
+     "cyclomatic_graph": 8,
+     "cyclomatic_decisions": 8,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 4,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 1,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "155": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "156": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "158": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "159": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "161": [
+     0,
+     6,
+     1,
+     1
+    ],
+    "162": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "165": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "166": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "169": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "170": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "172": [
+     0,
+     8,
+     1,
+     3
+    ],
+    "173": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "174": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "177": [
+     0,
+     9,
+     0,
+     2
+    ],
+    "178": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 0.6666666666666666,
+   "n_mutants": 6
+  }
+ ],
+ "report_id": "COMPRESS-309",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-309",
+ "revision_buggy": "0bbe5b59af443da2c3101cb9259e7ad68152dd13",
+ "revision_fixed": "5cf68bdc46c7bcc0fc5eb3cacd1c84514ef552cf"
+}

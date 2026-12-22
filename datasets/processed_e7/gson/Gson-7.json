@@ -1,0 +1,499 @@
+{
+ "project": "Gson",
+ "bug": 7,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedLongKeys": "ERROR:com.google.gson.JsonSyntaxException",
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedIntegerKeys": "ERROR:com.google.gson.JsonSyntaxException",
+    "com.google.gson.stream.JsonReaderTest::testPeekingUnquotedStringsPrefixedWithIntegers": "ERROR:java.lang.IllegalStateException"
+   },
+   {
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedLongKeys": "ERROR:com.google.gson.JsonSyntaxException",
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedIntegerKeys": "ERROR:com.google.gson.JsonSyntaxException",
+    "com.google.gson.stream.JsonReaderTest::testPeekingUnquotedStringsPrefixedWithIntegers": "ERROR:java.lang.IllegalStateException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedLongKeys": "PASS",
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedIntegerKeys": "PASS",
+    "com.google.gson.stream.JsonReaderTest::testPeekingUnquotedStringsPrefixedWithIntegers": "PASS"
+   },
+   {
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedLongKeys": "PASS",
+    "com.google.gson.functional.MapTest::testMapDeserializationWithUnquotedIntegerKeys": "PASS",
+    "com.google.gson.stream.JsonReaderTest::testPeekingUnquotedStringsPrefixedWithIntegers": "PASS"
+   }
+  ]
+ },
+ "mutation_log": [
+  {
+   "method": "com/google/gson/stream/JsonReader.java",
+   "mutant": "negate condition @L428",
+   "op": "NEG",
+   "status": "run",
+   "oracles_killing": 1
+  },
+  {
+   "method": "com/google/gson/stream/JsonReader.java",
+   "mutant": "==->!= @L428",
+   "op": "ROR",
+   "status": "run",
+   "oracles_killing": 1
+  }
+ ],
+ "n_instances": 1,
+ "n_dev_assertions": 8,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 2,
+  "not_reached": 9,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 19.1,
+ "instances": [
+  {
+   "instance_id": "Gson-7:JsonReaderTest:testPeekingUnquotedStringsPrefixedWithIntegers@1",
+   "project": "Gson",
+   "bug": "Gson-7",
+   "bug_num": 7,
+   "test_class": "com.google.gson.stream.JsonReaderTest",
+   "test_method": "testPeekingUnquotedStringsPrefixedWithIntegers",
+   "assert_id": "testPeekingUnquotedStringsPrefixedWithIntegers@1",
+   "variant": "dev",
+   "parent": "testPeekingUnquotedStringsPrefixedWithIntegers@1",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(STRING, reader.peek());",
+   "expected": "STRING",
+   "actual": "reader.peek()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "com/google/gson/stream/JsonReader.java",
+    "class": "JsonReader",
+    "method": "peek",
+    "signature": "JsonReader.peek()",
+    "start_line": 426,
+    "end_line": 463,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the type of the next token without consuming it.",
+   "method_source": "  public JsonToken peek() throws IOException {\n    int p = peeked;\n    if (p == PEEKED_NONE) {\n      p = doPeek();\n    }\n\n    switch (p) {\n    case PEEKED_BEGIN_OBJECT:\n      return JsonToken.BEGIN_OBJECT;\n    case PEEKED_END_OBJECT:\n      return JsonToken.END_OBJECT;\n    case PEEKED_BEGIN_ARRAY:\n      return JsonToken.BEGIN_ARRAY;\n    case PEEKED_END_ARRAY:\n      return JsonToken.END_ARRAY;\n    case PEEKED_SINGLE_QUOTED_NAME:\n    case PEEKED_DOUBLE_QUOTED_NAME:\n    case PEEKED_UNQUOTED_NAME:\n      return JsonToken.NAME;\n    case PEEKED_TRUE:\n    case PEEKED_FALSE:\n      return JsonToken.BOOLEAN;\n    case PEEKED_NULL:\n      return JsonToken.NULL;\n    case PEEKED_SINGLE_QUOTED:\n    case PEEKED_DOUBLE_QUOTED:\n    case PEEKED_UNQUOTED:\n    case PEEKED_BUFFERED:\n      return JsonToken.STRING;\n    case PEEKED_LONG:\n    case PEEKED_NUMBER:\n      return JsonToken.NUMBER;\n    case PEEKED_EOF:\n      return JsonToken.END_DOCUMENT;\n    default:\n      throw new AssertionError();\n    }\n  }",
+   "cfg": {
+    "method": "JsonReader.peek()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int p = peeked;",
+      "start_line": 427,
+      "end_line": 427,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (p == PEEKED_NONE)",
+      "start_line": 428,
+      "end_line": 430,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "p = doPeek();",
+      "start_line": 429,
+      "end_line": 429,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "SWITCH",
+      "label": "switch (p)",
+      "start_line": 432,
+      "end_line": 462,
+      "stmt_type": "switch_expression"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return JsonToken.BEGIN_OBJECT;",
+      "start_line": 434,
+      "end_line": 434,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return JsonToken.END_OBJECT;",
+      "start_line": 436,
+      "end_line": 436,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return JsonToken.BEGIN_ARRAY;",
+      "start_line": 438,
+      "end_line": 438,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return JsonToken.END_ARRAY;",
+      "start_line": 440,
+      "end_line": 440,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "RETURN",
+      "label": "return JsonToken.NAME;",
+      "start_line": 444,
+      "end_line": 444,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return JsonToken.BOOLEAN;",
+      "start_line": 447,
+      "end_line": 447,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "RETURN",
+      "label": "return JsonToken.NULL;",
+      "start_line": 449,
+      "end_line": 449,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 14,
+      "kind": "RETURN",
+      "label": "return JsonToken.STRING;",
+      "start_line": 454,
+      "end_line": 454,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return JsonToken.NUMBER;",
+      "start_line": 457,
+      "end_line": 457,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return JsonToken.END_DOCUMENT;",
+      "start_line": 459,
+      "end_line": 459,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 17,
+      "kind": "THROW",
+      "label": "throw new AssertionError();",
+      "start_line": 461,
+      "end_line": 461,
+      "stmt_type": "throw_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "CASE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "CASE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 9,
+      "kind": "CASE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 10,
+      "kind": "CASE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 11,
+      "kind": "CASE"
+     },
+     {
+      "src": 11,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 12,
+      "kind": "CASE"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 13,
+      "kind": "CASE"
+     },
+     {
+      "src": 13,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 14,
+      "kind": "CASE"
+     },
+     {
+      "src": 14,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 15,
+      "kind": "CASE"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 16,
+      "kind": "CASE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 17,
+      "kind": "DEFAULT"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "THROW"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 18,
+     "n_edges": 28,
+     "cyclomatic_graph": 12,
+     "cyclomatic_decisions": 19,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 10,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "427": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "428": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "429": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "432": [
+     0,
+     2,
+     10,
+     1
+    ],
+    "434": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "436": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "438": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "440": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "444": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "447": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "449": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "454": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "457": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "459": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "461": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP",
+   "mutation_score": 1.0,
+   "n_mutants": 2
+  }
+ ],
+ "report_id": "604",
+ "report_url": "https://github.com/google/gson/issues/604",
+ "revision_buggy": "a02f575797d9295bff8fb92d266b0f9724e42098",
+ "revision_fixed": "2b08c88c09d14e0b1a68a982bab0bb18206df76b"
+}

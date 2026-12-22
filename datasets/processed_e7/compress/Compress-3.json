@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 3,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveOutputStreamTest::testFinish": "ERROR:junit.framework.AssertionFailedError"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveOutputStreamTest::testFinish": "ERROR:junit.framework.AssertionFailedError"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.ArchiveOutputStreamTest::testFinish": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.ArchiveOutputStreamTest::testFinish": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "COMPRESS-64",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-64",
+ "revision_buggy": "ddbd61f0e75b7d98873b9a9bf6398218edcfd17b",
+ "revision_fixed": "d170f34fa65e19b604f5a9e04e6ed5f81d35658c"
+}

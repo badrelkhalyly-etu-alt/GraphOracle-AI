@@ -1,0 +1,42 @@
+{
+ "project": "Gson",
+ "bug": 3,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.functional.MapTest::testConcurrentMap": "ERROR:java.lang.ClassCastException",
+    "com.google.gson.functional.MapTest::testConcurrentNavigableMap": "ERROR:java.lang.ClassCastException"
+   },
+   {
+    "com.google.gson.functional.MapTest::testConcurrentMap": "ERROR:java.lang.ClassCastException",
+    "com.google.gson.functional.MapTest::testConcurrentNavigableMap": "ERROR:java.lang.ClassCastException"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.functional.MapTest::testConcurrentMap": "PASS",
+    "com.google.gson.functional.MapTest::testConcurrentNavigableMap": "PASS"
+   },
+   {
+    "com.google.gson.functional.MapTest::testConcurrentMap": "PASS",
+    "com.google.gson.functional.MapTest::testConcurrentNavigableMap": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 8,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 6,
+  "not_reached": 10,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 0
+ },
+ "seconds": 15.5,
+ "instances": [],
+ "report_id": "624",
+ "report_url": "https://github.com/google/gson/issues/624",
+ "revision_buggy": "9e5f86d10b3b3ff4ba0dfe7ba0722c9e640fcc20",
+ "revision_fixed": "64107353a37e623ed1f8fecb4422c24212cf6fe1"
+}

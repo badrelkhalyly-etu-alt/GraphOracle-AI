@@ -1,0 +1,28 @@
+{
+ "project": "Compress",
+ "bug": 45,
+ "status": "excluded",
+ "developer_tests": {
+  "buggy": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripOctalOrBinary8": "ERROR:java.lang.IllegalArgumentException"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripOctalOrBinary8": "ERROR:java.lang.IllegalArgumentException"
+   }
+  ],
+  "fixed": [
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripOctalOrBinary8": "PASS"
+   },
+   {
+    "org.apache.commons.compress.archivers.tar.TarUtilsTest::testRoundTripOctalOrBinary8": "PASS"
+   }
+  ]
+ },
+ "reason": "no assertion statements in trigger methods (expected-exception oracles only)",
+ "report_id": "COMPRESS-411",
+ "report_url": "https://issues.apache.org/jira/browse/COMPRESS-411",
+ "revision_buggy": "137aa57f9291b5f390de740266042587cfede7ce",
+ "revision_fixed": "02735ad7e6313515a846bc15bcc89cf254f8161f"
+}

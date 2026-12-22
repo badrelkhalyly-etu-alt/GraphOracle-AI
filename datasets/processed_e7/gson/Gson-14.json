@@ -1,0 +1,62 @@
+{
+ "project": "Gson",
+ "bug": 14,
+ "status": "ok",
+ "developer_tests": {
+  "buggy": [
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSupertype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue440WeakReference": "ERROR:java.lang.StackOverflowError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSubSupertype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSubtype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue603PrintStream": "ERROR:java.lang.StackOverflowError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSuperSubtype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveResolveSimple": "ERROR:java.lang.StackOverflowError"
+   },
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSupertype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue440WeakReference": "ERROR:java.lang.StackOverflowError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSubSupertype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSubtype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue603PrintStream": "ERROR:java.lang.StackOverflowError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSuperSubtype": "ERROR:junit.framework.AssertionFailedError",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveResolveSimple": "ERROR:java.lang.StackOverflowError"
+   }
+  ],
+  "fixed": [
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSupertype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue440WeakReference": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSubSupertype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSubtype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue603PrintStream": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSuperSubtype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveResolveSimple": "PASS"
+   },
+   {
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSupertype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue440WeakReference": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSubSupertype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testDoubleSubtype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testIssue603PrintStream": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testSuperSubtype": "PASS",
+    "com.google.gson.internal.bind.RecursiveTypesResolveTest::testRecursiveResolveSimple": "PASS"
+   }
+  ]
+ },
+ "n_instances": 0,
+ "n_dev_assertions": 7,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error": 0,
+  "not_reached": 6,
+  "side_effect_mismatch": 0,
+  "unresolved_focal": 4
+ },
+ "seconds": 76.4,
+ "instances": [],
+ "report_id": "1074",
+ "report_url": "https://github.com/google/gson/issues/1074",
+ "revision_buggy": "5848096f3e1f36c038f522a3d7d6b9e3b553cf8e",
+ "revision_fixed": "a300148003e3a067875b1444e8268b6e0f0e0e02"
+}
