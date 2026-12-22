@@ -22,13 +22,13 @@ POP = sys.argv[1] if len(sys.argv) > 1 else "e5"
 D = pd.read_csv({"e5": ROOT / "campaign/results/EXP-E5-RAC/e5_predictions_with_rac.csv.gz",
                  "e7": ROOT / "campaign/results/EXP-E7-00/e7_predictions.csv.gz"}[POP])
 y = D.y.values
-CURVES = {"concatenated verifier": (D.p_v1_B7_full.values, "#4C72B0", "-"),
-          "late-fusion verifier": (D.p_S2_F_simplex.values, "#55A868", "--"),
-          "semantic-evidence verifier": (D.p_S3_candidate.values, "#DD8452", "-.")}
-for tag, lab, col, ls in (("B5_encoder_frozen_head", "UniXcoder + head", "#8172B3", (0, (3, 1, 1, 1))),
-                          ("B6_nli", "DeBERTa NLI", "#937860", (0, (1, 1))),
-                          ("B7_judge_qwen_small_cpu", "LLM judge (Qwen2.5-Coder-1.5B)", "#DA8BC3", (0, (6, 2))),
-                          ("B7_judge_qwen", "LLM judge (Qwen2.5-Coder-7B)", "#CCB974", (0, (2, 2, 6, 2)))):
+CURVES = {"GraphOracle-AI (SEV)": (D.p_S3_candidate.values, "#C44E00", "-"),
+          "GraphOracle-AI, concatenated": (D.p_v1_B7_full.values, "#4C72B0", "--")}
+for tag, lab, col, ls in (("B5_encoder_finetuned", "UniXcoder fine-tuned", "#8172B3", (0, (3, 1, 1, 1))),
+                          ("B6_nli", "DeBERTa-v3 NLI", "#937860", (0, (1, 1))),
+                          ("B7_judge_qwen", "Qwen2.5-Coder-7B judge", "#B8A000", (0, (2, 2, 6, 2))),
+                          ("B7_judge_deepseek", "DeepSeek-Coder-6.7B judge", "#2CA02C", (0, (6, 2))),
+                          ("B7_judge_granite", "Granite-8B-Code judge", "#7F7F7F", (0, (1, 2, 4, 2)))):
     f = ROOT / "results/advanced_comparisons" / tag / f"{POP}_predictions.csv"
     ri = f.parent / "RUN_INFO.json"
     if f.exists() and ri.exists() and json.loads(ri.read_text()).get("backend") == "hf":
@@ -48,8 +48,8 @@ def fig():
     f, axs = plt.subplots(1, 2, figsize=(7.2, 2.8))
     for lab, (p, col, ls) in CURVES.items():
         c, r, fa = rc(p)
-        axs[0].plot(c, r, color=col, ls=ls, lw=1.4, label=lab)
-        axs[1].plot(c, fa, color=col, ls=ls, lw=1.4, label=lab)
+        axs[0].plot(c, r, color=col, ls=ls, lw=2.0 if "SEV" in lab else 1.2, label=lab)
+        axs[1].plot(c, fa, color=col, ls=ls, lw=2.0 if "SEV" in lab else 1.2, label=lab)
     red = D.exec_buggy.isin(["F", "E"]).values
     pf_err = np.mean(np.where(red, 0, 1) != y)
     axs[0].plot(1.0, pf_err, marker="X", color="#4D4D4D", ls="none", ms=7, mec="black", mew=0.5)
@@ -61,7 +61,7 @@ def fig():
         ax.set_xlabel("decision coverage")
         ax.margins(0.03)
     axs[0].set_ylabel("selective risk"); axs[1].set_ylabel("FAR (of all invalid)")
-    corp = {"e5": "Corpus I (CLI, CSV, Codec)", "e7": "Corpus II (Gson, Jackson-Core, Compress)"}[POP]
+    corp = {"e5": "Commons cross-project benchmark (CLI, CSV, Codec)", "e7": "Unseen-ecosystem validation (Gson, Jackson-Core, Compress)"}[POP]
     axs[0].set_title("Risk among automatic decisions"); axs[1].set_title("Unsafe acceptances")
     f.suptitle(corp, fontsize=9, x=0.02, ha="left", y=1.02)
     h, l = axs[0].get_legend_handles_labels()
