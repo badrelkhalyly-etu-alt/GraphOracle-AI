@@ -1,0 +1,34 @@
+{
+ "population": "e7",
+ "n": 231,
+ "n_invalid": 83,
+ "n_bug_revealing": 51,
+ "n_bugs": 27,
+ "projects": [
+  "Compress",
+  "Gson",
+  "JacksonCore"
+ ],
+ "status": {
+  "PF": "frozen, scored once",
+  "PF+R": "frozen, scored once",
+  "RR": "frozen, scored once",
+  "COV": "frozen, scored once",
+  "CV": "frozen, scored once",
+  "LFV": "frozen, scored once",
+  "SEV": "frozen, scored once",
+  "RAC-SEV": "frozen, scored once",
+  "RAC-SEV-Bayes(5,5)": "frozen, scored once",
+  "SEV-Bayes(5,5)": "frozen, scored once",
+  "MUT": "frozen, scored once",
+  "B5_encoder_frozen_head": "executed (microsoft/unixcoder-base)",
+  "B5_encoder_finetuned": "not executed for this population",
+  "B6_nli": "executed (cross-encoder/nli-deberta-v3-base)",
+  "B7_judge_qwen": "not executed for this population",
+  "B7_judge_deepseek": "not executed for this population",
+  "B7_judge_granite": "not executed for this population",
+  "B7_judge_qwen_small_cpu": "not executed for this population"
+ },
+ "review_budget": 155,
+ "primary_comparison": "RAC-SEV"
+}

@@ -23,3 +23,6 @@
 | L19 | (final) E6 genuine open-weight generation not executed | same dependency; 7B models need a GPU | notebook 10, 102 prompts × 3 models | — | genuine invalid-oracle detection not established (1 invalid per population) | stated |
 | L20 | (final) E5 labels inspected for CV/LFV/SEV before the competitor protocol was frozen | sequential campaign | stated; competitors untuned on E5 | EXP-F-01 | competitor comparison on E5 is confirmatory only for competitors | stated |
 | L21 | (final) Learning curve from a single seed | runtime | exploratory label | EXP-S4-02 | SEV worst at 25 % data | stated |
+| L22 | (final) RAC development gain not confirmed on unseen projects | NLI over Javadoc cannot judge concrete expected values; text/SOEG already capture most of the signal | reported as negative result; not retained | BENCH-e7 | — | stated |
+| L23 | (final) Mutation and coverage baselines coincide with pass/fail | development-fitted thresholds admit every green oracle (mutation strength predicts invalidity on development, F2) | reported | BENCH-e7 | — | stated |
+| L24 | (final) Fine-tuned encoder and 7B judges not executed | GPU | notebook 11 | — | comparison limited to UniXcoder frozen head, DeBERTa NLI and a 1.5B CPU judge | stated |
