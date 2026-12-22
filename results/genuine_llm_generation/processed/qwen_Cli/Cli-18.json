@@ -1,0 +1,22 @@
+{
+ "bug": "Cli-18",
+ "class": "org.apache.commons.cli.PosixParserLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 6,
+ "n_assertions": 21,
+ "status": "ok",
+ "n_instances": 0,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 3,
+  "not_reached": 0,
+  "unresolved_focal": 18,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 15,
+   "F": 3
+  }
+ },
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

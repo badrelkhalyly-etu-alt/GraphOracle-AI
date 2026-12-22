@@ -1,0 +1,1574 @@
+{
+ "bug": "Codec-6",
+ "class": "org.apache.commons.codec.binary.Base64InputStreamLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 8,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-6:LLM:testReadWithZeroLength@1",
+   "project": "Codec",
+   "bug": "Codec-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamLLMTest",
+   "test_method": "testReadWithZeroLength",
+   "assert_id": "testReadWithZeroLength@1",
+   "variant": "llm",
+   "parent": "testReadWithZeroLength@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, base64InputStream.read(new byte[1], 0, 0));",
+   "expected": "0",
+   "actual": "base64InputStream.read(new byte[1], 0, 0)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+    "class": "Base64InputStream",
+    "method": "read",
+    "signature": "Base64InputStream.read(byte b[], int offset, int len)",
+    "start_line": 138,
+    "end_line": 180,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Attempts to read <code>len</code> bytes into the specified <code>b</code> array starting at <code>offset</code>\nfrom this InputStream.\n@param b\ndestination byte array\n@param offset\nwhere to start writing the bytes\n@param len\nmaximum number of bytes to read\n@return number of bytes read\n@throws IOException\nif an I/O error occurs.\n@throws NullPointerException\nif the byte array parameter is null\n@throws IndexOutOfBoundsException\nif offset, len or buffer size are invalid",
+   "method_source": "    public int read(byte b[], int offset, int len) throws IOException {\n        if (b == null) {\n            throw new NullPointerException();\n        } else if (offset < 0 || len < 0) {\n            throw new IndexOutOfBoundsException();\n        } else if (offset > b.length || offset + len > b.length) {\n            throw new IndexOutOfBoundsException();\n        } else if (len == 0) {\n            return 0;\n        } else {\n            /*\n             Rationale for while-loop on (readLen == 0):\n             -----\n             Base64.readResults() usually returns > 0 or EOF (-1).  In the\n             rare case where it returns 0, we just keep trying.\n\n             This is essentially an undocumented contract for InputStream\n             implementors that want their code to work properly with\n             java.io.InputStreamReader, since the latter hates it when\n             InputStream.read(byte[]) returns a zero.  Unfortunately our\n             readResults() call must return 0 if a large amount of the data\n             being decoded was non-base64, so this while-loop enables proper\n             interop with InputStreamReader for that scenario.\n             -----\n             This is a fix for CODEC-101\n            */\n                if (!base64.hasData()) {\n                    byte[] buf = new byte[doEncode ? 4096 : 8192];\n                    int c = in.read(buf);\n                    // A little optimization to avoid System.arraycopy()\n                    // when possible.\n                    if (c > 0 && b.length == len) {\n                        base64.setInitialBuffer(b, offset, len);\n                    }\n                    if (doEncode) {\n                        base64.encode(buf, 0, c);\n                    } else {\n                        base64.decode(buf, 0, c);\n                    }\n                }\n            return base64.readResults(b, offset, len);\n        }\n    }",
+   "cfg": {
+    "method": "Base64InputStream.read(byte b[], int offset, int len)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (b == null)",
+      "start_line": 139,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new NullPointerException();",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (offset < 0 || len < 0)",
+      "start_line": 141,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException();",
+      "start_line": 142,
+      "end_line": 142,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (offset > b.length || offset + len > b.length)",
+      "start_line": 143,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException();",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (len == 0)",
+      "start_line": 145,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (!base64.hasData())",
+      "start_line": 164,
+      "end_line": 177,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "byte[] buf = new byte[doEncode ? 4096 : 8192];",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int c = in.read(buf);",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (c > 0 && b.length == len)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "base64.setInitialBuffer(b, offset, len);",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (doEncode)",
+      "start_line": 172,
+      "end_line": 176,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "base64.encode(buf, 0, c);",
+      "start_line": 173,
+      "end_line": 173,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "base64.decode(buf, 0, c);",
+      "start_line": 175,
+      "end_line": 175,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return base64.readResults(b, offset, len);",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 19,
+      "kind": "FALSE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 20,
+     "n_edges": 31,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 7,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 11,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "140": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "142": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     0,
+     10,
+     2,
+     2
+    ],
+    "144": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "146": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "164": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "165": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "166": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "169": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "170": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "172": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "173": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "175": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "178": [
+     7,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-6:LLM:testReadWithValidParameters@1",
+   "project": "Codec",
+   "bug": "Codec-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamLLMTest",
+   "test_method": "testReadWithValidParameters",
+   "assert_id": "testReadWithValidParameters@1",
+   "variant": "llm",
+   "parent": "testReadWithValidParameters@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(13, bytesRead);",
+   "expected": "13",
+   "actual": "bytesRead",
+   "message": "",
+   "traced_from": "base64InputStream.read(outputBytes, 0, 13)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+    "class": "Base64InputStream",
+    "method": "read",
+    "signature": "Base64InputStream.read(byte b[], int offset, int len)",
+    "start_line": 138,
+    "end_line": 180,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Attempts to read <code>len</code> bytes into the specified <code>b</code> array starting at <code>offset</code>\nfrom this InputStream.\n@param b\ndestination byte array\n@param offset\nwhere to start writing the bytes\n@param len\nmaximum number of bytes to read\n@return number of bytes read\n@throws IOException\nif an I/O error occurs.\n@throws NullPointerException\nif the byte array parameter is null\n@throws IndexOutOfBoundsException\nif offset, len or buffer size are invalid",
+   "method_source": "    public int read(byte b[], int offset, int len) throws IOException {\n        if (b == null) {\n            throw new NullPointerException();\n        } else if (offset < 0 || len < 0) {\n            throw new IndexOutOfBoundsException();\n        } else if (offset > b.length || offset + len > b.length) {\n            throw new IndexOutOfBoundsException();\n        } else if (len == 0) {\n            return 0;\n        } else {\n            /*\n             Rationale for while-loop on (readLen == 0):\n             -----\n             Base64.readResults() usually returns > 0 or EOF (-1).  In the\n             rare case where it returns 0, we just keep trying.\n\n             This is essentially an undocumented contract for InputStream\n             implementors that want their code to work properly with\n             java.io.InputStreamReader, since the latter hates it when\n             InputStream.read(byte[]) returns a zero.  Unfortunately our\n             readResults() call must return 0 if a large amount of the data\n             being decoded was non-base64, so this while-loop enables proper\n             interop with InputStreamReader for that scenario.\n             -----\n             This is a fix for CODEC-101\n            */\n                if (!base64.hasData()) {\n                    byte[] buf = new byte[doEncode ? 4096 : 8192];\n                    int c = in.read(buf);\n                    // A little optimization to avoid System.arraycopy()\n                    // when possible.\n                    if (c > 0 && b.length == len) {\n                        base64.setInitialBuffer(b, offset, len);\n                    }\n                    if (doEncode) {\n                        base64.encode(buf, 0, c);\n                    } else {\n                        base64.decode(buf, 0, c);\n                    }\n                }\n            return base64.readResults(b, offset, len);\n        }\n    }",
+   "cfg": {
+    "method": "Base64InputStream.read(byte b[], int offset, int len)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (b == null)",
+      "start_line": 139,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new NullPointerException();",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (offset < 0 || len < 0)",
+      "start_line": 141,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException();",
+      "start_line": 142,
+      "end_line": 142,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (offset > b.length || offset + len > b.length)",
+      "start_line": 143,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException();",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (len == 0)",
+      "start_line": 145,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (!base64.hasData())",
+      "start_line": 164,
+      "end_line": 177,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "byte[] buf = new byte[doEncode ? 4096 : 8192];",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int c = in.read(buf);",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (c > 0 && b.length == len)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "base64.setInitialBuffer(b, offset, len);",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (doEncode)",
+      "start_line": 172,
+      "end_line": 176,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "base64.encode(buf, 0, c);",
+      "start_line": 173,
+      "end_line": 173,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "base64.decode(buf, 0, c);",
+      "start_line": 175,
+      "end_line": 175,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return base64.readResults(b, offset, len);",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 19,
+      "kind": "FALSE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 20,
+     "n_edges": 31,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 7,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 11,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "140": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "142": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     0,
+     10,
+     2,
+     2
+    ],
+    "144": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "146": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "164": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "165": [
+     2,
+     6,
+     1,
+     1
+    ],
+    "166": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "169": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "170": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "172": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "173": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "175": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "178": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-6:LLM:testReadWithValidParameters@2",
+   "project": "Codec",
+   "bug": "Codec-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamLLMTest",
+   "test_method": "testReadWithValidParameters",
+   "assert_id": "testReadWithValidParameters@2",
+   "variant": "llm",
+   "parent": "testReadWithValidParameters@2",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(\"Output should match input\", new String(outputBytes).equals(\"Hello, World!\"));",
+   "expected": "",
+   "actual": "new String(outputBytes).equals(\"Hello, World!\")",
+   "message": "\"Output should match input\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+    "class": "Base64InputStream",
+    "method": "Base64InputStream",
+    "signature": "Base64InputStream.Base64InputStream(InputStream in)",
+    "start_line": 60,
+    "end_line": 62,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64InputStream such that all data read is Base64-decoded from the original provided InputStream.\n@param in\nInputStream to wrap.",
+   "method_source": "    public Base64InputStream(InputStream in) {\n        this(in, false);\n    }",
+   "cfg": {
+    "method": "Base64InputStream.Base64InputStream(InputStream in)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(in, false);",
+      "start_line": 61,
+      "end_line": 61,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "61": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "62": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-6:LLM:testReadAfterEndOfStream@1",
+   "project": "Codec",
+   "bug": "Codec-6",
+   "bug_num": 6,
+   "test_class": "org.apache.commons.codec.binary.Base64InputStreamLLMTest",
+   "test_method": "testReadAfterEndOfStream",
+   "assert_id": "testReadAfterEndOfStream@1",
+   "variant": "llm",
+   "parent": "testReadAfterEndOfStream@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-1, base64InputStream.read(outputBytes, 0, 1));",
+   "expected": "-1",
+   "actual": "base64InputStream.read(outputBytes, 0, 1)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+    "class": "Base64InputStream",
+    "method": "read",
+    "signature": "Base64InputStream.read(byte b[], int offset, int len)",
+    "start_line": 138,
+    "end_line": 180,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Attempts to read <code>len</code> bytes into the specified <code>b</code> array starting at <code>offset</code>\nfrom this InputStream.\n@param b\ndestination byte array\n@param offset\nwhere to start writing the bytes\n@param len\nmaximum number of bytes to read\n@return number of bytes read\n@throws IOException\nif an I/O error occurs.\n@throws NullPointerException\nif the byte array parameter is null\n@throws IndexOutOfBoundsException\nif offset, len or buffer size are invalid",
+   "method_source": "    public int read(byte b[], int offset, int len) throws IOException {\n        if (b == null) {\n            throw new NullPointerException();\n        } else if (offset < 0 || len < 0) {\n            throw new IndexOutOfBoundsException();\n        } else if (offset > b.length || offset + len > b.length) {\n            throw new IndexOutOfBoundsException();\n        } else if (len == 0) {\n            return 0;\n        } else {\n            /*\n             Rationale for while-loop on (readLen == 0):\n             -----\n             Base64.readResults() usually returns > 0 or EOF (-1).  In the\n             rare case where it returns 0, we just keep trying.\n\n             This is essentially an undocumented contract for InputStream\n             implementors that want their code to work properly with\n             java.io.InputStreamReader, since the latter hates it when\n             InputStream.read(byte[]) returns a zero.  Unfortunately our\n             readResults() call must return 0 if a large amount of the data\n             being decoded was non-base64, so this while-loop enables proper\n             interop with InputStreamReader for that scenario.\n             -----\n             This is a fix for CODEC-101\n            */\n                if (!base64.hasData()) {\n                    byte[] buf = new byte[doEncode ? 4096 : 8192];\n                    int c = in.read(buf);\n                    // A little optimization to avoid System.arraycopy()\n                    // when possible.\n                    if (c > 0 && b.length == len) {\n                        base64.setInitialBuffer(b, offset, len);\n                    }\n                    if (doEncode) {\n                        base64.encode(buf, 0, c);\n                    } else {\n                        base64.decode(buf, 0, c);\n                    }\n                }\n            return base64.readResults(b, offset, len);\n        }\n    }",
+   "cfg": {
+    "method": "Base64InputStream.read(byte b[], int offset, int len)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (b == null)",
+      "start_line": 139,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new NullPointerException();",
+      "start_line": 140,
+      "end_line": 140,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (offset < 0 || len < 0)",
+      "start_line": 141,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException();",
+      "start_line": 142,
+      "end_line": 142,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (offset > b.length || offset + len > b.length)",
+      "start_line": 143,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "THROW",
+      "label": "throw new IndexOutOfBoundsException();",
+      "start_line": 144,
+      "end_line": 144,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (len == 0)",
+      "start_line": 145,
+      "end_line": 179,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 146,
+      "end_line": 146,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 11,
+      "kind": "COND",
+      "label": "if (!base64.hasData())",
+      "start_line": 164,
+      "end_line": 177,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "byte[] buf = new byte[doEncode ? 4096 : 8192];",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "int c = in.read(buf);",
+      "start_line": 166,
+      "end_line": 166,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (c > 0 && b.length == len)",
+      "start_line": 169,
+      "end_line": 171,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "base64.setInitialBuffer(b, offset, len);",
+      "start_line": 170,
+      "end_line": 170,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (doEncode)",
+      "start_line": 172,
+      "end_line": 176,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "base64.encode(buf, 0, c);",
+      "start_line": 173,
+      "end_line": 173,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "base64.decode(buf, 0, c);",
+      "start_line": 175,
+      "end_line": 175,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "RETURN",
+      "label": "return base64.readResults(b, offset, len);",
+      "start_line": 178,
+      "end_line": 178,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 17,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 19,
+      "kind": "FALSE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 20,
+     "n_edges": 31,
+     "cyclomatic_graph": 13,
+     "cyclomatic_decisions": 12,
+     "n_predicates": 7,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 3,
+     "n_catch": 0,
+     "n_exc_edges": 9,
+     "n_back_edges": 0,
+     "max_nesting": 11,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "139": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "140": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "141": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "142": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "143": [
+     0,
+     10,
+     2,
+     2
+    ],
+    "144": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "145": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "146": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "164": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "165": [
+     2,
+     6,
+     1,
+     1
+    ],
+    "166": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "169": [
+     0,
+     6,
+     1,
+     3
+    ],
+    "170": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "172": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "173": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "175": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "178": [
+     0,
+     7,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

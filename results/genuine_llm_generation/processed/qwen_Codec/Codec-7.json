@@ -1,0 +1,478 @@
+{
+ "bug": "Codec-7",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 2,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 1,
+  "unresolved_focal_outcome_on_fixed": {
+   "F": 1
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-7:LLM:testEncodeBase64String@1",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64String",
+   "assert_id": "testEncodeBase64String@1",
+   "variant": "llm",
+   "parent": "testEncodeBase64String@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", Base64.encodeBase64String(emptyArray));",
+   "expected": "\"\"",
+   "actual": "Base64.encodeBase64String(emptyArray)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-7:LLM:testEncodeBase64String@2",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64String",
+   "assert_id": "testEncodeBase64String@2",
+   "variant": "llm",
+   "parent": "testEncodeBase64String@2",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"QQ==\", Base64.encodeBase64String(singleByte));",
+   "expected": "\"QQ==\"",
+   "actual": "Base64.encodeBase64String(singleByte)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:LLM:testEncodeBase64String@3",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64String",
+   "assert_id": "testEncodeBase64String@3",
+   "variant": "llm",
+   "parent": "testEncodeBase64String@3",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"QUJD\", Base64.encodeBase64String(multipleBytes));",
+   "expected": "\"QUJD\"",
+   "actual": "Base64.encodeBase64String(multipleBytes)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-7:LLM:testEncodeBase64String@4",
+   "project": "Codec",
+   "bug": "Codec-7",
+   "bug_num": 7,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64String",
+   "assert_id": "testEncodeBase64String@4",
+   "variant": "llm",
+   "parent": "testEncodeBase64String@4",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"QUJCA==\", Base64.encodeBase64String(paddedBytes));",
+   "expected": "\"QUJCA==\"",
+   "actual": "Base64.encodeBase64String(paddedBytes)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64String",
+    "signature": "Base64.encodeBase64String(byte[] binaryData)",
+    "start_line": 669,
+    "end_line": 671,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF.\n@param binaryData\nbinary data to encode\n@return String containing Base64 characters.\n@since 1.4",
+   "method_source": "    public static String encodeBase64String(byte[] binaryData) {\n        return StringUtils.newStringUtf8(encodeBase64(binaryData, true));\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64String(byte[] binaryData)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return StringUtils.newStringUtf8(encodeBase64(binaryData, true));",
+      "start_line": 670,
+      "end_line": 670,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "670": [
+     0,
+     5,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

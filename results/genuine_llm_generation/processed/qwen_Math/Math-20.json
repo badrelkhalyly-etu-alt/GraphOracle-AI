@@ -1,0 +1,11 @@
+{
+ "bug": "Math-20",
+ "class": "org.apache.commons.math3.optimization.direct.CMAESOptimizerLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Math-20/raw_buggy/org/apache/commons/math3/optimization/direct/CMAESOptimizerLLMTest.java:23: error: cannot find symbol\n        double[] decodedOutput = optimizer.repairAndDecode(normalizedInput);\n                                          ^\n  symbol:   method repairAndDecode(double[])\n  location: variable optimizer of type CMAESOptimizer\n/tmp/go-llm/Math-20/raw_buggy/org/apache/commons/math3/optimization/direct/CMAESOptimizerLLMTest.java:43: error: cannot find symbol\n        double[] decodedOutput = optimizer.repairAndDecode(normalizedInput);\n                                          ^\n  symbol:   method repairAndDecode(double[])\n  location: variable optimizer of type CMAESOptimizer\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Math-20/raw_fixed/org/apache/commons/math3/optimization/direct/CMAESOptimizerLLMTest.java:23: error: cannot find symbol\n        double[] decodedOutput = optimizer.repairAndDecode(normalizedInput);\n                                          ^\n  symbol:   method repairAndDecode(double[])\n  location: variable optimizer of type CMAESOptimizer\n/tmp/go-llm/Math-20/raw_fixed/org/apache/commons/math3/optimization/direct/CMAESOptimizerLLMTest.java:43: error: cannot find symbol\n        double[] decodedOutput = optimizer.repairAndDecode(normalizedInput);\n                                          ^\n  symbol:   method repairAndDecode(double[])\n  location: variable optimizer of type CMAESOptimizer\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

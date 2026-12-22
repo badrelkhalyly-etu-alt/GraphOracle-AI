@@ -1,0 +1,53 @@
+Here is a JUnit 4 test class `DfpLLMTest` that tests the `multiply` method of the `Dfp` class. This test class is written in Java and uses only the public API of `Dfp` and the JDK.
+
+```java
+package org.apache.commons.math3.dfp;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class DfpLLMTest {
+
+    @Test
+    public void testMultiply() {
+        Dfp dfp = new Dfp(1234567890123456789L, 10);
+        Dfp expected = new Dfp(1234567890123456789L, 10);
+        expected.multiply(2);
+
+        Dfp result = dfp.multiply(2);
+
+        assertEquals(expected.getSignificand(), result.getSignificand());
+        assertEquals(expected.getExponent(), result.getExponent());
+    }
+
+    @Test
+    public void testMultiplyWithZero() {
+        Dfp dfp = new Dfp(1234567890123456789L, 10);
+        Dfp expected = new Dfp(0, 0);
+
+        Dfp result = dfp.multiply(0);
+
+        assertEquals(expected.getSignificand(), result.getSignificand());
+        assertEquals(expected.getExponent(), result.getExponent());
+    }
+
+    @Test
+    public void testMultiplyWithNegative() {
+        Dfp dfp = new Dfp(1234567890123456789L, 10);
+        Dfp expected = new Dfp(-1234567890123456789L, 10);
+
+        Dfp result = dfp.multiply(-1);
+
+        assertEquals(expected.getSignificand(), result.getSignificand());
+        assertEquals(expected.getExponent(), result.getExponent());
+    }
+}
+```
+
+This test class contains three test methods:
+
+1. `testMultiply` tests the `multiply` method with a positive integer. It checks if the result is as expected.
+2. `testMultiplyWithZero` tests the `multiply` method with zero. It checks if the result is a zero Dfp.
+3. `testMultiplyWithNegative` tests the `multiply` method with a negative integer. It checks if the result is as expected.
+
+Each test method uses `assertEquals` to check if the result of the `multiply` method is equal to the expected result.

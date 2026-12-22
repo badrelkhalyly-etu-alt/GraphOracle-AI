@@ -1,0 +1,55 @@
+Here is a JUnit 4 test class `Base64LLMTest` that tests the method `encodeBase64`. This test class uses the `org.junit.Assert` class for assertions.
+
+```java
+package org.apache.commons.codec.binary;
+
+import org.apache.commons.codec.binary.Base64;
+import org.junit.Assert;
+import org.junit.Test;
+
+public class Base64LLMTest {
+
+    @Test
+    public void testEncodeBase64_nullInput() {
+        byte[] result = Base64.encodeBase64(null, false, false, 100);
+        Assert.assertNull(result);
+    }
+
+    @Test
+    public void testEncodeBase64_emptyInput() {
+        byte[] input = new byte[0];
+        byte[] result = Base64.encodeBase64(input, false, false, 100);
+        Assert.assertArrayEquals(input, result);
+    }
+
+    @Test
+    public void testEncodeBase64_chunked() {
+        byte[] input = "Hello, World!".getBytes();
+        byte[] result = Base64.encodeBase64(input, true, false, 100);
+        Assert.assertNotNull(result);
+        Assert.assertTrue(result.length > 0);
+    }
+
+    @Test
+    public void testEncodeBase64_notChunked() {
+        byte[] input = "Hello, World!".getBytes();
+        byte[] result = Base64.encodeBase64(input, false, false, 100);
+        Assert.assertNotNull(result);
+        Assert.assertTrue(result.length > 0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testEncodeBase64_maxResultSizeExceeded() {
+        byte[] input = "Hello, World!".getBytes();
+        Base64.encodeBase64(input, true, false, 5);
+    }
+}
+```
+
+This test class contains five test methods:
+
+1. `testEncodeBase64_nullInput` tests the case where the input is null.
+2. `testEncodeBase64_emptyInput` tests the case where the input is an empty byte array.
+3. `testEncodeBase64_chunked` tests the case where the input is a non-empty byte array and the `isChunked` parameter is true.
+4. `testEncodeBase64_notChunked` tests the case where the input is a non-empty byte array and the `isChunked` parameter is false.
+5. `testEncodeBase64_maxResultSizeExceeded` tests the case where the length of the encoded output exceeds the `maxResultSize`. This test should throw an `IllegalArgumentException`.

@@ -1,0 +1,1260 @@
+{
+ "bug": "Codec-18",
+ "class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 1,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-18:LLM:testEquals@1",
+   "project": "Codec",
+   "bug": "Codec-18",
+   "bug_num": 18,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testEquals",
+   "assert_id": "testEquals@1",
+   "variant": "llm",
+   "parent": "testEquals@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.equals(null, null));",
+   "expected": "",
+   "actual": "StringUtils.equals(null, null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "equals",
+    "signature": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "start_line": 71,
+    "end_line": 82,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nCompares two CharSequences, returning <code>true</code> if they represent equal sequences of characters.\n</p>\n<p>\n<code>null</code>s are handled without exceptions. Two <code>null</code> references are considered to be equal.\nThe comparison is case sensitive.\n</p>\n<pre>\nStringUtils.equals(null, null)   = true\nStringUtils.equals(null, \"abc\")  = false\nStringUtils.equals(\"abc\", null)  = false\nStringUtils.equals(\"abc\", \"abc\") = true\nStringUtils.equals(\"abc\", \"ABC\") = false\n</pre>\n<p>\nCopied from Apache Commons Lang r1583482 on April 10, 2014 (day of 3.3.2 release).\n</p>\n@see Object#equals(Object)\n@param cs1\nthe first CharSequence, may be <code>null</code>\n@param cs2\nthe second CharSequence, may be <code>null</code>\n@return <code>true</code> if the CharSequences are equal (case-sensitive), or both <code>null</code>\n@since 1.10",
+   "method_source": "    public static boolean equals(final CharSequence cs1, final CharSequence cs2) {\n        if (cs1 == cs2) {\n            return true;\n        }\n        if (cs1 == null || cs2 == null) {\n            return false;\n        }\n        if (cs1 instanceof String && cs2 instanceof String) {\n            return cs1.equals(cs2);\n        }\n        return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs2.length()));\n    }",
+   "cfg": {
+    "method": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cs1 == cs2)",
+      "start_line": 72,
+      "end_line": 74,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (cs1 == null || cs2 == null)",
+      "start_line": 75,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (cs1 instanceof String && cs2 instanceof String)",
+      "start_line": 78,
+      "end_line": 80,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return cs1.equals(cs2);",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs...",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "72": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "73": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     0,
+     4
+    ],
+    "76": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "81": [
+     12,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-18:LLM:testEquals@2",
+   "project": "Codec",
+   "bug": "Codec-18",
+   "bug_num": 18,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testEquals",
+   "assert_id": "testEquals@2",
+   "variant": "llm",
+   "parent": "testEquals@2",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.equals(null, \"abc\"));",
+   "expected": "",
+   "actual": "StringUtils.equals(null, \"abc\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "equals",
+    "signature": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "start_line": 71,
+    "end_line": 82,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nCompares two CharSequences, returning <code>true</code> if they represent equal sequences of characters.\n</p>\n<p>\n<code>null</code>s are handled without exceptions. Two <code>null</code> references are considered to be equal.\nThe comparison is case sensitive.\n</p>\n<pre>\nStringUtils.equals(null, null)   = true\nStringUtils.equals(null, \"abc\")  = false\nStringUtils.equals(\"abc\", null)  = false\nStringUtils.equals(\"abc\", \"abc\") = true\nStringUtils.equals(\"abc\", \"ABC\") = false\n</pre>\n<p>\nCopied from Apache Commons Lang r1583482 on April 10, 2014 (day of 3.3.2 release).\n</p>\n@see Object#equals(Object)\n@param cs1\nthe first CharSequence, may be <code>null</code>\n@param cs2\nthe second CharSequence, may be <code>null</code>\n@return <code>true</code> if the CharSequences are equal (case-sensitive), or both <code>null</code>\n@since 1.10",
+   "method_source": "    public static boolean equals(final CharSequence cs1, final CharSequence cs2) {\n        if (cs1 == cs2) {\n            return true;\n        }\n        if (cs1 == null || cs2 == null) {\n            return false;\n        }\n        if (cs1 instanceof String && cs2 instanceof String) {\n            return cs1.equals(cs2);\n        }\n        return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs2.length()));\n    }",
+   "cfg": {
+    "method": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cs1 == cs2)",
+      "start_line": 72,
+      "end_line": 74,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (cs1 == null || cs2 == null)",
+      "start_line": 75,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (cs1 instanceof String && cs2 instanceof String)",
+      "start_line": 78,
+      "end_line": 80,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return cs1.equals(cs2);",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs...",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "72": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "73": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     0,
+     4
+    ],
+    "76": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "81": [
+     12,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-18:LLM:testEquals@3",
+   "project": "Codec",
+   "bug": "Codec-18",
+   "bug_num": 18,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testEquals",
+   "assert_id": "testEquals@3",
+   "variant": "llm",
+   "parent": "testEquals@3",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.equals(\"abc\", null));",
+   "expected": "",
+   "actual": "StringUtils.equals(\"abc\", null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "equals",
+    "signature": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "start_line": 71,
+    "end_line": 82,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nCompares two CharSequences, returning <code>true</code> if they represent equal sequences of characters.\n</p>\n<p>\n<code>null</code>s are handled without exceptions. Two <code>null</code> references are considered to be equal.\nThe comparison is case sensitive.\n</p>\n<pre>\nStringUtils.equals(null, null)   = true\nStringUtils.equals(null, \"abc\")  = false\nStringUtils.equals(\"abc\", null)  = false\nStringUtils.equals(\"abc\", \"abc\") = true\nStringUtils.equals(\"abc\", \"ABC\") = false\n</pre>\n<p>\nCopied from Apache Commons Lang r1583482 on April 10, 2014 (day of 3.3.2 release).\n</p>\n@see Object#equals(Object)\n@param cs1\nthe first CharSequence, may be <code>null</code>\n@param cs2\nthe second CharSequence, may be <code>null</code>\n@return <code>true</code> if the CharSequences are equal (case-sensitive), or both <code>null</code>\n@since 1.10",
+   "method_source": "    public static boolean equals(final CharSequence cs1, final CharSequence cs2) {\n        if (cs1 == cs2) {\n            return true;\n        }\n        if (cs1 == null || cs2 == null) {\n            return false;\n        }\n        if (cs1 instanceof String && cs2 instanceof String) {\n            return cs1.equals(cs2);\n        }\n        return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs2.length()));\n    }",
+   "cfg": {
+    "method": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cs1 == cs2)",
+      "start_line": 72,
+      "end_line": 74,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (cs1 == null || cs2 == null)",
+      "start_line": 75,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (cs1 instanceof String && cs2 instanceof String)",
+      "start_line": 78,
+      "end_line": 80,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return cs1.equals(cs2);",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs...",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "72": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "73": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     0,
+     4
+    ],
+    "76": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "81": [
+     12,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-18:LLM:testEquals@4",
+   "project": "Codec",
+   "bug": "Codec-18",
+   "bug_num": 18,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testEquals",
+   "assert_id": "testEquals@4",
+   "variant": "llm",
+   "parent": "testEquals@4",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.equals(\"abc\", \"abc\"));",
+   "expected": "",
+   "actual": "StringUtils.equals(\"abc\", \"abc\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "equals",
+    "signature": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "start_line": 71,
+    "end_line": 82,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nCompares two CharSequences, returning <code>true</code> if they represent equal sequences of characters.\n</p>\n<p>\n<code>null</code>s are handled without exceptions. Two <code>null</code> references are considered to be equal.\nThe comparison is case sensitive.\n</p>\n<pre>\nStringUtils.equals(null, null)   = true\nStringUtils.equals(null, \"abc\")  = false\nStringUtils.equals(\"abc\", null)  = false\nStringUtils.equals(\"abc\", \"abc\") = true\nStringUtils.equals(\"abc\", \"ABC\") = false\n</pre>\n<p>\nCopied from Apache Commons Lang r1583482 on April 10, 2014 (day of 3.3.2 release).\n</p>\n@see Object#equals(Object)\n@param cs1\nthe first CharSequence, may be <code>null</code>\n@param cs2\nthe second CharSequence, may be <code>null</code>\n@return <code>true</code> if the CharSequences are equal (case-sensitive), or both <code>null</code>\n@since 1.10",
+   "method_source": "    public static boolean equals(final CharSequence cs1, final CharSequence cs2) {\n        if (cs1 == cs2) {\n            return true;\n        }\n        if (cs1 == null || cs2 == null) {\n            return false;\n        }\n        if (cs1 instanceof String && cs2 instanceof String) {\n            return cs1.equals(cs2);\n        }\n        return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs2.length()));\n    }",
+   "cfg": {
+    "method": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cs1 == cs2)",
+      "start_line": 72,
+      "end_line": 74,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (cs1 == null || cs2 == null)",
+      "start_line": 75,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (cs1 instanceof String && cs2 instanceof String)",
+      "start_line": 78,
+      "end_line": 80,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return cs1.equals(cs2);",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs...",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "72": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "73": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     0,
+     4
+    ],
+    "76": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "81": [
+     12,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-18:LLM:testEquals@5",
+   "project": "Codec",
+   "bug": "Codec-18",
+   "bug_num": 18,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testEquals",
+   "assert_id": "testEquals@5",
+   "variant": "llm",
+   "parent": "testEquals@5",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.equals(\"abc\", \"ABC\"));",
+   "expected": "",
+   "actual": "StringUtils.equals(\"abc\", \"ABC\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "equals",
+    "signature": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "start_line": 71,
+    "end_line": 82,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>\nCompares two CharSequences, returning <code>true</code> if they represent equal sequences of characters.\n</p>\n<p>\n<code>null</code>s are handled without exceptions. Two <code>null</code> references are considered to be equal.\nThe comparison is case sensitive.\n</p>\n<pre>\nStringUtils.equals(null, null)   = true\nStringUtils.equals(null, \"abc\")  = false\nStringUtils.equals(\"abc\", null)  = false\nStringUtils.equals(\"abc\", \"abc\") = true\nStringUtils.equals(\"abc\", \"ABC\") = false\n</pre>\n<p>\nCopied from Apache Commons Lang r1583482 on April 10, 2014 (day of 3.3.2 release).\n</p>\n@see Object#equals(Object)\n@param cs1\nthe first CharSequence, may be <code>null</code>\n@param cs2\nthe second CharSequence, may be <code>null</code>\n@return <code>true</code> if the CharSequences are equal (case-sensitive), or both <code>null</code>\n@since 1.10",
+   "method_source": "    public static boolean equals(final CharSequence cs1, final CharSequence cs2) {\n        if (cs1 == cs2) {\n            return true;\n        }\n        if (cs1 == null || cs2 == null) {\n            return false;\n        }\n        if (cs1 instanceof String && cs2 instanceof String) {\n            return cs1.equals(cs2);\n        }\n        return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs2.length()));\n    }",
+   "cfg": {
+    "method": "StringUtils.equals(final CharSequence cs1, final CharSequence cs2)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (cs1 == cs2)",
+      "start_line": 72,
+      "end_line": 74,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (cs1 == null || cs2 == null)",
+      "start_line": 75,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (cs1 instanceof String && cs2 instanceof String)",
+      "start_line": 78,
+      "end_line": 80,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return cs1.equals(cs2);",
+      "start_line": 79,
+      "end_line": 79,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs...",
+      "start_line": 81,
+      "end_line": 81,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 4,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "72": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "73": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     0,
+     4
+    ],
+    "76": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "78": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "79": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "81": [
+     12,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

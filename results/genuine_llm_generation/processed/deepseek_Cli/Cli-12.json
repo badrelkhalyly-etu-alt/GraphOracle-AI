@@ -1,0 +1,2860 @@
+{
+ "bug": "Cli-12",
+ "class": "org.apache.commons.cli.GnuParserLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 1,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Cli-12:LLM:testFlatten@1",
+   "project": "Cli",
+   "bug": "Cli-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.cli.GnuParserLLMTest",
+   "test_method": "testFlatten",
+   "assert_id": "testFlatten@1",
+   "variant": "llm",
+   "parent": "testFlatten@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "assertArrayEquals(new String[]{\"-D\", \"property=value\", \"--\", \"-foo\", \"bar\"}, flattened);",
+   "expected": "new String[]{\"-D\", \"property=value\", \"--\", \"-foo\", \"bar\"}",
+   "actual": "flattened",
+   "message": "",
+   "traced_from": "parser.flatten(options, arguments, true)",
+   "focal": {
+    "file": "org/apache/commons/cli/GnuParser.java",
+    "class": "GnuParser",
+    "method": "flatten",
+    "signature": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "start_line": 52,
+    "end_line": 110,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>This flatten method does so using the following rules:\n<ol>\n<li>If an {@link Option} exists for the first character of\nthe <code>arguments</code> entry <b>AND</b> an {@link Option}\ndoes not exist for the whole <code>argument</code> then\nadd the first character as an option to the processed tokens\nlist e.g. \"-D\" and add the rest of the entry to the also.</li>\n<li>Otherwise just add the token to the processed tokens list.\n</li>\n</ol>\n</p>\n@param options The Options to parse the arguments by.\n@param arguments The arguments that have to be flattened.\n@param stopAtNonOption specifies whether to stop\nflattening when a non option has been encountered\n@return a String array of the flattened arguments",
+   "method_source": "    protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)\n    {\n        List tokens = new ArrayList();\n\n        boolean eatTheRest = false;\n\n        for (int i = 0; i < arguments.length; i++)\n        {\n            String arg = arguments[i];\n\n            if (\"--\".equals(arg))\n            {\n                eatTheRest = true;\n                tokens.add(\"--\");\n            }\n            else if (\"-\".equals(arg))\n            {\n                tokens.add(\"-\");\n            }\n            else if (arg.startsWith(\"-\"))\n            {\n                String opt = Util.stripLeadingHyphens(arg);\n\n                if (options.hasOption(opt))\n                {\n                    tokens.add(arg);\n                }\n                else\n                {\n                    if (options.hasOption(arg.substring(0, 2)))\n                    {\n                        // the format is --foo=value or -foo=value\n                        // the format is a special properties option (-Dproperty=value)\n                        tokens.add(arg.substring(0, 2)); // -D\n                        tokens.add(arg.substring(2)); // property=value\n                    }\n                    else\n                    {\n                        eatTheRest = stopAtNonOption;\n                        tokens.add(arg);\n                    }\n                }\n            }\n            else\n            {\n                tokens.add(arg);\n            }\n\n            if (eatTheRest)\n            {\n                for (i++; i < arguments.length; i++)\n                {\n                    tokens.add(arguments[i]);\n                }\n            }\n        }\n\n        return (String[]) tokens.toArray(new String[tokens.size()]);\n    }",
+   "cfg": {
+    "method": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List tokens = new ArrayList();",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "boolean eatTheRest = false;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 58,
+      "end_line": 107,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String arg = arguments[i];",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (\"--\".equals(arg))",
+      "start_line": 62,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "eatTheRest = true;",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "tokens.add(\"--\");",
+      "start_line": 65,
+      "end_line": 65,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (\"-\".equals(arg))",
+      "start_line": 67,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "tokens.add(\"-\");",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (arg.startsWith(\"-\"))",
+      "start_line": 71,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String opt = Util.stripLeadingHyphens(arg);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (options.hasOption(opt))",
+      "start_line": 75,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (options.hasOption(arg.substring(0, 2)))",
+      "start_line": 81,
+      "end_line": 92,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(0, 2));",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(2));",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "eatTheRest = stopAtNonOption;",
+      "start_line": 90,
+      "end_line": 90,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "COND",
+      "label": "if (eatTheRest)",
+      "start_line": 100,
+      "end_line": 106,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "init: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 26,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 102,
+      "end_line": 105,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "tokens.add(arguments[i]);",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "RETURN",
+      "label": "return (String[]) tokens.toArray(new String[tokens.size()]);",
+      "start_line": 109,
+      "end_line": 109,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "TRUE"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 27,
+      "dst": 26,
+      "kind": "BACK"
+     },
+     {
+      "src": 26,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 27,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 24,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 30,
+     "n_edges": 53,
+     "cyclomatic_graph": 25,
+     "cyclomatic_decisions": 9,
+     "n_predicates": 8,
+     "n_loops": 2,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 17,
+     "n_back_edges": 2,
+     "max_nesting": 12,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "60": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "62": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "64": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "65": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "67": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "69": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "73": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "77": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "81": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "85": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "86": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "90": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "91": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "94": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "97": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "100": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "102": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "104": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "109": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-12:LLM:testFlatten@2",
+   "project": "Cli",
+   "bug": "Cli-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.cli.GnuParserLLMTest",
+   "test_method": "testFlatten",
+   "assert_id": "testFlatten@2",
+   "variant": "llm",
+   "parent": "testFlatten@2",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "assertArrayEquals(new String[]{\"-D\", \"property=value\", \"-foobar\"}, flattened);",
+   "expected": "new String[]{\"-D\", \"property=value\", \"-foobar\"}",
+   "actual": "flattened",
+   "message": "",
+   "traced_from": "parser.flatten(options, arguments, true)",
+   "focal": {
+    "file": "org/apache/commons/cli/GnuParser.java",
+    "class": "GnuParser",
+    "method": "flatten",
+    "signature": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "start_line": 52,
+    "end_line": 110,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>This flatten method does so using the following rules:\n<ol>\n<li>If an {@link Option} exists for the first character of\nthe <code>arguments</code> entry <b>AND</b> an {@link Option}\ndoes not exist for the whole <code>argument</code> then\nadd the first character as an option to the processed tokens\nlist e.g. \"-D\" and add the rest of the entry to the also.</li>\n<li>Otherwise just add the token to the processed tokens list.\n</li>\n</ol>\n</p>\n@param options The Options to parse the arguments by.\n@param arguments The arguments that have to be flattened.\n@param stopAtNonOption specifies whether to stop\nflattening when a non option has been encountered\n@return a String array of the flattened arguments",
+   "method_source": "    protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)\n    {\n        List tokens = new ArrayList();\n\n        boolean eatTheRest = false;\n\n        for (int i = 0; i < arguments.length; i++)\n        {\n            String arg = arguments[i];\n\n            if (\"--\".equals(arg))\n            {\n                eatTheRest = true;\n                tokens.add(\"--\");\n            }\n            else if (\"-\".equals(arg))\n            {\n                tokens.add(\"-\");\n            }\n            else if (arg.startsWith(\"-\"))\n            {\n                String opt = Util.stripLeadingHyphens(arg);\n\n                if (options.hasOption(opt))\n                {\n                    tokens.add(arg);\n                }\n                else\n                {\n                    if (options.hasOption(arg.substring(0, 2)))\n                    {\n                        // the format is --foo=value or -foo=value\n                        // the format is a special properties option (-Dproperty=value)\n                        tokens.add(arg.substring(0, 2)); // -D\n                        tokens.add(arg.substring(2)); // property=value\n                    }\n                    else\n                    {\n                        eatTheRest = stopAtNonOption;\n                        tokens.add(arg);\n                    }\n                }\n            }\n            else\n            {\n                tokens.add(arg);\n            }\n\n            if (eatTheRest)\n            {\n                for (i++; i < arguments.length; i++)\n                {\n                    tokens.add(arguments[i]);\n                }\n            }\n        }\n\n        return (String[]) tokens.toArray(new String[tokens.size()]);\n    }",
+   "cfg": {
+    "method": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List tokens = new ArrayList();",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "boolean eatTheRest = false;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 58,
+      "end_line": 107,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String arg = arguments[i];",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (\"--\".equals(arg))",
+      "start_line": 62,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "eatTheRest = true;",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "tokens.add(\"--\");",
+      "start_line": 65,
+      "end_line": 65,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (\"-\".equals(arg))",
+      "start_line": 67,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "tokens.add(\"-\");",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (arg.startsWith(\"-\"))",
+      "start_line": 71,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String opt = Util.stripLeadingHyphens(arg);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (options.hasOption(opt))",
+      "start_line": 75,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (options.hasOption(arg.substring(0, 2)))",
+      "start_line": 81,
+      "end_line": 92,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(0, 2));",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(2));",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "eatTheRest = stopAtNonOption;",
+      "start_line": 90,
+      "end_line": 90,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "COND",
+      "label": "if (eatTheRest)",
+      "start_line": 100,
+      "end_line": 106,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "init: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 26,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 102,
+      "end_line": 105,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "tokens.add(arguments[i]);",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "RETURN",
+      "label": "return (String[]) tokens.toArray(new String[tokens.size()]);",
+      "start_line": 109,
+      "end_line": 109,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "TRUE"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 27,
+      "dst": 26,
+      "kind": "BACK"
+     },
+     {
+      "src": 26,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 27,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 24,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 30,
+     "n_edges": 53,
+     "cyclomatic_graph": 25,
+     "cyclomatic_decisions": 9,
+     "n_predicates": 8,
+     "n_loops": 2,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 17,
+     "n_back_edges": 2,
+     "max_nesting": 12,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "60": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "62": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "64": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "65": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "67": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "69": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "73": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "77": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "81": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "85": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "86": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "90": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "91": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "94": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "97": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "100": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "102": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "104": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "109": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-12:LLM:testFlatten@3",
+   "project": "Cli",
+   "bug": "Cli-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.cli.GnuParserLLMTest",
+   "test_method": "testFlatten",
+   "assert_id": "testFlatten@3",
+   "variant": "llm",
+   "parent": "testFlatten@3",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "assertArrayEquals(new String[]{\"-D\", \"property=value\", \"--\", \"-foobar\"}, flattened);",
+   "expected": "new String[]{\"-D\", \"property=value\", \"--\", \"-foobar\"}",
+   "actual": "flattened",
+   "message": "",
+   "traced_from": "parser.flatten(options, arguments, true)",
+   "focal": {
+    "file": "org/apache/commons/cli/GnuParser.java",
+    "class": "GnuParser",
+    "method": "flatten",
+    "signature": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "start_line": 52,
+    "end_line": 110,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>This flatten method does so using the following rules:\n<ol>\n<li>If an {@link Option} exists for the first character of\nthe <code>arguments</code> entry <b>AND</b> an {@link Option}\ndoes not exist for the whole <code>argument</code> then\nadd the first character as an option to the processed tokens\nlist e.g. \"-D\" and add the rest of the entry to the also.</li>\n<li>Otherwise just add the token to the processed tokens list.\n</li>\n</ol>\n</p>\n@param options The Options to parse the arguments by.\n@param arguments The arguments that have to be flattened.\n@param stopAtNonOption specifies whether to stop\nflattening when a non option has been encountered\n@return a String array of the flattened arguments",
+   "method_source": "    protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)\n    {\n        List tokens = new ArrayList();\n\n        boolean eatTheRest = false;\n\n        for (int i = 0; i < arguments.length; i++)\n        {\n            String arg = arguments[i];\n\n            if (\"--\".equals(arg))\n            {\n                eatTheRest = true;\n                tokens.add(\"--\");\n            }\n            else if (\"-\".equals(arg))\n            {\n                tokens.add(\"-\");\n            }\n            else if (arg.startsWith(\"-\"))\n            {\n                String opt = Util.stripLeadingHyphens(arg);\n\n                if (options.hasOption(opt))\n                {\n                    tokens.add(arg);\n                }\n                else\n                {\n                    if (options.hasOption(arg.substring(0, 2)))\n                    {\n                        // the format is --foo=value or -foo=value\n                        // the format is a special properties option (-Dproperty=value)\n                        tokens.add(arg.substring(0, 2)); // -D\n                        tokens.add(arg.substring(2)); // property=value\n                    }\n                    else\n                    {\n                        eatTheRest = stopAtNonOption;\n                        tokens.add(arg);\n                    }\n                }\n            }\n            else\n            {\n                tokens.add(arg);\n            }\n\n            if (eatTheRest)\n            {\n                for (i++; i < arguments.length; i++)\n                {\n                    tokens.add(arguments[i]);\n                }\n            }\n        }\n\n        return (String[]) tokens.toArray(new String[tokens.size()]);\n    }",
+   "cfg": {
+    "method": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List tokens = new ArrayList();",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "boolean eatTheRest = false;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 58,
+      "end_line": 107,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String arg = arguments[i];",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (\"--\".equals(arg))",
+      "start_line": 62,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "eatTheRest = true;",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "tokens.add(\"--\");",
+      "start_line": 65,
+      "end_line": 65,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (\"-\".equals(arg))",
+      "start_line": 67,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "tokens.add(\"-\");",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (arg.startsWith(\"-\"))",
+      "start_line": 71,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String opt = Util.stripLeadingHyphens(arg);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (options.hasOption(opt))",
+      "start_line": 75,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (options.hasOption(arg.substring(0, 2)))",
+      "start_line": 81,
+      "end_line": 92,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(0, 2));",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(2));",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "eatTheRest = stopAtNonOption;",
+      "start_line": 90,
+      "end_line": 90,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "COND",
+      "label": "if (eatTheRest)",
+      "start_line": 100,
+      "end_line": 106,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "init: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 26,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 102,
+      "end_line": 105,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "tokens.add(arguments[i]);",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "RETURN",
+      "label": "return (String[]) tokens.toArray(new String[tokens.size()]);",
+      "start_line": 109,
+      "end_line": 109,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "TRUE"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 27,
+      "dst": 26,
+      "kind": "BACK"
+     },
+     {
+      "src": 26,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 27,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 24,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 30,
+     "n_edges": 53,
+     "cyclomatic_graph": 25,
+     "cyclomatic_decisions": 9,
+     "n_predicates": 8,
+     "n_loops": 2,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 17,
+     "n_back_edges": 2,
+     "max_nesting": 12,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "60": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "62": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "64": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "65": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "67": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "69": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "73": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "77": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "81": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "85": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "86": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "90": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "91": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "94": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "97": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "100": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "102": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "104": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "109": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-12:LLM:testFlatten@4",
+   "project": "Cli",
+   "bug": "Cli-12",
+   "bug_num": 12,
+   "test_class": "org.apache.commons.cli.GnuParserLLMTest",
+   "test_method": "testFlatten",
+   "assert_id": "testFlatten@4",
+   "variant": "llm",
+   "parent": "testFlatten@4",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "assertArrayEquals(new String[]{\"-D\", \"property=value\", \"-foobar\"}, flattened);",
+   "expected": "new String[]{\"-D\", \"property=value\", \"-foobar\"}",
+   "actual": "flattened",
+   "message": "",
+   "traced_from": "parser.flatten(options, arguments, false)",
+   "focal": {
+    "file": "org/apache/commons/cli/GnuParser.java",
+    "class": "GnuParser",
+    "method": "flatten",
+    "signature": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "start_line": 52,
+    "end_line": 110,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "<p>This flatten method does so using the following rules:\n<ol>\n<li>If an {@link Option} exists for the first character of\nthe <code>arguments</code> entry <b>AND</b> an {@link Option}\ndoes not exist for the whole <code>argument</code> then\nadd the first character as an option to the processed tokens\nlist e.g. \"-D\" and add the rest of the entry to the also.</li>\n<li>Otherwise just add the token to the processed tokens list.\n</li>\n</ol>\n</p>\n@param options The Options to parse the arguments by.\n@param arguments The arguments that have to be flattened.\n@param stopAtNonOption specifies whether to stop\nflattening when a non option has been encountered\n@return a String array of the flattened arguments",
+   "method_source": "    protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)\n    {\n        List tokens = new ArrayList();\n\n        boolean eatTheRest = false;\n\n        for (int i = 0; i < arguments.length; i++)\n        {\n            String arg = arguments[i];\n\n            if (\"--\".equals(arg))\n            {\n                eatTheRest = true;\n                tokens.add(\"--\");\n            }\n            else if (\"-\".equals(arg))\n            {\n                tokens.add(\"-\");\n            }\n            else if (arg.startsWith(\"-\"))\n            {\n                String opt = Util.stripLeadingHyphens(arg);\n\n                if (options.hasOption(opt))\n                {\n                    tokens.add(arg);\n                }\n                else\n                {\n                    if (options.hasOption(arg.substring(0, 2)))\n                    {\n                        // the format is --foo=value or -foo=value\n                        // the format is a special properties option (-Dproperty=value)\n                        tokens.add(arg.substring(0, 2)); // -D\n                        tokens.add(arg.substring(2)); // property=value\n                    }\n                    else\n                    {\n                        eatTheRest = stopAtNonOption;\n                        tokens.add(arg);\n                    }\n                }\n            }\n            else\n            {\n                tokens.add(arg);\n            }\n\n            if (eatTheRest)\n            {\n                for (i++; i < arguments.length; i++)\n                {\n                    tokens.add(arguments[i]);\n                }\n            }\n        }\n\n        return (String[]) tokens.toArray(new String[tokens.size()]);\n    }",
+   "cfg": {
+    "method": "GnuParser.flatten(Options options, String[] arguments, boolean stopAtNonOption)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "List tokens = new ArrayList();",
+      "start_line": 54,
+      "end_line": 54,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "boolean eatTheRest = false;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 58,
+      "end_line": 107,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 58,
+      "end_line": 58,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "String arg = arguments[i];",
+      "start_line": 60,
+      "end_line": 60,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (\"--\".equals(arg))",
+      "start_line": 62,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "eatTheRest = true;",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "tokens.add(\"--\");",
+      "start_line": 65,
+      "end_line": 65,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (\"-\".equals(arg))",
+      "start_line": 67,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "tokens.add(\"-\");",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (arg.startsWith(\"-\"))",
+      "start_line": 71,
+      "end_line": 98,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "String opt = Util.stripLeadingHyphens(arg);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (options.hasOption(opt))",
+      "start_line": 75,
+      "end_line": 93,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 77,
+      "end_line": 77,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "COND",
+      "label": "if (options.hasOption(arg.substring(0, 2)))",
+      "start_line": 81,
+      "end_line": 92,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(0, 2));",
+      "start_line": 85,
+      "end_line": 85,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "tokens.add(arg.substring(2));",
+      "start_line": 86,
+      "end_line": 86,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "eatTheRest = stopAtNonOption;",
+      "start_line": 90,
+      "end_line": 90,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 91,
+      "end_line": 91,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "tokens.add(arg);",
+      "start_line": 97,
+      "end_line": 97,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "COND",
+      "label": "if (eatTheRest)",
+      "start_line": 100,
+      "end_line": 106,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "init: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 26,
+      "kind": "LOOP",
+      "label": "for (i < arguments.length)",
+      "start_line": 102,
+      "end_line": 105,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 102,
+      "end_line": 102,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "tokens.add(arguments[i]);",
+      "start_line": 104,
+      "end_line": 104,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 29,
+      "kind": "RETURN",
+      "label": "return (String[]) tokens.toArray(new String[tokens.size()]);",
+      "start_line": 109,
+      "end_line": 109,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 12,
+      "kind": "FALSE"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "TRUE"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "FALSE"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 23,
+      "kind": "FALSE"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 22,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "TRUE"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 27,
+      "dst": 26,
+      "kind": "BACK"
+     },
+     {
+      "src": 26,
+      "dst": 28,
+      "kind": "TRUE"
+     },
+     {
+      "src": 28,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 28,
+      "dst": 27,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 24,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 29,
+      "kind": "FALSE"
+     },
+     {
+      "src": 29,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 29,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 30,
+     "n_edges": 53,
+     "cyclomatic_graph": 25,
+     "cyclomatic_decisions": 9,
+     "n_predicates": 8,
+     "n_loops": 2,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 17,
+     "n_back_edges": 2,
+     "max_nesting": 12,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "54": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "58": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "60": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "62": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "64": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "65": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "67": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "69": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "73": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "77": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "81": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "85": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "86": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "90": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "91": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "94": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "97": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "100": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "102": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "104": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "109": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

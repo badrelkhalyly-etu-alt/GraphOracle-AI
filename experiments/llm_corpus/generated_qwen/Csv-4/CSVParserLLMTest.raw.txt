@@ -1,0 +1,45 @@
+```java
+package org.apache.commons.csv;
+
+import static org.junit.Assert.*;
+import java.io.StringReader;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.junit.Before;
+import org.junit.Test;
+
+public class CSVParserLLMTest {
+
+    private CSVParser parser;
+
+    @Before
+    public void setUp() throws Exception {
+        String csvData = "name,age,city\nAlice,30,New York\nBob,25,Los Angeles";
+        parser = new CSVParser(new StringReader(csvData), CSVFormat.DEFAULT.withFirstRecordAsHeader());
+    }
+
+    @Test
+    public void testGetHeaderMap() {
+        Map<String, Integer> headerMap = parser.getHeaderMap();
+        
+        assertNotNull("Header map should not be null", headerMap);
+        assertEquals("Header map size should be 3", 3, headerMap.size());
+        
+        assertTrue("Header map should contain 'name' at index 0", headerMap.containsKey("name") && headerMap.get("name") == 0);
+        assertTrue("Header map should contain 'age' at index 1", headerMap.containsKey("age") && headerMap.get("age") == 1);
+        assertTrue("Header map should contain 'city' at index 2", headerMap.containsKey("city") && headerMap.get("city") == 2);
+        
+        // Check if the map is an instance of LinkedHashMap to ensure it maintains insertion order
+        assertTrue("Header map should be an instance of LinkedHashMap", headerMap instanceof LinkedHashMap);
+    }
+}
+```
+
+This JUnit 4 test class `CSVParserLLMTest` tests the `getHeaderMap()` method of the `CSVParser` class from Apache Commons CSV. It sets up a CSV parser with sample data and then checks various properties of the returned header map:
+
+1. **Non-nullity**: Ensures that the header map is not null.
+2. **Size**: Verifies that the header map contains exactly three entries corresponding to the columns in the CSV data.
+3. **Contents**: Checks that each column name maps to its correct 0-based index.
+4. **Order**: Confirms that the header map is an instance of `LinkedHashMap`, which ensures that the entries maintain the order they were inserted (i.e., the same as the order of columns in the CSV file).
+
+Each assertion follows the documented behavior of the `getHeaderMap()` method.

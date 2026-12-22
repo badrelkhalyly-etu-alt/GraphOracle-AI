@@ -1,0 +1,11 @@
+{
+ "bug": "Cli-27",
+ "class": "org.apache.commons.cli.OptionGroupLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Cli-27/raw_buggy/org/apache/commons/cli/OptionGroupLLMTest.java:23: error: unreported exception AlreadySelectedException; must be caught or declared to be thrown\n        group.setSelected(option1);\n                         ^\n/tmp/go-llm/Cli-27/raw_buggy/org/apache/commons/cli/OptionGroupLLMTest.java:34: error: unreported exception AlreadySelectedException; must be caught or declared to be thrown\n        group.setSelected(null);\n                         ^\nNote: Some input files use unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Cli-27/raw_fixed/org/apache/commons/cli/OptionGroupLLMTest.java:23: error: unreported exception AlreadySelectedException; must be caught or declared to be thrown\n        group.setSelected(option1);\n                         ^\n/tmp/go-llm/Cli-27/raw_fixed/org/apache/commons/cli/OptionGroupLLMTest.java:34: error: unreported exception AlreadySelectedException; must be caught or declared to be thrown\n        group.setSelected(null);\n                         ^\nNote: Some input files use unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

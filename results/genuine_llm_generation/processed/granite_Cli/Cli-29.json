@@ -1,0 +1,498 @@
+{
+ "bug": "Cli-29",
+ "class": "org.apache.commons.cli.UtilLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 1,
+ "n_assertions": 2,
+ "status": "ok",
+ "n_instances": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Cli-29:LLM:testStripLeadingAndTrailingQuotes@1",
+   "project": "Cli",
+   "bug": "Cli-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.cli.UtilLLMTest",
+   "test_method": "testStripLeadingAndTrailingQuotes",
+   "assert_id": "testStripLeadingAndTrailingQuotes@1",
+   "variant": "llm",
+   "parent": "testStripLeadingAndTrailingQuotes@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"one two\", Util.stripLeadingAndTrailingQuotes(\"\\\"one two\\\"\"));",
+   "expected": "\"one two\"",
+   "actual": "Util.stripLeadingAndTrailingQuotes(\"\\\"one two\\\"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Util.java",
+    "class": "Util",
+    "method": "stripLeadingAndTrailingQuotes",
+    "signature": "Util.stripLeadingAndTrailingQuotes(String str)",
+    "start_line": 63,
+    "end_line": 76,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Remove the leading and trailing quotes from <code>str</code>.\nE.g. if str is '\"one two\"', then 'one two' is returned.\n@param str The string from which the leading and trailing quotes\nshould be removed.\n@return The string without the leading and trailing quotes.",
+   "method_source": "    static String stripLeadingAndTrailingQuotes(String str)\n    {\n        if (str.startsWith(\"\\\"\"))\n        {\n            str = str.substring(1, str.length());\n        }\n        int length = str.length();\n        if (str.endsWith(\"\\\"\"))\n        {\n            str = str.substring(0, length - 1);\n        }\n        \n        return str;\n    }",
+   "cfg": {
+    "method": "Util.stripLeadingAndTrailingQuotes(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"\\\"\"))",
+      "start_line": 65,
+      "end_line": 68,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "str = str.substring(1, str.length());",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int length = str.length();",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (str.endsWith(\"\\\"\"))",
+      "start_line": 70,
+      "end_line": 73,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "str = str.substring(0, length - 1);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return str;",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 14,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "65": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "67": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "70": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "72": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-29:LLM:testStripLeadingAndTrailingQuotes@2",
+   "project": "Cli",
+   "bug": "Cli-29",
+   "bug_num": 29,
+   "test_class": "org.apache.commons.cli.UtilLLMTest",
+   "test_method": "testStripLeadingAndTrailingQuotes",
+   "assert_id": "testStripLeadingAndTrailingQuotes@2",
+   "variant": "llm",
+   "parent": "testStripLeadingAndTrailingQuotes@2",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"one two\", Util.stripLeadingAndTrailingQuotes(\"one two\"));",
+   "expected": "\"one two\"",
+   "actual": "Util.stripLeadingAndTrailingQuotes(\"one two\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/Util.java",
+    "class": "Util",
+    "method": "stripLeadingAndTrailingQuotes",
+    "signature": "Util.stripLeadingAndTrailingQuotes(String str)",
+    "start_line": 63,
+    "end_line": 76,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Remove the leading and trailing quotes from <code>str</code>.\nE.g. if str is '\"one two\"', then 'one two' is returned.\n@param str The string from which the leading and trailing quotes\nshould be removed.\n@return The string without the leading and trailing quotes.",
+   "method_source": "    static String stripLeadingAndTrailingQuotes(String str)\n    {\n        if (str.startsWith(\"\\\"\"))\n        {\n            str = str.substring(1, str.length());\n        }\n        int length = str.length();\n        if (str.endsWith(\"\\\"\"))\n        {\n            str = str.substring(0, length - 1);\n        }\n        \n        return str;\n    }",
+   "cfg": {
+    "method": "Util.stripLeadingAndTrailingQuotes(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str.startsWith(\"\\\"\"))",
+      "start_line": 65,
+      "end_line": 68,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "str = str.substring(1, str.length());",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int length = str.length();",
+      "start_line": 69,
+      "end_line": 69,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (str.endsWith(\"\\\"\"))",
+      "start_line": 70,
+      "end_line": 73,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "str = str.substring(0, length - 1);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return str;",
+      "start_line": 75,
+      "end_line": 75,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 14,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "65": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "67": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "70": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "72": [
+     0,
+     7,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

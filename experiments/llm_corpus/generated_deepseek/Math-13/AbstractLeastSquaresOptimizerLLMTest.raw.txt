@@ -1,0 +1,40 @@
+Here is a JUnit 4 test class `AbstractLeastSquaresOptimizerLLMTest` that tests the method `squareRoot` of `AbstractLeastSquaresOptimizer`. This test class uses the `JUnit` framework and the `org.apache.commons.math3.linear` package for creating and manipulating matrices.
+
+```java
+package org.apache.commons.math3.optimization.general;
+
+import org.apache.commons.math3.linear.Array2DRowRealMatrix;
+import org.apache.commons.math3.linear.RealMatrix;
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class AbstractLeastSquaresOptimizerLLMTest {
+
+    @Test
+    public void testSquareRoot() {
+        // Create a symmetric, positive-definite matrix
+        double[][] matrixData = {{4, 1}, {1, 4}};
+        RealMatrix m = new Array2DRowRealMatrix(matrixData);
+
+        // Create the expected square root matrix
+        double[][] expectedData = {{2, 0.5}, {0.5, 2}};
+        RealMatrix expected = new Array2DRowRealMatrix(expectedData);
+
+        // Get the square root of the matrix
+        AbstractLeastSquaresOptimizer optimizer = new AbstractLeastSquaresOptimizer() {
+            @Override
+            public RealMatrix squareRoot(RealMatrix m) {
+                throw new UnsupportedOperationException();
+            }
+        };
+        RealMatrix result = optimizer.squareRoot(m);
+
+        // Compare the result to the expected square root matrix
+        assertEquals(expected, result);
+    }
+}
+```
+
+This test creates a symmetric, positive-definite matrix, calculates the square root of this matrix using the `squareRoot` method of `AbstractLeastSquaresOptimizer`, and then compares the result to the expected square root matrix. The `assertEquals` method is used to compare the two matrices. If they are equal, the test passes; otherwise, it fails.
+
+Please note that this test assumes that the `squareRoot` method is implemented in the `AbstractLeastSquaresOptimizer` class. If this is not the case, you will need to provide a mock implementation of the `squareRoot` method in the `AbstractLeastSquaresOptimizer` class for this test to work.

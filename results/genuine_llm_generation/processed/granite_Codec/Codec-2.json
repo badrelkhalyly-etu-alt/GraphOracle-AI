@@ -1,0 +1,177 @@
+{
+ "bug": "Codec-2",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 1,
+ "n_assertions": 1,
+ "status": "ok",
+ "n_instances": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-2:LLM:testEncode@1",
+   "project": "Codec",
+   "bug": "Codec-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncode",
+   "assert_id": "testEncode@1",
+   "variant": "llm",
+   "parent": "testEncode@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, output);",
+   "expected": "expected",
+   "actual": "output",
+   "message": "",
+   "traced_from": "base64.encode(input)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encode",
+    "signature": "Base64.encode(Object pObject)",
+    "start_line": 820,
+    "end_line": 825,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Encodes an Object using the base64 algorithm. This method is provided in order to satisfy the requirements of the\nEncoder interface, and will throw an EncoderException if the supplied object is not of type byte[].\n@param pObject\nObject to encode\n@return An object (of type byte[]) containing the base64 encoded data which corresponds to the byte[] supplied.\n@throws EncoderException\nif the parameter supplied is not of type byte[]",
+   "method_source": "    public Object encode(Object pObject) throws EncoderException {\n        if (!(pObject instanceof byte[])) {\n            throw new EncoderException(\"Parameter supplied to Base64 encode is not a byte[]\");\n        }\n        return encode((byte[]) pObject);\n    }",
+   "cfg": {
+    "method": "Base64.encode(Object pObject)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (!(pObject instanceof byte[]))",
+      "start_line": 821,
+      "end_line": 823,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "THROW",
+      "label": "throw new EncoderException(\"Parameter supplied to Base64 encode is not a byte[]\");",
+      "start_line": 822,
+      "end_line": 822,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return encode((byte[]) pObject);",
+      "start_line": 824,
+      "end_line": 824,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "821": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "822": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "824": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

@@ -1,0 +1,2441 @@
+{
+ "bug": "Codec-5",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 8,
+ "n_assertions": 8,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 2,
+  "unresolved_focal_outcome_on_fixed": {
+   "F": 1,
+   "P": 1
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-5:LLM:testDecodeWithValidData@1",
+   "project": "Codec",
+   "bug": "Codec-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testDecodeWithValidData",
+   "assert_id": "testDecodeWithValidData@1",
+   "variant": "llm",
+   "parent": "testDecodeWithValidData@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Hello World!\", new String(buffer, 0, pos));",
+   "expected": "\"Hello World!\"",
+   "actual": "new String(buffer, 0, pos)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "start_line": 332,
+    "end_line": 351,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length and line separator are given in the constructor, and the encoding table is\nSTANDARD_ENCODE_TABLE.\n</p>\n<p>\nLine lengths that aren't multiples of 4 will still essentially end up being multiples of 4 in the encoded data.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param lineLength\nEach line of encoded data will be at most of the given length (rounded down to nearest multiple of 4).\nIf lineLength <= 0, then the output will not be divided into lines (chunks). Ignored when decoding.\n@param lineSeparator\nEach line of encoded data will end with this sequence of bytes.\n@param urlSafe\nInstead of emitting '+' and '/' we emit '-' and '_' respectively. urlSafe is only applied to encode\noperations. Decoding seamlessly handles both modes.\n@throws IllegalArgumentException\nThe provided lineSeparator included some base64 characters. That's not going to work!\n@since 1.4",
+   "method_source": "    public Base64(int lineLength, byte[] lineSeparator, boolean urlSafe) {\n        if (lineSeparator == null) {\n            lineLength = 0;  // disable chunk-separating\n            lineSeparator = CHUNK_SEPARATOR;  // this just gets ignored\n        }\n        this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;\n        this.lineSeparator = new byte[lineSeparator.length];\n        System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);\n        if (lineLength > 0) {\n            this.encodeSize = 4 + lineSeparator.length;\n        } else {\n            this.encodeSize = 4;\n        }\n        this.decodeSize = this.encodeSize - 1;\n        if (containsBase64Byte(lineSeparator)) {\n            String sep = StringUtils.newStringUtf8(lineSeparator);\n            throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [\" + sep + \"]\");\n        }\n        this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;\n    }",
+   "cfg": {
+    "method": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (lineSeparator == null)",
+      "start_line": 333,
+      "end_line": 336,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "lineLength = 0;",
+      "start_line": 334,
+      "end_line": 334,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "lineSeparator = CHUNK_SEPARATOR;",
+      "start_line": 335,
+      "end_line": 335,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;",
+      "start_line": 337,
+      "end_line": 337,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "this.lineSeparator = new byte[lineSeparator.length];",
+      "start_line": 338,
+      "end_line": 338,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (lineLength > 0)",
+      "start_line": 340,
+      "end_line": 344,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4 + lineSeparator.length;",
+      "start_line": 341,
+      "end_line": 341,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4;",
+      "start_line": 343,
+      "end_line": 343,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "this.decodeSize = this.encodeSize - 1;",
+      "start_line": 345,
+      "end_line": 345,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (containsBase64Byte(lineSeparator))",
+      "start_line": 346,
+      "end_line": 349,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "String sep = StringUtils.newStringUtf8(lineSeparator);",
+      "start_line": 347,
+      "end_line": 347,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [...",
+      "start_line": 348,
+      "end_line": 348,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;",
+      "start_line": 350,
+      "end_line": 350,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 13,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 22,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "332": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "333": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "334": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "335": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "337": [
+     6,
+     5,
+     1,
+     1
+    ],
+    "338": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "339": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "340": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "341": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "343": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "345": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "346": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "347": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "348": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "350": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "351": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-5:LLM:testDecodeWithPadding@1",
+   "project": "Codec",
+   "bug": "Codec-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testDecodeWithPadding",
+   "assert_id": "testDecodeWithPadding@1",
+   "variant": "llm",
+   "parent": "testDecodeWithPadding@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Hello World\", new String(buffer, 0, pos));",
+   "expected": "\"Hello World\"",
+   "actual": "new String(buffer, 0, pos)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "start_line": 332,
+    "end_line": 351,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length and line separator are given in the constructor, and the encoding table is\nSTANDARD_ENCODE_TABLE.\n</p>\n<p>\nLine lengths that aren't multiples of 4 will still essentially end up being multiples of 4 in the encoded data.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param lineLength\nEach line of encoded data will be at most of the given length (rounded down to nearest multiple of 4).\nIf lineLength <= 0, then the output will not be divided into lines (chunks). Ignored when decoding.\n@param lineSeparator\nEach line of encoded data will end with this sequence of bytes.\n@param urlSafe\nInstead of emitting '+' and '/' we emit '-' and '_' respectively. urlSafe is only applied to encode\noperations. Decoding seamlessly handles both modes.\n@throws IllegalArgumentException\nThe provided lineSeparator included some base64 characters. That's not going to work!\n@since 1.4",
+   "method_source": "    public Base64(int lineLength, byte[] lineSeparator, boolean urlSafe) {\n        if (lineSeparator == null) {\n            lineLength = 0;  // disable chunk-separating\n            lineSeparator = CHUNK_SEPARATOR;  // this just gets ignored\n        }\n        this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;\n        this.lineSeparator = new byte[lineSeparator.length];\n        System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);\n        if (lineLength > 0) {\n            this.encodeSize = 4 + lineSeparator.length;\n        } else {\n            this.encodeSize = 4;\n        }\n        this.decodeSize = this.encodeSize - 1;\n        if (containsBase64Byte(lineSeparator)) {\n            String sep = StringUtils.newStringUtf8(lineSeparator);\n            throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [\" + sep + \"]\");\n        }\n        this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;\n    }",
+   "cfg": {
+    "method": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (lineSeparator == null)",
+      "start_line": 333,
+      "end_line": 336,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "lineLength = 0;",
+      "start_line": 334,
+      "end_line": 334,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "lineSeparator = CHUNK_SEPARATOR;",
+      "start_line": 335,
+      "end_line": 335,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;",
+      "start_line": 337,
+      "end_line": 337,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "this.lineSeparator = new byte[lineSeparator.length];",
+      "start_line": 338,
+      "end_line": 338,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (lineLength > 0)",
+      "start_line": 340,
+      "end_line": 344,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4 + lineSeparator.length;",
+      "start_line": 341,
+      "end_line": 341,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4;",
+      "start_line": 343,
+      "end_line": 343,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "this.decodeSize = this.encodeSize - 1;",
+      "start_line": 345,
+      "end_line": 345,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (containsBase64Byte(lineSeparator))",
+      "start_line": 346,
+      "end_line": 349,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "String sep = StringUtils.newStringUtf8(lineSeparator);",
+      "start_line": 347,
+      "end_line": 347,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [...",
+      "start_line": 348,
+      "end_line": 348,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;",
+      "start_line": 350,
+      "end_line": 350,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 13,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 22,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "332": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "333": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "334": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "335": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "337": [
+     6,
+     5,
+     1,
+     1
+    ],
+    "338": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "339": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "340": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "341": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "343": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "345": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "346": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "347": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "348": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "350": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "351": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-5:LLM:testDecodeWithNonBase64Characters@1",
+   "project": "Codec",
+   "bug": "Codec-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testDecodeWithNonBase64Characters",
+   "assert_id": "testDecodeWithNonBase64Characters@1",
+   "variant": "llm",
+   "parent": "testDecodeWithNonBase64Characters@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Hello World\", new String(buffer, 0, pos));",
+   "expected": "\"Hello World\"",
+   "actual": "new String(buffer, 0, pos)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "start_line": 332,
+    "end_line": 351,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length and line separator are given in the constructor, and the encoding table is\nSTANDARD_ENCODE_TABLE.\n</p>\n<p>\nLine lengths that aren't multiples of 4 will still essentially end up being multiples of 4 in the encoded data.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param lineLength\nEach line of encoded data will be at most of the given length (rounded down to nearest multiple of 4).\nIf lineLength <= 0, then the output will not be divided into lines (chunks). Ignored when decoding.\n@param lineSeparator\nEach line of encoded data will end with this sequence of bytes.\n@param urlSafe\nInstead of emitting '+' and '/' we emit '-' and '_' respectively. urlSafe is only applied to encode\noperations. Decoding seamlessly handles both modes.\n@throws IllegalArgumentException\nThe provided lineSeparator included some base64 characters. That's not going to work!\n@since 1.4",
+   "method_source": "    public Base64(int lineLength, byte[] lineSeparator, boolean urlSafe) {\n        if (lineSeparator == null) {\n            lineLength = 0;  // disable chunk-separating\n            lineSeparator = CHUNK_SEPARATOR;  // this just gets ignored\n        }\n        this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;\n        this.lineSeparator = new byte[lineSeparator.length];\n        System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);\n        if (lineLength > 0) {\n            this.encodeSize = 4 + lineSeparator.length;\n        } else {\n            this.encodeSize = 4;\n        }\n        this.decodeSize = this.encodeSize - 1;\n        if (containsBase64Byte(lineSeparator)) {\n            String sep = StringUtils.newStringUtf8(lineSeparator);\n            throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [\" + sep + \"]\");\n        }\n        this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;\n    }",
+   "cfg": {
+    "method": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (lineSeparator == null)",
+      "start_line": 333,
+      "end_line": 336,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "lineLength = 0;",
+      "start_line": 334,
+      "end_line": 334,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "lineSeparator = CHUNK_SEPARATOR;",
+      "start_line": 335,
+      "end_line": 335,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;",
+      "start_line": 337,
+      "end_line": 337,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "this.lineSeparator = new byte[lineSeparator.length];",
+      "start_line": 338,
+      "end_line": 338,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (lineLength > 0)",
+      "start_line": 340,
+      "end_line": 344,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4 + lineSeparator.length;",
+      "start_line": 341,
+      "end_line": 341,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4;",
+      "start_line": 343,
+      "end_line": 343,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "this.decodeSize = this.encodeSize - 1;",
+      "start_line": 345,
+      "end_line": 345,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (containsBase64Byte(lineSeparator))",
+      "start_line": 346,
+      "end_line": 349,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "String sep = StringUtils.newStringUtf8(lineSeparator);",
+      "start_line": 347,
+      "end_line": 347,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [...",
+      "start_line": 348,
+      "end_line": 348,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;",
+      "start_line": 350,
+      "end_line": 350,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 13,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 22,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "332": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "333": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "334": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "335": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "337": [
+     6,
+     5,
+     1,
+     1
+    ],
+    "338": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "339": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "340": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "341": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "343": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "345": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "346": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "347": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "348": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "350": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "351": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-5:LLM:testDecodeWithMultipleCalls@1",
+   "project": "Codec",
+   "bug": "Codec-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testDecodeWithMultipleCalls",
+   "assert_id": "testDecodeWithMultipleCalls@1",
+   "variant": "llm",
+   "parent": "testDecodeWithMultipleCalls@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Hello World!\", new String(buffer, 0, pos));",
+   "expected": "\"Hello World!\"",
+   "actual": "new String(buffer, 0, pos)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "start_line": 332,
+    "end_line": 351,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length and line separator are given in the constructor, and the encoding table is\nSTANDARD_ENCODE_TABLE.\n</p>\n<p>\nLine lengths that aren't multiples of 4 will still essentially end up being multiples of 4 in the encoded data.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param lineLength\nEach line of encoded data will be at most of the given length (rounded down to nearest multiple of 4).\nIf lineLength <= 0, then the output will not be divided into lines (chunks). Ignored when decoding.\n@param lineSeparator\nEach line of encoded data will end with this sequence of bytes.\n@param urlSafe\nInstead of emitting '+' and '/' we emit '-' and '_' respectively. urlSafe is only applied to encode\noperations. Decoding seamlessly handles both modes.\n@throws IllegalArgumentException\nThe provided lineSeparator included some base64 characters. That's not going to work!\n@since 1.4",
+   "method_source": "    public Base64(int lineLength, byte[] lineSeparator, boolean urlSafe) {\n        if (lineSeparator == null) {\n            lineLength = 0;  // disable chunk-separating\n            lineSeparator = CHUNK_SEPARATOR;  // this just gets ignored\n        }\n        this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;\n        this.lineSeparator = new byte[lineSeparator.length];\n        System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);\n        if (lineLength > 0) {\n            this.encodeSize = 4 + lineSeparator.length;\n        } else {\n            this.encodeSize = 4;\n        }\n        this.decodeSize = this.encodeSize - 1;\n        if (containsBase64Byte(lineSeparator)) {\n            String sep = StringUtils.newStringUtf8(lineSeparator);\n            throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [\" + sep + \"]\");\n        }\n        this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;\n    }",
+   "cfg": {
+    "method": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (lineSeparator == null)",
+      "start_line": 333,
+      "end_line": 336,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "lineLength = 0;",
+      "start_line": 334,
+      "end_line": 334,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "lineSeparator = CHUNK_SEPARATOR;",
+      "start_line": 335,
+      "end_line": 335,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;",
+      "start_line": 337,
+      "end_line": 337,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "this.lineSeparator = new byte[lineSeparator.length];",
+      "start_line": 338,
+      "end_line": 338,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (lineLength > 0)",
+      "start_line": 340,
+      "end_line": 344,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4 + lineSeparator.length;",
+      "start_line": 341,
+      "end_line": 341,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4;",
+      "start_line": 343,
+      "end_line": 343,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "this.decodeSize = this.encodeSize - 1;",
+      "start_line": 345,
+      "end_line": 345,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (containsBase64Byte(lineSeparator))",
+      "start_line": 346,
+      "end_line": 349,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "String sep = StringUtils.newStringUtf8(lineSeparator);",
+      "start_line": 347,
+      "end_line": 347,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [...",
+      "start_line": 348,
+      "end_line": 348,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;",
+      "start_line": 350,
+      "end_line": 350,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 13,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 22,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "332": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "333": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "334": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "335": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "337": [
+     6,
+     5,
+     1,
+     1
+    ],
+    "338": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "339": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "340": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "341": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "343": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "345": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "346": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "347": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "348": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "350": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "351": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-5:LLM:testDecodeWithSingleCharacter@1",
+   "project": "Codec",
+   "bug": "Codec-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testDecodeWithSingleCharacter",
+   "assert_id": "testDecodeWithSingleCharacter@1",
+   "variant": "llm",
+   "parent": "testDecodeWithSingleCharacter@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"S\", new String(buffer, 0, pos));",
+   "expected": "\"S\"",
+   "actual": "new String(buffer, 0, pos)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "start_line": 332,
+    "end_line": 351,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length and line separator are given in the constructor, and the encoding table is\nSTANDARD_ENCODE_TABLE.\n</p>\n<p>\nLine lengths that aren't multiples of 4 will still essentially end up being multiples of 4 in the encoded data.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param lineLength\nEach line of encoded data will be at most of the given length (rounded down to nearest multiple of 4).\nIf lineLength <= 0, then the output will not be divided into lines (chunks). Ignored when decoding.\n@param lineSeparator\nEach line of encoded data will end with this sequence of bytes.\n@param urlSafe\nInstead of emitting '+' and '/' we emit '-' and '_' respectively. urlSafe is only applied to encode\noperations. Decoding seamlessly handles both modes.\n@throws IllegalArgumentException\nThe provided lineSeparator included some base64 characters. That's not going to work!\n@since 1.4",
+   "method_source": "    public Base64(int lineLength, byte[] lineSeparator, boolean urlSafe) {\n        if (lineSeparator == null) {\n            lineLength = 0;  // disable chunk-separating\n            lineSeparator = CHUNK_SEPARATOR;  // this just gets ignored\n        }\n        this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;\n        this.lineSeparator = new byte[lineSeparator.length];\n        System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);\n        if (lineLength > 0) {\n            this.encodeSize = 4 + lineSeparator.length;\n        } else {\n            this.encodeSize = 4;\n        }\n        this.decodeSize = this.encodeSize - 1;\n        if (containsBase64Byte(lineSeparator)) {\n            String sep = StringUtils.newStringUtf8(lineSeparator);\n            throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [\" + sep + \"]\");\n        }\n        this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;\n    }",
+   "cfg": {
+    "method": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (lineSeparator == null)",
+      "start_line": 333,
+      "end_line": 336,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "lineLength = 0;",
+      "start_line": 334,
+      "end_line": 334,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "lineSeparator = CHUNK_SEPARATOR;",
+      "start_line": 335,
+      "end_line": 335,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;",
+      "start_line": 337,
+      "end_line": 337,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "this.lineSeparator = new byte[lineSeparator.length];",
+      "start_line": 338,
+      "end_line": 338,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (lineLength > 0)",
+      "start_line": 340,
+      "end_line": 344,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4 + lineSeparator.length;",
+      "start_line": 341,
+      "end_line": 341,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4;",
+      "start_line": 343,
+      "end_line": 343,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "this.decodeSize = this.encodeSize - 1;",
+      "start_line": 345,
+      "end_line": 345,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (containsBase64Byte(lineSeparator))",
+      "start_line": 346,
+      "end_line": 349,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "String sep = StringUtils.newStringUtf8(lineSeparator);",
+      "start_line": 347,
+      "end_line": 347,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [...",
+      "start_line": 348,
+      "end_line": 348,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;",
+      "start_line": 350,
+      "end_line": 350,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 13,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 22,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "332": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "333": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "334": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "335": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "337": [
+     6,
+     5,
+     1,
+     1
+    ],
+    "338": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "339": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "340": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "341": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "343": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "345": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "346": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "347": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "348": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "350": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "351": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Codec-5:LLM:testDecodeWithAllPadding@1",
+   "project": "Codec",
+   "bug": "Codec-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testDecodeWithAllPadding",
+   "assert_id": "testDecodeWithAllPadding@1",
+   "variant": "llm",
+   "parent": "testDecodeWithAllPadding@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", new String(buffer, 0, pos));",
+   "expected": "\"\"",
+   "actual": "new String(buffer, 0, pos)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "start_line": 332,
+    "end_line": 351,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length and line separator are given in the constructor, and the encoding table is\nSTANDARD_ENCODE_TABLE.\n</p>\n<p>\nLine lengths that aren't multiples of 4 will still essentially end up being multiples of 4 in the encoded data.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param lineLength\nEach line of encoded data will be at most of the given length (rounded down to nearest multiple of 4).\nIf lineLength <= 0, then the output will not be divided into lines (chunks). Ignored when decoding.\n@param lineSeparator\nEach line of encoded data will end with this sequence of bytes.\n@param urlSafe\nInstead of emitting '+' and '/' we emit '-' and '_' respectively. urlSafe is only applied to encode\noperations. Decoding seamlessly handles both modes.\n@throws IllegalArgumentException\nThe provided lineSeparator included some base64 characters. That's not going to work!\n@since 1.4",
+   "method_source": "    public Base64(int lineLength, byte[] lineSeparator, boolean urlSafe) {\n        if (lineSeparator == null) {\n            lineLength = 0;  // disable chunk-separating\n            lineSeparator = CHUNK_SEPARATOR;  // this just gets ignored\n        }\n        this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;\n        this.lineSeparator = new byte[lineSeparator.length];\n        System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);\n        if (lineLength > 0) {\n            this.encodeSize = 4 + lineSeparator.length;\n        } else {\n            this.encodeSize = 4;\n        }\n        this.decodeSize = this.encodeSize - 1;\n        if (containsBase64Byte(lineSeparator)) {\n            String sep = StringUtils.newStringUtf8(lineSeparator);\n            throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [\" + sep + \"]\");\n        }\n        this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;\n    }",
+   "cfg": {
+    "method": "Base64.Base64(int lineLength, byte[] lineSeparator, boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (lineSeparator == null)",
+      "start_line": 333,
+      "end_line": 336,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "lineLength = 0;",
+      "start_line": 334,
+      "end_line": 334,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "lineSeparator = CHUNK_SEPARATOR;",
+      "start_line": 335,
+      "end_line": 335,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "this.lineLength = lineLength > 0 ? (lineLength / 4) * 4 : 0;",
+      "start_line": 337,
+      "end_line": 337,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "this.lineSeparator = new byte[lineSeparator.length];",
+      "start_line": 338,
+      "end_line": 338,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "System.arraycopy(lineSeparator, 0, this.lineSeparator, 0, lineSeparator.length);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (lineLength > 0)",
+      "start_line": 340,
+      "end_line": 344,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4 + lineSeparator.length;",
+      "start_line": 341,
+      "end_line": 341,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "this.encodeSize = 4;",
+      "start_line": 343,
+      "end_line": 343,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "this.decodeSize = this.encodeSize - 1;",
+      "start_line": 345,
+      "end_line": 345,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 13,
+      "kind": "COND",
+      "label": "if (containsBase64Byte(lineSeparator))",
+      "start_line": 346,
+      "end_line": 349,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "String sep = StringUtils.newStringUtf8(lineSeparator);",
+      "start_line": 347,
+      "end_line": 347,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"lineSeperator must not contain base64 characters: [...",
+      "start_line": 348,
+      "end_line": 348,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "this.encodeTable = urlSafe ? URL_SAFE_ENCODE_TABLE : STANDARD_ENCODE_TABLE;",
+      "start_line": 350,
+      "end_line": 350,
+      "stmt_type": "expression_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "TRUE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 13,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 22,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 3,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "332": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "333": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "334": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "335": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "337": [
+     6,
+     5,
+     1,
+     1
+    ],
+    "338": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "339": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "340": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "341": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "343": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "345": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "346": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "347": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "348": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "350": [
+     2,
+     5,
+     1,
+     1
+    ],
+    "351": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

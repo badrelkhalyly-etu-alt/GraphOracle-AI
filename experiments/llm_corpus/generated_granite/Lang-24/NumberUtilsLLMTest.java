@@ -1,0 +1,95 @@
+package org.apache.commons.lang3.math;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.apache.commons.lang3.StringUtils;
+import org.junit.Test;
+
+public class NumberUtilsLLMTest {
+
+    @Test
+    public void testIsNumber() {
+        assertTrue(NumberUtils.isNumber(null));
+        assertTrue(NumberUtils.isNumber(""));
+        assertTrue(NumberUtils.isNumber("  "));
+        assertTrue(NumberUtils.isNumber("123"));
+        assertTrue(NumberUtils.isNumber("123.45"));
+        assertTrue(NumberUtils.isNumber("+123"));
+        assertTrue(NumberUtils.isNumber("-123"));
+        assertTrue(NumberUtils.isNumber("+123.45"));
+        assertTrue(NumberUtils.isNumber("-123.45"));
+        assertTrue(NumberUtils.isNumber("0x123"));
+        assertTrue(NumberUtils.isNumber("0x123.45"));
+        assertTrue(NumberUtils.isNumber("123L"));
+        assertTrue(NumberUtils.isNumber("123.45F"));
+        assertTrue(NumberUtils.isNumber("123.45D"));
+        assertTrue(NumberUtils.isNumber("123.45d"));
+        assertTrue(NumberUtils.isNumber("12.34E20"));
+        assertTrue(NumberUtils.isNumber("+12.34E20"));
+        assertTrue(NumberUtils.isNumber("-12.34E20"));
+        assertTrue(NumberUtils.isNumber("123.45e20"));
+        assertTrue(NumberUtils.isNumber("+123.45e20"));
+        assertTrue(NumberUtils.isNumber("-123.45e20"));
+        assertTrue(NumberUtils.isNumber("123.45E-20"));
+        assertTrue(NumberUtils.isNumber("+123.45E-20"));
+        assertTrue(NumberUtils.isNumber("-123.45E-20"));
+        assertTrue(NumberUtils.isNumber("123.45E+20"));
+        assertTrue(NumberUtils.isNumber("+123.45E+20"));
+        assertTrue(NumberUtils.isNumber("-123.45E+20"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45E20D"));
+        assertTrue(NumberUtils.isNumber("123.45E20F"));
+        assertTrue(NumberUtils.isNumber("123.45E20f"));
+        assertTrue(NumberUtils.isNumber("123.45E20d"));
+        assertTrue(NumberUtils.isNumber("123.45

@@ -1,0 +1,50 @@
+Here is a JUnit 4 test class `MathArraysLLMTest` that tests the `linearCombination` method. This test class is in the `org.apache.commons.math3.util` package.
+
+```java
+import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.apache.commons.math3.util.MathArrays;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class MathArraysLLMTest {
+
+    @Test
+    public void testLinearCombination() {
+        double[] a = {1.0, 2.0, 3.0};
+        double[] b = {4.0, 5.0, 6.0};
+        double expected = 32.0;
+        double actual = MathArrays.linearCombination(a, b);
+        assertEquals(expected, actual, 0.0);
+    }
+
+    @Test(expected = DimensionMismatchException.class)
+    public void testLinearCombination_dimensionMismatch() {
+        double[] a = {1.0, 2.0, 3.0};
+        double[] b = {4.0, 5.0};
+        MathArrays.linearCombination(a, b);
+    }
+
+    @Test
+    public void testLinearCombination_NaN() {
+        double[] a = {Double.NaN, 2.0, 3.0};
+        double[] b = {4.0, 5.0, 6.0};
+        double actual = MathArrays.linearCombination(a, b);
+        assertTrue(Double.isNaN(actual));
+    }
+
+    @Test
+    public void testLinearCombination_Infinity() {
+        double[] a = {Double.POSITIVE_INFINITY, 2.0, 3.0};
+        double[] b = {4.0, 5.0, 6.0};
+        double actual = MathArrays.linearCombination(a, b);
+        assertTrue(Double.isInfinite(actual));
+    }
+}
+```
+
+This test class contains four test methods:
+
+1. `testLinearCombination` tests the method with two arrays of the same length. The expected result is 32.0.
+2. `testLinearCombination_dimensionMismatch` tests the method with two arrays of different lengths. It expects a `DimensionMismatchException`.
+3. `testLinearCombination_NaN` tests the method with an array containing `NaN`. The result should be `NaN`.
+4. `testLinearCombination_Infinity` tests the method with an array containing `Infinity`. The result should be `Infinity`.

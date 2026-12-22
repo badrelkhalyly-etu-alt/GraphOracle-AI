@@ -1,0 +1,49 @@
+Here is a JUnit 4 test class `TypeHandlerLLMTest` that tests the `createNumber` method in the `TypeHandler` class.
+
+```java
+package org.apache.commons.cli;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class TypeHandlerLLMTest {
+
+    @Test
+    public void testCreateNumberWithLong() {
+        Number number = TypeHandler.createNumber("1234567890");
+        assertNotNull(number);
+        assertTrue(number instanceof Long);
+        assertEquals(1234567890L, number.longValue());
+    }
+
+    @Test
+    public void testCreateNumberWithDouble() {
+        Number number = TypeHandler.createNumber("123.456");
+        assertNotNull(number);
+        assertTrue(number instanceof Double);
+        assertEquals(123.456, number.doubleValue(), 0.001);
+    }
+
+    @Test
+    public void testCreateNumberWithInvalidString() {
+        Number number = TypeHandler.createNumber("invalid");
+        assertNull(number);
+    }
+
+    @Test
+    public void testCreateNumberWithNull() {
+        Number number = TypeHandler.createNumber(null);
+        assertNull(number);
+    }
+}
+```
+
+This test class contains four test methods:
+
+1. `testCreateNumberWithLong` tests the case where the input string is a valid long number. It asserts that the returned number is not null, is an instance of `Long`, and its long value equals to the expected value.
+
+2. `testCreateNumberWithDouble` tests the case where the input string is a valid double number. It asserts that the returned number is not null, is an instance of `Double`, and its double value equals to the expected value within a small tolerance.
+
+3. `testCreateNumberWithInvalidString` tests the case where the input string is not a valid number. It asserts that the returned number is null.
+
+4. `testCreateNumberWithNull` tests the case where the input string is null. It asserts that the returned number is null.

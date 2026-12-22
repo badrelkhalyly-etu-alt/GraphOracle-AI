@@ -1,0 +1,29 @@
+Here is a JUnit 4 test class `HypergeometricDistributionLLMTest` that tests the `getNumericalMean` method of `HypergeometricDistribution` class.
+
+```java
+package org.apache.commons.math3.distribution;
+
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class HypergeometricDistributionLLMTest {
+
+    @Test
+    public void testGetNumericalMean() {
+        HypergeometricDistribution distribution = new HypergeometricDistribution(100, 20, 30);
+
+        // Set the expected mean
+        double expectedMean = 30.0;
+
+        // Get the actual mean
+        double actualMean = distribution.getNumericalMean();
+
+        // Assert that the actual mean is equal to the expected mean
+        assertEquals(expectedMean, actualMean, 0.0);
+    }
+}
+```
+
+In this test, we create a `HypergeometricDistribution` object with a population size of 100, a number of successes of 20, and a sample size of 30. We then calculate the expected mean by multiplying the sample size by the number of successes and dividing by the population size. We get the actual mean by calling the `getNumericalMean` method on the distribution object. Finally, we assert that the actual mean is equal to the expected mean.
+
+Please note that the `assertEquals` method has a third parameter which is the delta. This delta is the maximum difference between expected and actual for which the two numbers are still considered equal. In this case, we use 0.0 as the delta, meaning that we consider the two numbers equal if they are within a precision of 0.0.

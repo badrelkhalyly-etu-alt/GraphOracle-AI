@@ -1,0 +1,626 @@
+{
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+ "generation": {
+  "max_new_tokens": 1536,
+  "do_sample": true,
+  "temperature": 0.2,
+  "top_p": 0.95
+ },
+ "seed": 20261221,
+ "k": 1,
+ "protocol": "campaign/preregistration/E6_llm_generation.md (102 prompts, buggy focal method + Javadoc only)",
+ "tests": [
+  {
+   "bug": "Lang-1",
+   "package": "org.apache.commons.lang3.math",
+   "class": "NumberUtilsLLMTest",
+   "file": "Lang-1/NumberUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-3",
+   "package": "org.apache.commons.lang3.math",
+   "class": "NumberUtilsLLMTest",
+   "file": "Lang-3/NumberUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-6",
+   "package": "org.apache.commons.lang3.text.translate",
+   "class": "CharSequenceTranslatorLLMTest",
+   "file": "Lang-6/CharSequenceTranslatorLLMTest.java"
+  },
+  {
+   "bug": "Lang-12",
+   "package": "org.apache.commons.lang3",
+   "class": "RandomStringUtilsLLMTest",
+   "file": "Lang-12/RandomStringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-14",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsLLMTest",
+   "file": "Lang-14/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-15",
+   "package": "org.apache.commons.lang3.reflect",
+   "class": "TypeUtilsLLMTest",
+   "file": "Lang-15/TypeUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-17",
+   "package": "org.apache.commons.lang3.text.translate",
+   "class": "CharSequenceTranslatorLLMTest",
+   "file": "Lang-17/CharSequenceTranslatorLLMTest.java"
+  },
+  {
+   "bug": "Lang-19",
+   "package": "org.apache.commons.lang3.text.translate",
+   "class": "NumericEntityUnescaperLLMTest",
+   "file": "Lang-19/NumericEntityUnescaperLLMTest.java"
+  },
+  {
+   "bug": "Lang-20",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsLLMTest",
+   "file": "Lang-20/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-21",
+   "package": "org.apache.commons.lang3.time",
+   "class": "DateUtilsLLMTest",
+   "file": "Lang-21/DateUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-22",
+   "package": "org.apache.commons.lang3.math",
+   "class": "FractionLLMTest",
+   "file": "Lang-22/FractionLLMTest.java"
+  },
+  {
+   "bug": "Lang-24",
+   "package": "org.apache.commons.lang3.math",
+   "class": "NumberUtilsLLMTest",
+   "file": "Lang-24/NumberUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-26",
+   "package": "org.apache.commons.lang3.time",
+   "class": "FastDateFormatLLMTest",
+   "file": "Lang-26/FastDateFormatLLMTest.java"
+  },
+  {
+   "bug": "Lang-28",
+   "package": "org.apache.commons.lang3.text.translate",
+   "class": "NumericEntityUnescaperLLMTest",
+   "file": "Lang-28/NumericEntityUnescaperLLMTest.java"
+  },
+  {
+   "bug": "Lang-29",
+   "package": "org.apache.commons.lang3",
+   "class": "SystemUtilsLLMTest",
+   "file": "Lang-29/SystemUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-30",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsLLMTest",
+   "file": "Lang-30/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-31",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsLLMTest",
+   "file": "Lang-31/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-33",
+   "package": "org.apache.commons.lang3",
+   "class": "ClassUtilsLLMTest",
+   "file": "Lang-33/ClassUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-39",
+   "package": "org.apache.commons.lang3",
+   "class": "StringUtilsLLMTest",
+   "file": "Lang-39/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-40",
+   "package": "org.apache.commons.lang",
+   "class": "StringUtilsLLMTest",
+   "file": "Lang-40/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-41",
+   "package": "org.apache.commons.lang",
+   "class": "ClassUtilsLLMTest",
+   "file": "Lang-41/ClassUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-42",
+   "package": "org.apache.commons.lang",
+   "class": "EntitiesLLMTest",
+   "file": "Lang-42/EntitiesLLMTest.java"
+  },
+  {
+   "bug": "Lang-49",
+   "package": "org.apache.commons.lang.math",
+   "class": "FractionLLMTest",
+   "file": "Lang-49/FractionLLMTest.java"
+  },
+  {
+   "bug": "Lang-51",
+   "package": "org.apache.commons.lang",
+   "class": "BooleanUtilsLLMTest",
+   "file": "Lang-51/BooleanUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-52",
+   "package": "org.apache.commons.lang",
+   "class": "StringEscapeUtilsLLMTest",
+   "file": "Lang-52/StringEscapeUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-53",
+   "package": "org.apache.commons.lang.time",
+   "class": "DateUtilsLLMTest",
+   "file": "Lang-53/DateUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-60",
+   "package": "org.apache.commons.lang.text",
+   "class": "StrBuilderLLMTest",
+   "file": "Lang-60/StrBuilderLLMTest.java"
+  },
+  {
+   "bug": "Lang-61",
+   "package": "org.apache.commons.lang.text",
+   "class": "StrBuilderLLMTest",
+   "file": "Lang-61/StrBuilderLLMTest.java"
+  },
+  {
+   "bug": "Lang-63",
+   "package": "org.apache.commons.lang.time",
+   "class": "DurationFormatUtilsLLMTest",
+   "file": "Lang-63/DurationFormatUtilsLLMTest.java"
+  },
+  {
+   "bug": "Lang-65",
+   "package": "org.apache.commons.lang.time",
+   "class": "DateUtilsLLMTest",
+   "file": "Lang-65/DateUtilsLLMTest.java"
+  },
+  {
+   "bug": "Math-1",
+   "package": "org.apache.commons.math3.fraction",
+   "class": "BigFractionLLMTest",
+   "file": "Math-1/BigFractionLLMTest.java"
+  },
+  {
+   "bug": "Math-2",
+   "package": "org.apache.commons.math3.distribution",
+   "class": "HypergeometricDistributionLLMTest",
+   "file": "Math-2/HypergeometricDistributionLLMTest.java"
+  },
+  {
+   "bug": "Math-3",
+   "package": "org.apache.commons.math3.util",
+   "class": "MathArraysLLMTest",
+   "file": "Math-3/MathArraysLLMTest.java"
+  },
+  {
+   "bug": "Math-4",
+   "package": "org.apache.commons.math3.geometry.euclidean.threed",
+   "class": "SubLineLLMTest",
+   "file": "Math-4/SubLineLLMTest.java"
+  },
+  {
+   "bug": "Math-5",
+   "package": "org.apache.commons.math3.complex",
+   "class": "ComplexLLMTest",
+   "file": "Math-5/ComplexLLMTest.java"
+  },
+  {
+   "bug": "Math-6",
+   "package": "org.apache.commons.math3.optim",
+   "class": "BaseOptimizerLLMTest",
+   "file": "Math-6/BaseOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-7",
+   "package": "org.apache.commons.math3.ode",
+   "class": "AbstractIntegratorLLMTest",
+   "file": "Math-7/AbstractIntegratorLLMTest.java"
+  },
+  {
+   "bug": "Math-8",
+   "package": "org.apache.commons.math3.distribution",
+   "class": "DiscreteDistributionLLMTest",
+   "file": "Math-8/DiscreteDistributionLLMTest.java"
+  },
+  {
+   "bug": "Math-9",
+   "package": "org.apache.commons.math3.geometry.euclidean.threed",
+   "class": "LineLLMTest",
+   "file": "Math-9/LineLLMTest.java"
+  },
+  {
+   "bug": "Math-10",
+   "package": "org.apache.commons.math3.analysis.differentiation",
+   "class": "DSCompilerLLMTest",
+   "file": "Math-10/DSCompilerLLMTest.java"
+  },
+  {
+   "bug": "Math-11",
+   "package": "org.apache.commons.math3.distribution",
+   "class": "MultivariateNormalDistributionLLMTest",
+   "file": "Math-11/MultivariateNormalDistributionLLMTest.java"
+  },
+  {
+   "bug": "Math-13",
+   "package": "org.apache.commons.math3.optimization.general",
+   "class": "AbstractLeastSquaresOptimizerLLMTest",
+   "file": "Math-13/AbstractLeastSquaresOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-14",
+   "package": "org.apache.commons.math3.optim.nonlinear.vector",
+   "class": "WeightLLMTest",
+   "file": "Math-14/WeightLLMTest.java"
+  },
+  {
+   "bug": "Math-17",
+   "package": "org.apache.commons.math3.dfp",
+   "class": "DfpLLMTest",
+   "file": "Math-17/DfpLLMTest.java"
+  },
+  {
+   "bug": "Math-18",
+   "package": "org.apache.commons.math3.optimization.direct",
+   "class": "CMAESOptimizerLLMTest",
+   "file": "Math-18/CMAESOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-19",
+   "package": "org.apache.commons.math3.optimization.direct",
+   "class": "CMAESOptimizerLLMTest",
+   "file": "Math-19/CMAESOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Math-20",
+   "package": "org.apache.commons.math3.optimization.direct",
+   "class": "CMAESOptimizerLLMTest",
+   "file": "Math-20/CMAESOptimizerLLMTest.java"
+  },
+  {
+   "bug": "Cli-2",
+   "package": "org.apache.commons.cli",
+   "class": "PosixParserLLMTest",
+   "file": "Cli-2/PosixParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-3",
+   "package": "org.apache.commons.cli",
+   "class": "TypeHandlerLLMTest",
+   "file": "Cli-3/TypeHandlerLLMTest.java"
+  },
+  {
+   "bug": "Cli-4",
+   "package": "org.apache.commons.cli",
+   "class": "ParserLLMTest",
+   "file": "Cli-4/ParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-5",
+   "package": "org.apache.commons.cli",
+   "class": "UtilLLMTest",
+   "file": "Cli-5/UtilLLMTest.java"
+  },
+  {
+   "bug": "Cli-8",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-8/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-9",
+   "package": "org.apache.commons.cli",
+   "class": "ParserLLMTest",
+   "file": "Cli-9/ParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-11",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-11/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-12",
+   "package": "org.apache.commons.cli",
+   "class": "GnuParserLLMTest",
+   "file": "Cli-12/GnuParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-14",
+   "package": "org.apache.commons.cli2.option",
+   "class": "GroupImplLLMTest",
+   "file": "Cli-14/GroupImplLLMTest.java"
+  },
+  {
+   "bug": "Cli-15",
+   "package": "org.apache.commons.cli2.commandline",
+   "class": "WriteableCommandLineImplLLMTest",
+   "file": "Cli-15/WriteableCommandLineImplLLMTest.java"
+  },
+  {
+   "bug": "Cli-17",
+   "package": "org.apache.commons.cli",
+   "class": "PosixParserLLMTest",
+   "file": "Cli-17/PosixParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-18",
+   "package": "org.apache.commons.cli",
+   "class": "PosixParserLLMTest",
+   "file": "Cli-18/PosixParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-19",
+   "package": "org.apache.commons.cli",
+   "class": "PosixParserLLMTest",
+   "file": "Cli-19/PosixParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-20",
+   "package": "org.apache.commons.cli",
+   "class": "PosixParserLLMTest",
+   "file": "Cli-20/PosixParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-23",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-23/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-24",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-24/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-25",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-25/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-26",
+   "package": "org.apache.commons.cli",
+   "class": "OptionBuilderLLMTest",
+   "file": "Cli-26/OptionBuilderLLMTest.java"
+  },
+  {
+   "bug": "Cli-27",
+   "package": "org.apache.commons.cli",
+   "class": "OptionGroupLLMTest",
+   "file": "Cli-27/OptionGroupLLMTest.java"
+  },
+  {
+   "bug": "Cli-28",
+   "package": "org.apache.commons.cli",
+   "class": "ParserLLMTest",
+   "file": "Cli-28/ParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-29",
+   "package": "org.apache.commons.cli",
+   "class": "UtilLLMTest",
+   "file": "Cli-29/UtilLLMTest.java"
+  },
+  {
+   "bug": "Cli-30",
+   "package": "org.apache.commons.cli",
+   "class": "DefaultParserLLMTest",
+   "file": "Cli-30/DefaultParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-31",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-31/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-32",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-32/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-33",
+   "package": "org.apache.commons.cli",
+   "class": "HelpFormatterLLMTest",
+   "file": "Cli-33/HelpFormatterLLMTest.java"
+  },
+  {
+   "bug": "Cli-35",
+   "package": "org.apache.commons.cli",
+   "class": "OptionsLLMTest",
+   "file": "Cli-35/OptionsLLMTest.java"
+  },
+  {
+   "bug": "Cli-37",
+   "package": "org.apache.commons.cli",
+   "class": "DefaultParserLLMTest",
+   "file": "Cli-37/DefaultParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-38",
+   "package": "org.apache.commons.cli",
+   "class": "DefaultParserLLMTest",
+   "file": "Cli-38/DefaultParserLLMTest.java"
+  },
+  {
+   "bug": "Cli-39",
+   "package": "org.apache.commons.cli",
+   "class": "TypeHandlerLLMTest",
+   "file": "Cli-39/TypeHandlerLLMTest.java"
+  },
+  {
+   "bug": "Cli-40",
+   "package": "org.apache.commons.cli",
+   "class": "TypeHandlerLLMTest",
+   "file": "Cli-40/TypeHandlerLLMTest.java"
+  },
+  {
+   "bug": "Csv-1",
+   "package": "org.apache.commons.csv",
+   "class": "ExtendedBufferedReaderLLMTest",
+   "file": "Csv-1/ExtendedBufferedReaderLLMTest.java"
+  },
+  {
+   "bug": "Csv-2",
+   "package": "org.apache.commons.csv",
+   "class": "CSVRecordLLMTest",
+   "file": "Csv-2/CSVRecordLLMTest.java"
+  },
+  {
+   "bug": "Csv-3",
+   "package": "org.apache.commons.csv",
+   "class": "LexerLLMTest",
+   "file": "Csv-3/LexerLLMTest.java"
+  },
+  {
+   "bug": "Csv-4",
+   "package": "org.apache.commons.csv",
+   "class": "CSVParserLLMTest",
+   "file": "Csv-4/CSVParserLLMTest.java"
+  },
+  {
+   "bug": "Csv-5",
+   "package": "org.apache.commons.csv",
+   "class": "CSVPrinterLLMTest",
+   "file": "Csv-5/CSVPrinterLLMTest.java"
+  },
+  {
+   "bug": "Csv-6",
+   "package": "org.apache.commons.csv",
+   "class": "CSVRecordLLMTest",
+   "file": "Csv-6/CSVRecordLLMTest.java"
+  },
+  {
+   "bug": "Csv-8",
+   "package": "org.apache.commons.csv",
+   "class": "CSVFormatLLMTest",
+   "file": "Csv-8/CSVFormatLLMTest.java"
+  },
+  {
+   "bug": "Csv-9",
+   "package": "org.apache.commons.csv",
+   "class": "CSVRecordLLMTest",
+   "file": "Csv-9/CSVRecordLLMTest.java"
+  },
+  {
+   "bug": "Csv-10",
+   "package": "org.apache.commons.csv",
+   "class": "CSVPrinterLLMTest",
+   "file": "Csv-10/CSVPrinterLLMTest.java"
+  },
+  {
+   "bug": "Csv-11",
+   "package": "org.apache.commons.csv",
+   "class": "CSVParserLLMTest",
+   "file": "Csv-11/CSVParserLLMTest.java"
+  },
+  {
+   "bug": "Csv-14",
+   "package": "org.apache.commons.csv",
+   "class": "CSVFormatLLMTest",
+   "file": "Csv-14/CSVFormatLLMTest.java"
+  },
+  {
+   "bug": "Csv-15",
+   "package": "org.apache.commons.csv",
+   "class": "CSVFormatLLMTest",
+   "file": "Csv-15/CSVFormatLLMTest.java"
+  },
+  {
+   "bug": "Codec-1",
+   "package": "org.apache.commons.codec.language",
+   "class": "CaverphoneLLMTest",
+   "file": "Codec-1/CaverphoneLLMTest.java"
+  },
+  {
+   "bug": "Codec-2",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64LLMTest",
+   "file": "Codec-2/Base64LLMTest.java"
+  },
+  {
+   "bug": "Codec-3",
+   "package": "org.apache.commons.codec.language",
+   "class": "DoubleMetaphoneLLMTest",
+   "file": "Codec-3/DoubleMetaphoneLLMTest.java"
+  },
+  {
+   "bug": "Codec-4",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64LLMTest",
+   "file": "Codec-4/Base64LLMTest.java"
+  },
+  {
+   "bug": "Codec-5",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64LLMTest",
+   "file": "Codec-5/Base64LLMTest.java"
+  },
+  {
+   "bug": "Codec-6",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64InputStreamLLMTest",
+   "file": "Codec-6/Base64InputStreamLLMTest.java"
+  },
+  {
+   "bug": "Codec-7",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64LLMTest",
+   "file": "Codec-7/Base64LLMTest.java"
+  },
+  {
+   "bug": "Codec-8",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64LLMTest",
+   "file": "Codec-8/Base64LLMTest.java"
+  },
+  {
+   "bug": "Codec-9",
+   "package": "org.apache.commons.codec.binary",
+   "class": "Base64LLMTest",
+   "file": "Codec-9/Base64LLMTest.java"
+  },
+  {
+   "bug": "Codec-10",
+   "package": "org.apache.commons.codec.language",
+   "class": "CaverphoneLLMTest",
+   "file": "Codec-10/CaverphoneLLMTest.java"
+  },
+  {
+   "bug": "Codec-15",
+   "package": "org.apache.commons.codec.language",
+   "class": "SoundexLLMTest",
+   "file": "Codec-15/SoundexLLMTest.java"
+  },
+  {
+   "bug": "Codec-17",
+   "package": "org.apache.commons.codec.binary",
+   "class": "StringUtilsLLMTest",
+   "file": "Codec-17/StringUtilsLLMTest.java"
+  },
+  {
+   "bug": "Codec-18",
+   "package": "org.apache.commons.codec.binary",
+   "class": "StringUtilsLLMTest",
+   "file": "Codec-18/StringUtilsLLMTest.java"
+  }
+ ]
+}

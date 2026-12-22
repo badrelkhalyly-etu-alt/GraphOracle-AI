@@ -1,0 +1,66 @@
+Here is a JUnit 4 test class `HelpFormatterLLMTest` that tests the `renderWrappedText` method in the `HelpFormatter` class. This test class is in the `org.apache.commons.cli` package.
+
+```java
+import org.apache.commons.cli.HelpFormatter;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class HelpFormatterLLMTest {
+
+    @Test
+    public void testRenderWrappedText() {
+        HelpFormatter helpFormatter = new HelpFormatter();
+        StringBuffer sb = new StringBuffer();
+        int width = 50;
+        int nextLineTabStop = 10;
+        String text = "This is a long text that needs to be wrapped.";
+
+        StringBuffer expectedSb = new StringBuffer();
+        expectedSb.append("This is a long text that").append(System.lineSeparator())
+                .append(" needs to be wrapped.");
+
+        StringBuffer actualSb = helpFormatter.renderWrappedText(sb, width, nextLineTabStop, text);
+
+        assertEquals(expectedSb.toString(), actualSb.toString());
+    }
+
+    @Test
+    public void testRenderWrappedText_NoWrap() {
+        HelpFormatter helpFormatter = new HelpFormatter();
+        StringBuffer sb = new StringBuffer();
+        int width = 50;
+        int nextLineTabStop = 10;
+        String text = "This is a short text.";
+
+        StringBuffer expectedSb = new StringBuffer();
+        expectedSb.append("This is a short text.");
+
+        StringBuffer actualSb = helpFormatter.renderWrappedText(sb, width, nextLineTabStop, text);
+
+        assertEquals(expectedSb.toString(), actualSb.toString());
+    }
+
+    @Test
+    public void testRenderWrappedText_EmptyText() {
+        HelpFormatter helpFormatter = new HelpFormatter();
+        StringBuffer sb = new StringBuffer();
+        int width = 50;
+        int nextLineTabStop = 10;
+        String text = "";
+
+        StringBuffer expectedSb = new StringBuffer();
+
+        StringBuffer actualSb = helpFormatter.renderWrappedText(sb, width, nextLineTabStop, text);
+
+        assertEquals(expectedSb.toString(), actualSb.toString());
+    }
+}
+```
+
+This test class contains three test methods:
+
+1. `testRenderWrappedText` tests the method with a long text that needs to be wrapped.
+2. `testRenderWrappedText_NoWrap` tests the method with a short text that doesn't need to be wrapped.
+3. `testRenderWrappedText_EmptyText` tests the method with an empty text.
+
+Each test method asserts that the actual result (`actualSb`) is equal to the expected result (`expectedSb`).

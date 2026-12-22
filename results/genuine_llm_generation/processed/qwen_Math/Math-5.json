@@ -1,0 +1,1697 @@
+{
+ "bug": "Math-5",
+ "class": "org.apache.commons.math3.complex.ComplexLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 6,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Math-5:LLM:testReciprocalRealZeroImaginaryNonZero@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalRealZeroImaginaryNonZero",
+   "assert_id": "testReciprocalRealZeroImaginaryNonZero@1",
+   "variant": "llm",
+   "parent": "testReciprocalRealZeroImaginaryNonZero@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(new Complex(0.0, -0.2), result);",
+   "expected": "new Complex(0.0, -0.2)",
+   "actual": "result",
+   "message": "",
+   "traced_from": "c.reciprocal()",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "reciprocal",
+    "signature": "Complex.reciprocal()",
+    "start_line": 299,
+    "end_line": 321,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    public Complex reciprocal() {\n        if (isNaN) {\n            return NaN;\n        }\n\n        if (real == 0.0 && imaginary == 0.0) {\n            return NaN;\n        }\n\n        if (isInfinite) {\n            return ZERO;\n        }\n\n        if (FastMath.abs(real) < FastMath.abs(imaginary)) {\n            double q = real / imaginary;\n            double scale = 1. / (real * q + imaginary);\n            return createComplex(scale * q, -scale);\n        } else {\n            double q = imaginary / real;\n            double scale = 1. / (imaginary * q + real);\n            return createComplex(scale, -scale * q);\n        }\n    }",
+   "cfg": {
+    "method": "Complex.reciprocal()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isNaN)",
+      "start_line": 300,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (real == 0.0 && imaginary == 0.0)",
+      "start_line": 304,
+      "end_line": 306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 305,
+      "end_line": 305,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (isInfinite)",
+      "start_line": 308,
+      "end_line": 310,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ZERO;",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (FastMath.abs(real) < FastMath.abs(imaginary))",
+      "start_line": 312,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "double q = real / imaginary;",
+      "start_line": 313,
+      "end_line": 313,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "double scale = 1. / (real * q + imaginary);",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return createComplex(scale * q, -scale);",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "double q = imaginary / real;",
+      "start_line": 317,
+      "end_line": 317,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "double scale = 1. / (imaginary * q + real);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return createComplex(scale, -scale * q);",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 16,
+     "n_edges": 25,
+     "cyclomatic_graph": 11,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "300": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "301": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "304": [
+     0,
+     10,
+     2,
+     2
+    ],
+    "305": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "308": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "309": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "312": [
+     0,
+     8,
+     1,
+     1
+    ],
+    "313": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "314": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "315": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "317": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "318": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "319": [
+     8,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalRealNonZeroImaginaryZero@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalRealNonZeroImaginaryZero",
+   "assert_id": "testReciprocalRealNonZeroImaginaryZero@1",
+   "variant": "llm",
+   "parent": "testReciprocalRealNonZeroImaginaryZero@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(new Complex(0.2, 0.0), result);",
+   "expected": "new Complex(0.2, 0.0)",
+   "actual": "result",
+   "message": "",
+   "traced_from": "c.reciprocal()",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "reciprocal",
+    "signature": "Complex.reciprocal()",
+    "start_line": 299,
+    "end_line": 321,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    public Complex reciprocal() {\n        if (isNaN) {\n            return NaN;\n        }\n\n        if (real == 0.0 && imaginary == 0.0) {\n            return NaN;\n        }\n\n        if (isInfinite) {\n            return ZERO;\n        }\n\n        if (FastMath.abs(real) < FastMath.abs(imaginary)) {\n            double q = real / imaginary;\n            double scale = 1. / (real * q + imaginary);\n            return createComplex(scale * q, -scale);\n        } else {\n            double q = imaginary / real;\n            double scale = 1. / (imaginary * q + real);\n            return createComplex(scale, -scale * q);\n        }\n    }",
+   "cfg": {
+    "method": "Complex.reciprocal()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isNaN)",
+      "start_line": 300,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (real == 0.0 && imaginary == 0.0)",
+      "start_line": 304,
+      "end_line": 306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 305,
+      "end_line": 305,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (isInfinite)",
+      "start_line": 308,
+      "end_line": 310,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ZERO;",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (FastMath.abs(real) < FastMath.abs(imaginary))",
+      "start_line": 312,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "double q = real / imaginary;",
+      "start_line": 313,
+      "end_line": 313,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "double scale = 1. / (real * q + imaginary);",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return createComplex(scale * q, -scale);",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "double q = imaginary / real;",
+      "start_line": 317,
+      "end_line": 317,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "double scale = 1. / (imaginary * q + real);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return createComplex(scale, -scale * q);",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 16,
+     "n_edges": 25,
+     "cyclomatic_graph": 11,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "300": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "301": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "304": [
+     5,
+     5,
+     3,
+     1
+    ],
+    "305": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "308": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "309": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "312": [
+     0,
+     8,
+     1,
+     1
+    ],
+    "313": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "314": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "315": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "317": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "318": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "319": [
+     0,
+     8,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalRealAndImaginaryNonZero@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalRealAndImaginaryNonZero",
+   "assert_id": "testReciprocalRealAndImaginaryNonZero@1",
+   "variant": "llm",
+   "parent": "testReciprocalRealAndImaginaryNonZero@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(new Complex(0.12, -0.16), result);",
+   "expected": "new Complex(0.12, -0.16)",
+   "actual": "result",
+   "message": "",
+   "traced_from": "c.reciprocal()",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "reciprocal",
+    "signature": "Complex.reciprocal()",
+    "start_line": 299,
+    "end_line": 321,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    public Complex reciprocal() {\n        if (isNaN) {\n            return NaN;\n        }\n\n        if (real == 0.0 && imaginary == 0.0) {\n            return NaN;\n        }\n\n        if (isInfinite) {\n            return ZERO;\n        }\n\n        if (FastMath.abs(real) < FastMath.abs(imaginary)) {\n            double q = real / imaginary;\n            double scale = 1. / (real * q + imaginary);\n            return createComplex(scale * q, -scale);\n        } else {\n            double q = imaginary / real;\n            double scale = 1. / (imaginary * q + real);\n            return createComplex(scale, -scale * q);\n        }\n    }",
+   "cfg": {
+    "method": "Complex.reciprocal()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isNaN)",
+      "start_line": 300,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (real == 0.0 && imaginary == 0.0)",
+      "start_line": 304,
+      "end_line": 306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 305,
+      "end_line": 305,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (isInfinite)",
+      "start_line": 308,
+      "end_line": 310,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ZERO;",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (FastMath.abs(real) < FastMath.abs(imaginary))",
+      "start_line": 312,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "double q = real / imaginary;",
+      "start_line": 313,
+      "end_line": 313,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "double scale = 1. / (real * q + imaginary);",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return createComplex(scale * q, -scale);",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "double q = imaginary / real;",
+      "start_line": 317,
+      "end_line": 317,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "double scale = 1. / (imaginary * q + real);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return createComplex(scale, -scale * q);",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 16,
+     "n_edges": 25,
+     "cyclomatic_graph": 11,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "300": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "301": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "304": [
+     5,
+     5,
+     3,
+     1
+    ],
+    "305": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "308": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "309": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "312": [
+     0,
+     8,
+     1,
+     1
+    ],
+    "313": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "314": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "315": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "317": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "318": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "319": [
+     8,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalNaN@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalNaN",
+   "assert_id": "testReciprocalNaN@1",
+   "variant": "llm",
+   "parent": "testReciprocalNaN@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(result.isNaN());",
+   "expected": "",
+   "actual": "result.isNaN()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "isNaN",
+    "signature": "Complex.isNaN()",
+    "start_line": 395,
+    "end_line": 397,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether either or both parts of this complex number is\n{@code NaN}.\n@return true if either or both parts of this complex number is\n{@code NaN}; false otherwise.",
+   "method_source": "    public boolean isNaN() {\n        return isNaN;\n    }",
+   "cfg": {
+    "method": "Complex.isNaN()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isNaN;",
+      "start_line": 396,
+      "end_line": 396,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "396": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalInfinity@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalInfinity",
+   "assert_id": "testReciprocalInfinity@1",
+   "variant": "llm",
+   "parent": "testReciprocalInfinity@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(Complex.ZERO, result);",
+   "expected": "Complex.ZERO",
+   "actual": "result",
+   "message": "",
+   "traced_from": "c.reciprocal()",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "reciprocal",
+    "signature": "Complex.reciprocal()",
+    "start_line": 299,
+    "end_line": 321,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    public Complex reciprocal() {\n        if (isNaN) {\n            return NaN;\n        }\n\n        if (real == 0.0 && imaginary == 0.0) {\n            return NaN;\n        }\n\n        if (isInfinite) {\n            return ZERO;\n        }\n\n        if (FastMath.abs(real) < FastMath.abs(imaginary)) {\n            double q = real / imaginary;\n            double scale = 1. / (real * q + imaginary);\n            return createComplex(scale * q, -scale);\n        } else {\n            double q = imaginary / real;\n            double scale = 1. / (imaginary * q + real);\n            return createComplex(scale, -scale * q);\n        }\n    }",
+   "cfg": {
+    "method": "Complex.reciprocal()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (isNaN)",
+      "start_line": 300,
+      "end_line": 302,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 301,
+      "end_line": 301,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "COND",
+      "label": "if (real == 0.0 && imaginary == 0.0)",
+      "start_line": 304,
+      "end_line": 306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return NaN;",
+      "start_line": 305,
+      "end_line": 305,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (isInfinite)",
+      "start_line": 308,
+      "end_line": 310,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return ZERO;",
+      "start_line": 309,
+      "end_line": 309,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "COND",
+      "label": "if (FastMath.abs(real) < FastMath.abs(imaginary))",
+      "start_line": 312,
+      "end_line": 320,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "double q = real / imaginary;",
+      "start_line": 313,
+      "end_line": 313,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "double scale = 1. / (real * q + imaginary);",
+      "start_line": 314,
+      "end_line": 314,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "RETURN",
+      "label": "return createComplex(scale * q, -scale);",
+      "start_line": 315,
+      "end_line": 315,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "double q = imaginary / real;",
+      "start_line": 317,
+      "end_line": 317,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "double scale = 1. / (imaginary * q + real);",
+      "start_line": 318,
+      "end_line": 318,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "RETURN",
+      "label": "return createComplex(scale, -scale * q);",
+      "start_line": 319,
+      "end_line": 319,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "FALSE"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "TRUE"
+     },
+     {
+      "src": 10,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 9,
+      "dst": 13,
+      "kind": "FALSE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 16,
+     "n_edges": 25,
+     "cyclomatic_graph": 11,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 4,
+     "n_loops": 0,
+     "n_returns": 5,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 7,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "300": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "301": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "304": [
+     5,
+     5,
+     3,
+     1
+    ],
+    "305": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "308": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "309": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "312": [
+     8,
+     0,
+     2,
+     0
+    ],
+    "313": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "314": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "315": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "317": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "318": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "319": [
+     8,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

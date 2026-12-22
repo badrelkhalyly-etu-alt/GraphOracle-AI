@@ -1,0 +1,21 @@
+{
+ "bug": "Cli-23",
+ "class": "org.apache.commons.cli.HelpFormatterLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 2,
+ "n_assertions": 1,
+ "status": "ok",
+ "n_instances": 0,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 1,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 1
+  }
+ },
+ "instances": [],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

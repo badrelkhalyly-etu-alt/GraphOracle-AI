@@ -1,0 +1,22 @@
+{
+ "bug": "Cli-35",
+ "class": "org.apache.commons.cli.OptionsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 1,
+ "n_assertions": 7,
+ "status": "ok",
+ "n_instances": 0,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 7,
+  "unresolved_focal_outcome_on_fixed": {
+   "F": 5,
+   "P": 2
+  }
+ },
+ "instances": [],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

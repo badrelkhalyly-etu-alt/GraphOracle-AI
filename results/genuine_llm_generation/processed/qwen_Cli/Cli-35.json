@@ -1,0 +1,1003 @@
+{
+ "bug": "Cli-35",
+ "class": "org.apache.commons.cli.OptionsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 11,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 1,
+  "unresolved_focal": 6,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 5,
+   "F": 1
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Cli-35:LLM:testGetMatchingOptionsPerfectMatch@1",
+   "project": "Cli",
+   "bug": "Cli-35",
+   "bug_num": 35,
+   "test_class": "org.apache.commons.cli.OptionsLLMTest",
+   "test_method": "testGetMatchingOptionsPerfectMatch",
+   "assert_id": "testGetMatchingOptionsPerfectMatch@1",
+   "variant": "llm",
+   "parent": "testGetMatchingOptionsPerfectMatch@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "options.getMatchingOptions(\"a\")",
+   "focal": {
+    "file": "org/apache/commons/cli/Options.java",
+    "class": "Options",
+    "method": "getMatchingOptions",
+    "signature": "Options.getMatchingOptions(String opt)",
+    "start_line": 233,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the options with a long name starting with the name specified.\n@param opt the partial name of the option\n@return the options matching the partial name specified, or an empty list if none matches\n@since 1.3",
+   "method_source": "    public List<String> getMatchingOptions(String opt)\n    {\n        opt = Util.stripLeadingHyphens(opt);\n        \n        List<String> matchingOpts = new ArrayList<String>();\n\n        // for a perfect match return the single option only\n\n        for (String longOpt : longOpts.keySet())\n        {\n            if (longOpt.startsWith(opt))\n            {\n                matchingOpts.add(longOpt);\n            }\n        }\n        \n        return matchingOpts;\n    }",
+   "cfg": {
+    "method": "Options.getMatchingOptions(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "opt = Util.stripLeadingHyphens(opt);",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "List<String> matchingOpts = new ArrayList<String>();",
+      "start_line": 237,
+      "end_line": 237,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (longOpt : longOpts.keySet())",
+      "start_line": 241,
+      "end_line": 247,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (longOpt.startsWith(opt))",
+      "start_line": 243,
+      "end_line": 246,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "matchingOpts.add(longOpt);",
+      "start_line": 245,
+      "end_line": 245,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return matchingOpts;",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 14,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "235": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "237": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "241": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "243": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "245": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "247": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "249": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-35:LLM:testGetMatchingOptionsPartialMatch@1",
+   "project": "Cli",
+   "bug": "Cli-35",
+   "bug_num": 35,
+   "test_class": "org.apache.commons.cli.OptionsLLMTest",
+   "test_method": "testGetMatchingOptionsPartialMatch",
+   "assert_id": "testGetMatchingOptionsPartialMatch@1",
+   "variant": "llm",
+   "parent": "testGetMatchingOptionsPartialMatch@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "options.getMatchingOptions(\"be\")",
+   "focal": {
+    "file": "org/apache/commons/cli/Options.java",
+    "class": "Options",
+    "method": "getMatchingOptions",
+    "signature": "Options.getMatchingOptions(String opt)",
+    "start_line": 233,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the options with a long name starting with the name specified.\n@param opt the partial name of the option\n@return the options matching the partial name specified, or an empty list if none matches\n@since 1.3",
+   "method_source": "    public List<String> getMatchingOptions(String opt)\n    {\n        opt = Util.stripLeadingHyphens(opt);\n        \n        List<String> matchingOpts = new ArrayList<String>();\n\n        // for a perfect match return the single option only\n\n        for (String longOpt : longOpts.keySet())\n        {\n            if (longOpt.startsWith(opt))\n            {\n                matchingOpts.add(longOpt);\n            }\n        }\n        \n        return matchingOpts;\n    }",
+   "cfg": {
+    "method": "Options.getMatchingOptions(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "opt = Util.stripLeadingHyphens(opt);",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "List<String> matchingOpts = new ArrayList<String>();",
+      "start_line": 237,
+      "end_line": 237,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (longOpt : longOpts.keySet())",
+      "start_line": 241,
+      "end_line": 247,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (longOpt.startsWith(opt))",
+      "start_line": 243,
+      "end_line": 246,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "matchingOpts.add(longOpt);",
+      "start_line": 245,
+      "end_line": 245,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return matchingOpts;",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 14,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "235": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "237": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "241": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "243": [
+     0,
+     4,
+     0,
+     2
+    ],
+    "245": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "247": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "249": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-35:LLM:testGetMatchingOptionsNoMatch@1",
+   "project": "Cli",
+   "bug": "Cli-35",
+   "bug_num": 35,
+   "test_class": "org.apache.commons.cli.OptionsLLMTest",
+   "test_method": "testGetMatchingOptionsNoMatch",
+   "assert_id": "testGetMatchingOptionsNoMatch@1",
+   "variant": "llm",
+   "parent": "testGetMatchingOptionsNoMatch@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "options.getMatchingOptions(\"gamma\")",
+   "focal": {
+    "file": "org/apache/commons/cli/Options.java",
+    "class": "Options",
+    "method": "getMatchingOptions",
+    "signature": "Options.getMatchingOptions(String opt)",
+    "start_line": 233,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the options with a long name starting with the name specified.\n@param opt the partial name of the option\n@return the options matching the partial name specified, or an empty list if none matches\n@since 1.3",
+   "method_source": "    public List<String> getMatchingOptions(String opt)\n    {\n        opt = Util.stripLeadingHyphens(opt);\n        \n        List<String> matchingOpts = new ArrayList<String>();\n\n        // for a perfect match return the single option only\n\n        for (String longOpt : longOpts.keySet())\n        {\n            if (longOpt.startsWith(opt))\n            {\n                matchingOpts.add(longOpt);\n            }\n        }\n        \n        return matchingOpts;\n    }",
+   "cfg": {
+    "method": "Options.getMatchingOptions(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "opt = Util.stripLeadingHyphens(opt);",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "List<String> matchingOpts = new ArrayList<String>();",
+      "start_line": 237,
+      "end_line": 237,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (longOpt : longOpts.keySet())",
+      "start_line": 241,
+      "end_line": 247,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (longOpt.startsWith(opt))",
+      "start_line": 243,
+      "end_line": 246,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "matchingOpts.add(longOpt);",
+      "start_line": 245,
+      "end_line": 245,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return matchingOpts;",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 14,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "235": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "237": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "241": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "243": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "245": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "247": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "249": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-35:LLM:testGetMatchingOptionsEmptyInput@1",
+   "project": "Cli",
+   "bug": "Cli-35",
+   "bug_num": 35,
+   "test_class": "org.apache.commons.cli.OptionsLLMTest",
+   "test_method": "testGetMatchingOptionsEmptyInput",
+   "assert_id": "testGetMatchingOptionsEmptyInput@1",
+   "variant": "llm",
+   "parent": "testGetMatchingOptionsEmptyInput@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "options.getMatchingOptions(\"\")",
+   "focal": {
+    "file": "org/apache/commons/cli/Options.java",
+    "class": "Options",
+    "method": "getMatchingOptions",
+    "signature": "Options.getMatchingOptions(String opt)",
+    "start_line": 233,
+    "end_line": 250,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Returns the options with a long name starting with the name specified.\n@param opt the partial name of the option\n@return the options matching the partial name specified, or an empty list if none matches\n@since 1.3",
+   "method_source": "    public List<String> getMatchingOptions(String opt)\n    {\n        opt = Util.stripLeadingHyphens(opt);\n        \n        List<String> matchingOpts = new ArrayList<String>();\n\n        // for a perfect match return the single option only\n\n        for (String longOpt : longOpts.keySet())\n        {\n            if (longOpt.startsWith(opt))\n            {\n                matchingOpts.add(longOpt);\n            }\n        }\n        \n        return matchingOpts;\n    }",
+   "cfg": {
+    "method": "Options.getMatchingOptions(String opt)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "opt = Util.stripLeadingHyphens(opt);",
+      "start_line": 235,
+      "end_line": 235,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "List<String> matchingOpts = new ArrayList<String>();",
+      "start_line": 237,
+      "end_line": 237,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (longOpt : longOpts.keySet())",
+      "start_line": 241,
+      "end_line": 247,
+      "stmt_type": "enhanced_for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (longOpt.startsWith(opt))",
+      "start_line": 243,
+      "end_line": 246,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "matchingOpts.add(longOpt);",
+      "start_line": 245,
+      "end_line": 245,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return matchingOpts;",
+      "start_line": 249,
+      "end_line": 249,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "TRUE"
+     },
+     {
+      "src": 6,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 9,
+     "n_edges": 14,
+     "cyclomatic_graph": 7,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 2,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "235": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "237": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "241": [
+     0,
+     12,
+     0,
+     2
+    ],
+    "243": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "245": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "247": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "249": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

@@ -1,0 +1,36 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class UtilLLMTest {
+
+    @Test
+    public void testStripLeadingHyphensWithDoubleHyphen() {
+        assertEquals("option", Util.stripLeadingHyphens("--option"));
+    }
+
+    @Test
+    public void testStripLeadingHyphensWithSingleHyphen() {
+        assertEquals("option", Util.stripLeadingHyphens("-option"));
+    }
+
+    @Test
+    public void testStripLeadingHyphensNoHyphen() {
+        assertEquals("option", Util.stripLeadingHyphens("option"));
+    }
+
+    @Test
+    public void testStripLeadingHyphensEmptyString() {
+        assertEquals("", Util.stripLeadingHyphens(""));
+    }
+
+    @Test
+    public void testStripLeadingHyphensNullInput() {
+        assertNull(Util.stripLeadingHyphens(null));
+    }
+}
+```
+
+This JUnit 4 test class `UtilLLMTest` tests the `stripLeadingHyphens` method from the `Util` class in the `org.apache.commons.cli` package. Each test method contains concrete assertions to verify the behavior of the method according to its documentation.

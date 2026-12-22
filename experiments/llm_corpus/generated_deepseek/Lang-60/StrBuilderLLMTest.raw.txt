@@ -1,0 +1,42 @@
+Here is a JUnit 4 test class `StrBuilderLLMTest` that tests the `contains` method of the `StrBuilder` class:
+
+```java
+package org.apache.commons.lang.text;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class StrBuilderLLMTest {
+
+    @Test
+    public void testContains_CharExists() {
+        StrBuilder sb = new StrBuilder("Hello");
+        assertTrue(sb.contains('e'));
+    }
+
+    @Test
+    public void testContains_CharDoesNotExist() {
+        StrBuilder sb = new StrBuilder("Hello");
+        assertFalse(sb.contains('z'));
+    }
+
+    @Test
+    public void testContains_EmptyString() {
+        StrBuilder sb = new StrBuilder("");
+        assertFalse(sb.contains('a'));
+    }
+
+    @Test
+    public void testContains_NullString() {
+        StrBuilder sb = new StrBuilder(null);
+        assertFalse(sb.contains('a'));
+    }
+}
+```
+
+This test class contains four test methods:
+
+1. `testContains_CharExists` tests the case where the character exists in the string. It asserts that the `contains` method returns `true`.
+2. `testContains_CharDoesNotExist` tests the case where the character does not exist in the string. It asserts that the `contains` method returns `false`.
+3. `testContains_EmptyString` tests the case where the string is empty. It asserts that the `contains` method returns `false`.
+4. `testContains_NullString` tests the case where the string is `null`. It asserts that the `contains` method returns `false`.

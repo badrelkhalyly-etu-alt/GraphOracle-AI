@@ -1,0 +1,64 @@
+```java
+package org.apache.commons.math3.optim.nonlinear.vector;
+
+import org.apache.commons.math3.linear.Array2DRowRealMatrix;
+import org.apache.commons.math3.linear.RealMatrix;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class WeightLLMTest {
+
+    @Test
+    public void testConstructorWithValidWeights() {
+        double[] weights = {1.0, 2.0, 3.0};
+        Weight weight = new Weight(weights);
+
+        RealMatrix expectedMatrix = new Array2DRowRealMatrix(new double[][]{
+                {1.0, 0.0, 0.0},
+                {0.0, 2.0, 0.0},
+                {0.0, 0.0, 3.0}
+        });
+
+        assertEquals(expectedMatrix, weight.getWeightMatrix());
+    }
+
+    @Test
+    public void testConstructorWithEmptyWeights() {
+        double[] weights = {};
+        try {
+            new Weight(weights);
+            fail("Expected IllegalArgumentException to be thrown");
+        } catch (IllegalArgumentException e) {
+            // Expected exception
+        }
+    }
+
+    @Test
+    public void testConstructorWithNegativeWeights() {
+        double[] weights = {-1.0, 2.0, -3.0};
+        try {
+            new Weight(weights);
+            fail("Expected IllegalArgumentException to be thrown");
+        } catch (IllegalArgumentException e) {
+            // Expected exception
+        }
+    }
+
+    @Test
+    public void testGetWeightMatrix() {
+        double[] weights = {1.0, 2.0, 3.0};
+        Weight weight = new Weight(weights);
+
+        assertNotNull(weight.getWeightMatrix());
+        assertEquals(3, weight.getWeightMatrix().getRowDimension());
+        assertEquals(3, weight.getWeightMatrix().getColumnDimension());
+    }
+}
+```
+
+This JUnit 4 test class `WeightLLMTest` tests the constructor of the `Weight` class from the Apache Commons Math library. It includes several test methods to ensure that the constructor behaves as expected:
+
+1. **testConstructorWithValidWeights**: Verifies that the constructor correctly creates a diagonal weight matrix with valid positive weights.
+2. **testConstructorWithEmptyWeights**: Ensures that an `IllegalArgumentException` is thrown when an empty array of weights is provided.
+3. **testConstructorWithNegativeWeights**: Checks that an `IllegalArgumentException` is thrown when negative weights are provided.
+4. **testGetWeightMatrix**: Validates that the `getWeightMatrix` method returns a non-null matrix with the correct dimensions.

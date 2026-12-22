@@ -1,0 +1,11 @@
+{
+ "bug": "Lang-63",
+ "class": "org.apache.commons.lang.time.DurationFormatUtilsLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Lang-63/raw_buggy/org/apache/commons/lang/time/DurationFormatUtilsLLMTest.java:9: error: package org.apache.commons.lang3.time does not exist\nimport org.apache.commons.lang3.time.DateUtils;\n                                    ^\nNote: Some input files use unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Lang-63/raw_fixed/org/apache/commons/lang/time/DurationFormatUtilsLLMTest.java:9: error: package org.apache.commons.lang3.time does not exist\nimport org.apache.commons.lang3.time.DateUtils;\n                                    ^\nNote: Some input files use unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

@@ -1,0 +1,11 @@
+{
+ "bug": "Math-19",
+ "class": "org.apache.commons.math3.optimization.direct.CMAESOptimizerLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Math-19/raw_buggy/org/apache/commons/math3/optimization/direct/CMAESOptimizerLLMTest.java:22: error: method checkParameters in class CMAESOptimizer cannot be applied to given types;\n            optimizer.checkParameters(init, lB, uB, inputSigma);\n                     ^\n  required: no arguments\n  found: double[],double[],double[],double[]\n  reason: actual and formal argument lists differ in length\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Math-19/raw_fixed/org/apache/commons/math3/optimization/direct/CMAESOptimizerLLMTest.java:22: error: method checkParameters in class CMAESOptimizer cannot be applied to given types;\n            optimizer.checkParameters(init, lB, uB, inputSigma);\n                     ^\n  required: no arguments\n  found: double[],double[],double[],double[]\n  reason: actual and formal argument lists differ in length\nNote: Some input files use or override a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n1 error\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

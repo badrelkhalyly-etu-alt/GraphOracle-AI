@@ -1,0 +1,892 @@
+{
+ "bug": "Math-5",
+ "class": "org.apache.commons.math3.complex.ComplexLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 8,
+ "status": "ok",
+ "n_instances": 8,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Math-5:LLM:testReciprocal@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocal",
+   "assert_id": "testReciprocal@1",
+   "variant": "llm",
+   "parent": "testReciprocal@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0.2, result.getReal(), 0.0001);",
+   "expected": "0.2",
+   "actual": "result.getReal()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "getReal",
+    "signature": "Complex.getReal()",
+    "start_line": 384,
+    "end_line": 386,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Access the real part.\n@return the real part.",
+   "method_source": "    public double getReal() {\n        return real;\n    }",
+   "cfg": {
+    "method": "Complex.getReal()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return real;",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "385": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocal@2",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocal",
+   "assert_id": "testReciprocal@2",
+   "variant": "llm",
+   "parent": "testReciprocal@2",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(-0.1, result.getImaginary(), 0.0001);",
+   "expected": "-0.1",
+   "actual": "result.getImaginary()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "getImaginary",
+    "signature": "Complex.getImaginary()",
+    "start_line": 375,
+    "end_line": 377,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Access the imaginary part.\n@return the imaginary part.",
+   "method_source": "    public double getImaginary() {\n        return imaginary;\n    }",
+   "cfg": {
+    "method": "Complex.getImaginary()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return imaginary;",
+      "start_line": 376,
+      "end_line": 376,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "376": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalZero@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalZero",
+   "assert_id": "testReciprocalZero@1",
+   "variant": "llm",
+   "parent": "testReciprocalZero@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.isNaN(result.getReal()));",
+   "expected": "",
+   "actual": "Double.isNaN(result.getReal())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "isNaN",
+    "signature": "Complex.isNaN()",
+    "start_line": 395,
+    "end_line": 397,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether either or both parts of this complex number is\n{@code NaN}.\n@return true if either or both parts of this complex number is\n{@code NaN}; false otherwise.",
+   "method_source": "    public boolean isNaN() {\n        return isNaN;\n    }",
+   "cfg": {
+    "method": "Complex.isNaN()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isNaN;",
+      "start_line": 396,
+      "end_line": 396,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "396": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalZero@2",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalZero",
+   "assert_id": "testReciprocalZero@2",
+   "variant": "llm",
+   "parent": "testReciprocalZero@2",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.isNaN(result.getImaginary()));",
+   "expected": "",
+   "actual": "Double.isNaN(result.getImaginary())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "isNaN",
+    "signature": "Complex.isNaN()",
+    "start_line": 395,
+    "end_line": 397,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether either or both parts of this complex number is\n{@code NaN}.\n@return true if either or both parts of this complex number is\n{@code NaN}; false otherwise.",
+   "method_source": "    public boolean isNaN() {\n        return isNaN;\n    }",
+   "cfg": {
+    "method": "Complex.isNaN()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isNaN;",
+      "start_line": 396,
+      "end_line": 396,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "396": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "PF"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalInfinite@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalInfinite",
+   "assert_id": "testReciprocalInfinite@1",
+   "variant": "llm",
+   "parent": "testReciprocalInfinite@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(0, result.getReal(), 0.0001);",
+   "expected": "0",
+   "actual": "result.getReal()",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "getReal",
+    "signature": "Complex.getReal()",
+    "start_line": 384,
+    "end_line": 386,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Access the real part.\n@return the real part.",
+   "method_source": "    public double getReal() {\n        return real;\n    }",
+   "cfg": {
+    "method": "Complex.getReal()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return real;",
+      "start_line": 385,
+      "end_line": 385,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "385": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalInfinite@2",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalInfinite",
+   "assert_id": "testReciprocalInfinite@2",
+   "variant": "llm",
+   "parent": "testReciprocalInfinite@2",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.isNaN(result.getImaginary()));",
+   "expected": "",
+   "actual": "Double.isNaN(result.getImaginary())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "isNaN",
+    "signature": "Complex.isNaN()",
+    "start_line": 395,
+    "end_line": 397,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether either or both parts of this complex number is\n{@code NaN}.\n@return true if either or both parts of this complex number is\n{@code NaN}; false otherwise.",
+   "method_source": "    public boolean isNaN() {\n        return isNaN;\n    }",
+   "cfg": {
+    "method": "Complex.isNaN()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isNaN;",
+      "start_line": 396,
+      "end_line": 396,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "396": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalNaN@1",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalNaN",
+   "assert_id": "testReciprocalNaN@1",
+   "variant": "llm",
+   "parent": "testReciprocalNaN@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.isNaN(result.getReal()));",
+   "expected": "",
+   "actual": "Double.isNaN(result.getReal())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "isNaN",
+    "signature": "Complex.isNaN()",
+    "start_line": 395,
+    "end_line": 397,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether either or both parts of this complex number is\n{@code NaN}.\n@return true if either or both parts of this complex number is\n{@code NaN}; false otherwise.",
+   "method_source": "    public boolean isNaN() {\n        return isNaN;\n    }",
+   "cfg": {
+    "method": "Complex.isNaN()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isNaN;",
+      "start_line": 396,
+      "end_line": 396,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "396": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-5:LLM:testReciprocalNaN@2",
+   "project": "Math",
+   "bug": "Math-5",
+   "bug_num": 5,
+   "test_class": "org.apache.commons.math3.complex.ComplexLLMTest",
+   "test_method": "testReciprocalNaN",
+   "assert_id": "testReciprocalNaN@2",
+   "variant": "llm",
+   "parent": "testReciprocalNaN@2",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(Double.isNaN(result.getImaginary()));",
+   "expected": "",
+   "actual": "Double.isNaN(result.getImaginary())",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/complex/Complex.java",
+    "class": "Complex",
+    "method": "isNaN",
+    "signature": "Complex.isNaN()",
+    "start_line": 395,
+    "end_line": 397,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks whether either or both parts of this complex number is\n{@code NaN}.\n@return true if either or both parts of this complex number is\n{@code NaN}; false otherwise.",
+   "method_source": "    public boolean isNaN() {\n        return isNaN;\n    }",
+   "cfg": {
+    "method": "Complex.isNaN()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return isNaN;",
+      "start_line": 396,
+      "end_line": 396,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "396": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

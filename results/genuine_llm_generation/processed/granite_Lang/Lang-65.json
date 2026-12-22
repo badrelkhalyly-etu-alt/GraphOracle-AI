@@ -1,0 +1,11 @@
+{
+ "bug": "Lang-65",
+ "class": "org.apache.commons.lang.time.DateUtilsLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Lang-65/raw_buggy/org/apache/commons/lang/time/DateUtilsLLMTest.java:18: error: modify(Calendar,int,boolean) has private access in DateUtils\n            DateUtils.modify(cal, Calendar.DATE, true);\n                     ^\n/tmp/go-llm/Lang-65/raw_buggy/org/apache/commons/lang/time/DateUtilsLLMTest.java:24: error: modify(Calendar,int,boolean) has private access in DateUtils\n        DateUtils.modify(cal, Calendar.DATE, false);\n                 ^\n/tmp/go-llm/Lang-65/raw_buggy/org/apache/commons/lang/time/DateUtilsLLMTest.java:27: error: modify(Calendar,int,boolean) has private access in DateUtils\n        DateUtils.modify(cal, Calendar.HOUR_OF_DAY, true);\n                 ^\n/tmp/go-llm/Lang-65/raw_buggy/org/apache/commons/lang/time/DateUtilsLLMTest.java:30: error: modify(Calendar,int,boolean) has private access in DateUtils\n        DateUtils.modify(cal, Calendar.HOUR_OF_DAY, false);\n                 ^\n4 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Lang-65/raw_fixed/org/apache/commons/lang/time/DateUtilsLLMTest.java:18: error: modify(Calendar,int,boolean) has private access in DateUtils\n            DateUtils.modify(cal, Calendar.DATE, true);\n                     ^\n/tmp/go-llm/Lang-65/raw_fixed/org/apache/commons/lang/time/DateUtilsLLMTest.java:24: error: modify(Calendar,int,boolean) has private access in DateUtils\n        DateUtils.modify(cal, Calendar.DATE, false);\n                 ^\n/tmp/go-llm/Lang-65/raw_fixed/org/apache/commons/lang/time/DateUtilsLLMTest.java:27: error: modify(Calendar,int,boolean) has private access in DateUtils\n        DateUtils.modify(cal, Calendar.HOUR_OF_DAY, true);\n                 ^\n/tmp/go-llm/Lang-65/raw_fixed/org/apache/commons/lang/time/DateUtilsLLMTest.java:30: error: modify(Calendar,int,boolean) has private access in DateUtils\n        DateUtils.modify(cal, Calendar.HOUR_OF_DAY, false);\n                 ^\n4 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

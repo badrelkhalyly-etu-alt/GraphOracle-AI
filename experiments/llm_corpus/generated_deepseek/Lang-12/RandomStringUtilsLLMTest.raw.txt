@@ -1,0 +1,97 @@
+Here is a JUnit 4 test class `RandomStringUtilsLLMTest` that tests the method `random` from `RandomStringUtils`:
+
+```java
+package org.apache.commons.lang3;
+
+import org.junit.Test;
+import org.junit.Assert;
+
+import java.util.Random;
+
+public class RandomStringUtilsLLMTest {
+
+    @Test
+    public void testRandomStringWithAllOptions() {
+        Random random = new Random();
+        int count = 10;
+        int start = 32;
+        int end = 126;
+        boolean letters = true;
+        boolean numbers = true;
+        char[] chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890".toCharArray();
+
+        String result = RandomStringUtils.random(count, start, end, letters, numbers, chars, random);
+
+        Assert.assertEquals(count, result.length());
+        for (char c : result.toCharArray()) {
+            Assert.assertTrue(c >= start && c < end);
+            Assert.assertTrue(Character.isLetter(c) || Character.isDigit(c));
+        }
+    }
+
+    @Test
+    public void testRandomStringWithLettersOnly() {
+        Random random = new Random();
+        int count = 10;
+        int start = 65;
+        int end = 91;
+        boolean letters = true;
+        boolean numbers = false;
+        char[] chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+
+        String result = RandomStringUtils.random(count, start, end, letters, numbers, chars, random);
+
+        Assert.assertEquals(count, result.length());
+        for (char c : result.toCharArray()) {
+            Assert.assertTrue(c >= start && c < end);
+            Assert.assertTrue(Character.isLetter(c));
+        }
+    }
+
+    @Test
+    public void testRandomStringWithNumbersOnly() {
+        Random random = new Random();
+        int count = 10;
+        int start = 48;
+        int end = 58;
+        boolean letters = false;
+        boolean numbers = true;
+        char[] chars = "1234567890".toCharArray();
+
+        String result = RandomStringUtils.random(count, start, end, letters, numbers, chars, random);
+
+        Assert.assertEquals(count, result.length());
+        for (char c : result.toCharArray()) {
+            Assert.assertTrue(c >= start && c < end);
+            Assert.assertTrue(Character.isDigit(c));
+        }
+    }
+
+    @Test
+    public void testRandomStringWithNoLettersOrNumbers() {
+        Random random = new Random();
+        int count = 10;
+        int start = 0;
+        int end = 128;
+        boolean letters = false;
+        boolean numbers = false;
+        char[] chars = null;
+
+        String result = RandomStringUtils.random(count, start, end, letters, numbers, chars, random);
+
+        Assert.assertEquals(count, result.length());
+        for (char c : result.toCharArray()) {
+            Assert.assertTrue(c >= start && c < end);
+        }
+    }
+}
+```
+
+This test class contains four test methods:
+
+1. `testRandomStringWithAllOptions` tests the method with all options set to true.
+2. `testRandomStringWithLettersOnly` tests the method with letters set to true and numbers set to false.
+3. `testRandomStringWithNumbersOnly` tests the method with letters set to false and numbers set to true.
+4. `testRandomStringWithNoLettersOrNumbers` tests the method with both letters and numbers set to false.
+
+Each test method asserts that the length of the generated string is as expected, and that each character in the string is within the specified range and is a letter or a number as per the options.

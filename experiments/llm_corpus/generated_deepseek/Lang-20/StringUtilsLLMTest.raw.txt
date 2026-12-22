@@ -1,0 +1,56 @@
+Here is a JUnit 4 test class `StringUtilsLLMTest` that tests the `join` method of `StringUtils`:
+
+```java
+package org.apache.commons.lang3;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class StringUtilsLLMTest {
+
+    @Test
+    public void testJoinWithNullArray() {
+        String result = StringUtils.join(null, ';', 0, 0);
+        assertNull(result);
+    }
+
+    @Test
+    public void testJoinWithEmptyArray() {
+        String result = StringUtils.join(new Object[0], ';', 0, 0);
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testJoinWithNullElementsInArray() {
+        String result = StringUtils.join(new Object[] {null, null}, ';', 0, 2);
+        assertEquals(";", result);
+    }
+
+    @Test
+    public void testJoinWithEmptyStringsInArray() {
+        String result = StringUtils.join(new Object[] {"", ""}, ';', 0, 2);
+        assertEquals(";", result);
+    }
+
+    @Test
+    public void testJoinWithNormalArray() {
+        String result = StringUtils.join(new Object[] {"a", "b", "c"}, ';', 0, 3);
+        assertEquals("a;b;c", result);
+    }
+
+    @Test
+    public void testJoinWithStartAndEndIndex() {
+        String result = StringUtils.join(new Object[] {"a", "b", "c"}, ';', 1, 2);
+        assertEquals("b", result);
+    }
+}
+```
+
+This class contains five test methods:
+
+1. `testJoinWithNullArray` tests the scenario where the input array is null.
+2. `testJoinWithEmptyArray` tests the scenario where the input array is empty.
+3. `testJoinWithNullElementsInArray` tests the scenario where the input array contains null elements.
+4. `testJoinWithEmptyStringsInArray` tests the scenario where the input array contains empty strings.
+5. `testJoinWithNormalArray` tests the scenario where the input array contains normal elements.
+6. `testJoinWithStartAndEndIndex` tests the scenario where the start and end indices are provided.

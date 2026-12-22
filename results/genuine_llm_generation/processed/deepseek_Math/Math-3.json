@@ -1,0 +1,925 @@
+{
+ "bug": "Math-3",
+ "class": "org.apache.commons.math3.util.MathArraysLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 3,
+ "status": "ok",
+ "n_instances": 1,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 2,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 2
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Math-3:LLM:testLinearCombination@1",
+   "project": "Math",
+   "bug": "Math-3",
+   "bug_num": 3,
+   "test_class": "org.apache.commons.math3.util.MathArraysLLMTest",
+   "test_method": "testLinearCombination",
+   "assert_id": "testLinearCombination@1",
+   "variant": "llm",
+   "parent": "testLinearCombination@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(expected, actual, 0.0);",
+   "expected": "expected",
+   "actual": "actual",
+   "message": "",
+   "traced_from": "MathArrays.linearCombination(a, b)",
+   "focal": {
+    "file": "org/apache/commons/math3/util/MathArrays.java",
+    "class": "MathArrays",
+    "method": "linearCombination",
+    "signature": "MathArrays.linearCombination(final double[] a, final double[] b)",
+    "start_line": 814,
+    "end_line": 872,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Compute a linear combination accurately.\nThis method computes the sum of the products\n<code>a<sub>i</sub> b<sub>i</sub></code> to high accuracy.\nIt does so by using specific multiplication and addition algorithms to\npreserve accuracy and reduce cancellation effects.\n<br/>\nIt is based on the 2005 paper\n<a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\">\nAccurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump,\nand Shin'ichi Oishi published in SIAM J. Sci. Comput.\n@param a Factors.\n@param b Factors.\n@return <code>&Sigma;<sub>i</sub> a<sub>i</sub> b<sub>i</sub></code>.\n@throws DimensionMismatchException if arrays dimensions don't match",
+   "method_source": "    public static double linearCombination(final double[] a, final double[] b)\n        throws DimensionMismatchException {\n        final int len = a.length;\n        if (len != b.length) {\n            throw new DimensionMismatchException(len, b.length);\n        }\n\n            // Revert to scalar multiplication.\n\n        final double[] prodHigh = new double[len];\n        double prodLowSum = 0;\n\n        for (int i = 0; i < len; i++) {\n            final double ai = a[i];\n            final double ca = SPLIT_FACTOR * ai;\n            final double aHigh = ca - (ca - ai);\n            final double aLow = ai - aHigh;\n\n            final double bi = b[i];\n            final double cb = SPLIT_FACTOR * bi;\n            final double bHigh = cb - (cb - bi);\n            final double bLow = bi - bHigh;\n            prodHigh[i] = ai * bi;\n            final double prodLow = aLow * bLow - (((prodHigh[i] -\n                                                    aHigh * bHigh) -\n                                                   aLow * bHigh) -\n                                                  aHigh * bLow);\n            prodLowSum += prodLow;\n        }\n\n\n        final double prodHighCur = prodHigh[0];\n        double prodHighNext = prodHigh[1];\n        double sHighPrev = prodHighCur + prodHighNext;\n        double sPrime = sHighPrev - prodHighNext;\n        double sLowSum = (prodHighNext - (sHighPrev - sPrime)) + (prodHighCur - sPrime);\n\n        final int lenMinusOne = len - 1;\n        for (int i = 1; i < lenMinusOne; i++) {\n            prodHighNext = prodHigh[i + 1];\n            final double sHighCur = sHighPrev + prodHighNext;\n            sPrime = sHighCur - prodHighNext;\n            sLowSum += (prodHighNext - (sHighCur - sPrime)) + (sHighPrev - sPrime);\n            sHighPrev = sHighCur;\n        }\n\n        double result = sHighPrev + (prodLowSum + sLowSum);\n\n        if (Double.isNaN(result)) {\n            // either we have split infinite numbers or some coefficients were NaNs,\n            // just rely on the naive implementation and let IEEE754 handle this\n            result = 0;\n            for (int i = 0; i < len; ++i) {\n                result += a[i] * b[i];\n            }\n        }\n\n        return result;\n    }",
+   "cfg": {
+    "method": "MathArrays.linearCombination(final double[] a, final double[] b)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "final int len = a.length;",
+      "start_line": 816,
+      "end_line": 816,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (len != b.length)",
+      "start_line": 817,
+      "end_line": 819,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "THROW",
+      "label": "throw new DimensionMismatchException(len, b.length);",
+      "start_line": 818,
+      "end_line": 818,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "final double[] prodHigh = new double[len];",
+      "start_line": 823,
+      "end_line": 823,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "double prodLowSum = 0;",
+      "start_line": 824,
+      "end_line": 824,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 826,
+      "end_line": 826,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "LOOP",
+      "label": "for (i < len)",
+      "start_line": 826,
+      "end_line": 842,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 826,
+      "end_line": 826,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "final double ai = a[i];",
+      "start_line": 827,
+      "end_line": 827,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "STMT",
+      "label": "final double ca = SPLIT_FACTOR * ai;",
+      "start_line": 828,
+      "end_line": 828,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "final double aHigh = ca - (ca - ai);",
+      "start_line": 829,
+      "end_line": 829,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "final double aLow = ai - aHigh;",
+      "start_line": 830,
+      "end_line": 830,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "final double bi = b[i];",
+      "start_line": 832,
+      "end_line": 832,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 16,
+      "kind": "STMT",
+      "label": "final double cb = SPLIT_FACTOR * bi;",
+      "start_line": 833,
+      "end_line": 833,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "final double bHigh = cb - (cb - bi);",
+      "start_line": 834,
+      "end_line": 834,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "final double bLow = bi - bHigh;",
+      "start_line": 835,
+      "end_line": 835,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "prodHigh[i] = ai * bi;",
+      "start_line": 836,
+      "end_line": 836,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "STMT",
+      "label": "final double prodLow = aLow * bLow - (((prodHigh[i] - aHigh * bHigh) - aLow * bHigh) - ...",
+      "start_line": 837,
+      "end_line": 840,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 21,
+      "kind": "STMT",
+      "label": "prodLowSum += prodLow;",
+      "start_line": 841,
+      "end_line": 841,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "final double prodHighCur = prodHigh[0];",
+      "start_line": 845,
+      "end_line": 845,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "double prodHighNext = prodHigh[1];",
+      "start_line": 846,
+      "end_line": 846,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "double sHighPrev = prodHighCur + prodHighNext;",
+      "start_line": 847,
+      "end_line": 847,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "double sPrime = sHighPrev - prodHighNext;",
+      "start_line": 848,
+      "end_line": 848,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 26,
+      "kind": "STMT",
+      "label": "double sLowSum = (prodHighNext - (sHighPrev - sPrime)) + (prodHighCur - sPrime);",
+      "start_line": 849,
+      "end_line": 849,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 27,
+      "kind": "STMT",
+      "label": "final int lenMinusOne = len - 1;",
+      "start_line": 851,
+      "end_line": 851,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 28,
+      "kind": "STMT",
+      "label": "init: int i = 1;",
+      "start_line": 852,
+      "end_line": 852,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 29,
+      "kind": "LOOP",
+      "label": "for (i < lenMinusOne)",
+      "start_line": 852,
+      "end_line": 858,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 30,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 852,
+      "end_line": 852,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 31,
+      "kind": "STMT",
+      "label": "prodHighNext = prodHigh[i + 1];",
+      "start_line": 853,
+      "end_line": 853,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 32,
+      "kind": "STMT",
+      "label": "final double sHighCur = sHighPrev + prodHighNext;",
+      "start_line": 854,
+      "end_line": 854,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 33,
+      "kind": "STMT",
+      "label": "sPrime = sHighCur - prodHighNext;",
+      "start_line": 855,
+      "end_line": 855,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 34,
+      "kind": "STMT",
+      "label": "sLowSum += (prodHighNext - (sHighCur - sPrime)) + (sHighPrev - sPrime);",
+      "start_line": 856,
+      "end_line": 856,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 35,
+      "kind": "STMT",
+      "label": "sHighPrev = sHighCur;",
+      "start_line": 857,
+      "end_line": 857,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 36,
+      "kind": "STMT",
+      "label": "double result = sHighPrev + (prodLowSum + sLowSum);",
+      "start_line": 860,
+      "end_line": 860,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 37,
+      "kind": "COND",
+      "label": "if (Double.isNaN(result))",
+      "start_line": 862,
+      "end_line": 869,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 38,
+      "kind": "STMT",
+      "label": "result = 0;",
+      "start_line": 865,
+      "end_line": 865,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 39,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 866,
+      "end_line": 866,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 40,
+      "kind": "LOOP",
+      "label": "for (i < len)",
+      "start_line": 866,
+      "end_line": 868,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 41,
+      "kind": "STMT",
+      "label": "update: ++i",
+      "start_line": 866,
+      "end_line": 866,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 42,
+      "kind": "STMT",
+      "label": "result += a[i] * b[i];",
+      "start_line": 867,
+      "end_line": 867,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 43,
+      "kind": "RETURN",
+      "label": "return result;",
+      "start_line": 871,
+      "end_line": 871,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 4,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 9,
+      "kind": "BACK"
+     },
+     {
+      "src": 9,
+      "dst": 11,
+      "kind": "TRUE"
+     },
+     {
+      "src": 11,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "SEQ"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "SEQ"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "SEQ"
+     },
+     {
+      "src": 17,
+      "dst": 18,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 20,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 22,
+      "kind": "FALSE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 25,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 27,
+      "kind": "SEQ"
+     },
+     {
+      "src": 27,
+      "dst": 28,
+      "kind": "SEQ"
+     },
+     {
+      "src": 28,
+      "dst": 29,
+      "kind": "SEQ"
+     },
+     {
+      "src": 30,
+      "dst": 29,
+      "kind": "BACK"
+     },
+     {
+      "src": 29,
+      "dst": 31,
+      "kind": "TRUE"
+     },
+     {
+      "src": 31,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 31,
+      "dst": 32,
+      "kind": "SEQ"
+     },
+     {
+      "src": 32,
+      "dst": 33,
+      "kind": "SEQ"
+     },
+     {
+      "src": 33,
+      "dst": 34,
+      "kind": "SEQ"
+     },
+     {
+      "src": 34,
+      "dst": 35,
+      "kind": "SEQ"
+     },
+     {
+      "src": 35,
+      "dst": 30,
+      "kind": "SEQ"
+     },
+     {
+      "src": 29,
+      "dst": 36,
+      "kind": "FALSE"
+     },
+     {
+      "src": 36,
+      "dst": 37,
+      "kind": "SEQ"
+     },
+     {
+      "src": 37,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 37,
+      "dst": 38,
+      "kind": "TRUE"
+     },
+     {
+      "src": 38,
+      "dst": 39,
+      "kind": "SEQ"
+     },
+     {
+      "src": 39,
+      "dst": 40,
+      "kind": "SEQ"
+     },
+     {
+      "src": 41,
+      "dst": 40,
+      "kind": "BACK"
+     },
+     {
+      "src": 40,
+      "dst": 42,
+      "kind": "TRUE"
+     },
+     {
+      "src": 42,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 42,
+      "dst": 41,
+      "kind": "SEQ"
+     },
+     {
+      "src": 40,
+      "dst": 43,
+      "kind": "FALSE"
+     },
+     {
+      "src": 37,
+      "dst": 43,
+      "kind": "FALSE"
+     },
+     {
+      "src": 43,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 44,
+     "n_edges": 56,
+     "cyclomatic_graph": 14,
+     "cyclomatic_decisions": 6,
+     "n_predicates": 5,
+     "n_loops": 3,
+     "n_returns": 1,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 10,
+     "n_back_edges": 3,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "816": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "817": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "818": [
+     7,
+     0,
+     0,
+     0
+    ],
+    "823": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "824": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "826": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "827": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "828": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "829": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "830": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "832": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "833": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "834": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "835": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "836": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "837": [
+     0,
+     20,
+     0,
+     0
+    ],
+    "841": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "845": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "846": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "847": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "848": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "849": [
+     0,
+     10,
+     0,
+     0
+    ],
+    "851": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "852": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "853": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "854": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "855": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "856": [
+     0,
+     12,
+     0,
+     0
+    ],
+    "857": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "860": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "862": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "865": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "866": [
+     7,
+     0,
+     2,
+     0
+    ],
+    "867": [
+     10,
+     0,
+     0,
+     0
+    ],
+    "871": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

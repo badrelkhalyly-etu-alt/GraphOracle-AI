@@ -1,0 +1,11 @@
+{
+ "bug": "Csv-10",
+ "class": "org.apache.commons.csv.CSVPrinterLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Csv-10/raw_buggy/org/apache/commons/csv/CSVPrinterLLMTest.java:34: error: cannot find symbol\n        assertNotNull(printer.getFormat());\n                             ^\n  symbol:   method getFormat()\n  location: variable printer of type CSVPrinter\n/tmp/go-llm/Csv-10/raw_buggy/org/apache/commons/csv/CSVPrinterLLMTest.java:36: error: cannot find symbol\n        assertEquals(format, printer.getFormat());\n                                    ^\n  symbol:   method getFormat()\n  location: variable printer of type CSVPrinter\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Csv-10/raw_fixed/org/apache/commons/csv/CSVPrinterLLMTest.java:34: error: cannot find symbol\n        assertNotNull(printer.getFormat());\n                             ^\n  symbol:   method getFormat()\n  location: variable printer of type CSVPrinter\n/tmp/go-llm/Csv-10/raw_fixed/org/apache/commons/csv/CSVPrinterLLMTest.java:36: error: cannot find symbol\n        assertEquals(format, printer.getFormat());\n                                    ^\n  symbol:   method getFormat()\n  location: variable printer of type CSVPrinter\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

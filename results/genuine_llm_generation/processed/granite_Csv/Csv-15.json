@@ -1,0 +1,11 @@
+{
+ "bug": "Csv-15",
+ "class": "org.apache.commons.csv.CSVFormatLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Csv-15/raw_buggy/org/apache/commons/csv/CSVFormatLLMTest.java:14: error: printAndQuote(Object,CharSequence,int,int,Appendable,boolean) has private access in CSVFormat\n        CSVFormat.RFC4180.printAndQuote(null, \"foo,bar\", 0, 7, out, false);\n                         ^\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Csv-15/raw_fixed/org/apache/commons/csv/CSVFormatLLMTest.java:14: error: printAndQuote(Object,CharSequence,int,int,Appendable,boolean) has private access in CSVFormat\n        CSVFormat.RFC4180.printAndQuote(null, \"foo,bar\", 0, 7, out, false);\n                         ^\n1 error\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

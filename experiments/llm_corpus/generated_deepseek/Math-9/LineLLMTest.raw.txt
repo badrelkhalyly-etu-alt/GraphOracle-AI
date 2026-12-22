@@ -1,0 +1,31 @@
+Here is a JUnit 4 test class `LineLLMTest` that tests the `revert` method of the `Line` class from Apache Commons Math library. This test class is written in Java and uses only the public API of `Line` and the JDK.
+
+```java
+package org.apache.commons.math3.geometry.euclidean.threed;
+
+import org.apache.commons.math3.geometry.Vector3D;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class LineLLMTest {
+
+    @Test
+    public void testRevert() {
+        // Create a Line instance with a zero vector as the origin and a direction vector
+        Vector3D origin = new Vector3D(0, 0, 0);
+        Vector3D direction = new Vector3D(1, 1, 1);
+        Line line = new Line(origin, direction);
+
+        // Call the revert method
+        Line revertedLine = line.revert();
+
+        // Assert that the origin of the reverted line is the same as the zero vector
+        assertEquals(Vector3D.ZERO, revertedLine.getOrigin());
+
+        // Assert that the direction of the reverted line is the opposite of the original direction
+        assertEquals(new Vector3D(0, 0, 0).subtract(direction), revertedLine.getDirection());
+    }
+}
+```
+
+This test class contains a single test method `testRevert`. This method creates a `Line` instance with a zero vector as the origin and a direction vector. It then calls the `revert` method on this line and checks that the origin of the returned line is the zero vector and the direction is the opposite of the original direction.

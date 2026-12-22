@@ -1,0 +1,11 @@
+{
+ "bug": "Lang-41",
+ "class": "org.apache.commons.lang.ClassUtilsLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Lang-41/raw_buggy/org/apache/commons/lang/ClassUtilsLLMTest.java:10: error: reference to getShortClassName is ambiguous\n        assertEquals(\"\", ClassUtils.getShortClassName(null));\n                                   ^\n  both method getShortClassName(Class<?>) in ClassUtils and method getShortClassName(String) in ClassUtils match\nNote: /tmp/go-llm/Lang-41/buggy/src/java/org/apache/commons/lang/builder/HashCodeBuilder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Lang-41/raw_fixed/org/apache/commons/lang/ClassUtilsLLMTest.java:10: error: reference to getShortClassName is ambiguous\n        assertEquals(\"\", ClassUtils.getShortClassName(null));\n                                   ^\n  both method getShortClassName(Class<?>) in ClassUtils and method getShortClassName(String) in ClassUtils match\nNote: /tmp/go-llm/Lang-41/fixed/src/java/org/apache/commons/lang/builder/HashCodeBuilder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

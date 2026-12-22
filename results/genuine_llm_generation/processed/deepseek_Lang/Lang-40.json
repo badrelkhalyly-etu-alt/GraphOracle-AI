@@ -1,0 +1,1590 @@
+{
+ "bug": "Lang-40",
+ "class": "org.apache.commons.lang.StringUtilsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 10,
+ "n_assertions": 10,
+ "status": "ok",
+ "n_instances": 10,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_BothNull@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_BothNull",
+   "assert_id": "testContainsIgnoreCase_BothNull@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_BothNull@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.containsIgnoreCase(null, null));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(null, null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     2,
+     2,
+     3,
+     1
+    ],
+    "1046": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1048": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_FirstNull@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_FirstNull",
+   "assert_id": "testContainsIgnoreCase_FirstNull@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_FirstNull@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.containsIgnoreCase(null, \"test\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(null, \"test\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     2,
+     2,
+     3,
+     1
+    ],
+    "1046": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1048": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_SecondNull@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_SecondNull",
+   "assert_id": "testContainsIgnoreCase_SecondNull@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_SecondNull@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.containsIgnoreCase(\"test\", null));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"test\", null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1048": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_BothEmpty@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_BothEmpty",
+   "assert_id": "testContainsIgnoreCase_BothEmpty@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_BothEmpty@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.containsIgnoreCase(\"\", \"\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"\", \"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_FirstEmpty@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_FirstEmpty",
+   "assert_id": "testContainsIgnoreCase_FirstEmpty@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_FirstEmpty@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.containsIgnoreCase(\"\", \"test\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"\", \"test\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_SecondEmpty@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_SecondEmpty",
+   "assert_id": "testContainsIgnoreCase_SecondEmpty@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_SecondEmpty@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.containsIgnoreCase(\"test\", \"\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"test\", \"\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_Contains@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_Contains",
+   "assert_id": "testContainsIgnoreCase_Contains@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_Contains@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.containsIgnoreCase(\"abc\", \"a\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"abc\", \"a\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_DoesNotContain@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_DoesNotContain",
+   "assert_id": "testContainsIgnoreCase_DoesNotContain@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_DoesNotContain@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.containsIgnoreCase(\"abc\", \"z\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"abc\", \"z\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_ContainsCaseInsensitive@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_ContainsCaseInsensitive",
+   "assert_id": "testContainsIgnoreCase_ContainsCaseInsensitive@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_ContainsCaseInsensitive@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(StringUtils.containsIgnoreCase(\"abc\", \"A\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"abc\", \"A\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-40:LLM:testContainsIgnoreCase_DoesNotContainCaseInsensitive@1",
+   "project": "Lang",
+   "bug": "Lang-40",
+   "bug_num": 40,
+   "test_class": "org.apache.commons.lang.StringUtilsLLMTest",
+   "test_method": "testContainsIgnoreCase_DoesNotContainCaseInsensitive",
+   "assert_id": "testContainsIgnoreCase_DoesNotContainCaseInsensitive@1",
+   "variant": "llm",
+   "parent": "testContainsIgnoreCase_DoesNotContainCaseInsensitive@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(StringUtils.containsIgnoreCase(\"abc\", \"Z\"));",
+   "expected": "",
+   "actual": "StringUtils.containsIgnoreCase(\"abc\", \"Z\")",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/StringUtils.java",
+    "class": "StringUtils",
+    "method": "containsIgnoreCase",
+    "signature": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "start_line": 1044,
+    "end_line": 1049,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Checks if String contains a search String irrespective of case,\nhandling <code>null</code>. Case-insensitivity is defined as by\n{@link String#equalsIgnoreCase(String)}.\n<p>A <code>null</code> String will return <code>false</code>.</p>\n<pre>\nStringUtils.contains(null, *) = false\nStringUtils.contains(*, null) = false\nStringUtils.contains(\"\", \"\") = true\nStringUtils.contains(\"abc\", \"\") = true\nStringUtils.contains(\"abc\", \"a\") = true\nStringUtils.contains(\"abc\", \"z\") = false\nStringUtils.contains(\"abc\", \"A\") = true\nStringUtils.contains(\"abc\", \"Z\") = false\n</pre>\n@param str  the String to check, may be null\n@param searchStr  the String to find, may be null\n@return true if the String contains the search String irrespective of\ncase or false if not or <code>null</code> string input",
+   "method_source": "    public static boolean containsIgnoreCase(String str, String searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        return contains(str.toUpperCase(), searchStr.toUpperCase());\n    }",
+   "cfg": {
+    "method": "StringUtils.containsIgnoreCase(String str, String searchStr)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (str == null || searchStr == null)",
+      "start_line": 1045,
+      "end_line": 1047,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1046,
+      "end_line": 1046,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "RETURN",
+      "label": "return contains(str.toUpperCase(), searchStr.toUpperCase());",
+      "start_line": 1048,
+      "end_line": 1048,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 6,
+     "n_edges": 6,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 1,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1045": [
+     0,
+     4,
+     2,
+     2
+    ],
+    "1046": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1048": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

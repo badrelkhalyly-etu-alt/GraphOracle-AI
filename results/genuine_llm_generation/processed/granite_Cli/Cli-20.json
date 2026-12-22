@@ -1,0 +1,11 @@
+{
+ "bug": "Cli-20",
+ "class": "org.apache.commons.cli.PosixParserLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Cli-20/raw_buggy/org/apache/commons/cli/PosixParserLLMTest.java:71: error: not a statement\n        options\n        ^\n/tmp/go-llm/Cli-20/raw_buggy/org/apache/commons/cli/PosixParserLLMTest.java:71: error: reached end of file while parsing\n        options\n               ^\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Cli-20/raw_fixed/org/apache/commons/cli/PosixParserLLMTest.java:71: error: not a statement\n        options\n        ^\n/tmp/go-llm/Cli-20/raw_fixed/org/apache/commons/cli/PosixParserLLMTest.java:71: error: reached end of file while parsing\n        options\n               ^\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

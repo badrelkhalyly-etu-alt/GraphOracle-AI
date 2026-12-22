@@ -1,0 +1,476 @@
+{
+ "bug": "Codec-17",
+ "class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-17:LLM:testNewStringIso8859_1_NullInput@1",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testNewStringIso8859_1_NullInput",
+   "assert_id": "testNewStringIso8859_1_NullInput@1",
+   "variant": "llm",
+   "parent": "testNewStringIso8859_1_NullInput@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(StringUtils.newStringIso8859_1(null));",
+   "expected": "",
+   "actual": "StringUtils.newStringIso8859_1(null)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringIso8859_1",
+    "signature": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "start_line": 338,
+    "end_line": 340,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset.\n@param bytes\nThe bytes to be decoded into characters, may be <code>null</code>\n@return A new <code>String</code> decoded from the specified array of bytes using the ISO-8859-1 charset, or\n<code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#ISO_8859_1} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringIso8859_1(final byte[] bytes) {\n        return new String(bytes, Charsets.ISO_8859_1);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(bytes, Charsets.ISO_8859_1);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "339": [
+     6,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "E",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "FP"
+  },
+  {
+   "instance_id": "Codec-17:LLM:testNewStringIso8859_1_EmptyArray@1",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testNewStringIso8859_1_EmptyArray",
+   "assert_id": "testNewStringIso8859_1_EmptyArray@1",
+   "variant": "llm",
+   "parent": "testNewStringIso8859_1_EmptyArray@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", StringUtils.newStringIso8859_1(new byte[0]));",
+   "expected": "\"\"",
+   "actual": "StringUtils.newStringIso8859_1(new byte[0])",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringIso8859_1",
+    "signature": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "start_line": 338,
+    "end_line": 340,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset.\n@param bytes\nThe bytes to be decoded into characters, may be <code>null</code>\n@return A new <code>String</code> decoded from the specified array of bytes using the ISO-8859-1 charset, or\n<code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#ISO_8859_1} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringIso8859_1(final byte[] bytes) {\n        return new String(bytes, Charsets.ISO_8859_1);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(bytes, Charsets.ISO_8859_1);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "339": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:LLM:testNewStringIso8859_1_SingleByte@1",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testNewStringIso8859_1_SingleByte",
+   "assert_id": "testNewStringIso8859_1_SingleByte@1",
+   "variant": "llm",
+   "parent": "testNewStringIso8859_1_SingleByte@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"A\", StringUtils.newStringIso8859_1(bytes));",
+   "expected": "\"A\"",
+   "actual": "StringUtils.newStringIso8859_1(bytes)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringIso8859_1",
+    "signature": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "start_line": 338,
+    "end_line": 340,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset.\n@param bytes\nThe bytes to be decoded into characters, may be <code>null</code>\n@return A new <code>String</code> decoded from the specified array of bytes using the ISO-8859-1 charset, or\n<code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#ISO_8859_1} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringIso8859_1(final byte[] bytes) {\n        return new String(bytes, Charsets.ISO_8859_1);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(bytes, Charsets.ISO_8859_1);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "339": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-17:LLM:testNewStringIso8859_1_MultipleBytes@1",
+   "project": "Codec",
+   "bug": "Codec-17",
+   "bug_num": 17,
+   "test_class": "org.apache.commons.codec.binary.StringUtilsLLMTest",
+   "test_method": "testNewStringIso8859_1_MultipleBytes",
+   "assert_id": "testNewStringIso8859_1_MultipleBytes@1",
+   "variant": "llm",
+   "parent": "testNewStringIso8859_1_MultipleBytes@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"Hello\", StringUtils.newStringIso8859_1(bytes));",
+   "expected": "\"Hello\"",
+   "actual": "StringUtils.newStringIso8859_1(bytes)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/StringUtils.java",
+    "class": "StringUtils",
+    "method": "newStringIso8859_1",
+    "signature": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "start_line": 338,
+    "end_line": 340,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset.\n@param bytes\nThe bytes to be decoded into characters, may be <code>null</code>\n@return A new <code>String</code> decoded from the specified array of bytes using the ISO-8859-1 charset, or\n<code>null</code> if the input byte array was <code>null</code>.\n@throws NullPointerException\nThrown if {@link Charsets#ISO_8859_1} is not initialized, which should never happen since it is\nrequired by the Java platform specification.\n@since As of 1.7, throws {@link NullPointerException} instead of UnsupportedEncodingException",
+   "method_source": "    public static String newStringIso8859_1(final byte[] bytes) {\n        return new String(bytes, Charsets.ISO_8859_1);\n    }",
+   "cfg": {
+    "method": "StringUtils.newStringIso8859_1(final byte[] bytes)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return new String(bytes, Charsets.ISO_8859_1);",
+      "start_line": 339,
+      "end_line": 339,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "339": [
+     0,
+     6,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

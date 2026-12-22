@@ -1,0 +1,61 @@
+Here is a JUnit 4 test class `StringEscapeUtilsLLMTest` that tests the `escapeJavaStyleString` method:
+
+```java
+package org.apache.commons.lang;
+
+import org.junit.Test;
+import org.junit.Assert;
+
+import java.io.IOException;
+import java.io.StringWriter;
+
+public class StringEscapeUtilsLLMTest {
+
+    @Test
+    public void testEscapeJavaStyleString_nullWriter() {
+        try {
+            StringEscapeUtils.escapeJavaStyleString(null, "test", true);
+            Assert.fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            Assert.assertEquals("The Writer must not be null", e.getMessage());
+        }
+    }
+
+    @Test
+    public void testEscapeJavaStyleString_nullString() throws IOException {
+        StringWriter writer = new StringWriter();
+        StringEscapeUtils.escapeJavaStyleString(writer, null, true);
+        Assert.assertEquals("", writer.toString());
+    }
+
+    @Test
+    public void testEscapeJavaStyleString_escapeSingleQuote() throws IOException {
+        StringWriter writer = new StringWriter();
+        StringEscapeUtils.escapeJavaStyleString(writer, "test'string", true);
+        Assert.assertEquals("test\\'string", writer.toString());
+    }
+
+    @Test
+    public void testEscapeJavaStyleString_noEscapeSingleQuote() throws IOException {
+        StringWriter writer = new StringWriter();
+        StringEscapeUtils.escapeJavaStyleString(writer, "test'string", false);
+        Assert.assertEquals("test'string", writer.toString());
+    }
+
+    @Test
+    public void testEscapeJavaStyleString_specialCharacters() throws IOException {
+        StringWriter writer = new StringWriter();
+        StringEscapeUtils.escapeJavaStyleString(writer, "\b\n\t\f\r", true);
+        Assert.assertEquals("\\b\\n\\t\\f\\r", writer.toString());
+    }
+
+    @Test
+    public void testEscapeJavaStyleString_unicodeCharacters() throws IOException {
+        StringWriter writer = new StringWriter();
+        StringEscapeUtils.escapeJavaStyleString(writer, "𝓗𝓮𝓵𝓵𝓸", true);
+        Assert.assertEquals("\\uD834\\uDF27\\uD834\\uDF65\\uD834\\uDF65\\uD834\\uDF78", writer.toString());
+    }
+}
+```
+
+This test class contains several test methods to cover different scenarios. The `testEscapeJavaStyleString_nullWriter` method tests what happens when the writer is null. The `testEscapeJavaStyleString_nullString` method tests what happens when the string is null. The `testEscapeJavaStyleString_escapeSingleQuote` method tests the case where single quotes are escaped. The `testEscapeJavaStyleString_noEscapeSingleQuote` method tests the case where single quotes are not escaped. The `testEscapeJavaStyleString_specialCharacters` method tests the case where special characters are escaped. The `testEscapeJavaStyleString_unicodeCharacters` method tests the case where unicode characters are escaped.

@@ -1,0 +1,1014 @@
+{
+ "bug": "Codec-9",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 2,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 2
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-9:LLM:testEncodeBase64_nullInput@1",
+   "project": "Codec",
+   "bug": "Codec-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64_nullInput",
+   "assert_id": "testEncodeBase64_nullInput@1",
+   "variant": "llm",
+   "parent": "testEncodeBase64_nullInput@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertNull",
+   "assert_text": "Assert.assertNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Base64.encodeBase64(null, false, false, 100)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64",
+    "signature": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "start_line": 822,
+    "end_line": 837,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks.\n@param binaryData\nArray containing binary data to encode.\n@param isChunked\nif <code>true</code> this encoder will chunk the base64 output into 76 character blocks\n@param urlSafe\nif <code>true</code> this encoder will emit - and _ instead of the usual + and / characters.\n@param maxResultSize\nThe maximum result size to accept.\n@return Base64-encoded data.\n@throws IllegalArgumentException\nThrown when the input array needs an output array bigger than maxResultSize\n@since 1.4",
+   "method_source": "    public static byte[] encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize) {\n        if (binaryData == null || binaryData.length == 0) {\n            return binaryData;\n        }\n\n        long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);\n        if (len > maxResultSize) {\n            throw new IllegalArgumentException(\"Input array too big, the output array would be bigger (\" +\n                len +\n                \") than the specified maxium size of \" +\n                maxResultSize);\n        }\n                \n        Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);\n        return b64.encode(binaryData);\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (binaryData == null || binaryData.length == 0)",
+      "start_line": 823,
+      "end_line": 825,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return binaryData;",
+      "start_line": 824,
+      "end_line": 824,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);",
+      "start_line": 827,
+      "end_line": 827,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (len > maxResultSize)",
+      "start_line": 828,
+      "end_line": 833,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Input array too big, the output array would be bigg...",
+      "start_line": 829,
+      "end_line": 832,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);",
+      "start_line": 835,
+      "end_line": 835,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return b64.encode(binaryData);",
+      "start_line": 836,
+      "end_line": 836,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "823": [
+     3,
+     2,
+     3,
+     1
+    ],
+    "824": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "827": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "828": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "829": [
+     16,
+     0,
+     0,
+     0
+    ],
+    "835": [
+     14,
+     0,
+     2,
+     0
+    ],
+    "836": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-9:LLM:testEncodeBase64_emptyInput@1",
+   "project": "Codec",
+   "bug": "Codec-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64_emptyInput",
+   "assert_id": "testEncodeBase64_emptyInput@1",
+   "variant": "llm",
+   "parent": "testEncodeBase64_emptyInput@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertArrayEquals",
+   "assert_text": "Assert.assertArrayEquals(input, result);",
+   "expected": "input",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Base64.encodeBase64(input, false, false, 100)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64",
+    "signature": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "start_line": 822,
+    "end_line": 837,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks.\n@param binaryData\nArray containing binary data to encode.\n@param isChunked\nif <code>true</code> this encoder will chunk the base64 output into 76 character blocks\n@param urlSafe\nif <code>true</code> this encoder will emit - and _ instead of the usual + and / characters.\n@param maxResultSize\nThe maximum result size to accept.\n@return Base64-encoded data.\n@throws IllegalArgumentException\nThrown when the input array needs an output array bigger than maxResultSize\n@since 1.4",
+   "method_source": "    public static byte[] encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize) {\n        if (binaryData == null || binaryData.length == 0) {\n            return binaryData;\n        }\n\n        long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);\n        if (len > maxResultSize) {\n            throw new IllegalArgumentException(\"Input array too big, the output array would be bigger (\" +\n                len +\n                \") than the specified maxium size of \" +\n                maxResultSize);\n        }\n                \n        Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);\n        return b64.encode(binaryData);\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (binaryData == null || binaryData.length == 0)",
+      "start_line": 823,
+      "end_line": 825,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return binaryData;",
+      "start_line": 824,
+      "end_line": 824,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);",
+      "start_line": 827,
+      "end_line": 827,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (len > maxResultSize)",
+      "start_line": 828,
+      "end_line": 833,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Input array too big, the output array would be bigg...",
+      "start_line": 829,
+      "end_line": 832,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);",
+      "start_line": 835,
+      "end_line": 835,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return b64.encode(binaryData);",
+      "start_line": 836,
+      "end_line": 836,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "823": [
+     0,
+     5,
+     2,
+     2
+    ],
+    "824": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "827": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "828": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "829": [
+     16,
+     0,
+     0,
+     0
+    ],
+    "835": [
+     14,
+     0,
+     2,
+     0
+    ],
+    "836": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-9:LLM:testEncodeBase64_chunked@1",
+   "project": "Codec",
+   "bug": "Codec-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64_chunked",
+   "assert_id": "testEncodeBase64_chunked@1",
+   "variant": "llm",
+   "parent": "testEncodeBase64_chunked@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertNotNull",
+   "assert_text": "Assert.assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Base64.encodeBase64(input, true, false, 100)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64",
+    "signature": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "start_line": 822,
+    "end_line": 837,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks.\n@param binaryData\nArray containing binary data to encode.\n@param isChunked\nif <code>true</code> this encoder will chunk the base64 output into 76 character blocks\n@param urlSafe\nif <code>true</code> this encoder will emit - and _ instead of the usual + and / characters.\n@param maxResultSize\nThe maximum result size to accept.\n@return Base64-encoded data.\n@throws IllegalArgumentException\nThrown when the input array needs an output array bigger than maxResultSize\n@since 1.4",
+   "method_source": "    public static byte[] encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize) {\n        if (binaryData == null || binaryData.length == 0) {\n            return binaryData;\n        }\n\n        long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);\n        if (len > maxResultSize) {\n            throw new IllegalArgumentException(\"Input array too big, the output array would be bigger (\" +\n                len +\n                \") than the specified maxium size of \" +\n                maxResultSize);\n        }\n                \n        Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);\n        return b64.encode(binaryData);\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (binaryData == null || binaryData.length == 0)",
+      "start_line": 823,
+      "end_line": 825,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return binaryData;",
+      "start_line": 824,
+      "end_line": 824,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);",
+      "start_line": 827,
+      "end_line": 827,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (len > maxResultSize)",
+      "start_line": 828,
+      "end_line": 833,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Input array too big, the output array would be bigg...",
+      "start_line": 829,
+      "end_line": 832,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);",
+      "start_line": 835,
+      "end_line": 835,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return b64.encode(binaryData);",
+      "start_line": 836,
+      "end_line": 836,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "823": [
+     0,
+     5,
+     2,
+     2
+    ],
+    "824": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "827": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "828": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "829": [
+     16,
+     0,
+     0,
+     0
+    ],
+    "835": [
+     6,
+     8,
+     1,
+     1
+    ],
+    "836": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-9:LLM:testEncodeBase64_notChunked@1",
+   "project": "Codec",
+   "bug": "Codec-9",
+   "bug_num": 9,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testEncodeBase64_notChunked",
+   "assert_id": "testEncodeBase64_notChunked@1",
+   "variant": "llm",
+   "parent": "testEncodeBase64_notChunked@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertNotNull",
+   "assert_text": "Assert.assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "Base64.encodeBase64(input, false, false, 100)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "encodeBase64",
+    "signature": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "start_line": 822,
+    "end_line": 837,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks.\n@param binaryData\nArray containing binary data to encode.\n@param isChunked\nif <code>true</code> this encoder will chunk the base64 output into 76 character blocks\n@param urlSafe\nif <code>true</code> this encoder will emit - and _ instead of the usual + and / characters.\n@param maxResultSize\nThe maximum result size to accept.\n@return Base64-encoded data.\n@throws IllegalArgumentException\nThrown when the input array needs an output array bigger than maxResultSize\n@since 1.4",
+   "method_source": "    public static byte[] encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize) {\n        if (binaryData == null || binaryData.length == 0) {\n            return binaryData;\n        }\n\n        long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);\n        if (len > maxResultSize) {\n            throw new IllegalArgumentException(\"Input array too big, the output array would be bigger (\" +\n                len +\n                \") than the specified maxium size of \" +\n                maxResultSize);\n        }\n                \n        Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);\n        return b64.encode(binaryData);\n    }",
+   "cfg": {
+    "method": "Base64.encodeBase64(byte[] binaryData, boolean isChunked, boolean urlSafe, int maxResultSize)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (binaryData == null || binaryData.length == 0)",
+      "start_line": 823,
+      "end_line": 825,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return binaryData;",
+      "start_line": 824,
+      "end_line": 824,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "long len = getEncodeLength(binaryData, MIME_CHUNK_SIZE, CHUNK_SEPARATOR);",
+      "start_line": 827,
+      "end_line": 827,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (len > maxResultSize)",
+      "start_line": 828,
+      "end_line": 833,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Input array too big, the output array would be bigg...",
+      "start_line": 829,
+      "end_line": 832,
+      "stmt_type": "throw_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "Base64 b64 = isChunked ? new Base64(urlSafe) : new Base64(0, CHUNK_SEPARATOR, urlSafe);",
+      "start_line": 835,
+      "end_line": 835,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return b64.encode(binaryData);",
+      "start_line": 836,
+      "end_line": 836,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "THROW"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 13,
+     "cyclomatic_graph": 5,
+     "cyclomatic_decisions": 5,
+     "n_predicates": 2,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 1,
+     "n_catch": 0,
+     "n_exc_edges": 4,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "823": [
+     0,
+     5,
+     2,
+     2
+    ],
+    "824": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "827": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "828": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "829": [
+     16,
+     0,
+     0,
+     0
+    ],
+    "835": [
+     5,
+     9,
+     1,
+     1
+    ],
+    "836": [
+     0,
+     4,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

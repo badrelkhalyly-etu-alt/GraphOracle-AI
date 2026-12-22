@@ -1,0 +1,65 @@
+Here is a JUnit 4 test class `FractionLLMTest` that tests the `reduce` method of the `Fraction` class. This test class is written in Java and uses only the public API of `Fraction` and the JDK.
+
+```java
+package org.apache.commons.lang.math;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class FractionLLMTest {
+
+    @Test
+    public void testReduce() {
+        Fraction fraction = new Fraction(2, 4);
+        Fraction reducedFraction = fraction.reduce();
+        assertEquals(1, reducedFraction.getNumerator());
+        assertEquals(2, reducedFraction.getDenominator());
+
+        fraction = new Fraction(3, 9);
+        reducedFraction = fraction.reduce();
+        assertEquals(1, reducedFraction.getNumerator());
+        assertEquals(3, reducedFraction.getDenominator());
+
+        fraction = new Fraction(1, 1);
+        reducedFraction = fraction.reduce();
+        assertEquals(1, reducedFraction.getNumerator());
+        assertEquals(1, reducedFraction.getDenominator());
+
+        fraction = new Fraction(0, 1);
+        reducedFraction = fraction.reduce();
+        assertEquals(0, reducedFraction.getNumerator());
+        assertEquals(1, reducedFraction.getDenominator());
+    }
+
+    @Test
+    public void testReduceWithNegativeNumerator() {
+        Fraction fraction = new Fraction(-2, 4);
+        Fraction reducedFraction = fraction.reduce();
+        assertEquals(-1, reducedFraction.getNumerator());
+        assertEquals(2, reducedFraction.getDenominator());
+    }
+
+    @Test
+    public void testReduceWithNegativeDenominator() {
+        Fraction fraction = new Fraction(2, -4);
+        Fraction reducedFraction = fraction.reduce();
+        assertEquals(-1, reducedFraction.getNumerator());
+        assertEquals(2, reducedFraction.getDenominator());
+    }
+
+    @Test
+    public void testReduceWithNegativeNumeratorAndDenominator() {
+        Fraction fraction = new Fraction(-2, -4);
+        Fraction reducedFraction = fraction.reduce();
+        assertEquals(1, reducedFraction.getNumerator());
+        assertEquals(2, reducedFraction.getDenominator());
+    }
+}
+```
+
+This test class contains four test methods:
+
+1. `testReduce` tests the `reduce` method with various fractions. It checks if the numerator and denominator of the returned fraction are correctly reduced.
+2. `testReduceWithNegativeNumerator` tests the `reduce` method with a fraction with a negative numerator.
+3. `testReduceWithNegativeDenominator` tests the `reduce` method with a fraction with a negative denominator.
+4. `testReduceWithNegativeNumeratorAndDenominator` tests the `reduce` method with a fraction with both a negative numerator and denominator.

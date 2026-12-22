@@ -1,0 +1,58 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.util.Arrays;
+
+import org.junit.Before;
+import org.junit.Test;
+
+public class HelpFormatterLLMTest {
+
+    private HelpFormatter formatter;
+
+    @Before
+    public void setUp() {
+        formatter = new HelpFormatter();
+    }
+
+    @Test
+    public void testRenderWrappedText_SingleLine() {
+        StringBuffer sb = new StringBuffer();
+        formatter.renderWrappedText(sb, 50, 20, "This is a single line of text.");
+        assertEquals("This is a single line of text.", sb.toString());
+    }
+
+    @Test
+    public void testRenderWrappedText_MultiLine() {
+        StringBuffer sb = new StringBuffer();
+        formatter.renderWrappedText(sb, 20, 20, "This is a long line of text that should be wrapped at the specified width.");
+        assertTrue(sb.toString().contains("\n"));
+    }
+
+    @Test
+    public void testRenderWrappedText_ExactWidth() {
+        StringBuffer sb = new StringBuffer();
+        formatter.renderWrappedText(sb, 30, 20, "This is exactly thirty characters wide.");
+        assertTrue(sb.toString().contains("\n"));
+    }
+
+    @Test
+    public void testRenderWrappedText_NoWrap() {
+        StringBuffer sb = new StringBuffer();
+        formatter.renderWrappedText(sb, 100, 20, "Short text does not need wrapping.");
+        assertEquals("Short text does not need wrapping.", sb.toString());
+    }
+
+    @Test
+    public void testRenderWrappedText_TabPadding() {
+        StringBuffer sb = new StringBuffer();
+        formatter.renderWrappedText(sb, 20, 20, "First line.\nSecond line.");
+        assertTrue(sb.toString().startsWith("First line.\n  Second line."));
+    }
+}
+```
+
+This JUnit 4 test class `HelpFormatterLLMTest` tests the `renderWrappedText` method of the `HelpFormatter` class from the Apache Commons CLI library. It includes several test methods to ensure that the method behaves as expected under different conditions, such as single-line text, multi-line text, exact-width text, short text, and text with tabs. Each test method uses assertions to verify the correctness of the output produced by the `renderWrappedText` method.

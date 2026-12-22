@@ -1,0 +1,33 @@
+Here is a JUnit 4 test class `Base64LLMTest` that tests the constructor of `Base64` class.
+
+```java
+package org.apache.commons.codec.binary;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class Base64LLMTest {
+
+    @Test
+    public void testBase64Constructor() {
+        Base64 base64 = new Base64();
+
+        assertNotNull(base64);
+    }
+
+    @Test
+    public void testBase64ConstructorWithParameter() {
+        Base64 base64 = new Base64(true);
+
+        assertNotNull(base64);
+    }
+}
+```
+
+In this test class, we have two test methods:
+
+1. `testBase64Constructor`: This test method tests the constructor of `Base64` class without any parameters. It checks if the object is not null.
+
+2. `testBase64ConstructorWithParameter`: This test method tests the constructor of `Base64` class with a boolean parameter. It checks if the object is not null.
+
+Please note that the constructor of `Base64` class in Apache Commons Codec library does not take any parameters. It always creates a new instance with the default settings. Therefore, the second test method is not necessary.

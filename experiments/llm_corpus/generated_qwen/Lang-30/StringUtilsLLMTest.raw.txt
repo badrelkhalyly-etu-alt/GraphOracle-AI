@@ -1,0 +1,46 @@
+```java
+package org.apache.commons.lang3;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class StringUtilsLLMTest {
+
+    @Test
+    public void testIndexOfAnyWithNullString() {
+        assertEquals(-1, StringUtils.indexOfAny(null, new char[]{'a', 'b'}));
+    }
+
+    @Test
+    public void testIndexOfAnyWithEmptyString() {
+        assertEquals(-1, StringUtils.indexOfAny("", new char[]{'a', 'b'}));
+    }
+
+    @Test
+    public void testIndexOfAnyWithNullSearchArray() {
+        assertEquals(-1, StringUtils.indexOfAny("test", null));
+    }
+
+    @Test
+    public void testIndexOfAnyWithEmptySearchArray() {
+        assertEquals(-1, StringUtils.indexOfAny("test", new char[]{}));
+    }
+
+    @Test
+    public void testIndexOfAnyWithMatchingCharacterAtStart() {
+        assertEquals(0, StringUtils.indexOfAny("zzabyycdxx", new char[]{'z', 'a'}));
+    }
+
+    @Test
+    public void testIndexOfAnyWithMatchingCharacterInMiddle() {
+        assertEquals(3, StringUtils.indexOfAny("zzabyycdxx", new char[]{'b', 'y'}));
+    }
+
+    @Test
+    public void testIndexOfAnyWithNoMatchingCharacters() {
+        assertEquals(-1, StringUtils.indexOfAny("aba", new char[]{'z'}));
+    }
+}
+```
+
+This JUnit 4 test class `StringUtilsLLMTest` contains several test methods that cover different scenarios as described in the documentation of the `indexOfAny` method from the `StringUtils` class. Each test method uses assertions like `assertEquals`, `assertTrue`, and `assertFalse` to verify the correctness of the method's behavior under various conditions.

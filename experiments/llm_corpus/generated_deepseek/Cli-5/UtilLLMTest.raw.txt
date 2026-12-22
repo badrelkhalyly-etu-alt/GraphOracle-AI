@@ -1,0 +1,42 @@
+Here is a JUnit 4 test class `UtilLLMTest` that tests the `stripLeadingHyphens` method in the `org.apache.commons.cli.Util` class:
+
+```java
+import org.apache.commons.cli.Util;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class UtilLLMTest {
+
+    @Test
+    public void testStripLeadingHyphens() {
+        // Test with string starting with "--"
+        String str1 = "--test";
+        assertEquals("test", Util.stripLeadingHyphens(str1));
+
+        // Test with string starting with "-"
+        String str2 = "-test";
+        assertEquals("test", Util.stripLeadingHyphens(str2));
+
+        // Test with string not starting with "-" or "--"
+        String str3 = "test";
+        assertEquals("test", Util.stripLeadingHyphens(str3));
+
+        // Test with empty string
+        String str4 = "";
+        assertEquals("", Util.stripLeadingHyphens(str4));
+
+        // Test with null string
+        String str5 = null;
+        assertNull(Util.stripLeadingHyphens(str5));
+    }
+}
+```
+
+This test class contains five test methods:
+
+1. `testStripLeadingHyphens` tests the `stripLeadingHyphens` method with a string starting with "--" and "-".
+2. `testStripLeadingHyphens` tests the `stripLeadingHyphens` method with a string not starting with "-" or "--".
+3. `testStripLeadingHyphens` tests the `stripLeadingHyphens` method with an empty string.
+4. `testStripLeadingHyphens` tests the `stripLeadingHyphens` method with a null string.
+
+Each test method uses `assertEquals` to verify that the output of the `stripLeadingHyphens` method matches the expected output. The `assertNull` method is used to verify that the `stripLeadingHyphens` method returns null when given a null string.

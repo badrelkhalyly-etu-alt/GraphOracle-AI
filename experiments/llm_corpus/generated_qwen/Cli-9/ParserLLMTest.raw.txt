@@ -1,0 +1,54 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.Assert.*;
+import org.junit.Before;
+import org.junit.Test;
+
+public class ParserLLMTest {
+
+    private Parser parser;
+    private Option optA;
+    private Option optB;
+    private CommandLine cmd;
+
+    @Before
+    public void setUp() {
+        parser = new Parser();
+        optA = new Option("a", "option A", false, "description for option A");
+        optB = new Option("b", "option B", false, "description for option B");
+        parser.addOption(optA);
+        parser.addOption(optB);
+    }
+
+    @Test(expected = MissingOptionException.class)
+    public void testCheckRequiredOptions_MissingRequiredOption() throws Exception {
+        // No options provided, so both are required but missing
+        parser.checkRequiredOptions();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_AllRequiredOptionsPresent() throws Exception {
+        // Add both required options to the command line
+        cmd = new DefaultParser().parse(parser.getOptions(), new String[]{"-a", "-b"});
+        parser.setCommandLine(cmd);
+        parser.checkRequiredOptions(); // Should not throw an exception
+    }
+
+    @Test(expected = MissingOptionException.class)
+    public void testCheckRequiredOptions_SomeRequiredOptionsMissing() throws Exception {
+        // Only one required option is provided
+        cmd = new DefaultParser().parse(parser.getOptions(), new String[]{"-a"});
+        parser.setCommandLine(cmd);
+        parser.checkRequiredOptions(); // Should throw an exception
+    }
+}
+```
+
+This JUnit 4 test class `ParserLLMTest` tests the `checkRequiredOptions` method from the `Parser` class. It includes three test methods:
+
+1. `testCheckRequiredOptions_MissingRequiredOption`: This test checks if a `MissingOptionException` is thrown when no required options are provided.
+2. `testCheckRequiredOptions_AllRequiredOptionsPresent`: This test verifies that the method does not throw an exception when all required options are present.
+3. `testCheckRequiredOptions_SomeRequiredOptionsMissing`: This test ensures that a `MissingOptionException` is thrown when some required options are missing.
+
+Each test method uses assertions to validate the behavior of the `checkRequiredOptions` method according to its documentation.

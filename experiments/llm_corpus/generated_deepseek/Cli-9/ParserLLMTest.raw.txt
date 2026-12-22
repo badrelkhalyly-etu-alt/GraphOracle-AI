@@ -1,0 +1,52 @@
+Here is a JUnit 4 test class `ParserLLMTest` that tests the `checkRequiredOptions` method. This test class is in the `org.apache.commons.cli` package.
+
+```java
+package org.apache.commons.cli;
+
+import org.junit.Test;
+import org.junit.Assert;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ParserLLMTest {
+
+    @Test(expected = MissingOptionException.class)
+    public void testCheckRequiredOptions_throwsMissingOptionException() {
+        // Create a mock Parser object
+        Parser parser = new Parser() {
+            @Override
+            protected List<Option> getRequiredOptions() {
+                List<Option> requiredOptions = new ArrayList<>();
+                requiredOptions.add(new Option("r", "required", true, "Required option"));
+                return requiredOptions;
+            }
+        };
+
+        // Call the method to test
+        parser.checkRequiredOptions();
+    }
+
+    @Test
+    public void testCheckRequiredOptions_noExceptionThrown() {
+        // Create a mock Parser object
+        Parser parser = new Parser() {
+            @Override
+            protected List<Option> getRequiredOptions() {
+                return new ArrayList<>();
+            }
+        };
+
+        // Call the method to test
+        parser.checkRequiredOptions();
+
+        // If no exception is thrown, this test passes
+        Assert.assertTrue(true);
+    }
+}
+```
+
+In this test class, we have two test methods:
+
+1. `testCheckRequiredOptions_throwsMissingOptionException`: This test method tests the case where the `checkRequiredOptions` method throws a `MissingOptionException` when required options are not present. We expect this exception to be thrown, so we use the `@Test(expected = MissingOptionException.class)` annotation.
+
+2. `testCheckRequiredOptions_noExceptionThrown`: This test method tests the case where the `checkRequiredOptions` method does not throw an exception when required options are present. We assert that `true` is returned, which means the test passes.

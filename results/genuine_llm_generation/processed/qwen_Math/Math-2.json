@@ -1,0 +1,590 @@
+{
+ "bug": "Math-2",
+ "class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 1,
+ "n_assertions": 5,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Math-2:LLM:testGetNumericalMean@1",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testGetNumericalMean",
+   "assert_id": "testGetNumericalMean@1",
+   "variant": "llm",
+   "parent": "testGetNumericalMean@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"The mean should be 4.0\", 4.0, distribution.getNumericalMean(), 0.0);",
+   "expected": "4.0",
+   "actual": "distribution.getNumericalMean()",
+   "message": "\"The mean should be 4.0\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Math-2:LLM:testGetNumericalMean@2",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testGetNumericalMean",
+   "assert_id": "testGetNumericalMean@2",
+   "variant": "llm",
+   "parent": "testGetNumericalMean@2",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"The mean should be 25.0\", 25.0, distribution.getNumericalMean(), 0.0);",
+   "expected": "25.0",
+   "actual": "distribution.getNumericalMean()",
+   "message": "\"The mean should be 25.0\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testGetNumericalMean@3",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testGetNumericalMean",
+   "assert_id": "testGetNumericalMean@3",
+   "variant": "llm",
+   "parent": "testGetNumericalMean@3",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"The mean should be 0.0\", 0.0, distribution.getNumericalMean(), 0.0);",
+   "expected": "0.0",
+   "actual": "distribution.getNumericalMean()",
+   "message": "\"The mean should be 0.0\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testGetNumericalMean@4",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testGetNumericalMean",
+   "assert_id": "testGetNumericalMean@4",
+   "variant": "llm",
+   "parent": "testGetNumericalMean@4",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"The mean should be 0.0\", 0.0, distribution.getNumericalMean(), 0.0);",
+   "expected": "0.0",
+   "actual": "distribution.getNumericalMean()",
+   "message": "\"The mean should be 0.0\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Math-2:LLM:testGetNumericalMean@5",
+   "project": "Math",
+   "bug": "Math-2",
+   "bug_num": 2,
+   "test_class": "org.apache.commons.math3.distribution.HypergeometricDistributionLLMTest",
+   "test_method": "testGetNumericalMean",
+   "assert_id": "testGetNumericalMean@5",
+   "variant": "llm",
+   "parent": "testGetNumericalMean@5",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"The mean should be 1.0\", 1.0, distribution.getNumericalMean(), 0.0);",
+   "expected": "1.0",
+   "actual": "distribution.getNumericalMean()",
+   "message": "\"The mean should be 1.0\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/math3/distribution/HypergeometricDistribution.java",
+    "class": "HypergeometricDistribution",
+    "method": "getNumericalMean",
+    "signature": "HypergeometricDistribution.getNumericalMean()",
+    "start_line": 267,
+    "end_line": 269,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}\nFor population size {@code N}, number of successes {@code m}, and sample\nsize {@code n}, the mean is {@code n * m / N}.",
+   "method_source": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }",
+   "cfg": {
+    "method": "HypergeometricDistribution.getNumericalMean()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();",
+      "start_line": 268,
+      "end_line": 268,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "268": [
+     0,
+     11,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

@@ -1,0 +1,52 @@
+Here is a JUnit 4 test class `DiscreteDistributionLLMTest` that tests the `sample` method of `DiscreteDistribution`. Note that this test assumes that `DiscreteDistribution` has a `sample()` method that returns a single random sample from the distribution.
+
+```java
+package org.apache.commons.math3.distribution;
+
+import org.apache.commons.math3.exception.NotStrictlyPositiveException;
+import org.junit.Before;
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+public class DiscreteDistributionLLMTest {
+
+    private DiscreteDistribution<Integer> distribution;
+
+    @Before
+    public void setUp() {
+        // Assume we have a DiscreteDistribution instance here
+        // This is just a placeholder, you need to provide your own DiscreteDistribution instance
+        distribution = new DiscreteDistribution<>();
+    }
+
+    @Test
+    public void testSample() throws NotStrictlyPositiveException {
+        int sampleSize = 10;
+        Integer[] samples = distribution.sample(sampleSize);
+
+        assertNotNull(samples);
+        assertEquals(sampleSize, samples.length);
+
+        for (Integer sample : samples) {
+            assertTrue(sample >= 0);  // Assuming the distribution is non-negative
+        }
+    }
+
+    @Test(expected = NotStrictlyPositiveException.class)
+    public void testSampleWithNonPositiveSize() throws NotStrictlyPositiveException {
+        int sampleSize = -1;
+        distribution.sample(sampleSize);
+    }
+}
+```
+
+This test class has two test methods:
+
+1. `testSample` tests the `sample` method with a positive sample size. It asserts that the returned array is not null, has the correct size, and that all elements are non-negative (assuming the distribution is non-negative).
+
+2. `testSampleWithNonPositiveSize` tests the `sample` method with a non-positive sample size. It expects a `NotStrictlyPositiveException` to be thrown.
+
+Please replace the `DiscreteDistribution` instance in the `setUp` method with your actual `DiscreteDistribution` instance. Also, you may need to adjust the assertions based on the specifics of your `DiscreteDistribution` implementation.

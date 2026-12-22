@@ -1,0 +1,260 @@
+{
+ "bug": "Codec-4",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 2,
+ "n_assertions": 2,
+ "status": "ok",
+ "n_instances": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Codec-4:LLM:testBase64Constructor@1",
+   "project": "Codec",
+   "bug": "Codec-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testBase64Constructor",
+   "assert_id": "testBase64Constructor@1",
+   "variant": "llm",
+   "parent": "testBase64Constructor@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(base64);",
+   "expected": "",
+   "actual": "base64",
+   "message": "",
+   "traced_from": "new Base64()",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64()",
+    "start_line": 224,
+    "end_line": 226,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in URL-unsafe mode.\n<p>\nWhen encoding the line length is 0 (no chunking), and the encoding table is STANDARD_ENCODE_TABLE.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>",
+   "method_source": "    public Base64() {\n        this(false);\n    }",
+   "cfg": {
+    "method": "Base64.Base64()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(false);",
+      "start_line": 225,
+      "end_line": 225,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "225": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "226": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Codec-4:LLM:testBase64ConstructorWithParameter@1",
+   "project": "Codec",
+   "bug": "Codec-4",
+   "bug_num": 4,
+   "test_class": "org.apache.commons.codec.binary.Base64LLMTest",
+   "test_method": "testBase64ConstructorWithParameter",
+   "assert_id": "testBase64ConstructorWithParameter@1",
+   "variant": "llm",
+   "parent": "testBase64ConstructorWithParameter@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(base64);",
+   "expected": "",
+   "actual": "base64",
+   "message": "",
+   "traced_from": "new Base64(true)",
+   "focal": {
+    "file": "org/apache/commons/codec/binary/Base64.java",
+    "class": "Base64",
+    "method": "Base64",
+    "signature": "Base64.Base64(boolean urlSafe)",
+    "start_line": 243,
+    "end_line": 245,
+    "resolution": "receiver-class"
+   },
+   "requirement": "Creates a Base64 codec used for decoding (all modes) and encoding in the given URL-safe mode.\n<p>\nWhen encoding the line length is 76, the line separator is CRLF, and the encoding table is STANDARD_ENCODE_TABLE.\n</p>\n<p>\nWhen decoding all variants are supported.\n</p>\n@param urlSafe\nif <code>true</code>, URL-safe encoding is used. In most cases this should be set to\n<code>false</code>.\n@since 1.4",
+   "method_source": "    public Base64(boolean urlSafe) {\n        this(CHUNK_SIZE, CHUNK_SEPARATOR, urlSafe);\n    }",
+   "cfg": {
+    "method": "Base64.Base64(boolean urlSafe)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "this(CHUNK_SIZE, CHUNK_SEPARATOR, urlSafe);",
+      "start_line": 244,
+      "end_line": 244,
+      "stmt_type": "explicit_constructor_invocation"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "SEQ"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 4,
+     "n_edges": 3,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 0,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "244": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "245": [
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

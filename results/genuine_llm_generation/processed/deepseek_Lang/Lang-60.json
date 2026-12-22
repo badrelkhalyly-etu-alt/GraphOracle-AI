@@ -1,0 +1,924 @@
+{
+ "bug": "Lang-60",
+ "class": "org.apache.commons.lang.text.StrBuilderLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 4,
+ "status": "ok",
+ "n_instances": 4,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-60:LLM:testContains_CharExists@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderLLMTest",
+   "test_method": "testContains_CharExists",
+   "assert_id": "testContains_CharExists@1",
+   "variant": "llm",
+   "parent": "testContains_CharExists@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertTrue",
+   "assert_text": "assertTrue(sb.contains('e'));",
+   "expected": "",
+   "actual": "sb.contains('e')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "contains",
+    "signature": "StrBuilder.contains(char ch)",
+    "start_line": 1671,
+    "end_line": 1679,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks if the string builder contains the specified char.\n@param ch  the character to find\n@return true if the builder contains the character",
+   "method_source": "    public boolean contains(char ch) {\n        char[] thisBuf = buffer;\n        for (int i = 0; i < thisBuf.length; i++) {\n            if (thisBuf[i] == ch) {\n                return true;\n            }\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "StrBuilder.contains(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "char[] thisBuf = buffer;",
+      "start_line": 1672,
+      "end_line": 1672,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < thisBuf.length)",
+      "start_line": 1673,
+      "end_line": 1677,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (thisBuf[i] == ch)",
+      "start_line": 1674,
+      "end_line": 1676,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1675,
+      "end_line": 1675,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1678,
+      "end_line": 1678,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1672": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1673": [
+     0,
+     8,
+     1,
+     1
+    ],
+    "1674": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "1675": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "1678": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-60:LLM:testContains_CharDoesNotExist@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderLLMTest",
+   "test_method": "testContains_CharDoesNotExist",
+   "assert_id": "testContains_CharDoesNotExist@1",
+   "variant": "llm",
+   "parent": "testContains_CharDoesNotExist@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(sb.contains('z'));",
+   "expected": "",
+   "actual": "sb.contains('z')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "contains",
+    "signature": "StrBuilder.contains(char ch)",
+    "start_line": 1671,
+    "end_line": 1679,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks if the string builder contains the specified char.\n@param ch  the character to find\n@return true if the builder contains the character",
+   "method_source": "    public boolean contains(char ch) {\n        char[] thisBuf = buffer;\n        for (int i = 0; i < thisBuf.length; i++) {\n            if (thisBuf[i] == ch) {\n                return true;\n            }\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "StrBuilder.contains(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "char[] thisBuf = buffer;",
+      "start_line": 1672,
+      "end_line": 1672,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < thisBuf.length)",
+      "start_line": 1673,
+      "end_line": 1677,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (thisBuf[i] == ch)",
+      "start_line": 1674,
+      "end_line": 1676,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1675,
+      "end_line": 1675,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1678,
+      "end_line": 1678,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1672": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1673": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "1674": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1675": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1678": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-60:LLM:testContains_EmptyString@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderLLMTest",
+   "test_method": "testContains_EmptyString",
+   "assert_id": "testContains_EmptyString@1",
+   "variant": "llm",
+   "parent": "testContains_EmptyString@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(sb.contains('a'));",
+   "expected": "",
+   "actual": "sb.contains('a')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "contains",
+    "signature": "StrBuilder.contains(char ch)",
+    "start_line": 1671,
+    "end_line": 1679,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks if the string builder contains the specified char.\n@param ch  the character to find\n@return true if the builder contains the character",
+   "method_source": "    public boolean contains(char ch) {\n        char[] thisBuf = buffer;\n        for (int i = 0; i < thisBuf.length; i++) {\n            if (thisBuf[i] == ch) {\n                return true;\n            }\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "StrBuilder.contains(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "char[] thisBuf = buffer;",
+      "start_line": 1672,
+      "end_line": 1672,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < thisBuf.length)",
+      "start_line": 1673,
+      "end_line": 1677,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (thisBuf[i] == ch)",
+      "start_line": 1674,
+      "end_line": 1676,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1675,
+      "end_line": 1675,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1678,
+      "end_line": 1678,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1672": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1673": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "1674": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1675": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1678": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-60:LLM:testContains_NullString@1",
+   "project": "Lang",
+   "bug": "Lang-60",
+   "bug_num": 60,
+   "test_class": "org.apache.commons.lang.text.StrBuilderLLMTest",
+   "test_method": "testContains_NullString",
+   "assert_id": "testContains_NullString@1",
+   "variant": "llm",
+   "parent": "testContains_NullString@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertFalse",
+   "assert_text": "assertFalse(sb.contains('a'));",
+   "expected": "",
+   "actual": "sb.contains('a')",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang/text/StrBuilder.java",
+    "class": "StrBuilder",
+    "method": "contains",
+    "signature": "StrBuilder.contains(char ch)",
+    "start_line": 1671,
+    "end_line": 1679,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "Checks if the string builder contains the specified char.\n@param ch  the character to find\n@return true if the builder contains the character",
+   "method_source": "    public boolean contains(char ch) {\n        char[] thisBuf = buffer;\n        for (int i = 0; i < thisBuf.length; i++) {\n            if (thisBuf[i] == ch) {\n                return true;\n            }\n        }\n        return false;\n    }",
+   "cfg": {
+    "method": "StrBuilder.contains(char ch)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "char[] thisBuf = buffer;",
+      "start_line": 1672,
+      "end_line": 1672,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "STMT",
+      "label": "init: int i = 0;",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 5,
+      "kind": "LOOP",
+      "label": "for (i < thisBuf.length)",
+      "start_line": 1673,
+      "end_line": 1677,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 1673,
+      "end_line": 1673,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 7,
+      "kind": "COND",
+      "label": "if (thisBuf[i] == ch)",
+      "start_line": 1674,
+      "end_line": 1676,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 8,
+      "kind": "RETURN",
+      "label": "return true;",
+      "start_line": 1675,
+      "end_line": 1675,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 9,
+      "kind": "RETURN",
+      "label": "return false;",
+      "start_line": 1678,
+      "end_line": 1678,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 5,
+      "kind": "BACK"
+     },
+     {
+      "src": 5,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "TRUE"
+     },
+     {
+      "src": 8,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 7,
+      "dst": 6,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 9,
+      "kind": "FALSE"
+     },
+     {
+      "src": 9,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 10,
+     "n_edges": 11,
+     "cyclomatic_graph": 3,
+     "cyclomatic_decisions": 3,
+     "n_predicates": 2,
+     "n_loops": 1,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 1,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "1672": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "1673": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "1674": [
+     0,
+     5,
+     1,
+     1
+    ],
+    "1675": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "1678": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

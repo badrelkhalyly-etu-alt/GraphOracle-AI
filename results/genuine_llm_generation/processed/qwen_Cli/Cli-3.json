@@ -1,0 +1,902 @@
+{
+ "bug": "Cli-3",
+ "class": "org.apache.commons.cli.TypeHandlerLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 5,
+ "n_assertions": 9,
+ "status": "ok",
+ "n_instances": 5,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 4,
+  "unresolved_focal_outcome_on_fixed": {
+   "P": 4
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Cli-3:LLM:testCreateNumberWithInteger@1",
+   "project": "Cli",
+   "bug": "Cli-3",
+   "bug_num": 3,
+   "test_class": "org.apache.commons.cli.TypeHandlerLLMTest",
+   "test_method": "testCreateNumberWithInteger",
+   "assert_id": "testCreateNumberWithInteger@1",
+   "variant": "llm",
+   "parent": "testCreateNumberWithInteger@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "TypeHandler.createNumber(\"123\")",
+   "focal": {
+    "file": "org/apache/commons/cli/TypeHandler.java",
+    "class": "TypeHandler",
+    "method": "createNumber",
+    "signature": "TypeHandler.createNumber(String str)",
+    "start_line": 157,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Create a number from a String. If a . is present, it creates a\nDouble, otherwise a Long. </p>\n@param str the value\n@return the number represented by <code>str</code>, if <code>str</code>\nis not a number, null is returned.",
+   "method_source": "    public static Number createNumber(String str)\n    {\n        try\n        {\n            return org.apache.commons.lang.math.NumberUtils.createNumber(str);\n        }\n        catch (NumberFormatException nfe)\n        {\n            System.err.println(nfe.getMessage());\n        }\n\n        return null;\n    }",
+   "cfg": {
+    "method": "TypeHandler.createNumber(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 163,
+      "end_line": 166,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return org.apache.commons.lang.math.NumberUtils.createNumber(str);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "System.err.println(nfe.getMessage());",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "161": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "163": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "165": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "168": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-3:LLM:testCreateNumberWithDouble@1",
+   "project": "Cli",
+   "bug": "Cli-3",
+   "bug_num": 3,
+   "test_class": "org.apache.commons.cli.TypeHandlerLLMTest",
+   "test_method": "testCreateNumberWithDouble",
+   "assert_id": "testCreateNumberWithDouble@1",
+   "variant": "llm",
+   "parent": "testCreateNumberWithDouble@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNotNull",
+   "assert_text": "assertNotNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "TypeHandler.createNumber(\"123.45\")",
+   "focal": {
+    "file": "org/apache/commons/cli/TypeHandler.java",
+    "class": "TypeHandler",
+    "method": "createNumber",
+    "signature": "TypeHandler.createNumber(String str)",
+    "start_line": 157,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Create a number from a String. If a . is present, it creates a\nDouble, otherwise a Long. </p>\n@param str the value\n@return the number represented by <code>str</code>, if <code>str</code>\nis not a number, null is returned.",
+   "method_source": "    public static Number createNumber(String str)\n    {\n        try\n        {\n            return org.apache.commons.lang.math.NumberUtils.createNumber(str);\n        }\n        catch (NumberFormatException nfe)\n        {\n            System.err.println(nfe.getMessage());\n        }\n\n        return null;\n    }",
+   "cfg": {
+    "method": "TypeHandler.createNumber(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 163,
+      "end_line": 166,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return org.apache.commons.lang.math.NumberUtils.createNumber(str);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "System.err.println(nfe.getMessage());",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "161": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "163": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "165": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "168": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-3:LLM:testCreateNumberWithInvalidInput@1",
+   "project": "Cli",
+   "bug": "Cli-3",
+   "bug_num": 3,
+   "test_class": "org.apache.commons.cli.TypeHandlerLLMTest",
+   "test_method": "testCreateNumberWithInvalidInput",
+   "assert_id": "testCreateNumberWithInvalidInput@1",
+   "variant": "llm",
+   "parent": "testCreateNumberWithInvalidInput@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "TypeHandler.createNumber(\"abc\")",
+   "focal": {
+    "file": "org/apache/commons/cli/TypeHandler.java",
+    "class": "TypeHandler",
+    "method": "createNumber",
+    "signature": "TypeHandler.createNumber(String str)",
+    "start_line": 157,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Create a number from a String. If a . is present, it creates a\nDouble, otherwise a Long. </p>\n@param str the value\n@return the number represented by <code>str</code>, if <code>str</code>\nis not a number, null is returned.",
+   "method_source": "    public static Number createNumber(String str)\n    {\n        try\n        {\n            return org.apache.commons.lang.math.NumberUtils.createNumber(str);\n        }\n        catch (NumberFormatException nfe)\n        {\n            System.err.println(nfe.getMessage());\n        }\n\n        return null;\n    }",
+   "cfg": {
+    "method": "TypeHandler.createNumber(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 163,
+      "end_line": 166,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return org.apache.commons.lang.math.NumberUtils.createNumber(str);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "System.err.println(nfe.getMessage());",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "161": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "165": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "168": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-3:LLM:testCreateNumberWithEmptyString@1",
+   "project": "Cli",
+   "bug": "Cli-3",
+   "bug_num": 3,
+   "test_class": "org.apache.commons.cli.TypeHandlerLLMTest",
+   "test_method": "testCreateNumberWithEmptyString",
+   "assert_id": "testCreateNumberWithEmptyString@1",
+   "variant": "llm",
+   "parent": "testCreateNumberWithEmptyString@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "TypeHandler.createNumber(\"\")",
+   "focal": {
+    "file": "org/apache/commons/cli/TypeHandler.java",
+    "class": "TypeHandler",
+    "method": "createNumber",
+    "signature": "TypeHandler.createNumber(String str)",
+    "start_line": 157,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Create a number from a String. If a . is present, it creates a\nDouble, otherwise a Long. </p>\n@param str the value\n@return the number represented by <code>str</code>, if <code>str</code>\nis not a number, null is returned.",
+   "method_source": "    public static Number createNumber(String str)\n    {\n        try\n        {\n            return org.apache.commons.lang.math.NumberUtils.createNumber(str);\n        }\n        catch (NumberFormatException nfe)\n        {\n            System.err.println(nfe.getMessage());\n        }\n\n        return null;\n    }",
+   "cfg": {
+    "method": "TypeHandler.createNumber(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 163,
+      "end_line": 166,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return org.apache.commons.lang.math.NumberUtils.createNumber(str);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "System.err.println(nfe.getMessage());",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "161": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "165": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "168": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-3:LLM:testCreateNumberWithWhitespace@1",
+   "project": "Cli",
+   "bug": "Cli-3",
+   "bug_num": 3,
+   "test_class": "org.apache.commons.cli.TypeHandlerLLMTest",
+   "test_method": "testCreateNumberWithWhitespace",
+   "assert_id": "testCreateNumberWithWhitespace@1",
+   "variant": "llm",
+   "parent": "testCreateNumberWithWhitespace@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "TypeHandler.createNumber(\"   \")",
+   "focal": {
+    "file": "org/apache/commons/cli/TypeHandler.java",
+    "class": "TypeHandler",
+    "method": "createNumber",
+    "signature": "TypeHandler.createNumber(String str)",
+    "start_line": 157,
+    "end_line": 169,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Create a number from a String. If a . is present, it creates a\nDouble, otherwise a Long. </p>\n@param str the value\n@return the number represented by <code>str</code>, if <code>str</code>\nis not a number, null is returned.",
+   "method_source": "    public static Number createNumber(String str)\n    {\n        try\n        {\n            return org.apache.commons.lang.math.NumberUtils.createNumber(str);\n        }\n        catch (NumberFormatException nfe)\n        {\n            System.err.println(nfe.getMessage());\n        }\n\n        return null;\n    }",
+   "cfg": {
+    "method": "TypeHandler.createNumber(String str)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 163,
+      "end_line": 166,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return org.apache.commons.lang.math.NumberUtils.createNumber(str);",
+      "start_line": 161,
+      "end_line": 161,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "System.err.println(nfe.getMessage());",
+      "start_line": 165,
+      "end_line": 165,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 6,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 168,
+      "end_line": 168,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 3,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "SEQ"
+     },
+     {
+      "src": 5,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 7,
+     "n_edges": 7,
+     "cyclomatic_graph": 2,
+     "cyclomatic_decisions": 2,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 2,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 2,
+     "n_back_edges": 0,
+     "max_nesting": 4,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "161": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "163": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "165": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "168": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

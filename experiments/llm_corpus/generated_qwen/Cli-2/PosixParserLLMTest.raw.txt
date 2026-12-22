@@ -1,0 +1,87 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.Assert.*;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.Before;
+import org.junit.Test;
+
+public class PosixParserLLMTest {
+
+    private PosixParser parser;
+    private List<String> tokens;
+    private Options options;
+
+    @Before
+    public void setUp() {
+        parser = new PosixParser();
+        tokens = new ArrayList<>();
+        options = new Options();
+    }
+
+    @Test
+    public void testBurstTokenWithExistingOptionAndArgument() {
+        options.addOption("a", "optionA", true, "Description A");
+        parser.burstToken("-avalue", false);
+        assertEquals(2, tokens.size());
+        assertEquals("-a", tokens.get(0));
+        assertEquals("value", tokens.get(1));
+    }
+
+    @Test
+    public void testBurstTokenWithNonExistingOptionAndStopAtNonOption() {
+        parser.burstToken("-xvalue", true);
+        assertEquals(3, tokens.size());
+        assertEquals("--", tokens.get(0));
+        assertEquals("-xvalue", tokens.get(1));
+    }
+
+    @Test
+    public void testBurstTokenWithNonExistingOptionAndNoStopAtNonOption() {
+        parser.burstToken("-xvalue", false);
+        assertEquals(2, tokens.size());
+        assertEquals("-x", tokens.get(0));
+        assertEquals("value", tokens.get(1));
+    }
+
+    @Test
+    public void testBurstTokenWithMultipleOptions() {
+        options.addOption("a", "optionA", false, "Description A");
+        options.addOption("b", "optionB", false, "Description B");
+        parser.burstToken("-ab", false);
+        assertEquals(2, tokens.size());
+        assertEquals("-a", tokens.get(0));
+        assertEquals("-b", tokens.get(1));
+    }
+
+    @Test
+    public void testBurstTokenWithSingleCharacterOption() {
+        options.addOption("a", "optionA", false, "Description A");
+        parser.burstToken("-a", false);
+        assertEquals(1, tokens.size());
+        assertEquals("-a", tokens.get(0));
+    }
+
+    @Test
+    public void testBurstTokenWithEmptyString() {
+        parser.burstToken("", false);
+        assertTrue(tokens.isEmpty());
+    }
+
+    @Test
+    public void testBurstTokenWithLeadingDash() {
+        parser.burstToken("-", false);
+        assertTrue(tokens.isEmpty());
+    }
+
+    @Test
+    public void testBurstTokenWithNonOptionCharacter() {
+        parser.burstToken("-x", false);
+        assertEquals(1, tokens.size());
+        assertEquals("-x", tokens.get(0));
+    }
+}
+```
+
+This JUnit 4 test class `PosixParserLLMTest` tests the `burstToken` method of the `PosixParser` class from the Apache Commons CLI library. It includes various test cases to ensure that the method behaves correctly under different scenarios, such as when an option exists with or without an argument, when a non-existing option is encountered, and when handling multiple options. Each test method contains specific assertions to validate the output against the expected behavior described in the method's documentation.

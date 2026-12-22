@@ -1,0 +1,2384 @@
+{
+ "bug": "Lang-20",
+ "class": "org.apache.commons.lang3.StringUtilsLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 6,
+ "n_assertions": 6,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-20:LLM:testJoinWithNullArray@1",
+   "project": "Lang",
+   "bug": "Lang-20",
+   "bug_num": 20,
+   "test_class": "org.apache.commons.lang3.StringUtilsLLMTest",
+   "test_method": "testJoinWithNullArray",
+   "assert_id": "testJoinWithNullArray@1",
+   "variant": "llm",
+   "parent": "testJoinWithNullArray@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(result);",
+   "expected": "",
+   "actual": "result",
+   "message": "",
+   "traced_from": "StringUtils.join(null, ';', 0, 0)",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "join",
+    "signature": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "start_line": 3289,
+    "end_line": 3309,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Joins the elements of the provided array into a single String\ncontaining the provided list of elements.</p>\n<p>No delimiter is added before or after the list.\nNull objects or empty strings within the array are represented by\nempty strings.</p>\n<pre>\nStringUtils.join(null, *)               = null\nStringUtils.join([], *)                 = \"\"\nStringUtils.join([null], *)             = \"\"\nStringUtils.join([\"a\", \"b\", \"c\"], ';')  = \"a;b;c\"\nStringUtils.join([\"a\", \"b\", \"c\"], null) = \"abc\"\nStringUtils.join([null, \"\", \"a\"], ';')  = \";;a\"\n</pre>\n@param array  the array of values to join together, may be null\n@param separator  the separator character to use\n@param startIndex the first index to start joining from.  It is\nan error to pass in an end index past the end of the array\n@param endIndex the index to stop joining from (exclusive). It is\nan error to pass in an end index past the end of the array\n@return the joined String, {@code null} if null array input\n@since 2.0",
+   "method_source": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }",
+   "cfg": {
+    "method": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 3290,
+      "end_line": 3292,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 3291,
+      "end_line": 3291,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int noOfItems = (endIndex - startIndex);",
+      "start_line": 3293,
+      "end_line": 3293,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (noOfItems <= 0)",
+      "start_line": 3294,
+      "end_line": 3296,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return EMPTY;",
+      "start_line": 3295,
+      "end_line": 3295,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startInde...",
+      "start_line": 3298,
+      "end_line": 3298,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "init: int i = startIndex;",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "for (i < endIndex)",
+      "start_line": 3300,
+      "end_line": 3307,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (i > startIndex)",
+      "start_line": 3301,
+      "end_line": 3303,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "buf.append(separator);",
+      "start_line": 3302,
+      "end_line": 3302,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (array[i] != null)",
+      "start_line": 3304,
+      "end_line": 3306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "buf.append(array[i]);",
+      "start_line": 3305,
+      "end_line": 3305,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return buf.toString();",
+      "start_line": 3308,
+      "end_line": 3308,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 25,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3290": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3291": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "3293": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "3294": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "3295": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3298": [
+     17,
+     0,
+     2,
+     0
+    ],
+    "3300": [
+     7,
+     0,
+     2,
+     0
+    ],
+    "3301": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "3302": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "3304": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "3305": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "3308": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-20:LLM:testJoinWithEmptyArray@1",
+   "project": "Lang",
+   "bug": "Lang-20",
+   "bug_num": 20,
+   "test_class": "org.apache.commons.lang3.StringUtilsLLMTest",
+   "test_method": "testJoinWithEmptyArray",
+   "assert_id": "testJoinWithEmptyArray@1",
+   "variant": "llm",
+   "parent": "testJoinWithEmptyArray@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"\", result);",
+   "expected": "\"\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "StringUtils.join(new Object[0], ';', 0, 0)",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "join",
+    "signature": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "start_line": 3289,
+    "end_line": 3309,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Joins the elements of the provided array into a single String\ncontaining the provided list of elements.</p>\n<p>No delimiter is added before or after the list.\nNull objects or empty strings within the array are represented by\nempty strings.</p>\n<pre>\nStringUtils.join(null, *)               = null\nStringUtils.join([], *)                 = \"\"\nStringUtils.join([null], *)             = \"\"\nStringUtils.join([\"a\", \"b\", \"c\"], ';')  = \"a;b;c\"\nStringUtils.join([\"a\", \"b\", \"c\"], null) = \"abc\"\nStringUtils.join([null, \"\", \"a\"], ';')  = \";;a\"\n</pre>\n@param array  the array of values to join together, may be null\n@param separator  the separator character to use\n@param startIndex the first index to start joining from.  It is\nan error to pass in an end index past the end of the array\n@param endIndex the index to stop joining from (exclusive). It is\nan error to pass in an end index past the end of the array\n@return the joined String, {@code null} if null array input\n@since 2.0",
+   "method_source": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }",
+   "cfg": {
+    "method": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 3290,
+      "end_line": 3292,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 3291,
+      "end_line": 3291,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int noOfItems = (endIndex - startIndex);",
+      "start_line": 3293,
+      "end_line": 3293,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (noOfItems <= 0)",
+      "start_line": 3294,
+      "end_line": 3296,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return EMPTY;",
+      "start_line": 3295,
+      "end_line": 3295,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startInde...",
+      "start_line": 3298,
+      "end_line": 3298,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "init: int i = startIndex;",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "for (i < endIndex)",
+      "start_line": 3300,
+      "end_line": 3307,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (i > startIndex)",
+      "start_line": 3301,
+      "end_line": 3303,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "buf.append(separator);",
+      "start_line": 3302,
+      "end_line": 3302,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (array[i] != null)",
+      "start_line": 3304,
+      "end_line": 3306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "buf.append(array[i]);",
+      "start_line": 3305,
+      "end_line": 3305,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return buf.toString();",
+      "start_line": 3308,
+      "end_line": 3308,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 25,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3290": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3291": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3293": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3294": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3295": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "3298": [
+     17,
+     0,
+     2,
+     0
+    ],
+    "3300": [
+     7,
+     0,
+     2,
+     0
+    ],
+    "3301": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "3302": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "3304": [
+     4,
+     0,
+     2,
+     0
+    ],
+    "3305": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "3308": [
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-20:LLM:testJoinWithNullElementsInArray@1",
+   "project": "Lang",
+   "bug": "Lang-20",
+   "bug_num": 20,
+   "test_class": "org.apache.commons.lang3.StringUtilsLLMTest",
+   "test_method": "testJoinWithNullElementsInArray",
+   "assert_id": "testJoinWithNullElementsInArray@1",
+   "variant": "llm",
+   "parent": "testJoinWithNullElementsInArray@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\";\", result);",
+   "expected": "\";\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "StringUtils.join(new Object[] {null, null}, ';', 0, 2)",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "join",
+    "signature": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "start_line": 3289,
+    "end_line": 3309,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Joins the elements of the provided array into a single String\ncontaining the provided list of elements.</p>\n<p>No delimiter is added before or after the list.\nNull objects or empty strings within the array are represented by\nempty strings.</p>\n<pre>\nStringUtils.join(null, *)               = null\nStringUtils.join([], *)                 = \"\"\nStringUtils.join([null], *)             = \"\"\nStringUtils.join([\"a\", \"b\", \"c\"], ';')  = \"a;b;c\"\nStringUtils.join([\"a\", \"b\", \"c\"], null) = \"abc\"\nStringUtils.join([null, \"\", \"a\"], ';')  = \";;a\"\n</pre>\n@param array  the array of values to join together, may be null\n@param separator  the separator character to use\n@param startIndex the first index to start joining from.  It is\nan error to pass in an end index past the end of the array\n@param endIndex the index to stop joining from (exclusive). It is\nan error to pass in an end index past the end of the array\n@return the joined String, {@code null} if null array input\n@since 2.0",
+   "method_source": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }",
+   "cfg": {
+    "method": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 3290,
+      "end_line": 3292,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 3291,
+      "end_line": 3291,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int noOfItems = (endIndex - startIndex);",
+      "start_line": 3293,
+      "end_line": 3293,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (noOfItems <= 0)",
+      "start_line": 3294,
+      "end_line": 3296,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return EMPTY;",
+      "start_line": 3295,
+      "end_line": 3295,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startInde...",
+      "start_line": 3298,
+      "end_line": 3298,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "init: int i = startIndex;",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "for (i < endIndex)",
+      "start_line": 3300,
+      "end_line": 3307,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (i > startIndex)",
+      "start_line": 3301,
+      "end_line": 3303,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "buf.append(separator);",
+      "start_line": 3302,
+      "end_line": 3302,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (array[i] != null)",
+      "start_line": 3304,
+      "end_line": 3306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "buf.append(array[i]);",
+      "start_line": 3305,
+      "end_line": 3305,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return buf.toString();",
+      "start_line": 3308,
+      "end_line": 3308,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 25,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3290": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3291": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3293": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3294": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3295": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3298": [
+     5,
+     12,
+     1,
+     1
+    ],
+    "3300": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "3301": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "3302": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3304": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "3305": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "3308": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-20:LLM:testJoinWithEmptyStringsInArray@1",
+   "project": "Lang",
+   "bug": "Lang-20",
+   "bug_num": 20,
+   "test_class": "org.apache.commons.lang3.StringUtilsLLMTest",
+   "test_method": "testJoinWithEmptyStringsInArray",
+   "assert_id": "testJoinWithEmptyStringsInArray@1",
+   "variant": "llm",
+   "parent": "testJoinWithEmptyStringsInArray@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\";\", result);",
+   "expected": "\";\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "StringUtils.join(new Object[] {\"\", \"\"}, ';', 0, 2)",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "join",
+    "signature": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "start_line": 3289,
+    "end_line": 3309,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Joins the elements of the provided array into a single String\ncontaining the provided list of elements.</p>\n<p>No delimiter is added before or after the list.\nNull objects or empty strings within the array are represented by\nempty strings.</p>\n<pre>\nStringUtils.join(null, *)               = null\nStringUtils.join([], *)                 = \"\"\nStringUtils.join([null], *)             = \"\"\nStringUtils.join([\"a\", \"b\", \"c\"], ';')  = \"a;b;c\"\nStringUtils.join([\"a\", \"b\", \"c\"], null) = \"abc\"\nStringUtils.join([null, \"\", \"a\"], ';')  = \";;a\"\n</pre>\n@param array  the array of values to join together, may be null\n@param separator  the separator character to use\n@param startIndex the first index to start joining from.  It is\nan error to pass in an end index past the end of the array\n@param endIndex the index to stop joining from (exclusive). It is\nan error to pass in an end index past the end of the array\n@return the joined String, {@code null} if null array input\n@since 2.0",
+   "method_source": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }",
+   "cfg": {
+    "method": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 3290,
+      "end_line": 3292,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 3291,
+      "end_line": 3291,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int noOfItems = (endIndex - startIndex);",
+      "start_line": 3293,
+      "end_line": 3293,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (noOfItems <= 0)",
+      "start_line": 3294,
+      "end_line": 3296,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return EMPTY;",
+      "start_line": 3295,
+      "end_line": 3295,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startInde...",
+      "start_line": 3298,
+      "end_line": 3298,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "init: int i = startIndex;",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "for (i < endIndex)",
+      "start_line": 3300,
+      "end_line": 3307,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (i > startIndex)",
+      "start_line": 3301,
+      "end_line": 3303,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "buf.append(separator);",
+      "start_line": 3302,
+      "end_line": 3302,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (array[i] != null)",
+      "start_line": 3304,
+      "end_line": 3306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "buf.append(array[i]);",
+      "start_line": 3305,
+      "end_line": 3305,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return buf.toString();",
+      "start_line": 3308,
+      "end_line": 3308,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 25,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3290": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3291": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3293": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3294": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3295": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3298": [
+     2,
+     15,
+     1,
+     1
+    ],
+    "3300": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "3301": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "3302": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3304": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "3305": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "3308": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-20:LLM:testJoinWithNormalArray@1",
+   "project": "Lang",
+   "bug": "Lang-20",
+   "bug_num": 20,
+   "test_class": "org.apache.commons.lang3.StringUtilsLLMTest",
+   "test_method": "testJoinWithNormalArray",
+   "assert_id": "testJoinWithNormalArray@1",
+   "variant": "llm",
+   "parent": "testJoinWithNormalArray@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"a;b;c\", result);",
+   "expected": "\"a;b;c\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "StringUtils.join(new Object[] {\"a\", \"b\", \"c\"}, ';', 0, 3)",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "join",
+    "signature": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "start_line": 3289,
+    "end_line": 3309,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Joins the elements of the provided array into a single String\ncontaining the provided list of elements.</p>\n<p>No delimiter is added before or after the list.\nNull objects or empty strings within the array are represented by\nempty strings.</p>\n<pre>\nStringUtils.join(null, *)               = null\nStringUtils.join([], *)                 = \"\"\nStringUtils.join([null], *)             = \"\"\nStringUtils.join([\"a\", \"b\", \"c\"], ';')  = \"a;b;c\"\nStringUtils.join([\"a\", \"b\", \"c\"], null) = \"abc\"\nStringUtils.join([null, \"\", \"a\"], ';')  = \";;a\"\n</pre>\n@param array  the array of values to join together, may be null\n@param separator  the separator character to use\n@param startIndex the first index to start joining from.  It is\nan error to pass in an end index past the end of the array\n@param endIndex the index to stop joining from (exclusive). It is\nan error to pass in an end index past the end of the array\n@return the joined String, {@code null} if null array input\n@since 2.0",
+   "method_source": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }",
+   "cfg": {
+    "method": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 3290,
+      "end_line": 3292,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 3291,
+      "end_line": 3291,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int noOfItems = (endIndex - startIndex);",
+      "start_line": 3293,
+      "end_line": 3293,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (noOfItems <= 0)",
+      "start_line": 3294,
+      "end_line": 3296,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return EMPTY;",
+      "start_line": 3295,
+      "end_line": 3295,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startInde...",
+      "start_line": 3298,
+      "end_line": 3298,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "init: int i = startIndex;",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "for (i < endIndex)",
+      "start_line": 3300,
+      "end_line": 3307,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (i > startIndex)",
+      "start_line": 3301,
+      "end_line": 3303,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "buf.append(separator);",
+      "start_line": 3302,
+      "end_line": 3302,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (array[i] != null)",
+      "start_line": 3304,
+      "end_line": 3306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "buf.append(array[i]);",
+      "start_line": 3305,
+      "end_line": 3305,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return buf.toString();",
+      "start_line": 3308,
+      "end_line": 3308,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 25,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3290": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3291": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3293": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3294": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3295": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3298": [
+     2,
+     15,
+     1,
+     1
+    ],
+    "3300": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "3301": [
+     0,
+     3,
+     0,
+     2
+    ],
+    "3302": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3304": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "3305": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "3308": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-20:LLM:testJoinWithStartAndEndIndex@1",
+   "project": "Lang",
+   "bug": "Lang-20",
+   "bug_num": 20,
+   "test_class": "org.apache.commons.lang3.StringUtilsLLMTest",
+   "test_method": "testJoinWithStartAndEndIndex",
+   "assert_id": "testJoinWithStartAndEndIndex@1",
+   "variant": "llm",
+   "parent": "testJoinWithStartAndEndIndex@1",
+   "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"b\", result);",
+   "expected": "\"b\"",
+   "actual": "result",
+   "message": "",
+   "traced_from": "StringUtils.join(new Object[] {\"a\", \"b\", \"c\"}, ';', 1, 2)",
+   "focal": {
+    "file": "org/apache/commons/lang3/StringUtils.java",
+    "class": "StringUtils",
+    "method": "join",
+    "signature": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "start_line": 3289,
+    "end_line": 3309,
+    "resolution": "receiver-class"
+   },
+   "requirement": "<p>Joins the elements of the provided array into a single String\ncontaining the provided list of elements.</p>\n<p>No delimiter is added before or after the list.\nNull objects or empty strings within the array are represented by\nempty strings.</p>\n<pre>\nStringUtils.join(null, *)               = null\nStringUtils.join([], *)                 = \"\"\nStringUtils.join([null], *)             = \"\"\nStringUtils.join([\"a\", \"b\", \"c\"], ';')  = \"a;b;c\"\nStringUtils.join([\"a\", \"b\", \"c\"], null) = \"abc\"\nStringUtils.join([null, \"\", \"a\"], ';')  = \";;a\"\n</pre>\n@param array  the array of values to join together, may be null\n@param separator  the separator character to use\n@param startIndex the first index to start joining from.  It is\nan error to pass in an end index past the end of the array\n@param endIndex the index to stop joining from (exclusive). It is\nan error to pass in an end index past the end of the array\n@return the joined String, {@code null} if null array input\n@since 2.0",
+   "method_source": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }",
+   "cfg": {
+    "method": "StringUtils.join(Object[] array, char separator, int startIndex, int endIndex)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "COND",
+      "label": "if (array == null)",
+      "start_line": 3290,
+      "end_line": 3292,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 4,
+      "kind": "RETURN",
+      "label": "return null;",
+      "start_line": 3291,
+      "end_line": 3291,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int noOfItems = (endIndex - startIndex);",
+      "start_line": 3293,
+      "end_line": 3293,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "COND",
+      "label": "if (noOfItems <= 0)",
+      "start_line": 3294,
+      "end_line": 3296,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 7,
+      "kind": "RETURN",
+      "label": "return EMPTY;",
+      "start_line": 3295,
+      "end_line": 3295,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 8,
+      "kind": "STMT",
+      "label": "StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startInde...",
+      "start_line": 3298,
+      "end_line": 3298,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "init: int i = startIndex;",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 10,
+      "kind": "LOOP",
+      "label": "for (i < endIndex)",
+      "start_line": 3300,
+      "end_line": 3307,
+      "stmt_type": "for_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "update: i++",
+      "start_line": 3300,
+      "end_line": 3300,
+      "stmt_type": "update_expression"
+     },
+     {
+      "id": 12,
+      "kind": "COND",
+      "label": "if (i > startIndex)",
+      "start_line": 3301,
+      "end_line": 3303,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "buf.append(separator);",
+      "start_line": 3302,
+      "end_line": 3302,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "COND",
+      "label": "if (array[i] != null)",
+      "start_line": 3304,
+      "end_line": 3306,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 15,
+      "kind": "STMT",
+      "label": "buf.append(array[i]);",
+      "start_line": 3305,
+      "end_line": 3305,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 16,
+      "kind": "RETURN",
+      "label": "return buf.toString();",
+      "start_line": 3308,
+      "end_line": 3308,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "TRUE"
+     },
+     {
+      "src": 4,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 3,
+      "dst": 5,
+      "kind": "FALSE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "TRUE"
+     },
+     {
+      "src": 7,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 6,
+      "dst": 8,
+      "kind": "FALSE"
+     },
+     {
+      "src": 8,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "SEQ"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 11,
+      "dst": 10,
+      "kind": "BACK"
+     },
+     {
+      "src": 10,
+      "dst": 12,
+      "kind": "TRUE"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 13,
+      "dst": 14,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 14,
+      "dst": 15,
+      "kind": "TRUE"
+     },
+     {
+      "src": 15,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 14,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 10,
+      "dst": 16,
+      "kind": "FALSE"
+     },
+     {
+      "src": 16,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 17,
+     "n_edges": 25,
+     "cyclomatic_graph": 10,
+     "cyclomatic_decisions": 7,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 5,
+     "n_back_edges": 1,
+     "max_nesting": 6,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "3290": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3291": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3293": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "3294": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "3295": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "3298": [
+     2,
+     15,
+     1,
+     1
+    ],
+    "3300": [
+     0,
+     7,
+     0,
+     2
+    ],
+    "3301": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "3302": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "3304": [
+     0,
+     4,
+     1,
+     1
+    ],
+    "3305": [
+     0,
+     6,
+     0,
+     0
+    ],
+    "3308": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

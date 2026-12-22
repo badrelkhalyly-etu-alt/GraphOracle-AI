@@ -1,0 +1,54 @@
+Here is a JUnit 4 test class `OptionGroupLLMTest` that tests the `setSelected` method of `OptionGroup` class:
+
+```java
+package org.apache.commons.cli;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class OptionGroupLLMTest {
+
+    @Test
+    public void testSetSelected_NullOption() {
+        OptionGroup optionGroup = new OptionGroup();
+        optionGroup.setSelected(null);
+        assertNull(optionGroup.getSelected());
+    }
+
+    @Test
+    public void testSetSelected_FirstOption() {
+        OptionGroup optionGroup = new OptionGroup();
+        Option option = new Option("o", "option");
+        optionGroup.setSelected(option);
+        assertEquals("o", optionGroup.getSelected());
+    }
+
+    @Test
+    public void testSetSelected_SameOption() {
+        OptionGroup optionGroup = new OptionGroup();
+        Option option = new Option("o", "option");
+        optionGroup.setSelected(option);
+        optionGroup.setSelected(option);
+        assertEquals("o", optionGroup.getSelected());
+    }
+
+    @Test(expected = AlreadySelectedException.class)
+    public void testSetSelected_DifferentOption() {
+        OptionGroup optionGroup = new OptionGroup();
+        Option option1 = new Option("o1", "option1");
+        Option option2 = new Option("o2", "option2");
+        optionGroup.setSelected(option1);
+        optionGroup.setSelected(option2);
+    }
+}
+```
+
+This test class contains four test methods:
+
+1. `testSetSelected_NullOption` tests the case where `null` is passed to the `setSelected` method. The expected result is that the `selected` field of the `OptionGroup` instance is `null`.
+
+2. `testSetSelected_FirstOption` tests the case where the first option is selected. The expected result is that the `selected` field of the `OptionGroup` instance is the option's opt string.
+
+3. `testSetSelected_SameOption` tests the case where the same option is selected twice. The expected result is that the `selected` field of the `OptionGroup` instance is the option's opt string.
+
+4. `testSetSelected_DifferentOption` tests the case where a different option is selected after an initial option. The expected result is that an `AlreadySelectedException` is thrown.

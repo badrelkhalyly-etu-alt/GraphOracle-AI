@@ -1,0 +1,34 @@
+Here is a JUnit 4 test class `Base64LLMTest` that tests the `decode` method of `Base64` class. This test class is in the `org.apache.commons.codec.binary` package.
+
+```java
+import org.apache.commons.codec.binary.Base64;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class Base64LLMTest {
+
+    @Test
+    public void testDecode() {
+        Base64 base64 = new Base64();
+        byte[] in = "QmFzZTY0QmFzZTY0QmFzZTY0QmFzZTY0QmFzZTY0".getBytes();
+        byte[] expected = "Base64Base64Base64Base64".getBytes();
+        byte[] buffer = new byte[expected.length];
+        int inPos = 0;
+        int inAvail = in.length;
+
+        // Call the decode method twice to handle both normal data and EOF
+        base64.decode(in, inPos, inAvail);
+        inAvail = -1;
+        base64.decode(in, inPos, inAvail);
+
+        // Check the decoded data
+        assertArrayEquals(expected, buffer);
+    }
+}
+```
+
+In this test, we create a `Base64` object and a byte array `in` that contains the base64 encoded string "QmFzZTY0QmFzZTY0QmFzZTY0QmFzZTY0QmFzZTY0". We also create a `buffer` array to store the decoded data and set `inPos` and `inAvail` to 0 and the length of `in` respectively.
+
+We then call the `decode` method twice. The first call is with `inAvail` set to the length of `in`, which is the normal data. The second call is with `inAvail` set to -1, which simulates the EOF condition.
+
+Finally, we use `assertArrayEquals` to check if the decoded data matches the expected data.

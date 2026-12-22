@@ -1,0 +1,11 @@
+{
+ "bug": "Math-3",
+ "class": "org.apache.commons.math3.util.MathArraysLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Math-3/raw_buggy/org/apache/commons/math3/util/MathArraysLLMTest.java:10: error: cannot find symbol\n    @Test(expected = DimensionMismatchException.class)\n                     ^\n  symbol:   class DimensionMismatchException\n  location: class MathArraysLLMTest\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Math-3/raw_fixed/org/apache/commons/math3/util/MathArraysLLMTest.java:10: error: cannot find symbol\n    @Test(expected = DimensionMismatchException.class)\n                     ^\n  symbol:   class DimensionMismatchException\n  location: class MathArraysLLMTest\n1 error\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

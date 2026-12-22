@@ -1,0 +1,40 @@
+Here is a JUnit 4 test class `HelpFormatterLLMTest` that tests the `appendOption` method:
+
+```java
+package org.apache.commons.cli;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class HelpFormatterLLMTest {
+
+    @Test
+    public void testAppendOption() {
+        StringBuffer buff = new StringBuffer();
+        Option option = new Option("o", "option", true, "option description");
+
+        // Test with required option
+        HelpFormatter.appendOption(buff, option, true);
+        assertEquals("[-o <option>]", buff.toString());
+        buff.setLength(0); // reset buffer
+
+        // Test with optional option
+        HelpFormatter.appendOption(buff, option, false);
+        assertEquals("[-o <option>]", buff.toString());
+        buff.setLength(0); // reset buffer
+
+        // Test with option without argument
+        Option optionWithoutArg = new Option("o", "option");
+        HelpFormatter.appendOption(buff, optionWithoutArg, true);
+        assertEquals("[-o]", buff.toString());
+        buff.setLength(0); // reset buffer
+
+        // Test with option without argument but required
+        HelpFormatter.appendOption(buff, optionWithoutArg, false);
+        assertEquals("[-o]", buff.toString());
+        buff.setLength(0); // reset buffer
+    }
+}
+```
+
+This test class creates a `HelpFormatter` instance and a `StringBuffer` to use for testing. It then tests the `appendOption` method with different options and required values. The expected output is compared to the actual output of the `appendOption` method.

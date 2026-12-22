@@ -1,0 +1,11 @@
+{
+ "bug": "Codec-2",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Codec-2/raw_buggy/org/apache/commons/codec/binary/Base64LLMTest.java:63: error: cannot find symbol\n        base64.setLineLength(4);\n              ^\n  symbol:   method setLineLength(int)\n  location: variable base64 of type Base64\n/tmp/go-llm/Codec-2/raw_buggy/org/apache/commons/codec/binary/Base64LLMTest.java:71: error: cannot find symbol\n        base64.setUrlSafe(true);\n              ^\n  symbol:   method setUrlSafe(boolean)\n  location: variable base64 of type Base64\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Codec-2/raw_fixed/org/apache/commons/codec/binary/Base64LLMTest.java:63: error: cannot find symbol\n        base64.setLineLength(4);\n              ^\n  symbol:   method setLineLength(int)\n  location: variable base64 of type Base64\n/tmp/go-llm/Codec-2/raw_fixed/org/apache/commons/codec/binary/Base64LLMTest.java:71: error: cannot find symbol\n        base64.setUrlSafe(true);\n              ^\n  symbol:   method setUrlSafe(boolean)\n  location: variable base64 of type Base64\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

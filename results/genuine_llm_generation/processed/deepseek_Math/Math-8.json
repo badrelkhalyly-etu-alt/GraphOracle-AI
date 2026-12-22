@@ -1,0 +1,11 @@
+{
+ "bug": "Math-8",
+ "class": "org.apache.commons.math3.distribution.DiscreteDistributionLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Math-8/raw_buggy/org/apache/commons/math3/distribution/DiscreteDistributionLLMTest.java:19: error: cannot infer type arguments for DiscreteDistribution<>\n        distribution = new DiscreteDistribution<>();\n                       ^\nNote: /tmp/go-llm/Math-8/buggy/src/main/java/org/apache/commons/math3/distribution/DiscreteDistribution.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Math-8/raw_fixed/org/apache/commons/math3/distribution/DiscreteDistributionLLMTest.java:19: error: cannot infer type arguments for DiscreteDistribution<>\n        distribution = new DiscreteDistribution<>();\n                       ^\n/tmp/go-llm/Math-8/raw_fixed/org/apache/commons/math3/distribution/DiscreteDistributionLLMTest.java:25: error: incompatible types: Object[] cannot be converted to Integer[]\n        Integer[] samples = distribution.sample(sampleSize);\n                                               ^\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

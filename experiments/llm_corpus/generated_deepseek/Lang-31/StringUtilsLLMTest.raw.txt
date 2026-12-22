@@ -1,0 +1,50 @@
+Here is a JUnit 4 test class `StringUtilsLLMTest` that tests the `containsAny` method from `StringUtils` class:
+
+```java
+package org.apache.commons.lang3;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class StringUtilsLLMTest {
+
+    @Test
+    public void testContainsAny_nullCharSequence() {
+        assertFalse(StringUtils.containsAny(null, new char[]{'a', 'b'}));
+    }
+
+    @Test
+    public void testContainsAny_emptyCharSequence() {
+        assertFalse(StringUtils.containsAny("", new char[]{'a', 'b'}));
+    }
+
+    @Test
+    public void testContainsAny_nullSearchChars() {
+        assertFalse(StringUtils.containsAny("abc", null));
+    }
+
+    @Test
+    public void testContainsAny_emptySearchChars() {
+        assertFalse(StringUtils.containsAny("abc", new char[]{}));
+    }
+
+    @Test
+    public void testContainsAny_containsChar() {
+        assertTrue(StringUtils.containsAny("abc", new char[]{'a', 'b'}));
+    }
+
+    @Test
+    public void testContainsAny_doesNotContainChar() {
+        assertFalse(StringUtils.containsAny("abc", new char[]{'d', 'e'}));
+    }
+}
+```
+
+This test class contains five test methods:
+
+- `testContainsAny_nullCharSequence` tests the case where the CharSequence is null.
+- `testContainsAny_emptyCharSequence` tests the case where the CharSequence is empty.
+- `testContainsAny_nullSearchChars` tests the case where the searchChars is null.
+- `testContainsAny_emptySearchChars` tests the case where the searchChars is empty.
+- `testContainsAny_containsChar` tests the case where the CharSequence contains one of the characters in the searchChars.
+- `testContainsAny_doesNotContainChar` tests the case where the CharSequence does not contain any of the characters in the searchChars.

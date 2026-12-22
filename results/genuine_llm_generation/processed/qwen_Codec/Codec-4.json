@@ -1,0 +1,11 @@
+{
+ "bug": "Codec-4",
+ "class": "org.apache.commons.codec.binary.Base64LLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Codec-4/raw_buggy/org/apache/commons/codec/binary/Base64LLMTest.java:13: error: cannot find symbol\n        assertFalse(\"Chunking should be disabled by default\", base64.isChunked());\n                                                                    ^\n  symbol:   method isChunked()\n  location: variable base64 of type Base64\n/tmp/go-llm/Codec-4/raw_buggy/org/apache/commons/codec/binary/Base64LLMTest.java:15: error: STANDARD_ENCODE_TABLE has private access in Base64\n                          Base64.STANDARD_ENCODE_TABLE, base64.getEncodeTable());\n                                ^\n/tmp/go-llm/Codec-4/raw_buggy/org/apache/commons/codec/binary/Base64LLMTest.java:15: error: cannot find symbol\n                          Base64.STANDARD_ENCODE_TABLE, base64.getEncodeTable());\n                                                              ^\n  symbol:   method getEncodeTable()\n  location: variable base64 of type Base64\n3 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Codec-4/raw_fixed/org/apache/commons/codec/binary/Base64LLMTest.java:13: error: cannot find symbol\n        assertFalse(\"Chunking should be disabled by default\", base64.isChunked());\n                                                                    ^\n  symbol:   method isChunked()\n  location: variable base64 of type Base64\n/tmp/go-llm/Codec-4/raw_fixed/org/apache/commons/codec/binary/Base64LLMTest.java:15: error: STANDARD_ENCODE_TABLE has private access in Base64\n                          Base64.STANDARD_ENCODE_TABLE, base64.getEncodeTable());\n                                ^\n/tmp/go-llm/Codec-4/raw_fixed/org/apache/commons/codec/binary/Base64LLMTest.java:15: error: cannot find symbol\n                          Base64.STANDARD_ENCODE_TABLE, base64.getEncodeTable());\n                                                              ^\n  symbol:   method getEncodeTable()\n  location: variable base64 of type Base64\n3 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

@@ -1,0 +1,11 @@
+{
+ "bug": "Lang-41",
+ "class": "org.apache.commons.lang.ClassUtilsLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Lang-41/raw_buggy/org/apache/commons/lang/ClassUtilsLLMTest.java:17: error: cannot find symbol\n        assertEquals(\"ClassUtilsLLM\", ClassUtils.getShortClassName(org.apache.commons.lang.ClassUtilsLLM.class.getName()));\n                                                                                          ^\n  symbol:   class ClassUtilsLLM\n  location: package org.apache.commons.lang\n/tmp/go-llm/Lang-41/raw_buggy/org/apache/commons/lang/ClassUtilsLLMTest.java:20: error: reference to getShortClassName is ambiguous\n        assertNull(ClassUtils.getShortClassName(null));\n                             ^\n  both method getShortClassName(Class<?>) in ClassUtils and method getShortClassName(String) in ClassUtils match\nNote: /tmp/go-llm/Lang-41/buggy/src/java/org/apache/commons/lang/builder/HashCodeBuilder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Lang-41/raw_fixed/org/apache/commons/lang/ClassUtilsLLMTest.java:17: error: cannot find symbol\n        assertEquals(\"ClassUtilsLLM\", ClassUtils.getShortClassName(org.apache.commons.lang.ClassUtilsLLM.class.getName()));\n                                                                                          ^\n  symbol:   class ClassUtilsLLM\n  location: package org.apache.commons.lang\n/tmp/go-llm/Lang-41/raw_fixed/org/apache/commons/lang/ClassUtilsLLMTest.java:20: error: reference to getShortClassName is ambiguous\n        assertNull(ClassUtils.getShortClassName(null));\n                             ^\n  both method getShortClassName(Class<?>) in ClassUtils and method getShortClassName(String) in ClassUtils match\nNote: /tmp/go-llm/Lang-41/fixed/src/java/org/apache/commons/lang/builder/HashCodeBuilder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

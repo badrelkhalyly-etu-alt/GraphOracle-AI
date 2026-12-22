@@ -1,0 +1,3929 @@
+{
+ "bug": "Lang-19",
+ "class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 8,
+ "n_assertions": 16,
+ "status": "ok",
+ "n_instances": 6,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 2,
+  "not_reached": 0,
+  "unresolved_focal": 8,
+  "unresolved_focal_outcome_on_fixed": {
+   "F": 5,
+   "P": 3
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "Lang-19:LLM:test_translate_numeric_entity_hex@1",
+   "project": "Lang",
+   "bug": "Lang-19",
+   "bug_num": 19,
+   "test_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+   "test_method": "test_translate_numeric_entity_hex",
+   "assert_id": "test_translate_numeric_entity_hex@1",
+   "variant": "llm",
+   "parent": "test_translate_numeric_entity_hex@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, u.translate(\"&amp;\", 0, out));",
+   "expected": "2",
+   "actual": "u.translate(\"&amp;\", 0, out)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "class": "NumericEntityUnescaper",
+    "method": "translate",
+    "signature": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "start_line": 36,
+    "end_line": 83,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        int seqEnd = input.length();\n        // Uses -2 to ensure there is something after the &#\n        if(input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n\n                // Check there's more than just an x after the &#\n            }\n\n            int end = start;\n            // Note that this supports character codes without a ; on the end\n            while(input.charAt(end) != ';') \n            {\n                end++;\n            }\n\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n            System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"]\");\n                return 0;\n            }\n\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n\n\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int seqEnd = input.length();",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#')",
+      "start_line": 40,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = index + 2;",
+      "start_line": 41,
+      "end_line": 41,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "boolean isHex = false;",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "char firstChar = input.charAt(start);",
+      "start_line": 44,
+      "end_line": 44,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (firstChar == 'x' || firstChar == 'X')",
+      "start_line": 45,
+      "end_line": 50,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "isHex = true;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "int end = start;",
+      "start_line": 52,
+      "end_line": 52,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "while (input.charAt(end) != ';')",
+      "start_line": 54,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "end++;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "int entityValue;",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 66,
+      "end_line": 69,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (isHex)",
+      "start_line": 61,
+      "end_line": 65,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"...",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (entityValue > 0xFFFF)",
+      "start_line": 71,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "char[] chrs = Character.toChars(entityValue);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "out.write(chrs[0]);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "out.write(chrs[1]);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "out.write(entityValue);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return 2 + (end - start) + (isHex ? 1 : 0) + 1;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 21,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 28,
+     "n_edges": 42,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 11,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 11,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "38": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     17,
+     3,
+     3
+    ],
+    "41": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "42": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "44": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "45": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "46": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "47": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "52": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "54": [
+     5,
+     0,
+     2,
+     0
+    ],
+    "56": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "61": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "62": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "64": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "66": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "67": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "68": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "69": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "71": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "72": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "73": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "74": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "76": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "80": [
+     14,
+     0,
+     2,
+     0
+    ],
+    "82": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Lang-19:LLM:test_translate_numeric_entity_dec@1",
+   "project": "Lang",
+   "bug": "Lang-19",
+   "bug_num": 19,
+   "test_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+   "test_method": "test_translate_numeric_entity_dec",
+   "assert_id": "test_translate_numeric_entity_dec@1",
+   "variant": "llm",
+   "parent": "test_translate_numeric_entity_dec@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(2, u.translate(\"&#38;\", 0, out));",
+   "expected": "2",
+   "actual": "u.translate(\"&#38;\", 0, out)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "class": "NumericEntityUnescaper",
+    "method": "translate",
+    "signature": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "start_line": 36,
+    "end_line": 83,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        int seqEnd = input.length();\n        // Uses -2 to ensure there is something after the &#\n        if(input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n\n                // Check there's more than just an x after the &#\n            }\n\n            int end = start;\n            // Note that this supports character codes without a ; on the end\n            while(input.charAt(end) != ';') \n            {\n                end++;\n            }\n\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n            System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"]\");\n                return 0;\n            }\n\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n\n\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int seqEnd = input.length();",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#')",
+      "start_line": 40,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = index + 2;",
+      "start_line": 41,
+      "end_line": 41,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "boolean isHex = false;",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "char firstChar = input.charAt(start);",
+      "start_line": 44,
+      "end_line": 44,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (firstChar == 'x' || firstChar == 'X')",
+      "start_line": 45,
+      "end_line": 50,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "isHex = true;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "int end = start;",
+      "start_line": 52,
+      "end_line": 52,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "while (input.charAt(end) != ';')",
+      "start_line": 54,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "end++;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "int entityValue;",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 66,
+      "end_line": 69,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (isHex)",
+      "start_line": 61,
+      "end_line": 65,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"...",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (entityValue > 0xFFFF)",
+      "start_line": 71,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "char[] chrs = Character.toChars(entityValue);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "out.write(chrs[0]);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "out.write(chrs[1]);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "out.write(entityValue);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return 2 + (end - start) + (isHex ? 1 : 0) + 1;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 21,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 28,
+     "n_edges": 42,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 11,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 11,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "38": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     17,
+     3,
+     3
+    ],
+    "41": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "42": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "44": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "45": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "46": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "47": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "52": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "54": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "61": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "62": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "64": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "66": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "67": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "68": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "72": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "73": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "74": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "76": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     12,
+     1,
+     1
+    ],
+    "82": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Lang-19:LLM:test_translate_numeric_entity_hex_2@1",
+   "project": "Lang",
+   "bug": "Lang-19",
+   "bug_num": 19,
+   "test_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+   "test_method": "test_translate_numeric_entity_hex_2",
+   "assert_id": "test_translate_numeric_entity_hex_2@1",
+   "variant": "llm",
+   "parent": "test_translate_numeric_entity_hex_2@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(6, u.translate(\"&#x26;\", 0, out));",
+   "expected": "6",
+   "actual": "u.translate(\"&#x26;\", 0, out)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "class": "NumericEntityUnescaper",
+    "method": "translate",
+    "signature": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "start_line": 36,
+    "end_line": 83,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        int seqEnd = input.length();\n        // Uses -2 to ensure there is something after the &#\n        if(input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n\n                // Check there's more than just an x after the &#\n            }\n\n            int end = start;\n            // Note that this supports character codes without a ; on the end\n            while(input.charAt(end) != ';') \n            {\n                end++;\n            }\n\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n            System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"]\");\n                return 0;\n            }\n\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n\n\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int seqEnd = input.length();",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#')",
+      "start_line": 40,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = index + 2;",
+      "start_line": 41,
+      "end_line": 41,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "boolean isHex = false;",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "char firstChar = input.charAt(start);",
+      "start_line": 44,
+      "end_line": 44,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (firstChar == 'x' || firstChar == 'X')",
+      "start_line": 45,
+      "end_line": 50,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "isHex = true;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "int end = start;",
+      "start_line": 52,
+      "end_line": 52,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "while (input.charAt(end) != ';')",
+      "start_line": 54,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "end++;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "int entityValue;",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 66,
+      "end_line": 69,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (isHex)",
+      "start_line": 61,
+      "end_line": 65,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"...",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (entityValue > 0xFFFF)",
+      "start_line": 71,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "char[] chrs = Character.toChars(entityValue);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "out.write(chrs[0]);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "out.write(chrs[1]);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "out.write(entityValue);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return 2 + (end - start) + (isHex ? 1 : 0) + 1;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 21,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 28,
+     "n_edges": 42,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 11,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 11,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "38": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     17,
+     3,
+     3
+    ],
+    "41": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "42": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "44": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "45": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "46": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "47": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "52": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "54": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "61": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "62": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "64": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "66": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "67": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "68": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "72": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "73": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "74": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "76": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "80": [
+     1,
+     13,
+     1,
+     1
+    ],
+    "82": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Lang-19:LLM:test_translate_numeric_entity_dec_2@1",
+   "project": "Lang",
+   "bug": "Lang-19",
+   "bug_num": 19,
+   "test_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+   "test_method": "test_translate_numeric_entity_dec_2",
+   "assert_id": "test_translate_numeric_entity_dec_2@1",
+   "variant": "llm",
+   "parent": "test_translate_numeric_entity_dec_2@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(6, u.translate(\"&#12345;\", 0, out));",
+   "expected": "6",
+   "actual": "u.translate(\"&#12345;\", 0, out)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "class": "NumericEntityUnescaper",
+    "method": "translate",
+    "signature": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "start_line": 36,
+    "end_line": 83,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        int seqEnd = input.length();\n        // Uses -2 to ensure there is something after the &#\n        if(input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n\n                // Check there's more than just an x after the &#\n            }\n\n            int end = start;\n            // Note that this supports character codes without a ; on the end\n            while(input.charAt(end) != ';') \n            {\n                end++;\n            }\n\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n            System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"]\");\n                return 0;\n            }\n\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n\n\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int seqEnd = input.length();",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#')",
+      "start_line": 40,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = index + 2;",
+      "start_line": 41,
+      "end_line": 41,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "boolean isHex = false;",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "char firstChar = input.charAt(start);",
+      "start_line": 44,
+      "end_line": 44,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (firstChar == 'x' || firstChar == 'X')",
+      "start_line": 45,
+      "end_line": 50,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "isHex = true;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "int end = start;",
+      "start_line": 52,
+      "end_line": 52,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "while (input.charAt(end) != ';')",
+      "start_line": 54,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "end++;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "int entityValue;",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 66,
+      "end_line": 69,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (isHex)",
+      "start_line": 61,
+      "end_line": 65,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"...",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (entityValue > 0xFFFF)",
+      "start_line": 71,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "char[] chrs = Character.toChars(entityValue);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "out.write(chrs[0]);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "out.write(chrs[1]);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "out.write(entityValue);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return 2 + (end - start) + (isHex ? 1 : 0) + 1;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 21,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 28,
+     "n_edges": 42,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 11,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 11,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "38": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     17,
+     3,
+     3
+    ],
+    "41": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "42": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "44": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "45": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "46": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "47": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "52": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "54": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "61": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "62": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "64": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "66": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "67": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "68": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "72": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "73": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "74": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "75": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "76": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     12,
+     1,
+     1
+    ],
+    "82": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Lang-19:LLM:test_translate_numeric_entity_hex_3@1",
+   "project": "Lang",
+   "bug": "Lang-19",
+   "bug_num": 19,
+   "test_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+   "test_method": "test_translate_numeric_entity_hex_3",
+   "assert_id": "test_translate_numeric_entity_hex_3@1",
+   "variant": "llm",
+   "parent": "test_translate_numeric_entity_hex_3@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(6, u.translate(\"&#x10FFFF;\", 0, out));",
+   "expected": "6",
+   "actual": "u.translate(\"&#x10FFFF;\", 0, out)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "class": "NumericEntityUnescaper",
+    "method": "translate",
+    "signature": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "start_line": 36,
+    "end_line": 83,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        int seqEnd = input.length();\n        // Uses -2 to ensure there is something after the &#\n        if(input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n\n                // Check there's more than just an x after the &#\n            }\n\n            int end = start;\n            // Note that this supports character codes without a ; on the end\n            while(input.charAt(end) != ';') \n            {\n                end++;\n            }\n\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n            System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"]\");\n                return 0;\n            }\n\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n\n\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int seqEnd = input.length();",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#')",
+      "start_line": 40,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = index + 2;",
+      "start_line": 41,
+      "end_line": 41,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "boolean isHex = false;",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "char firstChar = input.charAt(start);",
+      "start_line": 44,
+      "end_line": 44,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (firstChar == 'x' || firstChar == 'X')",
+      "start_line": 45,
+      "end_line": 50,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "isHex = true;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "int end = start;",
+      "start_line": 52,
+      "end_line": 52,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "while (input.charAt(end) != ';')",
+      "start_line": 54,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "end++;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "int entityValue;",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 66,
+      "end_line": 69,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (isHex)",
+      "start_line": 61,
+      "end_line": 65,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"...",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (entityValue > 0xFFFF)",
+      "start_line": 71,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "char[] chrs = Character.toChars(entityValue);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "out.write(chrs[0]);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "out.write(chrs[1]);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "out.write(entityValue);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return 2 + (end - start) + (isHex ? 1 : 0) + 1;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 21,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 28,
+     "n_edges": 42,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 11,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 11,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "38": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     17,
+     3,
+     3
+    ],
+    "41": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "42": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "44": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "45": [
+     3,
+     3,
+     3,
+     1
+    ],
+    "46": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "47": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "52": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "54": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "61": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "62": [
+     0,
+     9,
+     0,
+     0
+    ],
+    "64": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "66": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "67": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "68": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "72": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "73": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "74": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "76": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "80": [
+     1,
+     13,
+     1,
+     1
+    ],
+    "82": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  },
+  {
+   "instance_id": "Lang-19:LLM:test_translate_numeric_entity_dec_3@1",
+   "project": "Lang",
+   "bug": "Lang-19",
+   "bug_num": 19,
+   "test_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperLLMTest",
+   "test_method": "test_translate_numeric_entity_dec_3",
+   "assert_id": "test_translate_numeric_entity_dec_3@1",
+   "variant": "llm",
+   "parent": "test_translate_numeric_entity_dec_3@1",
+   "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(6, u.translate(\"&#1114111;\", 0, out));",
+   "expected": "6",
+   "actual": "u.translate(\"&#1114111;\", 0, out)",
+   "message": "",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "class": "NumericEntityUnescaper",
+    "method": "translate",
+    "signature": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "start_line": 36,
+    "end_line": 83,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "{@inheritDoc}",
+   "method_source": "    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        int seqEnd = input.length();\n        // Uses -2 to ensure there is something after the &#\n        if(input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n\n                // Check there's more than just an x after the &#\n            }\n\n            int end = start;\n            // Note that this supports character codes without a ; on the end\n            while(input.charAt(end) != ';') \n            {\n                end++;\n            }\n\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n            System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"]\");\n                return 0;\n            }\n\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n\n\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }",
+   "cfg": {
+    "method": "NumericEntityUnescaper.translate(CharSequence input, int index, Writer out)",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "STMT",
+      "label": "int seqEnd = input.length();",
+      "start_line": 38,
+      "end_line": 38,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 4,
+      "kind": "COND",
+      "label": "if (input.charAt(index) == '&' && index < seqEnd - 1 && input.charAt(index + 1) == '#')",
+      "start_line": 40,
+      "end_line": 81,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 5,
+      "kind": "STMT",
+      "label": "int start = index + 2;",
+      "start_line": 41,
+      "end_line": 41,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 6,
+      "kind": "STMT",
+      "label": "boolean isHex = false;",
+      "start_line": 42,
+      "end_line": 42,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 7,
+      "kind": "STMT",
+      "label": "char firstChar = input.charAt(start);",
+      "start_line": 44,
+      "end_line": 44,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 8,
+      "kind": "COND",
+      "label": "if (firstChar == 'x' || firstChar == 'X')",
+      "start_line": 45,
+      "end_line": 50,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 9,
+      "kind": "STMT",
+      "label": "start++;",
+      "start_line": 46,
+      "end_line": 46,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 10,
+      "kind": "STMT",
+      "label": "isHex = true;",
+      "start_line": 47,
+      "end_line": 47,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 11,
+      "kind": "STMT",
+      "label": "int end = start;",
+      "start_line": 52,
+      "end_line": 52,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 12,
+      "kind": "LOOP",
+      "label": "while (input.charAt(end) != ';')",
+      "start_line": 54,
+      "end_line": 57,
+      "stmt_type": "while_statement"
+     },
+     {
+      "id": 13,
+      "kind": "STMT",
+      "label": "end++;",
+      "start_line": 56,
+      "end_line": 56,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 14,
+      "kind": "STMT",
+      "label": "int entityValue;",
+      "start_line": 59,
+      "end_line": 59,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 15,
+      "kind": "CATCH",
+      "label": "catch NumberFormatException nfe",
+      "start_line": 66,
+      "end_line": 69,
+      "stmt_type": "catch_clause"
+     },
+     {
+      "id": 16,
+      "kind": "COND",
+      "label": "if (isHex)",
+      "start_line": 61,
+      "end_line": 65,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 17,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);",
+      "start_line": 62,
+      "end_line": 62,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 18,
+      "kind": "STMT",
+      "label": "entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);",
+      "start_line": 64,
+      "end_line": 64,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 19,
+      "kind": "STMT",
+      "label": "System.err.println(\"FAIL: \" + input.subSequence(start, end) + \"[\" + start +\"][\"+ end +\"...",
+      "start_line": 67,
+      "end_line": 67,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 20,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 68,
+      "end_line": 68,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 21,
+      "kind": "COND",
+      "label": "if (entityValue > 0xFFFF)",
+      "start_line": 71,
+      "end_line": 77,
+      "stmt_type": "if_statement"
+     },
+     {
+      "id": 22,
+      "kind": "STMT",
+      "label": "char[] chrs = Character.toChars(entityValue);",
+      "start_line": 72,
+      "end_line": 72,
+      "stmt_type": "local_variable_declaration"
+     },
+     {
+      "id": 23,
+      "kind": "STMT",
+      "label": "out.write(chrs[0]);",
+      "start_line": 73,
+      "end_line": 73,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 24,
+      "kind": "STMT",
+      "label": "out.write(chrs[1]);",
+      "start_line": 74,
+      "end_line": 74,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 25,
+      "kind": "STMT",
+      "label": "out.write(entityValue);",
+      "start_line": 76,
+      "end_line": 76,
+      "stmt_type": "expression_statement"
+     },
+     {
+      "id": 26,
+      "kind": "RETURN",
+      "label": "return 2 + (end - start) + (isHex ? 1 : 0) + 1;",
+      "start_line": 80,
+      "end_line": 80,
+      "stmt_type": "return_statement"
+     },
+     {
+      "id": 27,
+      "kind": "RETURN",
+      "label": "return 0;",
+      "start_line": 82,
+      "end_line": 82,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 3,
+      "dst": 4,
+      "kind": "SEQ"
+     },
+     {
+      "src": 4,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 4,
+      "dst": 5,
+      "kind": "TRUE"
+     },
+     {
+      "src": 5,
+      "dst": 6,
+      "kind": "SEQ"
+     },
+     {
+      "src": 6,
+      "dst": 7,
+      "kind": "SEQ"
+     },
+     {
+      "src": 7,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 7,
+      "dst": 8,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 9,
+      "kind": "TRUE"
+     },
+     {
+      "src": 9,
+      "dst": 10,
+      "kind": "SEQ"
+     },
+     {
+      "src": 10,
+      "dst": 11,
+      "kind": "SEQ"
+     },
+     {
+      "src": 8,
+      "dst": 11,
+      "kind": "FALSE"
+     },
+     {
+      "src": 11,
+      "dst": 12,
+      "kind": "SEQ"
+     },
+     {
+      "src": 12,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 12,
+      "dst": 13,
+      "kind": "TRUE"
+     },
+     {
+      "src": 13,
+      "dst": 12,
+      "kind": "BACK"
+     },
+     {
+      "src": 12,
+      "dst": 14,
+      "kind": "FALSE"
+     },
+     {
+      "src": 14,
+      "dst": 16,
+      "kind": "SEQ"
+     },
+     {
+      "src": 16,
+      "dst": 17,
+      "kind": "TRUE"
+     },
+     {
+      "src": 17,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 16,
+      "dst": 18,
+      "kind": "FALSE"
+     },
+     {
+      "src": 18,
+      "dst": 15,
+      "kind": "EXC"
+     },
+     {
+      "src": 15,
+      "dst": 19,
+      "kind": "SEQ"
+     },
+     {
+      "src": 19,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 19,
+      "dst": 20,
+      "kind": "SEQ"
+     },
+     {
+      "src": 20,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 17,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 18,
+      "dst": 21,
+      "kind": "SEQ"
+     },
+     {
+      "src": 21,
+      "dst": 22,
+      "kind": "TRUE"
+     },
+     {
+      "src": 22,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 22,
+      "dst": 23,
+      "kind": "SEQ"
+     },
+     {
+      "src": 23,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 23,
+      "dst": 24,
+      "kind": "SEQ"
+     },
+     {
+      "src": 24,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 21,
+      "dst": 25,
+      "kind": "FALSE"
+     },
+     {
+      "src": 25,
+      "dst": 2,
+      "kind": "EXC"
+     },
+     {
+      "src": 24,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 25,
+      "dst": 26,
+      "kind": "SEQ"
+     },
+     {
+      "src": 26,
+      "dst": 1,
+      "kind": "RETURN"
+     },
+     {
+      "src": 4,
+      "dst": 27,
+      "kind": "FALSE"
+     },
+     {
+      "src": 27,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 28,
+     "n_edges": 42,
+     "cyclomatic_graph": 16,
+     "cyclomatic_decisions": 11,
+     "n_predicates": 5,
+     "n_loops": 1,
+     "n_returns": 3,
+     "n_throws": 0,
+     "n_catch": 1,
+     "n_exc_edges": 11,
+     "n_back_edges": 1,
+     "max_nesting": 8,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "38": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "40": [
+     0,
+     17,
+     3,
+     3
+    ],
+    "41": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "42": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "44": [
+     0,
+     4,
+     0,
+     0
+    ],
+    "45": [
+     0,
+     6,
+     2,
+     2
+    ],
+    "46": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "47": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "52": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "54": [
+     0,
+     5,
+     0,
+     2
+    ],
+    "56": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "61": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "62": [
+     9,
+     0,
+     0,
+     0
+    ],
+    "64": [
+     0,
+     8,
+     0,
+     0
+    ],
+    "66": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "67": [
+     23,
+     0,
+     0,
+     0
+    ],
+    "68": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "69": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "71": [
+     0,
+     3,
+     1,
+     1
+    ],
+    "72": [
+     0,
+     3,
+     0,
+     0
+    ],
+    "73": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "74": [
+     0,
+     5,
+     0,
+     0
+    ],
+    "75": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "76": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "80": [
+     2,
+     12,
+     1,
+     1
+    ],
+    "82": [
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "F",
+   "label_exec_fixed": "F",
+   "label": "INVALID",
+   "label_cell": "FF"
+  }
+ ],
+ "generator": "ibm-granite/granite-8b-code-instruct-4k@b996987fb31d62d4cb4a19adad1f06ee8a3d6109"
+}

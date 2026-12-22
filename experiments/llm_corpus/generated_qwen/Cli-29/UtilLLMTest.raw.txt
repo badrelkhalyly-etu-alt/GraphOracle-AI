@@ -1,0 +1,46 @@
+```java
+package org.apache.commons.cli;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class UtilLLMTest {
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_WithQuotes() {
+        assertEquals("one two", Util.stripLeadingAndTrailingQuotes("\"one two\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_NoQuotes() {
+        assertEquals("one two", Util.stripLeadingAndTrailingQuotes("one two"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_LeadingQuoteOnly() {
+        assertEquals("one two\"", Util.stripLeadingAndTrailingQuotes("\"one two\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_TrailingQuoteOnly() {
+        assertEquals("\"one two", Util.stripLeadingAndTrailingQuotes("\"one two\""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_EmptyString() {
+        assertEquals("", Util.stripLeadingAndTrailingQuotes(""));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_SingleQuote() {
+        assertEquals("'", Util.stripLeadingAndTrailingQuotes("'"));
+    }
+
+    @Test
+    public void testStripLeadingAndTrailingQuotes_MultipleQuotes() {
+        assertEquals("one two three", Util.stripLeadingAndTrailingQuotes("\"one two three\""));
+    }
+}
+```
+
+This JUnit 4 test class `UtilLLMTest` tests the `stripLeadingAndTrailingQuotes` method from the `Util` class in the `org.apache.commons.cli` package. It includes various test cases to ensure the method behaves as expected when the input string has leading and/or trailing quotes, no quotes, or special edge cases like an empty string or a single quote. Each test method contains concrete assertions using `assertEquals` to verify the output against the expected result.

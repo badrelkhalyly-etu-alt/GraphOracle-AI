@@ -1,0 +1,38 @@
+Here is a JUnit 4 test class `StringUtilsLLMTest` that tests the `equals` method of `StringUtils`:
+
+```java
+package org.apache.commons.codec.binary;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class StringUtilsLLMTest {
+
+    @Test
+    public void testEquals_BothNull() {
+        assertTrue(StringUtils.equals(null, null));
+    }
+
+    @Test
+    public void testEquals_FirstNull() {
+        assertFalse(StringUtils.equals(null, "abc"));
+    }
+
+    @Test
+    public void testEquals_SecondNull() {
+        assertFalse(StringUtils.equals("abc", null));
+    }
+
+    @Test
+    public void testEquals_EqualStrings() {
+        assertTrue(StringUtils.equals("abc", "abc"));
+    }
+
+    @Test
+    public void testEquals_DifferentStrings() {
+        assertFalse(StringUtils.equals("abc", "ABC"));
+    }
+}
+```
+
+This test class contains five test methods, each of which tests a different scenario. The `testEquals_BothNull` method tests the case where both input strings are null. The `testEquals_FirstNull` and `testEquals_SecondNull` methods test the case where one of the input strings is null. The `testEquals_EqualStrings` method tests the case where the two input strings are equal. The `testEquals_DifferentStrings` method tests the case where the two input strings are different.

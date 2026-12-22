@@ -1,0 +1,64 @@
+```java
+package org.apache.commons.csv;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.io.StringWriter;
+import java.io.IOException;
+
+import org.junit.Before;
+import org.junit.Test;
+
+public class CSVPrinterLLMTest {
+
+    private StringWriter writer;
+    private CSVFormat format;
+    private CSVPrinter printer;
+
+    @Before
+    public void setUp() throws Exception {
+        writer = new StringWriter();
+        format = CSVFormat.DEFAULT.withRecordSeparator("\n");
+        printer = new CSVPrinter(writer, format);
+    }
+
+    @Test
+    public void testPrintlnDefaultRecordSeparator() throws IOException {
+        printer.println();
+        assertEquals("\n", writer.toString());
+    }
+
+    @Test
+    public void testPrintlnCustomRecordSeparator() throws IOException {
+        CSVFormat customFormat = CSVFormat.DEFAULT.withRecordSeparator(";");
+        CSVPrinter customPrinter = new CSVPrinter(writer, customFormat);
+        customPrinter.println();
+        assertEquals(";\n", writer.toString());
+    }
+
+    @Test
+    public void testNewRecordFlagAfterPrintln() throws IOException {
+        printer.println();
+        assertTrue(printer.isFlushed());
+    }
+
+    @Test(expected = IOException.class)
+    public void testPrintlnThrowsIOException() throws IOException {
+        writer.close(); // Close the writer to simulate an IO exception
+        printer.println();
+    }
+}
+```
+
+This JUnit 4 test class `CSVPrinterLLMTest` tests the `println` method of the `CSVPrinter` class from the Apache Commons CSV library. It includes several test methods:
+
+1. **testPrintlnDefaultRecordSeparator**: Verifies that calling `println` with the default format outputs the correct record separator (`\n`).
+
+2. **testPrintlnCustomRecordSeparator**: Tests the functionality of using a custom record separator when creating a `CSVPrinter`.
+
+3. **testNewRecordFlagAfterPrintln**: Checks if the `isFlushed` flag is set to `true` after calling `println`, indicating that a new record has been started.
+
+4. **testPrintlnThrowsIOException**: Ensures that attempting to call `println` on a closed `StringWriter` throws an `IOException`.
+
+Each test method contains concrete assertions to validate the behavior of the `println` method according to the documented specifications.

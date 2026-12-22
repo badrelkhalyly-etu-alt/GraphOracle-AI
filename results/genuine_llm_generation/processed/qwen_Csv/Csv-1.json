@@ -1,0 +1,11 @@
+{
+ "bug": "Csv-1",
+ "class": "org.apache.commons.csv.ExtendedBufferedReaderLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Csv-1/raw_buggy/org/apache/commons/csv/ExtendedBufferedReaderLLMTest.java:60: error: cannot find symbol\n        assertEquals(3, reader.getLineCounter()); // Three lines: \"Hello\", \"World\", \"This is a test.\"\n                              ^\n  symbol:   method getLineCounter()\n  location: variable reader of type ExtendedBufferedReader\n/tmp/go-llm/Csv-1/raw_buggy/org/apache/commons/csv/ExtendedBufferedReaderLLMTest.java:66: error: cannot find symbol\n        assertEquals('.', reader.getLastChar()); // Last character read was '.'\n                                ^\n  symbol:   method getLastChar()\n  location: variable reader of type ExtendedBufferedReader\n2 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Csv-1/raw_fixed/org/apache/commons/csv/ExtendedBufferedReaderLLMTest.java:60: error: cannot find symbol\n        assertEquals(3, reader.getLineCounter()); // Three lines: \"Hello\", \"World\", \"This is a test.\"\n                              ^\n  symbol:   method getLineCounter()\n  location: variable reader of type ExtendedBufferedReader\n/tmp/go-llm/Csv-1/raw_fixed/org/apache/commons/csv/ExtendedBufferedReaderLLMTest.java:66: error: cannot find symbol\n        assertEquals('.', reader.getLastChar()); // Last character read was '.'\n                                ^\n  symbol:   method getLastChar()\n  location: variable reader of type ExtendedBufferedReader\n2 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

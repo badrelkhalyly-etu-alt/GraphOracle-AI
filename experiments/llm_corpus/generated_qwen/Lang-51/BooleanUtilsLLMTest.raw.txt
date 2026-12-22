@@ -1,0 +1,22 @@
+```java
+package org.apache.commons.lang;
+
+import junit.framework.TestCase;
+
+public class BooleanUtilsLLMTest extends TestCase {
+
+    public void testToBoolean() {
+        assertFalse(BooleanUtils.toBoolean(null));
+        assertTrue(BooleanUtils.toBoolean("true"));
+        assertTrue(BooleanUtils.toBoolean("TRUE"));
+        assertTrue(BooleanUtils.toBoolean("tRUe"));
+        assertTrue(BooleanUtils.toBoolean("on"));
+        assertTrue(BooleanUtils.toBoolean("yes"));
+        assertFalse(BooleanUtils.toBoolean("false"));
+        assertFalse(BooleanUtils.toBoolean("x gti"));
+    }
+
+}
+```
+
+This JUnit 4 test class `BooleanUtilsLLMTest` tests the `toBoolean` method from the `BooleanUtils` class. It uses the `assertFalse` and `assertTrue` methods to verify the correctness of the `toBoolean` method's behavior based on the provided documentation. The test cases cover various input scenarios including `null`, different cases of "true", "on", "yes", and other strings.

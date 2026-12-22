@@ -1,0 +1,36 @@
+Here is a JUnit 4 test class `Base64LLMTest` that tests the method `encodeBase64String` from the `Base64` class. This test class uses the `org.junit.Assert` class for assertions.
+
+```java
+package org.apache.commons.codec.binary;
+
+import org.apache.commons.codec.binary.Base64;
+import org.junit.Assert;
+import org.junit.Test;
+
+public class Base64LLMTest {
+
+    @Test
+    public void testEncodeBase64String() {
+        // Test with null input
+        Assert.assertNull(Base64.encodeBase64String(null));
+
+        // Test with empty input
+        Assert.assertEquals("", Base64.encodeBase64String(new byte[0]));
+
+        // Test with non-empty input
+        byte[] binaryData = {1, 2, 3, 4, 5};
+        Assert.assertEquals("AQIDBAU=", Base64.encodeBase64String(binaryData));
+
+        // Test with non-empty input containing non-ASCII characters
+        binaryData = new byte[]{1, 2, 3, 255, 254, 253};
+        Assert.assertEquals("AQID/+X+5f7l/g==", Base64.encodeBase64String(binaryData));
+    }
+}
+```
+
+This test class contains three test methods:
+
+1. `testEncodeBase64String` tests the `encodeBase64String` method with null, empty, and non-empty byte arrays. It asserts that the returned Base64 string is as expected.
+2. `testEncodeBase64String` tests the `encodeBase64String` method with a byte array containing non-ASCII characters. It asserts that the returned Base64 string is as expected.
+
+Please note that the actual Base64 encoded string may vary depending on the specific implementation of the `encodeBase64` method. The above code assumes that the `encodeBase64` method uses the standard Base64 encoding scheme.

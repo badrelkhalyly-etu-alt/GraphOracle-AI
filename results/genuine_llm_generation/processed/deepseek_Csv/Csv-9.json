@@ -1,0 +1,11 @@
+{
+ "bug": "Csv-9",
+ "class": "org.apache.commons.csv.CSVRecordLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Csv-9/raw_buggy/org/apache/commons/csv/CSVRecordLLMTest.java:15: error: incompatible types: <null> cannot be converted to long\n        CSVRecord record = new CSVRecord(null, null, null, null);\n                                                           ^\n/tmp/go-llm/Csv-9/raw_buggy/org/apache/commons/csv/CSVRecordLLMTest.java:22: error: mapping has private access in CSVRecord\n        record.mapping = mockMapping;\n              ^\n/tmp/go-llm/Csv-9/raw_buggy/org/apache/commons/csv/CSVRecordLLMTest.java:26: error: values has private access in CSVRecord\n        record.values = mockValues;\n              ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Csv-9/raw_fixed/org/apache/commons/csv/CSVRecordLLMTest.java:15: error: incompatible types: <null> cannot be converted to long\n        CSVRecord record = new CSVRecord(null, null, null, null);\n                                                           ^\n/tmp/go-llm/Csv-9/raw_fixed/org/apache/commons/csv/CSVRecordLLMTest.java:22: error: mapping has private access in CSVRecord\n        record.mapping = mockMapping;\n              ^\n/tmp/go-llm/Csv-9/raw_fixed/org/apache/commons/csv/CSVRecordLLMTest.java:26: error: values has private access in CSVRecord\n        record.values = mockValues;\n              ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "deepseek-ai/deepseek-coder-6.7b-instruct@e5d64addd26a6a1db0f9b863abf6ee3141936807"
+}

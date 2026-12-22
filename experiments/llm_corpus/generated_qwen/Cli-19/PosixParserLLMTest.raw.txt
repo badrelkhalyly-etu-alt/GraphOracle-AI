@@ -1,0 +1,81 @@
+```java
+package org.apache.commons.cli;
+
+import static org.junit.Assert.*;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.Before;
+import org.junit.Test;
+
+public class PosixParserLLMTest {
+
+    private Options options;
+    private PosixParser parser;
+    private List<String> tokens;
+    private Option currentOption;
+    private boolean eatTheRest;
+
+    @Before
+    public void setUp() {
+        options = new Options();
+        parser = new PosixParser();
+        tokens = new ArrayList<>();
+        currentOption = null;
+        eatTheRest = false;
+    }
+
+    @Test
+    public void testProcessOptionToken_ExistingOption() {
+        // Given
+        String token = "a";
+        Option optionA = new Option("a", "option A");
+        options.addOption(optionA);
+
+        // When
+        parser.processOptionToken(token, false);
+
+        // Then
+        assertEquals(optionA, currentOption);
+        assertTrue(tokens.contains(token));
+        assertFalse(eatTheRest);
+    }
+
+    @Test
+    public void testProcessOptionToken_NonExistingOption_StopAtNonOption() {
+        // Given
+        String token = "b";
+        boolean stopAtNonOption = true;
+
+        // When
+        parser.processOptionToken(token, stopAtNonOption);
+
+        // Then
+        assertNull(currentOption);
+        assertTrue(tokens.contains(token));
+        assertTrue(eatTheRest);
+    }
+
+    @Test
+    public void testProcessOptionToken_NonExistingOption_DontStopAtNonOption() {
+        // Given
+        String token = "c";
+        boolean stopAtNonOption = false;
+
+        // When
+        parser.processOptionToken(token, stopAtNonOption);
+
+        // Then
+        assertNull(currentOption);
+        assertTrue(tokens.contains(token));
+        assertFalse(eatTheRest);
+    }
+}
+```
+
+This JUnit 4 test class `PosixParserLLMTest` tests the `processOptionToken` method of the `PosixParser` class. It includes three test methods:
+
+1. `testProcessOptionToken_ExistingOption`: Tests the scenario where an existing option is encountered. It asserts that the current option is correctly set, the token is added to the tokens list, and `eatTheRest` remains false.
+
+2. `testProcessOptionToken_NonExistingOption_StopAtNonOption`: Tests the scenario where a non-existing option is encountered and `stopAtNonOption` is true. It asserts that the current option remains null, the token is added to the tokens list, and `eatTheRest` becomes true.
+
+3. `testProcessOptionToken_NonExistingOption_DontStopAtNonOption`: Tests the scenario where a non-existing option is encountered but `stopAtNonOption` is false. It asserts that the current option remains null, the token is added to the tokens list, and `eatTheRest` remains false.

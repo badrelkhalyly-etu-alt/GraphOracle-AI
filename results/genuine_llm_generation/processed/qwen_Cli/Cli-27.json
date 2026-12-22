@@ -1,0 +1,238 @@
+{
+ "bug": "Cli-27",
+ "class": "org.apache.commons.cli.OptionGroupLLMTest",
+ "compiles_buggy": true,
+ "compiles_fixed": true,
+ "n_test_methods": 4,
+ "n_assertions": 2,
+ "status": "ok",
+ "n_instances": 2,
+ "excluded_oracles": {
+  "flaky": 0,
+  "error_on_fixed": 0,
+  "not_reached": 0,
+  "unresolved_focal": 0,
+  "unresolved_focal_outcome_on_fixed": {}
+ },
+ "instances": [
+  {
+   "instance_id": "Cli-27:LLM:testSetSelectedWithValidOption@1",
+   "project": "Cli",
+   "bug": "Cli-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.cli.OptionGroupLLMTest",
+   "test_method": "testSetSelectedWithValidOption",
+   "assert_id": "testSetSelectedWithValidOption@1",
+   "variant": "llm",
+   "parent": "testSetSelectedWithValidOption@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertEquals",
+   "assert_text": "assertEquals(\"option1 should be selected\", \"a\", optionGroup.getSelected());",
+   "expected": "\"a\"",
+   "actual": "optionGroup.getSelected()",
+   "message": "\"option1 should be selected\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionGroup.java",
+    "class": "OptionGroup",
+    "method": "getSelected",
+    "signature": "OptionGroup.getSelected()",
+    "start_line": 111,
+    "end_line": 114,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "@return the selected option name",
+   "method_source": "    public String getSelected()\n    {\n        return selected;\n    }",
+   "cfg": {
+    "method": "OptionGroup.getSelected()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return selected;",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  },
+  {
+   "instance_id": "Cli-27:LLM:testSetSelectedWithNullOption@1",
+   "project": "Cli",
+   "bug": "Cli-27",
+   "bug_num": 27,
+   "test_class": "org.apache.commons.cli.OptionGroupLLMTest",
+   "test_method": "testSetSelectedWithNullOption",
+   "assert_id": "testSetSelectedWithNullOption@1",
+   "variant": "llm",
+   "parent": "testSetSelectedWithNullOption@1",
+   "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "assert_kind": "assertNull",
+   "assert_text": "assertNull(\"Selected option should be null after setting null\", optionGroup.getSelected());",
+   "expected": "",
+   "actual": "optionGroup.getSelected()",
+   "message": "\"Selected option should be null after setting null\"",
+   "traced_from": "",
+   "focal": {
+    "file": "org/apache/commons/cli/OptionGroup.java",
+    "class": "OptionGroup",
+    "method": "getSelected",
+    "signature": "OptionGroup.getSelected()",
+    "start_line": 111,
+    "end_line": 114,
+    "resolution": "test-name-convention"
+   },
+   "requirement": "@return the selected option name",
+   "method_source": "    public String getSelected()\n    {\n        return selected;\n    }",
+   "cfg": {
+    "method": "OptionGroup.getSelected()",
+    "entry": 0,
+    "exit": 1,
+    "exc_exit": 2,
+    "nodes": [
+     {
+      "id": 0,
+      "kind": "ENTRY",
+      "label": "entry",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 1,
+      "kind": "EXIT",
+      "label": "exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 2,
+      "kind": "EXC_EXIT",
+      "label": "exceptional exit",
+      "start_line": 0,
+      "end_line": 0,
+      "stmt_type": ""
+     },
+     {
+      "id": 3,
+      "kind": "RETURN",
+      "label": "return selected;",
+      "start_line": 113,
+      "end_line": 113,
+      "stmt_type": "return_statement"
+     }
+    ],
+    "edges": [
+     {
+      "src": 0,
+      "dst": 3,
+      "kind": "SEQ"
+     },
+     {
+      "src": 3,
+      "dst": 1,
+      "kind": "RETURN"
+     }
+    ],
+    "metrics": {
+     "n_nodes": 3,
+     "n_edges": 2,
+     "cyclomatic_graph": 1,
+     "cyclomatic_decisions": 1,
+     "n_predicates": 0,
+     "n_loops": 0,
+     "n_returns": 1,
+     "n_throws": 0,
+     "n_catch": 0,
+     "n_exc_edges": 0,
+     "n_back_edges": 0,
+     "max_nesting": 2,
+     "unreachable_nodes": 0
+    },
+    "unsupported": []
+   },
+   "coverage": {
+    "113": [
+     0,
+     3,
+     0,
+     0
+    ]
+   },
+   "exec_buggy": "P",
+   "label_exec_fixed": "P",
+   "label": "VALID",
+   "label_cell": "PP"
+  }
+ ],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}

@@ -1,0 +1,37 @@
+```java
+package org.apache.commons.math3.distribution;
+
+import org.junit.Before;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class MultivariateNormalDistributionLLMTest {
+
+    private MultivariateNormalDistribution distribution;
+
+    @Before
+    public void setUp() {
+        // Initialize the distribution with mean vector and covariance matrix
+        double[] mean = {1.0, 2.0};
+        double[][] covarianceMatrix = {{1.0, 0.5}, {0.5, 1.0}};
+        distribution = new MultivariateNormalDistribution(mean, covarianceMatrix);
+    }
+
+    @Test(expected = DimensionMismatchException.class)
+    public void testDensityWithIncorrectDimension() {
+        double[] incorrectDimensionVector = {1.0, 2.0, 3.0};
+        distribution.density(incorrectDimensionVector);
+    }
+
+    @Test
+    public void testDensityWithCorrectDimension() {
+        double[] correctDimensionVector = {1.5, 2.5};
+        double expectedDensity = 0.17677669529663687; // Pre-calculated value based on the given mean and covariance matrix
+        assertEquals("The density calculation is incorrect", expectedDensity, distribution.density(correctDimensionVector), 1e-9);
+    }
+}
+```
+
+This JUnit 4 test class `MultivariateNormalDistributionLLMTest` includes two test methods:
+1. `testDensityWithIncorrectDimension`: This method checks if the `density` method throws a `DimensionMismatchException` when called with a vector that has an incorrect dimension.
+2. `testDensityWithCorrectDimension`: This method verifies that the `density` method returns the correct density value for a vector with the correct dimension. The expected density value is pre-calculated based on the provided mean vector and covariance matrix.

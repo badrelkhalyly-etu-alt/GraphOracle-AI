@@ -1,0 +1,39 @@
+Here is a JUnit 4 test class `SoundexLLMTest` that tests the `getMappingCode` method. This test class is in the `org.apache.commons.codec.language` package.
+
+```java
+package org.apache.commons.codec.language;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+import org.apache.commons.codec.language.Soundex;
+
+public class SoundexLLMTest {
+
+    @Test
+    public void testGetMappingCode() {
+        Soundex soundex = new Soundex();
+
+        // Test with a character that is not mapped
+        try {
+            soundex.getMappingCode("TEST", 1);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            // Expected exception
+        }
+
+        // Test with a valid character
+        assertEquals('T', soundex.getMappingCode("TEST", 0));
+
+        // Test with a character that is mapped but not part of a group
+        assertEquals('3', soundex.getMappingCode("TEST", 2));
+
+        // Test with a character that is mapped and part of a group
+        assertEquals('0', soundex.getMappingCode("WHITE", 2));
+
+        // Test with a character that is mapped and part of a group but not separated by H or W
+        assertEquals('5', soundex.getMappingCode("WHITE", 3));
+    }
+}
+```
+
+This test class creates a `Soundex` object and tests the `getMappingCode` method with different inputs. The `assertEquals` method is used to check that the method returns the expected value, and the `fail` method is used to indicate that an exception was expected but not thrown.

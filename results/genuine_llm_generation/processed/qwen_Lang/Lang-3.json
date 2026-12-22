@@ -1,0 +1,11 @@
+{
+ "bug": "Lang-3",
+ "class": "org.apache.commons.lang3.math.NumberUtilsLLMTest",
+ "compiles_buggy": false,
+ "compile_error_buggy": "/tmp/go-llm/Lang-3/raw_buggy/org/apache/commons/lang3/math/NumberUtilsLLMTest.java:14: error: integer number too large: 18446744073709551615\n        assertEquals(BigInteger.valueOf(18446744073709551615L), NumberUtils.createNumber(\"0xFFFFFFFFFFFFFFFF\"));\n                                        ^\n1 error\n",
+ "compiles_fixed": false,
+ "compile_error_fixed": "/tmp/go-llm/Lang-3/raw_fixed/org/apache/commons/lang3/math/NumberUtilsLLMTest.java:14: error: integer number too large: 18446744073709551615\n        assertEquals(BigInteger.valueOf(18446744073709551615L), NumberUtils.createNumber(\"0xFFFFFFFFFFFFFFFF\"));\n                                        ^\n1 error\n",
+ "status": "compilation_failed",
+ "instances": [],
+ "generator": "Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242"
+}
