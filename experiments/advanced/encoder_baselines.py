@@ -90,18 +90,18 @@ def main():
     out = ROOT / "results/advanced_comparisons" / tag; out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter(); info = {"method": a.method, "seed": SEED}
     if a.method == "frozen_head":
-        Xd, rev = embed(ENCODERS[a.encoder], [text_of(i) for i in dev])
+        Xd, mrev = embed(ENCODERS[a.encoder], [text_of(i) for i in dev])
         Xe, _ = embed(ENCODERS[a.encoder], [text_of(i) for i in e5])
         oof = np.zeros(len(y))
         for tr, te in GroupKFold(5).split(Xd, y, g):
             oof[te] = LogisticRegression(C=1.0, max_iter=2000, class_weight="balanced").fit(Xd[tr], y[tr]).predict_proba(Xd[te])[:, 1]
         pe = LogisticRegression(C=1.0, max_iter=2000, class_weight="balanced").fit(Xd, y).predict_proba(Xe)[:, 1]
-        info.update({"model_id": ENCODERS[a.encoder], "revision": rev})
+        info.update({"model_id": ENCODERS[a.encoder], "revision": mrev})
     elif a.method == "finetuned":
         from finetune_head import finetune_predict  # small helper kept separate (Trainer boilerplate)
-        oof, pe, rev = finetune_predict(ENCODERS[a.encoder], [text_of(i) for i in dev], y, g,
+        oof, pe, mrev = finetune_predict(ENCODERS[a.encoder], [text_of(i) for i in dev], y, g,
                                         [text_of(i) for i in e5], seed=SEED)
-        info.update({"model_id": ENCODERS[a.encoder], "revision": rev, "epochs": 3, "lr": 2e-5, "batch": 16})
+        info.update({"model_id": ENCODERS[a.encoder], "revision": mrev, "epochs": 3, "lr": 2e-5, "batch": 16})
     else:
         from sentence_transformers import CrossEncoder
         ce = CrossEncoder(NLI, revision=rev(NLI))
