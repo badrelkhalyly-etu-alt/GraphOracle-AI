@@ -51,8 +51,12 @@ sys.path[:0] = [str(REPO / p) for p in ("java-analyzer", "decision-engine", "exp
 PINS = ["transformers==4.46.3", "accelerate==1.1.1", "bitsandbytes==0.44.1", "sentence-transformers==3.3.1"]
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"] + PINS, check=True)
 import torch
-if not torch.__version__.startswith("2.5.1"):
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch==2.5.1"], check=True)
+import importlib.util
+_tv = importlib.util.find_spec("torchvision")
+_tv_ok = _tv is None or importlib.import_module("torchvision").__version__.startswith("0.20.1")
+if not torch.__version__.startswith("2.5.1") or not _tv_ok:
+    # torchvision/torchaudio must match torch, otherwise transformers fails with "torchvision::nms does not exist"
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch==2.5.1", "torchvision==0.20.1", "torchaudio==2.5.1"], check=True)
     print("torch 2.5.1 installed -> the runtime restarts now; run all cells again (nothing is lost).")
     os.kill(os.getpid(), 9)
 # ---- GPU detection
