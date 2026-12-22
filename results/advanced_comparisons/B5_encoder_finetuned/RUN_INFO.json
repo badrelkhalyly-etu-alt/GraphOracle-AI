@@ -15,5 +15,19 @@
  "vram_gb": 79.3,
  "torch": "2.5.1+cu124",
  "transformers": "4.46.3",
- "repo_revision": "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168"
+ "repo_revision": "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168",
+ "e7_run": {
+  "retrained": true,
+  "seconds_total": 260.794946599,
+  "n_e7": 231,
+  "gpu": "Tesla T4",
+  "torch": "2.5.1+cu124",
+  "e5_recheck_max_abs_diff": 0.08002907403335568,
+  "e5_recheck_decision_agreement": 0.9857142857142858,
+  "vram_gb": 14.6,
+  "ram_gb": 51.0,
+  "transformers": "4.46.3",
+  "repo_revision": "6b1ddbbfc06c5f5fc124c8d18e4eb0c5d38f6161",
+  "executed_at": "2026-12-22T18:39:25.430982+00:00"
+ }
 }

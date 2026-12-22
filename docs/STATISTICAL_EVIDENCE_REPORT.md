@@ -31,7 +31,7 @@ Bug-revealing oracles kept: 52/52 and 51/51 (pass/fail: 0). Coverage and mutatio
 | Granite-8B-Code judge | review −0.229, J −0.181, AURC −0.299, MCC +0.335 (p≤0.020); unseen: review −0.203 (p=0.007) | FAR endpoints inconclusive |
 | Qwen2.5-Coder-1.5B judge | FRR −0.215, J −0.562, AURC −0.142, MCC +0.227 (p≤0.012) | review +0.248 (inferior); unseen: all inconclusive |
 | UniXcoder + head | review −0.124 (p=0.021); unseen: review −0.229, J −0.316, AURC −0.276 (p=0.007) | FAR endpoints inconclusive |
-| UniXcoder fine-tuned | none | all inconclusive; not evaluated on the unseen ecosystem (D37) |
+| UniXcoder fine-tuned | review rate on the unseen ecosystem (−18.6 points, Holm p = 0.021) | all other endpoints inconclusive on both benchmarks (notebook 16, D42) |
 | DeBERTa-v3 NLI | AURC −0.279, review −0.295, J −0.224, MCC +0.452 (p≤0.020); unseen: AURC, review, J (p≤0.010) | FAR endpoints inconclusive |
 
 Full matrix: `campaign/SUPERIORITY_MATRIX.csv`, `campaign/results/BENCH-e5/`, `campaign/results/BENCH-e7/`.

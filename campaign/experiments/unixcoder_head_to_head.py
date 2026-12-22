@@ -90,7 +90,8 @@ def run(pop, rng):
             raise SystemExit(f"{tag}/{pop}: {int(C.p_valid.isna().sum())} instances without a prediction")
         P[tag] = C.p_valid.values.astype(float)
         H[tag] = C.decision.map({"ACCEPT": 1.0, "REJECT": 0.0}).astype(float).values
-        status[tag] = f"executed ({info.get('model_id')}, {info.get('gpu') or 'CPU'})"
+        dev_ = (info.get("e7_run") or {}).get("gpu") if pop == "e7" and tag == "B5_encoder_finetuned" else info.get("gpu")
+        status[tag] = f"executed ({info.get('model_id')}, {dev_ or 'CPU'})"
 
     b_review = int(np.isnan(H["SEV"]).sum())          # SEV's own review budget, imposed on every competitor
 

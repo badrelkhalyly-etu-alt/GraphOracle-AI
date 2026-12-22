@@ -65,7 +65,7 @@ SEV = recommended semantic-evidence configuration. Values: Commons / unseen ecos
 | Pass/fail (= coverage, mutation filters) | 0.202 / 0.277 | 0.430 / 0.345 | 0 / 0 | 0 % / 0 % | — | — | 0.369 / 0.363 |
 | **GraphOracle-AI (SEV)** | **0.034 / 0.048** | **0 / 0** | 0.705 / 0.671 | **100 % / 100 %** | **0.022 / 0.012** | 0.176 / 0.190 | **0.494 / 0.420** |
 | UniXcoder + head | 0.011 / 0.000 | 0.041 / 0.054 | 0.829 / 0.900 | 98 % / 92 % | 0.056 / 0.036 | 0.320 / 0.466 | 0.276 / 0.114 |
-| UniXcoder fine-tuned | 0.000 / n.e. | 0.008 / n.e. | 0.571 / n.e. | 100 % / n.e. | 0.000 / n.e. | 0.083 / n.e. | 0.594 / n.e. |
+| UniXcoder fine-tuned | 0.000 / 0.024 | 0.008 / 0 | 0.571 / 0.857 | 100 % / 100 % | 0.000 / 0.060 | 0.083 / 0.238 | 0.594 / 0.426 |
 | DeBERTa-v3 NLI | 0 / 0 | 0 / 0 | 1.000 / 1.000 | 100 % / 100 % | 0.034 / 0.024 | 0.455 / 0.509 | 0.043 / 0.234 |
 | Qwen2.5-Coder-7B judge | 0 / 0 | 0 / 0 | 1.000 / 1.000 | 100 % / 100 % | 0.000 / 0.000 | 0.530 / 0.672 | 0.270 / 0.080 |
 | DeepSeek-Coder-6.7B judge | 0.236 / 0.253 | 0.041 / 0 | 0.505 / 0.597 | 94 % / 100 % | 0.213 / 0.241 | 0.283 / 0.318 | 0.326 / 0.249 |
@@ -79,8 +79,9 @@ SEV = recommended semantic-evidence configuration. Values: Commons / unseen ecos
   DeepSeek-Coder-6.7B also at matched coverage 0.40 (FAR 2.2 % vs 21.3 %, −19.1 points [−29.4; −4.9], Holm p = 0.012).
   On the unseen ecosystem the DeepSeek difference has the same sign and size (−22.9 points) but is not significant (p = 0.17).
 * **vs encoders / entailment**: less review than UniXcoder + head and DeBERTa NLI on both benchmarks; better AURC and cost
-  on the unseen ecosystem. UniXcoder fine-tuned: no significant difference on the Commons benchmark; it could not be
-  retrained for the second benchmark within the available memory (n.e. = not evaluated).
+  on the unseen ecosystem. UniXcoder fine-tuned: no significant difference on the Commons benchmark; on the unseen ecosystem
+  SEV needs 18.6 points less review (Holm p = 0.021), every other endpoint is inconclusive and both keep all
+  bug-revealing tests (notebook 16, `campaign/results/UNIXCODER-H2H/`).
 * **Oracles written by open-weight LLMs** (notebook 10): 152 of 157 invalid oracles fail on both code versions, so
   pass/fail filtering already removes them; GraphOracle-AI's benefit there is the preservation of bug-revealing tests
   (18 of 18 kept, filtering keeps none), at a high review rate.
@@ -101,6 +102,7 @@ LLM-written oracles filtering is already effective and GraphOracle-AI mainly pre
 | Notebook 09 — frozen encoders, entailment probes | Google Colab Pro, High-RAM | Tesla T4 (14.6 GB) | 3 min |
 | Notebook 10 — LLM oracle generation (3 models × 102 prompts) | Google Colab Pro | NVIDIA L4 (22 GB) | 3.3 h generation |
 | Notebook 11 — fine-tuned UniXcoder + 7–8B judges | Google Colab Pro | A100-SXM4 (80 GB) | 4 min + 47 / 73 / 82 min |
+| Notebook 16 — fine-tuned UniXcoder, unseen ecosystem | Google Colab Pro, High-RAM (51 GB) | Tesla T4 (14.6 GB) | 4.3 min |
 | GraphOracle-AI, filters, CPU competitors, statistics | CPU workspace | 2 cores, 15 GB RAM | — |
 
 All runs: Python 3.13.18, PyTorch 2.5.1 (CUDA 12.4 build), Transformers 4.46.3; environment, model revisions and
@@ -175,7 +177,7 @@ README changed afterwards).
 | 13 | Confirmatory benchmark and cost analysis | CPU | frozen predictions, both corpora | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/13_cost_sensitive_superiority.ipynb) |
 | 14 | Publication figures and tables | CPU | results | results/publication_figures | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/14_publication_figures_and_tables.ipynb) |
 | 15 | Complete reproducibility pipeline | CPU | repository | checks + results | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/15_complete_reproducibility_pipeline.ipynb) |
-| 16 | Confirmatory comparison: fine-tuned UniXcoder vs frozen GraphOracle-AI | GPU + High-RAM | frozen predictions, both cross-project benchmarks | campaign/results/UNIXCODER-H2H | **not yet executed** (GPU step pending; first benchmark and frozen-encoder cells reproduced locally) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/main/notebooks/16_unixcoder_confirmatory_comparison.ipynb) |
+| 16 | Confirmatory comparison: fine-tuned UniXcoder vs frozen GraphOracle-AI | GPU + High-RAM | frozen predictions, both cross-project benchmarks | campaign/results/UNIXCODER-H2H | **executed on Colab Pro, Tesla T4 + High-RAM (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/main/notebooks/16_unixcoder_confirmatory_comparison.ipynb) |
 
 Exact Colab procedure (single authorised campaign): [`docs/COLAB_EXECUTION.md`](docs/COLAB_EXECUTION.md). Colab outputs are packed with `scripts/export_colab_results.py` and imported (checksums verified) with
 `scripts/import_colab_results.py colab_results_*.zip`.
