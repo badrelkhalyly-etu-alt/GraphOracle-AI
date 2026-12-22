@@ -31,9 +31,11 @@ all: test experiments external figures train demo-export notebooks
 
 reproduce-final:    ## final campaign analyses (CPU): cost, benchmark harness, genuine oracles, figures
 	$(PY) campaign/experiments/exp_s4_cost.py
-	$(PY) campaign/experiments/exp_final_benchmark.py
+	$(PY) campaign/experiments/exp_confirmatory_benchmark.py --population e5
+	$(PY) campaign/experiments/exp_confirmatory_benchmark.py --population e7
 	$(PY) campaign/experiments/exp_final_genuine.py
 	$(PY) campaign/experiments/make_cost_figures.py
-	$(PY) campaign/experiments/make_final_figures.py
+	$(PY) campaign/experiments/make_final_figures.py e5
+	$(PY) campaign/experiments/make_final_figures.py e7
 colab-export:       ## pack notebook outputs into colab_results_<UTC>.zip
 	$(PY) scripts/export_colab_results.py

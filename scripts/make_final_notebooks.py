@@ -46,7 +46,7 @@ print("repository:", ROOT, "| python", platform.python_version(), "|", datetime.
 
 
 def run(script):
-    return f'''r = subprocess.run([sys.executable, "{script}"], capture_output=True, text=True)
+    return f'''r = subprocess.run([sys.executable] + "{script}".split(), capture_output=True, text=True)
 print(r.stdout[-6000:]); print(r.stderr[-2000:]); assert r.returncode == 0'''
 
 
@@ -92,7 +92,8 @@ NB["13_cost_sensitive_superiority.ipynb"] = nb([
         status="Executed in the build environment. Competitor rows appear only once notebook 11 has run.")),
     ("code", SETUP),
     ("code", run("campaign/experiments/exp_s4_cost.py")),
-    ("code", run("campaign/experiments/exp_final_benchmark.py")),
+    ("code", run("campaign/experiments/exp_confirmatory_benchmark.py --population e5")),
+    ("code", run("campaign/experiments/exp_confirmatory_benchmark.py --population e7")),
     ("code", '''import pandas as pd
 display(pd.read_csv(ROOT / "campaign/results/EXP-S4-01/break_even.csv"))
 display(pd.read_csv(ROOT / "campaign/results/EXP-S4-01/cost_difference_ci.csv"))'''),
@@ -109,10 +110,11 @@ NB["14_publication_figures_and_tables.ipynb"] = nb([
         status="Executed in the build environment.")),
     ("code", SETUP),
     ("code", run("campaign/experiments/make_cost_figures.py")),
-    ("code", run("campaign/experiments/make_final_figures.py")),
+    ("code", run("campaign/experiments/make_final_figures.py e5")),
+    ("code", run("campaign/experiments/make_final_figures.py e7")),
     ("code", '''import shutil
 dst = ROOT / "results/publication_figures"; dst.mkdir(parents=True, exist_ok=True)
-for f in (ROOT / "results/publication_figures").glob("*.pdf"): shutil.copy2(f, dst / f.name)
+for f in (ROOT / "results/publication_figures").glob("*.pdf"): print(f.name)
 print(sorted(p.name for p in dst.iterdir()))'''),
 ])
 
@@ -132,10 +134,11 @@ print(json.loads((ROOT / "campaign/models/FROZEN_S3.json").read_text())["candida
     ("code", '''r = subprocess.run([sys.executable, "-m", "pytest", "-q", "java-analyzer/tests", "datasets/adapters/gitbug_java/tests",
                     "tests/test_llm_judge_parsing.py"], capture_output=True, text=True)
 print(r.stdout[-1500:]); assert r.returncode == 0'''),
-    ("code", '''for s in ["campaign/experiments/exp_s4_cost.py", "campaign/experiments/exp_final_benchmark.py",
-          "campaign/experiments/exp_final_genuine.py", "campaign/experiments/make_cost_figures.py",
-          "campaign/experiments/make_final_figures.py"]:
-    r = subprocess.run([sys.executable, s], capture_output=True, text=True); print("OK " if r.returncode == 0 else "FAIL", s)
+    ("code", '''for s in ["campaign/experiments/exp_s4_cost.py", "campaign/experiments/exp_confirmatory_benchmark.py --population e5",
+          "campaign/experiments/exp_confirmatory_benchmark.py --population e7", "campaign/experiments/exp_final_genuine.py",
+          "campaign/experiments/make_cost_figures.py", "campaign/experiments/make_final_figures.py e5",
+          "campaign/experiments/make_final_figures.py e7"]:
+    r = subprocess.run([sys.executable] + s.split(), capture_output=True, text=True); print("OK " if r.returncode == 0 else "FAIL", s)
     assert r.returncode == 0, r.stderr[-1500:]'''),
     ("markdown", "Seed sensitivity (`exp_s4_stats.py`, ≈ 40 min) is not re-run here by default; set `RUN_SLOW = True`."),
     ("code", '''RUN_SLOW = False

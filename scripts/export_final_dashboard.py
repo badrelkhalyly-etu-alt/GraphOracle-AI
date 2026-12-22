@@ -5,13 +5,17 @@ import datetime, json
 from pathlib import Path
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
-F1 = ROOT / "campaign/results/EXP-F-01"; C = ROOT / "campaign/results/EXP-S4-01"; G = ROOT / "campaign/results/EXP-F-02"
+F1 = ROOT / "campaign/results/BENCH-e5"; F2 = ROOT / "campaign/results/BENCH-e7"
+C = ROOT / "campaign/results/EXP-S4-01"; G = ROOT / "campaign/results/EXP-F-02"
 def rec(df): return json.loads(df.to_json(orient="records"))
-out = {"generated_at": datetime.datetime.utcnow().isoformat() + "Z",
-       "provenance": "campaign/results/EXP-F-01, EXP-S4-01, EXP-F-02 (frozen models, E5 confirmatory corpus)",
-       "e5_methods": rec(pd.read_csv(F1 / "metrics_by_method_and_project.csv")),
-       "paired": rec(pd.read_csv(F1 / "paired_bootstrap_holm.csv")),
-       "status": json.loads((F1 / "summary.json").read_text())["status"],
+out = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat() + "Z",
+       "provenance": "campaign/results/BENCH-e5, BENCH-e7, EXP-S4-01, EXP-F-02 (frozen models, two confirmatory corpora)",
+       "corpora": {"Corpus I (CLI, CSV, Codec)": {"metrics": rec(pd.read_csv(F1 / "metrics.csv")),
+                                                   "superiority": rec(pd.read_csv(F1 / "SUPERIORITY_MATRIX.csv")),
+                                                   "summary": json.loads((F1 / "summary.json").read_text())},
+                   "Corpus II (Gson, Jackson-Core, Compress)": {"metrics": rec(pd.read_csv(F2 / "metrics.csv")),
+                                                   "superiority": rec(pd.read_csv(F2 / "SUPERIORITY_MATRIX.csv")),
+                                                   "summary": json.loads((F2 / "summary.json").read_text())}},
        "policy_counts": rec(pd.read_csv(C / "policy_counts.csv")),
        "break_even": rec(pd.read_csv(C / "break_even.csv")),
        "cost_ci": rec(pd.read_csv(C / "cost_difference_ci.csv")),
