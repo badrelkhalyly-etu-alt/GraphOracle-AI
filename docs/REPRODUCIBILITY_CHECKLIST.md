@@ -13,7 +13,7 @@
 | Statistical procedures documented | ✅ cluster bootstrap by bug, (1+#)/(B+1) p-values, Holm | `exp_final_benchmark.py` |
 | Manuscript numbers match outputs | ✅ 102/102 automated checks (manuscript kept outside the repository) | `campaign/experiments/verify_manuscript_numbers.py` |
 | Tests | ✅ Python 45 + 3 judge tests; backend 3; frontend build | `make test` |
-| Notebooks with honest status | ✅ 01–08, 12–15 executed; 09–11 prepared | `campaign/NOTEBOOK_STATUS.md` |
+| Notebooks with honest status | ✅ 01–08, 12–15 executed (CPU); 09 executed (Colab T4); 10–11 prepared | `campaign/NOTEBOOK_STATUS.md` |
 | CPU competitors (UniXcoder head, DeBERTa NLI, Qwen2.5-Coder-1.5B judge) | ✅ pinned revisions | `results/advanced_comparisons/` |
 | GPU experiments (fine-tuned encoder, 7B judges, open-weight generation) | ⏳ prepared | `docs/COLAB_EXECUTION.md` |
 | Dataset provenance and licences | ✅ | `datasets/README.md`, adapter READMEs |

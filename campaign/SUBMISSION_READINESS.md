@@ -72,7 +72,7 @@ CONDITIONAL criteria met: ENC, NLI and one judge family executed with pinned rev
 | EFFECTIVENESS | vs pass/fail, coverage and mutation filtering on both corpora: FAR −0.17/−0.23, FRR −0.43/−0.35, J(5,5) −0.89/−0.84, 100 % bug-revealing oracles kept (Holm p ≤ 0.028). Review rate 0.71/0.67. |
 | SUPERIORITY | Conditional: cheaper than filtering iff errors cost > ≈2.2 reviews; vs ENC/NLI superior on review (both), AURC and J (corpus II); vs judge superior on FRR, J, AURC, MCC (corpus I); no superiority at matched coverage over any competitor; no significant difference between GraphOracle-AI configurations except lower review for SEV. |
 | ROBUSTNESS | Two pre-registered corpora, 6 unseen projects, seeds 5/5 on development; RAC and Bayes rule did not replicate (negative results reported); genuine invalid LLM oracles too rare (1 per population). |
-| REPRODUCIBILITY | Pinned packages and model revisions, frozen models with checksums, write-once predictions, 102/102 manuscript numbers verified against outputs, notebooks 01–08 and 12–15 executed, tests pass. GPU notebooks 09–11 prepared, not executed. |
+| REPRODUCIBILITY | Pinned packages and model revisions, frozen models with checksums, write-once predictions, 102/102 manuscript numbers verified against outputs, notebooks 01–08 and 12–15 executed (CPU), notebook 09 executed on Colab T4, tests pass. GPU notebooks 10–11 prepared, not executed. |
 
 **Authors must confirm before submission:** author list, affiliations, corresponding author, biographies and photos
 (two photos are low resolution); the generative-AI disclosure paragraph; the LICENSE holder line; push of the repository.

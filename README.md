@@ -137,7 +137,7 @@ Experiment log: `campaign/EXPERIMENT_LOG.csv`.
 ## 12. Google Colab notebooks
 
 Links open the notebooks at the published commit `14362136b2c9b72193a457c842beb5ac4c3f43cf` (immutable). "executed" means the notebook was run end to end
-on CPU and its stored outputs come from that run; "prepared, not executed" means it has never been run and no result is
+(01–08, 12–15 on CPU with stored outputs; 09 on a Colab T4, results in `campaign/results/EXP-COLAB-01/`); "prepared, not executed" means it has never been run and no result is
 claimed from it. Notebooks 09–11 clone the code at commit `14b9fe4` (same code; only notebook parameters and this
 README changed afterwards).
 
@@ -151,7 +151,7 @@ README changed afterwards).
 | 06 | Ablation and statistics | CPU | results/ | tables | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/06_ablation_and_statistical_analysis.ipynb) |
 | 07 | External validation and adapters | CPU | GitBug-Java, Molinelli, Math | results/external_validation | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/07_external_validation_and_adapters.ipynb) |
 | 08 | Interactive demonstration | CPU | frozen models | screens | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/08_interactive_demonstration.ipynb) |
-| 09 | Semantic encoder channel | GPU (T4) | GO-D4J | campaign/results/EXP-COLAB-01 | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/09_semantic_encoder_colab.ipynb) |
+| 09 | Semantic encoder channel | GPU (T4) | GO-D4J | campaign/results/EXP-COLAB-01 | **executed on Colab T4 (2026-12-22)**, results imported | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/09_semantic_encoder_colab.ipynb) |
 | 10 | Open-weight LLM test generation | GPU ≥ 22 GB + CPU | 102 prompts × 3 = 306 classes | results/genuine_llm_generation | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/10_open_weight_llm_generation_colab.ipynb) |
 | 11 | Advanced competitors (fine-tuned encoder, 7B judges) | GPU | GO-D4J, corpora I/II | results/advanced_comparisons | **prepared, not executed** (CPU competitors run locally, see §4) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/11_advanced_llm_judges.ipynb) |
 | 12 | Genuine invalid-oracle analysis | CPU | LLM-generated Lang/Math oracles | results/genuine_llm_generation/analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/14362136b2c9b72193a457c842beb5ac4c3f43cf/notebooks/12_genuine_invalid_oracle_analysis.ipynb) |
@@ -188,7 +188,8 @@ dataset is not redistributed (no licence); the adapter recreates it from the aut
 |---|---|
 | CPU experiments; notebooks 01–08, 12–15 | executed |
 | Pretrained competitors (UniXcoder head, DeBERTa NLI, Qwen2.5-Coder-1.5B judge) | executed on CPU, pinned revisions |
-| Notebooks 09–11 (encoder channel, open-weight generation, GPU competitors) | prepared and validated; **not executed** |
+| Notebook 09 (frozen semantic encoders, development corpus) | executed on Colab T4; no gain over the text channel (AURC 0.165–0.195 vs 0.146) |
+| Notebooks 10–11 (open-weight generation, GPU competitors) | prepared and validated; **not executed** |
 | Pre-registrations and freeze points | `campaign/preregistration/`, git tags |
 
 ## Integrity notes

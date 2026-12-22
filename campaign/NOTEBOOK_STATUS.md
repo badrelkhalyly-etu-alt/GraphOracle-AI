@@ -3,7 +3,7 @@
 | Notebook | Hardware | Status | Evidence of execution |
 |---|---|---|---|
 | 01–08 | CPU | executed (clean kernel, outputs stored) | cell outputs in the notebooks |
-| 09 semantic encoder | GPU T4 + Hugging Face | **prepared, not executed** | would create `campaign/results/EXP-COLAB-01/RUN_INFO.json` (`backend: hf`) |
+| 09 semantic encoder | GPU T4 + Hugging Face | **executed** on Colab Tesla T4, 2026-12-22 | `campaign/results/EXP-COLAB-01/` (RUN_INFO.json, predictions, summary; checksums verified on import) |
 | 10 E6 generation + execution | GPU ≥ 22 GB + Hub; CPU + GitHub for execution | **prepared, not executed**; budget 102 prompts × 3 families × k = 1 = 306 classes | would create `experiments/llm_corpus/generated_{qwen,deepseek,granite}/RUN_INFO.json` |
 | 11 GPU competitors (fine-tuned encoder, 7B judges) | GPU + Hub | **prepared, not executed** (UniXcoder head, NLI and a 1.5B judge were executed on CPU outside the notebook) | would create `results/advanced_comparisons/*/RUN_INFO.json` (`backend: hf`) |
 | 12 genuine invalid oracles | CPU | executed (E3, E3b); E6 rows appear after notebook 10 | outputs in notebook |

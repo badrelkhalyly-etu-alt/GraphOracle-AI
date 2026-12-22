@@ -23,6 +23,10 @@ STATUS = ("> **Execution status: PREPARED — NOT EXECUTED.** No number from thi
           "has run on a machine with GPU and Hugging Face access and its results archive has been imported "
           "(`scripts/import_colab_results.py`). Its `RUN_INFO.json` files then record GPU, packages and model revisions.\n")
 
+STATUS_09 = ("> **Execution status: EXECUTED** on Google Colab, Tesla T4, 2026-12-22 (torch 2.5.1, transformers 4.46.3, "
+             "code at commit 14b9fe4). The results archive was imported with `scripts/import_colab_results.py` (checksums "
+             "verified) into `campaign/results/EXP-COLAB-01/`, including `RUN_INFO.json`. This copy has no stored outputs.\n")
+
 PARAMS = '''# ---- parameters (edit only these) -------------------------------------------------------------
 GRAPHORACLE_REPO_URL = "https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI.git"   # "" -> use an uploaded ZIP instead
 GRAPHORACLE_REVISION = "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168"   # published commit of the frozen repository
@@ -101,7 +105,7 @@ if IN_COLAB:
 
 # ============================== 09 ==========================================================================
 n09 = nb([
-    ("markdown", "# 09 — Semantic encoder channel (development corpus)\n" + STATUS +
+    ("markdown", "# 09 — Semantic encoder channel (development corpus)\n" + STATUS_09 +
      "\n**Objective.** On GO-D4J (803 oracles, identical 3×5 grouped partitions, seed 20261221) compare the semantic "
      "channels A TF-IDF (stored), B frozen code-encoder embeddings (UniXcoder, CodeT5+-110M-embedding), C trained "
      "classification head (in notebook 11, B5), D NLI entailment probes (DeBERTa-v3-small), E late fusion of B/D with "
