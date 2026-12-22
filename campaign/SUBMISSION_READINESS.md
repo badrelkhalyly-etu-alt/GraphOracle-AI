@@ -76,3 +76,18 @@ CONDITIONAL criteria met: ENC, NLI and one judge family executed with pinned rev
 
 **Authors must confirm before submission:** author list, affiliations, corresponding author, biographies and photos
 (two photos are low resolution); the generative-AI disclosure paragraph; the LICENSE holder line; push of the repository.
+
+
+## Final status after integrating notebooks 09–11 (2026-12-22, evening)
+
+**READY FOR SUBMISSION — CONDITIONAL EMPIRICAL CONTRIBUTION** (authors' confirmations pending, see
+`docs/FINAL_SUBMISSION_CHECKLIST.md`).
+
+* Established: large, significant reductions of false acceptance and false rejection versus filtering on both
+  cross-project benchmarks; preservation of all bug-revealing tests; significant advantages over the 7–8B LLM judges
+  (ranking, MCC, cost) and over DeepSeek-Coder at matched coverage on the Commons benchmark; less review than
+  frozen-embedding and entailment verifiers.
+* Not established: superiority at matched coverage on the unseen ecosystem; superiority over UniXcoder fine-tuned;
+  added value against filtering on oracles written by open-weight LLMs beyond bug-revealing test preservation.
+* Rule fixed before the competitors were run: "advanced comparative advantage" required a Holm-significant advantage at
+  matched coverage against every competitor on both benchmarks — not met, hence the conditional status.

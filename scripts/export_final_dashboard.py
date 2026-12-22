@@ -10,10 +10,10 @@ C = ROOT / "campaign/results/EXP-S4-01"; G = ROOT / "campaign/results/EXP-F-02"
 def rec(df): return json.loads(df.to_json(orient="records"))
 out = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat() + "Z",
        "provenance": "campaign/results/BENCH-e5, BENCH-e7, EXP-S4-01, EXP-F-02 (frozen models, two confirmatory corpora)",
-       "corpora": {"Corpus I (CLI, CSV, Codec)": {"metrics": rec(pd.read_csv(F1 / "metrics.csv")),
+       "corpora": {"Commons cross-project benchmark (CLI, CSV, Codec)": {"metrics": rec(pd.read_csv(F1 / "metrics.csv")),
                                                    "superiority": rec(pd.read_csv(F1 / "SUPERIORITY_MATRIX.csv")),
                                                    "summary": json.loads((F1 / "summary.json").read_text())},
-                   "Corpus II (Gson, Jackson-Core, Compress)": {"metrics": rec(pd.read_csv(F2 / "metrics.csv")),
+                   "Unseen-ecosystem validation (Gson, Jackson-Core, Compress)": {"metrics": rec(pd.read_csv(F2 / "metrics.csv")),
                                                    "superiority": rec(pd.read_csv(F2 / "SUPERIORITY_MATRIX.csv")),
                                                    "summary": json.loads((F2 / "summary.json").read_text())}},
        "policy_counts": rec(pd.read_csv(C / "policy_counts.csv")),

@@ -26,3 +26,7 @@
 | L22 | (final) RAC development gain not confirmed on unseen projects | NLI over Javadoc cannot judge concrete expected values; text/SOEG already capture most of the signal | reported as negative result; not retained | BENCH-e7 | — | stated |
 | L23 | (final) Mutation and coverage baselines coincide with pass/fail | development-fitted thresholds admit every green oracle (mutation strength predicts invalidity on development, F2) | reported | BENCH-e7 | — | stated |
 | L24 | (final) Fine-tuned encoder and 7B judges not executed | GPU | notebook 11 | — | comparison limited to UniXcoder frozen head, DeBERTa NLI and a 1.5B CPU judge | stated |
+
+L25 Oracles written by open-weight LLMs: 152 of 157 invalid oracles fail on both code versions, so pass/fail filtering already removes them; GraphOracle-AI preserves bug-revealing tests there but reviews 38–83 % of oracles and accepted seven failing invalid oracles as bug findings.
+L26 About two thirds of the LLM-generated classes did not compile (207 of 306); CSV prompts produced almost no compilable class.
+L27 The fine-tuned UniXcoder competitor was evaluated on the Commons benchmark only (memory limit, D37).
