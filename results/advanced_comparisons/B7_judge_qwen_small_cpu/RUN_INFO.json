@@ -1,0 +1,16 @@
+{
+ "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "revision": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q8_0.gguf",
+ "runtime": "llama-cpp-python 0.3.16, 1 CPU thread, greedy, 256 new tokens, n_ctx 4096",
+ "c_star_dev": 0.95,
+ "unparsable_dev": 3,
+ "n_dev": 200,
+ "dev_subsample": "stratified 200 (seed 20261221), amendment A1/A2",
+ "limited_debug_run": false,
+ "backend": "hf",
+ "cpu_amendment": "A2 (GGUF q8_0, llama.cpp)",
+ "populations": {
+  "e7": "scored (primary confirmatory)",
+  "e5": "scored (two workers, merged; first response per oracle kept)"
+ }
+}
