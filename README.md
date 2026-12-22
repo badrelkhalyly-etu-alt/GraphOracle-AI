@@ -4,6 +4,14 @@
 
 ![status](https://img.shields.io/badge/artifact-research%20prototype-blue) ![python](https://img.shields.io/badge/python-3.10%E2%80%933.13-informational) ![license](https://img.shields.io/badge/license-MIT-green)
 
+**Repository:** [https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI](https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI)
+
+**Open in Colab:** [01 Dataset](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/e7e2e1e394f9c80b09c596cc506f0d47af84fff4/notebooks/01_dataset_collection.ipynb) ·
+[05 Comparative evaluation](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/e7e2e1e394f9c80b09c596cc506f0d47af84fff4/notebooks/05_comparative_evaluation.ipynb) ·
+[13 Confirmatory benchmark](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/e7e2e1e394f9c80b09c596cc506f0d47af84fff4/notebooks/13_cost_sensitive_superiority.ipynb) ·
+[15 Reproducibility pipeline](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/e7e2e1e394f9c80b09c596cc506f0d47af84fff4/notebooks/15_complete_reproducibility_pipeline.ipynb) ·
+[all notebooks](#12-google-colab-notebooks)
+
 ## 1. Abstract
 
 LLM-based test generators produce assertions (test *oracles*) that may encode the behaviour of the code as written
