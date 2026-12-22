@@ -52,12 +52,15 @@ PINS = ["transformers==4.46.3", "accelerate==1.1.1", "bitsandbytes==0.44.1", "se
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"] + PINS, check=True)
 import torch
 import importlib.util
-_tv = importlib.util.find_spec("torchvision")
-_tv_ok = _tv is None or importlib.import_module("torchvision").__version__.startswith("0.20.1")
-if not torch.__version__.startswith("2.5.1") or not _tv_ok:
-    # torchvision/torchaudio must match torch, otherwise transformers fails with "torchvision::nms does not exist"
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch==2.5.1", "torchvision==0.20.1", "torchaudio==2.5.1"], check=True)
-    print("torch 2.5.1 installed -> the runtime restarts now; run all cells again (nothing is lost).")
+_restart = False
+if not torch.__version__.startswith("2.5.1"):
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch==2.5.1"], check=True); _restart = True
+if importlib.util.find_spec("torchvision") or importlib.util.find_spec("torchaudio"):
+    # Colab's torchvision/torchaudio are built for Colab's own torch and break transformers under torch 2.5.1
+    # ("torchvision::nms does not exist"); the text models used here do not need them.
+    subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"], check=True); _restart = True
+if _restart:
+    print("torch 2.5.1 set up -> the runtime restarts now; run all cells again (nothing is lost).")
     os.kill(os.getpid(), 9)
 # ---- GPU detection
 GPU = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
