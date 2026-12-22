@@ -1,0 +1,18 @@
+{
+ "protocol": "campaign/preregistration/E6_llm_generation.md",
+ "bootstrap": 2000,
+ "seed": 20261221,
+ "invalid_cells": {
+  "E6-conf (Cli, Csv, Codec; bugs not in corpus I)": {
+   "FF": 84
+  },
+  "E6-conf overlap (bugs also in corpus I)": {
+   "FF": 21,
+   "PF": 1
+  },
+  "E6-dev (Lang, Math; development data)": {
+   "FF": 47,
+   "PF": 4
+  }
+ }
+}

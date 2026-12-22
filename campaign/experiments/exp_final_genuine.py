@@ -42,7 +42,9 @@ if e6.exists():
     for d in sorted(e6.iterdir()):
         pops["E6_" + d.name] = d
 rows, inv_rows, excl_rows = [], [], []
-E5BUGS = {json.loads(f.read_text())["bug"] for f in (ROOT / "datasets/processed_e5").glob("*/*.json")}
+# bugs that contribute oracles to corpus I, in the "Cli-11" form used by the generated oracles (19 of the 55
+# confirmatory prompt bugs, as registered in campaign/results/EXP-S4-03/e6_overlap_with_e5.json)
+E5BUGS = {i["bug"] for i in dedupe(load([ROOT / "datasets/processed_e5" / p for p in ("cli", "csv", "codec")])[0])[0]}
 jobs = []
 for name, path in pops.items():
     insts, log = load([path]); insts, _ = dedupe(insts)
