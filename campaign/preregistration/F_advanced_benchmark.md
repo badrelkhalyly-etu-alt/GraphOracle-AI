@@ -115,3 +115,15 @@ No GPU run of A3 was returned. The same script, unchanged, is executed once on t
 the reporting rules of A3 are unchanged; only the device differs, and it is recorded in RUN_INFO.json. The corpus I
 re-prediction quantifies the effect of the device change against the original A100 predictions. If the run does not
 complete, the fine-tuned encoder is reported as not evaluated on the second cross-project population.
+
+## Amendment A4 (2026-12-22 18:30 UTC, before any corpus II prediction of the fine-tuned encoder exists)
+
+The CPU run of A3b was stopped twice by the memory limit and returned no prediction. A3 is executed instead on a GPU by
+`notebooks/16_unixcoder_confirmatory_comparison.ipynb` (Google Colab Pro, GPU and High-RAM), with the script, procedure,
+seed, model revision, development threshold (tau_dev = 0.76) and reporting rules of A3 unchanged. GraphOracle-AI is not
+re-run: the notebook checks the SHA-256 of its frozen prediction tables before training starts.
+The analysis (`campaign/experiments/unixcoder_head_to_head.py`) reproduces the registered seven-endpoint family of the
+benchmark exactly (checked against `campaign/results/BENCH-<pop>`). It adds a secondary, descriptive family, Holm-corrected
+on its own: cost J(5,5) at a matched human-review budget (the competitor reviews as many oracles as SEV, its least
+confident ones) and the share of bug-revealing tests kept, with and without that budget (margin 0.02), plus Cohen's h
+for proportions. Whatever the outcome (superior, inferior, inconclusive), it is reported.

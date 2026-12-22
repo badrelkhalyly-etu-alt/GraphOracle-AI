@@ -29,4 +29,4 @@
 
 L25 Oracles written by open-weight LLMs: 152 of 157 invalid oracles fail on both code versions, so pass/fail filtering already removes them; GraphOracle-AI preserves bug-revealing tests there but reviews 38–83 % of oracles and accepted seven failing invalid oracles as bug findings.
 L26 About two thirds of the LLM-generated classes did not compile (207 of 306); CSV prompts produced almost no compilable class.
-L27 The fine-tuned UniXcoder competitor was evaluated on the Commons benchmark only (memory limit, D37).
+L27 The fine-tuned UniXcoder competitor was evaluated on the Commons benchmark only (memory limit, D37); notebook 16 completes the second population on a GPU (amendment A4).

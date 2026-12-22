@@ -1,0 +1,16 @@
+{
+ "bootstrap": 2000,
+ "seed": 20261221,
+ "status": {
+  "e5": {
+   "SEV": "frozen, scored once",
+   "B5_encoder_frozen_head": "executed (microsoft/unixcoder-base, CPU)",
+   "B5_encoder_finetuned": "executed (microsoft/unixcoder-base, NVIDIA A100-SXM4-80GB)"
+  },
+  "e7": {
+   "SEV": "frozen, scored once",
+   "B5_encoder_frozen_head": "executed (microsoft/unixcoder-base, CPU)",
+   "B5_encoder_finetuned": "not evaluated (no prediction file for this population)"
+  }
+ }
+}

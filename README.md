@@ -9,7 +9,7 @@
 **Open in Colab:** [01 Dataset](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/01_dataset_collection.ipynb) ·
 [05 Comparative evaluation](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/05_comparative_evaluation.ipynb) ·
 [13 Confirmatory benchmark](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/13_cost_sensitive_superiority.ipynb) ·
-[15 Reproducibility pipeline](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/15_complete_reproducibility_pipeline.ipynb) ·
+[15 Reproducibility pipeline](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/15_complete_reproducibility_pipeline.ipynb) · [16 UniXcoder confirmatory comparison](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/main/notebooks/16_unixcoder_confirmatory_comparison.ipynb) ·
 [all notebooks](#12-google-colab-notebooks)
 
 ## 1. Abstract
@@ -175,6 +175,7 @@ README changed afterwards).
 | 13 | Confirmatory benchmark and cost analysis | CPU | frozen predictions, both corpora | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/13_cost_sensitive_superiority.ipynb) |
 | 14 | Publication figures and tables | CPU | results | results/publication_figures | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/14_publication_figures_and_tables.ipynb) |
 | 15 | Complete reproducibility pipeline | CPU | repository | checks + results | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/caad08d4336938dae85d03348c714b528860cb9b/notebooks/15_complete_reproducibility_pipeline.ipynb) |
+| 16 | Confirmatory comparison: fine-tuned UniXcoder vs frozen GraphOracle-AI | GPU + High-RAM | frozen predictions, both cross-project benchmarks | campaign/results/UNIXCODER-H2H | **not yet executed** (GPU step pending; first benchmark and frozen-encoder cells reproduced locally) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/badrelkhalyly-etu-alt/GraphOracle-AI/blob/main/notebooks/16_unixcoder_confirmatory_comparison.ipynb) |
 
 Exact Colab procedure (single authorised campaign): [`docs/COLAB_EXECUTION.md`](docs/COLAB_EXECUTION.md). Colab outputs are packed with `scripts/export_colab_results.py` and imported (checksums verified) with
 `scripts/import_colab_results.py colab_results_*.zip`.

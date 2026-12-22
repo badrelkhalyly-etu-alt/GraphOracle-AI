@@ -15,3 +15,4 @@ Validation of 09–11 in the build environment (no GPU, Hub CDN refused): all co
 (`experiments/llm_corpus/run_e6.py`) ran end-to-end on two existing E3b classes into a scratch folder and resumed
 correctly (validation only, not a result); the judge's checkpoint/resume and strict parser were tested with a mock
 backend whose outputs are refused by the harness; export → import round trip with sha256 verification passed.
+| 16 | UniXcoder confirmatory comparison | not yet executed — GPU step (fine-tuned UniXcoder on the unseen-ecosystem population) to be run on Colab Pro; amendment A4 |
