@@ -95,7 +95,7 @@ Equal budget 148: SEV 0 FA / 8 FR vs CV 4 / 1 → SEV cheaper iff 4c_FA > 7c_FR.
 Learning curve (1 seed): SEV worst at 25 % (AURC 0.444), best from 50 %.
 
 **Benchmark (EXP-F-01, E5).** MCC: PF 0.369, CV 0.541, LFV 0.417, SEV 0.494. SEV vs PF: ΔFAR −0.169 [−0.272; −0.051], ΔFRR −0.430 [−0.548; −0.320],
-ΔMCC +0.125 [0.039; 0.226], Δinvalid-F1 +0.050 [0.008; 0.114] (Holm p ≤ 0.02). SEV vs CV, SEV vs LFV: every endpoint n.s. after Holm.
+ΔMCC +0.125 [0.039; 0.226], Δinvalid-F1 +0.050 [0.008; 0.114] (Holm p ≤ 0.021; p-values (1+#extreme)/(B+1)). SEV vs CV, SEV vs LFV: every endpoint n.s. after Holm.
 B2 coverage = PF on E5. Latency (CPU, cached evidence): CV 0.14, LFV 0.15, SEV 0.32 ms/oracle. B5–B7: not executed (L18).
 
 **Genuine LLM oracles (EXP-F-02).** E3 105 (1 invalid, FF), E3b 94 (1 invalid, PF) after dedup; recall CIs [0.03; 1.00] / [0.00; 0.97].

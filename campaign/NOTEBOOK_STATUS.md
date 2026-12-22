@@ -1,7 +1,17 @@
-# Notebook status (campaign)
+# Notebook execution status (verified 2026-12-22)
 
-| notebook | status |
-|---|---|
-| 01–08 | executed successfully |
-| 09_semantic_encoder_colab | **prepared, not executed** (S3: Colab Pro pathway, pinned versions, UniXcoder / CodeT5+ encoder channel, NLI + code-encoder probe channel for requirement entailment, contradiction, expected-value compatibility and code–documentation alignment; writes EXECUTED.json with the runtime when actually run). A dry-run with random embeddings validated the code path only — it is not a semantic-model result and is not reported. |
-| 10_open_weight_llm_generation_colab | **prepared, not executed** (S3: fixed budget of 112 prompts × 3 families × k = 1, 5 projects; pre-registered in preregistration/E6_llm_generation.md). Blocked by unavailable model hubs here. |
+| Notebook | Hardware | Status | Evidence of execution |
+|---|---|---|---|
+| 01–08 | CPU | executed (clean kernel, outputs stored) | cell outputs in the notebooks |
+| 09 semantic encoder | GPU T4 + Hugging Face | **prepared, not executed** | would create `campaign/results/EXP-COLAB-01/RUN_INFO.json` (`backend: hf`) |
+| 10 E6 generation + execution | GPU ≥ 22 GB + Hub; CPU + GitHub for execution | **prepared, not executed**; budget 102 prompts × 3 families × k = 1 = 306 classes | would create `experiments/llm_corpus/generated_{qwen,deepseek,granite}/RUN_INFO.json` |
+| 11 competitors B5–B7 | GPU (T4 for B5/B6, ≥ 8 GB for B7) + Hub | **prepared, not executed** | would create `results/advanced_comparisons/*/RUN_INFO.json` (`backend: hf`) |
+| 12 genuine invalid oracles | CPU | executed (E3, E3b); E6 rows appear after notebook 10 | outputs in notebook |
+| 13 cost-sensitive analysis | CPU | executed | outputs in notebook |
+| 14 figures and tables | CPU | executed | outputs in notebook |
+| 15 reproducibility pipeline | CPU | executed | outputs in notebook |
+
+Validation of 09–11 in the build environment (no GPU, Hub CDN refused): all code cells parse; the E6 execution driver
+(`experiments/llm_corpus/run_e6.py`) ran end-to-end on two existing E3b classes into a scratch folder and resumed
+correctly (validation only, not a result); the judge's checkpoint/resume and strict parser were tested with a mock
+backend whose outputs are refused by the harness; export → import round trip with sha256 verification passed.

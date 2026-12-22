@@ -1,9 +1,9 @@
 # Pre-registration — genuine LLM oracle generation campaign E6 (written 2026-12-21, session S3, before any generation)
 
-**Budget (fixed).** 112 prompts (Lang 20, Math 17, Cli 30, Csv 12, Codec 13; built by
+**Budget (fixed).** ~~112 prompts (Lang 20,~~ **102 prompts (Lang 30** [erratum below], Math 17, Cli 30, Csv 12, Codec 13; built by
 `experiments/llm_corpus/make_prompts.py`: buggy focal method + Javadoc only) × 3 open-weight model families
 (Qwen2.5-Coder-7B-Instruct, DeepSeek-Coder-6.7B-Instruct, Granite-8B-Code-Instruct) × k = 1 completion,
-temperature 0.2, top-p 0.95, seed 20261221, ≤ 1,536 new tokens. 336 test classes. No resampling, no repair, no
+temperature 0.2, top-p 0.95, seed 20261221, ≤ 1,536 new tokens. ~~336~~ **306** test classes [erratum below]. No resampling, no repair, no
 selection of "interesting" outputs. A larger model may substitute only if the listed one cannot load; the substitution
 is recorded in RUN_INFO.json.
 

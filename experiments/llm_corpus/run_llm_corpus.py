@@ -144,10 +144,13 @@ def run_one(entry, rows, provenance):
 def main():
     man = json.loads((GEN / "manifest.json").read_text())
     rows = {pj: {r.split(",")[0]: r.split(",") for r in (D4J / pj / "active-bugs.csv").read_text().splitlines()[1:]}
-            for pj in ("Lang", "Math")}
+            for pj in sorted({e["bug"].split("-")[0] for e in man["tests"]})}
     OUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     for e in man["tests"]:
+        if (OUT / f"{e['bug']}.json").exists():   # checkpoint: a bug already executed is never re-run
+            print(e["bug"], "skip (done)", flush=True)
+            continue
         log, insts = run_one(e, rows, man["generator"])
         log["instances"] = insts
         log["generator"] = man["generator"]

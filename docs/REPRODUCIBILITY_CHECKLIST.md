@@ -1,0 +1,22 @@
+# Reproducibility checklist (IEEE Access submission)
+
+| Item | Status | Where |
+|---|---|---|
+| Code for every reported number | ✅ | `campaign/experiments/`, `experiments/` |
+| Exact package versions | ✅ | `requirements.txt`, `requirements.lock`; GPU notebooks pin transformers 4.46.3, torch 2.5.1 |
+| Model revisions pinned | ✅ (commit hashes) | `experiments/advanced/model_registry.py` |
+| Frozen models + checksums | ✅ | `campaign/models/FROZEN*.json`, `models/` |
+| Random seeds | ✅ 20261221 (+ 20261222–25 seed study) | scripts, notebooks |
+| Grouped partitions (no bug leakage) | ✅ component-level | `experiments/run_experiments.py` |
+| Pre-registrations (E5, E6, competitor protocol) before data | ✅ git tags | `campaign/preregistration/`, `git tag` |
+| Raw predictions | ✅ | `campaign/results/*/predictions*.csv.gz`, `e5_predictions.csv.gz` |
+| Statistical procedures documented | ✅ cluster bootstrap by bug, (1+#)/(B+1) p-values, Holm | `exp_final_benchmark.py` |
+| Manuscript numbers match outputs | ✅ 71/71 automated checks | `campaign/experiments/verify_manuscript_numbers.py` |
+| Tests | ✅ Python 45 + 3 judge tests; backend 3; frontend build | `make test` |
+| Notebooks with honest status | ✅ 01–08, 12–15 executed; 09–11 prepared | `campaign/NOTEBOOK_STATUS.md` |
+| GPU experiments | ⏳ one authorised Colab campaign | `docs/COLAB_EXECUTION.md` |
+| Dataset provenance and licences | ✅ | `datasets/README.md`, adapter READMEs |
+| Third-party data not redistributed without licence | ✅ (Molinelli et al.) | `datasets/README.md` |
+| Docker deployment | ✅ `docker compose up --build` | `docker-compose.yml` |
+| File integrity | ✅ | `SHA256SUMS.txt` (repository root) |
+| Public repository / DOI | ⏳ requires the authors' authorisation | README §12, `scripts/set_colab_links.py` |

@@ -12,17 +12,20 @@
   "B6_nli": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
   "B7_judge_qwen": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
   "B7_judge_deepseek": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
-  "B7_judge_granite": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)"
+  "B7_judge_granite": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)",
+  "B7_judge_qwen_small_cpu": "NOT EXECUTED (model hub unreachable here; run notebook 09/11 on Colab)"
  },
+ "review_budget_matched": 148,
+ "p_value": "two-sided bootstrap, (1 + #extreme)/(B + 1), Holm within each pair family",
  "tau_coverage_fit_on_dev": 0.0,
  "n": 210,
  "n_invalid": 89,
  "n_bugs": 26,
  "bootstrap": 2000,
  "latency_ms": {
-  "CV": 0.09198590476151887,
-  "LFV": 0.10384481904782747,
-  "SEV": 0.22515826190480462
+  "CV": 0.09385254761907293,
+  "LFV": 0.1267247476190072,
+  "SEV": 0.2607749857142088
  },
  "note": "B2 mutation scores were not computed for E5 (GO_MUTANTS=0 at build; documented in protocol)."
 }

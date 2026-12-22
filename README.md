@@ -61,7 +61,7 @@ consolidation campaign).
 | Semantic-evidence verifier | **0.022** | 0.034 | 0.000 | 0.705 | 100 % | 0.176 | 0.494 |
 
 * Versus pass/fail, the semantic-evidence verifier lowers FAR by 0.17 [0.05; 0.27] and FRR by 0.43 [0.32; 0.55]
-  (bug-cluster bootstrap, Holm-adjusted p < 0.001).
+  (bug-cluster bootstrap, Holm-adjusted p ≤ 0.004).
 * It is **cheaper than pass/fail iff 15·c_FA + 52·c_FR > 148·c_HR** (hypothetical costs). It is *not* cheaper when
   review is expensive relative to errors (e.g. c_FA = 2, c_FR = 1: ΔJ = +0.32 per oracle [0.14; 0.52]).
 * Between GraphOracle-AI configurations nothing is conclusive on E5: FAR@0.40 −0.022 [−0.071; 0.030] versus the original;
@@ -150,15 +150,15 @@ after publication to replace them, then open each link to verify it.
 | 06 | Ablation and statistics | CPU | results/ | tables | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/06_ablation_and_statistical_analysis.ipynb) |
 | 07 | External validation and adapters | CPU | E1, E2, Math | results/external_validation | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/07_external_validation_and_adapters.ipynb) |
 | 08 | Interactive demonstration | CPU | frozen models | screens | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/08_interactive_demonstration.ipynb) |
-| 09 | Semantic encoder channel | GPU (T4) | GO-D4J | results/semantic_encoder | **not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/09_semantic_encoder_colab.ipynb) |
-| 10 | Open-weight LLM generation (E6) | GPU (L4/A100) | 102 prompts | results/genuine_llm_generation | **not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/10_open_weight_llm_generation_colab.ipynb) |
-| 11 | Advanced competitors B5–B7 | GPU | GO-D4J, E5 | results/advanced_comparisons | see `EXP-F-01/summary.json` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/11_advanced_llm_judges.ipynb) |
+| 09 | Semantic encoder channel | GPU (T4) | GO-D4J | campaign/results/EXP-COLAB-01 | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/09_semantic_encoder_colab.ipynb) |
+| 10 | Open-weight LLM generation (E6) | GPU ≥ 22 GB + CPU | 102 prompts × 3 = 306 classes | results/genuine_llm_generation | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/10_open_weight_llm_generation_colab.ipynb) |
+| 11 | Advanced competitors B5–B7 | GPU | GO-D4J, E5 | results/advanced_comparisons | **prepared, not executed** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/11_advanced_llm_judges.ipynb) |
 | 12 | Genuine invalid-oracle analysis | CPU | E3, E3b (E6) | results/genuine_llm_generation/analysis | executed (E3/E3b) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/12_genuine_invalid_oracle_analysis.ipynb) |
 | 13 | Cost-sensitive conditional advantage | CPU | E5 predictions | results/statistical_analysis | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/13_cost_sensitive_superiority.ipynb) |
 | 14 | Publication figures and tables | CPU | results | results/publication_figures | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/14_publication_figures_and_tables.ipynb) |
 | 15 | Complete reproducibility pipeline | CPU | repository | checks + results | executed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPOSITORY/blob/REVISION/notebooks/15_complete_reproducibility_pipeline.ipynb) |
 
-Colab outputs are packed with `scripts/export_colab_results.py` and imported (checksums verified) with
+Exact Colab procedure (single authorised campaign): [`docs/COLAB_EXECUTION.md`](docs/COLAB_EXECUTION.md). Colab outputs are packed with `scripts/export_colab_results.py` and imported (checksums verified) with
 `scripts/import_colab_results.py colab_results_*.zip`.
 
 ## 13. Trained models
@@ -193,7 +193,8 @@ dataset is not redistributed (no licence); the adapter recreates it from the aut
 | Item | Status |
 |---|---|
 | CPU experiments, notebooks 01–08, 12–15 | executed, outputs committed |
-| Notebooks 09–11 (encoder, E6 generation, judges) | prepared; executed only where `RUN_INFO.json` says `backend: hf` |
+| Notebooks 09–11 (encoder, E6 generation, judges) | prepared and validated (syntax, drivers, export round trip); **not executed** |
+| Submission status | **NOT READY — essential evidence missing** until the Colab campaign is imported (rule in `campaign/SUBMISSION_READINESS.md`) |
 | Public repository / release / DOI | **not published** (requires the authors' authorisation) |
 | Colab links | placeholders (see §12) |
 

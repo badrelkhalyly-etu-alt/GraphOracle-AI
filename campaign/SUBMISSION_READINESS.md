@@ -33,3 +33,25 @@
 **Verdict.** Ready for an internal author review and, after author confirmation of the author block, submittable with the
 scope stated in the paper (no claim against encoders, NLI models or LLM judges). Executing notebook 11 before submission
 would remove the main reviewer objection anticipated (RQ5); it changes no other result.
+
+
+## Final status declaration (2026-12-22, before the single authorised Colab campaign)
+
+**NOT READY — ESSENTIAL EXPERIMENTAL EVIDENCE MISSING.**
+
+Measured evidence available now: on E5 every frozen configuration beats pass/fail filtering on FAR (SEV −0.169
+[−0.272; −0.051]), FRR (−0.430 [−0.548; −0.320]), MCC (+0.125) and invalid-F1 (+0.050) (Holm p = 0.004–0.021), keeps
+52/52 bug-revealing oracles, and is cheaper than filtering only where 15c_FA + 52c_FR > 148c_HR; between configurations
+nothing is significant. Missing: (i) the frozen comparison with B5 (UniXcoder, frozen and fine-tuned), B6 (DeBERTa NLI)
+and B7 (Qwen2.5-Coder, DeepSeek-Coder, Granite Code) — zero competitors executed; (ii) E6 genuine generation (306
+classes) — not executed; genuine invalid oracles measured so far: 2 (one per population). Both are the remaining
+mission of the final directive, so the manuscript cannot yet carry the comparative section it requires.
+
+**Decision rule fixed now, applied once to the imported Colab results:**
+* READY — ADVANCED COMPARATIVE ADVANTAGE ESTABLISHED iff, for **every** executed competitor among B5–B7, at least one
+  frozen GraphOracle-AI configuration has a Holm-significant (p < 0.05, EXP-F-01 family) advantage on the primary
+  endpoint FAR@0.40 or on FAR at the operating point, with no Holm-significant disadvantage on FRR.
+* READY — CONDITIONAL EMPIRICAL CONTRIBUTION otherwise, provided notebook 11 ran to completion for B5, B6 and at least
+  one B7 family (results reported whatever their direction), and E6 is either reported or its non-execution stated.
+* NOT READY remains if notebook 11 cannot be executed.
+The Colab results cannot change any already reported number; the GraphOracle-AI models stay frozen.

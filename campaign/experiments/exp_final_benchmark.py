@@ -146,6 +146,17 @@ def matched_far(p, yy, c=0.40):
     return float(np.sum((p[o] >= 0.5) & (yy[o] == 0)) / max(1, (yy == 0).sum()))
 
 
+B_REVIEW = int(np.isnan(H["SEV"]).sum())   # review budget of the frozen SEV operating point (148 on E5)
+
+
+def budget(p, b):
+    """Matched review budget: the b least-confident oracles go to review, the rest follow p >= 0.5."""
+    conf = np.maximum(p, 1 - p); out = (p >= 0.5).astype(float)
+    if b > 0:
+        out[np.argsort(conf, kind="stable")[:b]] = np.nan
+    return out
+
+
 def evaluate(sel):
     rows = []
     for k, h in H.items():
@@ -154,6 +165,8 @@ def evaluate(sel):
         if p is not None and not np.isnan(p[sel]).all():
             r.update(full_cov((p[sel] >= 0.5).astype(int), y[sel], p[sel]))
             r["FAR@0.40"] = matched_far(p[sel], y[sel])
+            hb = budget(p[sel], B_REVIEW if len(sel) == N else int(round(B_REVIEW * len(sel) / N)))
+            r["FA@review148"] = int(np.sum((hb == 1) & (y[sel] == 0))); r["FR@review148"] = int(np.sum((hb == 0) & (y[sel] == 1)))
         elif k in ("PF", "COV"):
             r.update(full_cov(h[sel].astype(int), y[sel]))
         r.update(selective(h[sel], y[sel], red[sel]))
@@ -199,7 +212,9 @@ for a, b in comps:
             s = np.concatenate([idx[x] for x in RNG.choice(ub, len(ub))])
             ds.append(stat(a, s, e) - stat(b, s, e))
         ds = np.array(ds)
-        pval = min(1.0, 2 * min(np.mean(ds <= 0), np.mean(ds >= 0)))
+        # finite-resampling correction (Davison & Hinkley): a bootstrap p-value is never smaller than 1/(B+1)
+        ds = ds[~np.isnan(ds)]; B = len(ds)
+        pval = min(1.0, 2 * min((1 + np.sum(ds <= 0)) / (B + 1), (1 + np.sum(ds >= 0)) / (B + 1)))
         boot.append({"A": a, "B": b, "endpoint": e, "delta": obs, "lo": np.nanpercentile(ds, 2.5),
                      "hi": np.nanpercentile(ds, 97.5), "p_boot": pval})
 BT = pd.DataFrame(boot)
@@ -210,7 +225,8 @@ for (a, b), g in BT.groupby(["A", "B"]):
     for r, i in enumerate(o):
         run = max(run, min(1.0, (m - r) * BT.at[i, "p_boot"])); BT.at[i, "p_holm"] = run
 BT.to_csv(OUT / "paired_bootstrap_holm.csv", index=False)
-json.dump({"status": STATUS, "tau_coverage_fit_on_dev": float(tau_cov), "n": int(N), "n_invalid": int((y == 0).sum()),
+json.dump({"status": STATUS, "review_budget_matched": B_REVIEW,
+           "p_value": "two-sided bootstrap, (1 + #extreme)/(B + 1), Holm within each pair family", "tau_coverage_fit_on_dev": float(tau_cov), "n": int(N), "n_invalid": int((y == 0).sum()),
            "n_bugs": int(len(ub)), "bootstrap": NB, "latency_ms": lat,
            "note": "B2 mutation scores were not computed for E5 (GO_MUTANTS=0 at build; documented in protocol)."},
           open(OUT / "summary.json", "w"), indent=1, default=float)

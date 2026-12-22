@@ -8,8 +8,9 @@ def _train(model_id, texts, y, seed, epochs=3, lr=2e-5, bs=16):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     torch.manual_seed(seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    tok = AutoTokenizer.from_pretrained(model_id)
-    m = AutoModelForSequenceClassification.from_pretrained(model_id, num_labels=2).to(dev)
+    from model_registry import rev
+    tok = AutoTokenizer.from_pretrained(model_id, revision=rev(model_id))
+    m = AutoModelForSequenceClassification.from_pretrained(model_id, revision=rev(model_id), num_labels=2).to(dev)
     opt = torch.optim.AdamW(m.parameters(), lr=lr)
     w = torch.tensor([len(y) / (2 * max(1, (y == 0).sum())), len(y) / (2 * max(1, (y == 1).sum()))], dtype=torch.float).to(dev)
     lossf = torch.nn.CrossEntropyLoss(weight=w)
@@ -43,4 +44,5 @@ def finetune_predict(model_id, dev_texts, y, groups, e5_texts, seed):
         tok, m, d = _train(model_id, [dev_texts[k] for k in tr], y[tr], seed)
         oof[te] = _predict(tok, m, d, [dev_texts[k] for k in te])
     tok, m, d = _train(model_id, dev_texts, y, seed)
-    return oof, _predict(tok, m, d, e5_texts), getattr(m.config, "_commit_hash", None)
+    from model_registry import rev
+    return oof, _predict(tok, m, d, e5_texts), getattr(m.config, "_commit_hash", None) or rev(model_id)

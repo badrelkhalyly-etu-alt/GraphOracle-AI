@@ -23,6 +23,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "java-analyzer"), str(ROOT / "decision-engine"), str(ROOT / "experiments")]
 PROMPT = (ROOT / "experiments/advanced/judge_prompt.txt").read_text()
+sys.path.insert(0, str(ROOT / "experiments/advanced"))
+from model_registry import rev  # noqa: E402
 MODELS = {"qwen": "Qwen/Qwen2.5-Coder-7B-Instruct", "deepseek": "deepseek-ai/deepseek-coder-6.7b-instruct",
           "granite": "ibm-granite/granite-8b-code-instruct-4k",
           "qwen_small_cpu": "Qwen/Qwen2.5-Coder-1.5B-Instruct"}   # amendment A1 (CPU, no quantisation)
@@ -68,16 +70,16 @@ class HFBackend:
     def __init__(self, model_id, cpu=False):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        self.tok = AutoTokenizer.from_pretrained(model_id)
+        self.tok = AutoTokenizer.from_pretrained(model_id, revision=rev(model_id))
         if cpu:
             torch.manual_seed(20261221)
-            self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float32)
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, revision=rev(model_id), torch_dtype=torch.float32)
         else:
             from transformers import BitsAndBytesConfig
             q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
-            self.model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=q, device_map="auto")
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, revision=rev(model_id), quantization_config=q, device_map="auto")
         self.model.eval(); self.torch = torch
-        self.revision = getattr(self.model.config, "_commit_hash", None)
+        self.revision = getattr(self.model.config, "_commit_hash", None) or rev(model_id)
 
     def __call__(self, prompt):
         msgs = [{"role": "user", "content": prompt}]
@@ -98,14 +100,26 @@ class MockBackend:
 
 
 def run(insts, backend, out, tag):
+    """Checkpointed: responses already in raw_responses_<tag>.jsonl are reused (interruption recovery); the
+    file is append-only, so a response is generated once and never replaced."""
     out.mkdir(parents=True, exist_ok=True)
-    rows = []
-    with open(out / f"raw_responses_{tag}.jsonl", "w") as raw:
+    rows, done = [], {}
+    rf = out / f"raw_responses_{tag}.jsonl"
+    if rf.exists():
+        for line in rf.read_text().splitlines():
+            if line.strip():
+                o = json.loads(line); done[o["instance_id"]] = o
+    with open(rf, "a") as raw:
         for i in insts:
+            if i["instance_id"] in done:
+                o = done[i["instance_id"]]; v, c = parse(o["response"])
+                rows.append({"instance_id": i["instance_id"], "verdict": v, "confidence": c, "p_valid": p_valid(v, c),
+                             "latency_ms": o["latency_ms"], "y": 1 if i["label"] == "VALID" else 0})
+                continue
             pr = build_prompt(i)
             t0 = time.perf_counter(); txt = backend(pr); dt = 1000 * (time.perf_counter() - t0)
             raw.write(json.dumps({"instance_id": i["instance_id"], "prompt_sha1": hashlib.sha1(pr.encode()).hexdigest(),
-                                  "response": txt, "latency_ms": dt}) + "\n")
+                                  "response": txt, "latency_ms": dt}) + "\n"); raw.flush()
             v, c = parse(txt)
             rows.append({"instance_id": i["instance_id"], "verdict": v, "confidence": c,
                          "p_valid": p_valid(v, c), "latency_ms": dt, "y": 1 if i["label"] == "VALID" else 0})

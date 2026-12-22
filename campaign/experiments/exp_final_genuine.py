@@ -42,8 +42,18 @@ if e6.exists():
     for d in sorted(e6.iterdir()):
         pops["E6_" + d.name] = d
 rows, inv_rows, excl_rows = [], [], []
+E5BUGS = {json.loads(f.read_text())["bug"] for f in (ROOT / "datasets/processed_e5").glob("*/*.json")}
+jobs = []
 for name, path in pops.items():
     insts, log = load([path]); insts, _ = dedupe(insts)
+    if name.startswith("E6_") and name.split("_")[-1] in ("Cli", "Csv", "Codec"):
+        jobs.append((name + "_bugs_also_in_E5", [i for i in insts if i["bug"] in E5BUGS], path))
+        jobs.append((name + "_bugs_not_in_E5", [i for i in insts if i["bug"] not in E5BUGS], path))
+    else:
+        jobs.append((name, insts, path))
+for name, insts, path in jobs:
+    if not insts:
+        continue
     y = np.array([1 if i["label"] == "VALID" else 0 for i in insts])
     red = np.array([i["exec_buggy"] in ("F", "E") for i in insts])
     P = {"CV": cv.predict_proba(insts), "LFV": lfv.predict_proba(insts), "SEV": sev.predict_proba(insts)}
@@ -79,6 +89,10 @@ for name, path in pops.items():
     # oracles excluded upstream (unresolved focal method) that fail on the fixed version = invalid, unscored
     for f in sorted(path.glob("*.json")):
         d = json.loads(f.read_text())
+        if name.endswith("_bugs_also_in_E5") and d.get("bug") not in E5BUGS:
+            continue
+        if name.endswith("_bugs_not_in_E5") and d.get("bug") in E5BUGS:
+            continue
         e = d.get("excluded_oracles") or {}
         u = e.get("unresolved_focal_outcome_on_fixed") or {}
         excl_rows.append({"population": name, "bug": d.get("bug"), "flaky": e.get("flaky", 0),

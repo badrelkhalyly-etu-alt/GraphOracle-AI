@@ -19,7 +19,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "java-analyzer"), str(ROOT / "decision-engine"), str(ROOT / "experiments")]
+sys.path[:0] = [str(ROOT / "java-analyzer"), str(ROOT / "decision-engine"), str(ROOT / "experiments"),
+                str(ROOT / "experiments/advanced")]
+from model_registry import rev  # noqa: E402
 SEED = 20261221
 ENCODERS = {"unixcoder": "microsoft/unixcoder-base", "codebert": "microsoft/codebert-base"}
 NLI = "cross-encoder/nli-deberta-v3-base"
@@ -61,14 +63,15 @@ def embed(model_id, texts, bs=16):
     import torch
     from transformers import AutoModel, AutoTokenizer
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    tok = AutoTokenizer.from_pretrained(model_id); m = AutoModel.from_pretrained(model_id).to(dev).eval()
+    tok = AutoTokenizer.from_pretrained(model_id, revision=rev(model_id))
+    m = AutoModel.from_pretrained(model_id, revision=rev(model_id)).to(dev).eval()
     out = []
     with torch.no_grad():
         for s in range(0, len(texts), bs):
             b = tok(texts[s:s + bs], padding=True, truncation=True, max_length=512, return_tensors="pt").to(dev)
             h = m(**b).last_hidden_state; msk = b["attention_mask"].unsqueeze(-1)
             out.append(((h * msk).sum(1) / msk.sum(1)).cpu().numpy())
-    return np.vstack(out), getattr(m.config, "_commit_hash", None)
+    return np.vstack(out), getattr(m.config, "_commit_hash", None) or rev(model_id)
 
 
 def main():
@@ -101,7 +104,7 @@ def main():
         info.update({"model_id": ENCODERS[a.encoder], "revision": rev, "epochs": 3, "lr": 2e-5, "batch": 16})
     else:
         from sentence_transformers import CrossEncoder
-        ce = CrossEncoder(NLI)
+        ce = CrossEncoder(NLI, revision=rev(NLI))
         lab = [s.lower() for s in ce.model.config.id2label.values()]
         ic, ie = lab.index("contradiction"), lab.index("entailment")
 
