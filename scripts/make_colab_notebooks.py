@@ -27,6 +27,9 @@ STATUS_09 = ("> **Execution status: EXECUTED** on Google Colab, Tesla T4, 2026-1
              "code at commit 14b9fe4). The results archive was imported with `scripts/import_colab_results.py` (checksums "
              "verified) into `campaign/results/EXP-COLAB-01/`, including `RUN_INFO.json`. This copy has no stored outputs.\n")
 
+STATUS_10 = '> **Execution status: EXECUTED** on Google Colab Pro, NVIDIA L4 (22 GB), 2026-12-22 (torch 2.5.1, transformers 4.46.3, code at commit 14b9fe4). Generated classes, execution labels and RUN_INFO.json were imported with verified checksums into `experiments/llm_corpus/generated_*` and `results/genuine_llm_generation/`; the pooled analysis is `campaign/results/EXP-E6-CONF/`.\n'
+STATUS_11 = '> **Execution status: EXECUTED** on Google Colab Pro, NVIDIA A100-SXM4 (80 GB), 2026-12-22 (torch 2.5.1, transformers 4.46.3, code at commit 14b9fe4). Results were imported with verified checksums into `results/advanced_comparisons/`. The fine-tuned encoder was scored on the first cross-project benchmark only (see amendments A3/A3b).\n'
+
 PARAMS = '''# ---- parameters (edit only these) -------------------------------------------------------------
 GRAPHORACLE_REPO_URL = "https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI.git"   # "" -> use an uploaded ZIP instead
 GRAPHORACLE_REVISION = "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168"   # published commit of the frozen repository
@@ -218,7 +221,7 @@ persist("campaign/results/EXP-COLAB-01")'''),
 
 # ============================== 10 ==========================================================================
 n10 = nb([
-    ("markdown", "# 10 — E6: genuine test generation with open-weight models and differential execution\n" + STATUS +
+    ("markdown", "# 10 — E6: genuine test generation with open-weight models and differential execution\n" + STATUS_10 +
      "\n**Pre-registered budget** (`campaign/preregistration/E6_llm_generation.md`, erratum included): "
      "**102 prompts** (Lang 30, Math 17, CLI 30, CSV 12, Codec 13) × **3 model families** × **k = 1** = "
      "**306 generated test classes**. Temperature 0.2, top-p 0.95, seed 20261221, ≤ 1,536 new tokens, fp16. "
@@ -306,7 +309,7 @@ persist("results/genuine_llm_generation")'''),
 
 # ============================== 11 ==========================================================================
 n11 = nb([
-    ("markdown", "# 11 — Advanced competitors B5–B7 on identical populations\n" + STATUS +
+    ("markdown", "# 11 — Advanced competitors B5–B7 on identical populations\n" + STATUS_11 +
      "\n**Frozen protocol:** `campaign/preregistration/F_advanced_benchmark.md` (+ amendment A1). Competitors: "
      "B5 UniXcoder frozen encoder + logistic head; B5 fine-tuned UniXcoder classifier; B6 DeBERTa-v3 NLI (zero-shot); "
      "B7 LLM judges Qwen2.5-Coder-7B-Instruct, DeepSeek-Coder-6.7B-Instruct, Granite-8B-Code-Instruct (4-bit NF4, greedy, "
