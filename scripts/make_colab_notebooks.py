@@ -341,6 +341,16 @@ for tag, cmd, need_gb in JOBS:
     if ri.exists():
         j = json.loads(ri.read_text()); j.update({k: RUN_INFO[k] for k in ("gpu", "vram_gb", "torch", "transformers", "repo_revision")})
         ri.write_text(json.dumps(j, indent=1))
+    persist("results/advanced_comparisons"); free_gpu()
+# ---- corpus II (unseen projects): same model, prompt and development-selected c*; nothing refitted on it
+for tag in ("B7_judge_qwen", "B7_judge_deepseek", "B7_judge_granite"):
+    d = Path("results/advanced_comparisons") / tag
+    if not done(tag) or (d / "e7_predictions.csv").exists():
+        continue
+    print("scoring corpus II with", tag, flush=True)
+    r = subprocess.run([sys.executable, "experiments/advanced/score_population.py", "--tag", tag, "--population", "e7"],
+                       capture_output=True, text=True)
+    print(tag, "e7 exit", r.returncode, r.stdout[-800:], r.stderr[-1500:])
     persist("results/advanced_comparisons"); free_gpu()'''),
     ("code", '''for s in ["campaign/experiments/exp_final_benchmark.py", "campaign/experiments/make_final_figures.py"]:
     r = subprocess.run([sys.executable, s], capture_output=True, text=True); print(r.stdout[-8000:], r.stderr[-1500:])
