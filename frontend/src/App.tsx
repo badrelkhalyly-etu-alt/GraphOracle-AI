@@ -12,7 +12,7 @@ const SCREENS = [
   ["Research", [["dash", "Research dashboard"], ["bugs", "Projects & bugs"]]],
   ["Evidence", [["code", "Java code viewer"], ["req", "Requirements viewer"], ["tests", "Test & oracle viewer"], ["cfg", "Interactive CFG"], ["trace", "Traceability graph"]]],
   ["Decision", [["verify", "Oracle verification"], ["typed", "Typed decisions"], ["exec", "Execution & coverage"]]],
-  ["Evaluation", [["final", "Final evaluation (E5)"], ["compare", "Comparative experiments"], ["confusion", "Confusion & metrics"], ["history", "Experiment history"], ["export", "Report export"]]],
+  ["Evaluation", [["final", "Final evaluation"], ["compare", "Comparative experiments"], ["confusion", "Confusion & metrics"], ["history", "Experiment history"], ["export", "Report export"]]],
 ] as const;
 
 const f3 = (x: unknown) => (typeof x === "number" && isFinite(x) ? x.toFixed(3) : "–");
