@@ -24,8 +24,8 @@ STATUS = ("> **Execution status: PREPARED — NOT EXECUTED.** No number from thi
           "(`scripts/import_colab_results.py`). Its `RUN_INFO.json` files then record GPU, packages and model revisions.\n")
 
 PARAMS = '''# ---- parameters (edit only these) -------------------------------------------------------------
-GRAPHORACLE_REPO_URL = ""          # e.g. "https://github.com/<owner>/graphoracle-ai.git" once published; "" -> use uploaded ZIP
-GRAPHORACLE_REVISION = "final-campaign"   # release tag or commit of the frozen repository
+GRAPHORACLE_REPO_URL = "https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI.git"   # "" -> use an uploaded ZIP instead
+GRAPHORACLE_REVISION = "14b9fe4cfe80e91fa8a8bcb5d8be85785ac98168"   # published commit of the frozen repository
 USE_DRIVE_CHECKPOINTS = True       # mirror checkpoints to Google Drive so an interrupted session can resume
 '''
 
