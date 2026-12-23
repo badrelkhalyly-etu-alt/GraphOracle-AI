@@ -154,6 +154,30 @@ make notebooks           # executes every CPU notebook from a clean kernel
 Pre-registrations: `campaign/preregistration/`. Frozen models and checksums: `campaign/models/FROZEN*.json`.
 Experiment log: `campaign/EXPERIMENT_LOG.csv`.
 
+### 11b. SmartBank demonstration (supplementary material)
+
+[`smartbank/`](smartbank/) is a fictional Java 17 / Spring Boot banking application. The frozen SEV is applied to it
+end to end; it is the case study of the [supplementary material](supplementary-material/). It is a demonstration,
+not a benchmark: no model or threshold is changed, and its results are reported as they are, including the
+unfavourable ones.
+
+```bash
+cd smartbank
+./mvnw test                                   # build + 13 regression tests
+java -jar smartbank-app/target/smartbank-app-1.0.0.jar   # application on http://localhost:8080
+docker compose --profile tools build graphoracle         # once: engine image (frozen model, SHA-256 checked)
+docker compose run --rm graphoracle           # procedure B -> reports/docker/<run-id>
+./mvnw -f graphoracle-maven-plugin/pom.xml install && ./mvnw graphoracle:analyze   # procedure A -> reports/maven/<run-id>
+```
+
+Each run writes the following into its own timestamped directory:
+- the CFG of every focal method (`cfg/*.dot|svg`, `goanalyzer.cfg`, coloured by JaCoCo coverage; inspection only,
+  not a SEV input);
+- the SOEG of every assertion (`soeg/*.dot|svg`);
+- predictions, decisions, an offline viewer and `SHA256SUMS.txt`.
+
+Step-by-step guides: [`smartbank/README.md`](smartbank/README.md), [`smartbank/docs/INSTALL_EN.md`](smartbank/docs/INSTALL_EN.md), [`smartbank/docs/INSTALL_FR.md`](smartbank/docs/INSTALL_FR.md).
+
 ## 12. Google Colab notebooks
 
 Links open the notebooks at the published commit `cbc05786c0d00c009d0f59002482f38c542d6d43` (immutable). "executed" means the notebook was run end to end

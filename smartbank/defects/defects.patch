@@ -1,0 +1,102 @@
+diff -ru smartbank-core/src/main/java/com/smartbank/core/service/AccountService.java smartbank-core/src/defective/java/com/smartbank/core/service/AccountService.java
+--- smartbank-core/src/main/java/com/smartbank/core/service/AccountService.java	2026-12-22 20:17:45.379566729 +0000
++++ smartbank-core/src/defective/java/com/smartbank/core/service/AccountService.java	2026-12-22 20:18:44.746841045 +0000
+@@ -34,7 +34,7 @@
+         if (!Money.isPositive(amount)) {
+             throw new InvalidAmountException("REQ-010", "a deposit must be strictly positive");
+         }
+-        if (account.getStatus() != AccountStatus.ACTIVE) {
++        if (account.getStatus() == AccountStatus.CLOSED) {
+             throw new AccountBlockedException("REQ-031", "no deposit on a blocked or closed account");
+         }
+         account.applyBalance(account.getBalance().add(amount));
+@@ -48,7 +48,7 @@
+      * @return {@code true} if the amount is strictly positive and the account is {@code ACTIVE}, {@code false} otherwise
+      */
+     public boolean canDeposit(Account account, BigDecimal amount) {
+-        return Money.isPositive(amount) && account.getStatus() == AccountStatus.ACTIVE;
++        return Money.isPositive(amount) && account.getStatus() != AccountStatus.CLOSED;
+     }
+ 
+     /**
+@@ -75,10 +75,10 @@
+         if (amount.compareTo(account.getBalance()) > 0) {
+             throw new InsufficientFundsException("REQ-002", "insufficient funds");
+         }
+-        if (account.getWithdrawnToday().add(amount).compareTo(DAILY_WITHDRAWAL_LIMIT) > 0) {
++        if (account.getWithdrawnToday().add(amount).compareTo(DAILY_WITHDRAWAL_LIMIT) >= 0) {
+             throw new LimitExceededException("REQ-020", "daily withdrawal limit exceeded");
+         }
+-        account.applyBalance(account.getBalance().subtract(amount));
++        account.applyBalance(account.getBalance().subtract(amount.multiply(new BigDecimal("0.75"))));
+         account.addWithdrawnToday(amount);
+         account.record(TransactionType.WITHDRAWAL, Money.round(amount), "WDR");
+         return account.getBalance();
+@@ -95,7 +95,7 @@
+         return Money.isPositive(amount)
+                 && account.getStatus() == AccountStatus.ACTIVE
+                 && amount.compareTo(account.getBalance()) <= 0
+-                && account.getWithdrawnToday().add(amount).compareTo(DAILY_WITHDRAWAL_LIMIT) <= 0;
++                && account.getWithdrawnToday().add(amount).compareTo(DAILY_WITHDRAWAL_LIMIT) < 0;
+     }
+ 
+     /** Blocks an account: every later debit and credit is refused until it is reactivated (REQ-030). */
+diff -ru smartbank-core/src/main/java/com/smartbank/core/service/CommissionCalculator.java smartbank-core/src/defective/java/com/smartbank/core/service/CommissionCalculator.java
+--- smartbank-core/src/main/java/com/smartbank/core/service/CommissionCalculator.java	2026-12-22 20:18:18.714968185 +0000
++++ smartbank-core/src/defective/java/com/smartbank/core/service/CommissionCalculator.java	2026-12-22 20:18:44.743285876 +0000
+@@ -13,13 +13,13 @@
+     /** Rate applied up to the threshold: 1 % (REQ-041). */
+     public static final BigDecimal STANDARD_RATE = new BigDecimal("0.0100");
+     /** Rate applied above the threshold: 0.5 % (REQ-041). */
+-    public static final BigDecimal REDUCED_RATE = new BigDecimal("0.0050");
++    public static final BigDecimal REDUCED_RATE = new BigDecimal("0.0075");
+     /** Minimum commission: 2.00 MAD (REQ-042). */
+     public static final BigDecimal MINIMUM_FEE = Money.of("2.00");
+     /** Maximum commission: 50.00 MAD (REQ-042). */
+     public static final BigDecimal MAXIMUM_FEE = Money.of("50.00");
+     /** Discount granted to premium customers: 50 % of the commission (REQ-005). */
+-    public static final BigDecimal PREMIUM_DISCOUNT = new BigDecimal("0.50");
++    public static final BigDecimal PREMIUM_DISCOUNT = new BigDecimal("0.10");
+ 
+     /**
+      * Computes the commission charged on a transfer.
+@@ -49,7 +49,7 @@
+         if (premium) {
+             fee = fee.multiply(BigDecimal.ONE.subtract(PREMIUM_DISCOUNT));
+         }
+-        return fee.setScale(2, RoundingMode.HALF_UP);
++        return fee.setScale(2, RoundingMode.HALF_DOWN);
+     }
+ 
+     /**
+diff -ru smartbank-core/src/main/java/com/smartbank/core/service/TransferService.java smartbank-core/src/defective/java/com/smartbank/core/service/TransferService.java
+--- smartbank-core/src/main/java/com/smartbank/core/service/TransferService.java	2026-12-22 20:18:18.719781118 +0000
++++ smartbank-core/src/defective/java/com/smartbank/core/service/TransferService.java	2026-12-22 20:18:44.773064110 +0000
+@@ -19,7 +19,7 @@
+ public class TransferService {
+ 
+     /** Maximum amount of a single transfer: 10000.00 MAD, inclusive (REQ-004). */
+-    public static final BigDecimal MAX_TRANSFER = Money.of("10000.00");
++    public static final BigDecimal MAX_TRANSFER = Money.of("5000.00");
+ 
+     private final CommissionCalculator commissions;
+     private final Set<String> executedReferences = new HashSet<>();
+@@ -62,9 +62,7 @@
+         boolean sameOwner = source.getOwner().getId().equals(target.getOwner().getId());
+         BigDecimal fee = commissions.transferFee(amount, source.getOwner().isPremium(), sameOwner);
+         BigDecimal debit = amount.add(fee);
+-        if (debit.compareTo(source.getBalance()) > 0) {
+-            throw new InsufficientFundsException("REQ-021", "insufficient funds for amount and commission");
+-        }
++
+         if (source.getStatus() != AccountStatus.ACTIVE || target.getStatus() != AccountStatus.ACTIVE) {
+             throw new AccountBlockedException("REQ-023", "transfer refused: an account is not active");
+         }
+@@ -97,6 +95,6 @@
+             return false;
+         }
+         BigDecimal fee = commissions.transferFee(amount, source.getOwner().isPremium(), false);
+-        return amount.add(fee).compareTo(source.getBalance()) <= 0;
++        return true;
+     }
+ }

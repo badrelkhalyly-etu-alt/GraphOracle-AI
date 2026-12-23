@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <h1>Banking dashboard</h1>
+  <div class="cards">
+    <div class="card"><div class="k">Customers</div><div class="v" th:text="${#lists.size(customers)}">0</div></div>
+    <div class="card"><div class="k">Accounts</div><div class="v" th:text="${#lists.size(accounts)}">0</div></div>
+    <div class="card"><div class="k">Total deposits (MAD)</div><div class="v" th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0</div></div>
+    <div class="card"><div class="k">Implementation</div><div class="v" th:text="${profile}">correct</div></div>
+  </div>
+  <h2>Accounts</h2>
+  <table><tr><th>Account</th><th>Owner</th><th>Status</th><th class="num">Balance (MAD)</th></tr>
+    <tr th:each="a : ${accounts}"><td th:text="${a.number}"></td><td th:text="${a.owner.fullName}"></td>
+      <td><span class="status" th:classappend="${a.status}" th:text="${a.status}"></span></td><td class="num" th:text="${a.balance}"></td></tr>
+  </table>
+  <h2>Latest transactions</h2>
+  <table><tr><th>#</th><th>Account</th><th>Type</th><th class="num">Amount</th><th class="num">Balance after</th><th>Reference</th></tr>
+    <tr th:each="t : ${latest}"><td th:text="${t.id}"></td><td th:text="${t.accountNumber}"></td><td th:text="${t.type}"></td>
+      <td class="num" th:text="${t.amount}"></td><td class="num" th:text="${t.balanceAfter}"></td><td th:text="${t.reference}"></td></tr>
+  </table>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body></html>

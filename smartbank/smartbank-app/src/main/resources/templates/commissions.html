@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Commissions')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>Commission information</h1>
+  <table><tr><th>Rule</th><th>Value</th><th>Requirement</th></tr>
+    <tr><td>Rate up to 1000.00 MAD (inclusive)</td><td>1 %</td><td>REQ-041</td></tr>
+    <tr><td>Rate above 1000.00 MAD</td><td>0.5 %</td><td>REQ-041</td></tr>
+    <tr><td>Minimum / maximum commission</td><td>2.00 / 50.00 MAD</td><td>REQ-042</td></tr>
+    <tr><td>Premium discount</td><td>50 % of the bounded commission</td><td>REQ-005</td></tr>
+    <tr><td>Same-owner transfers</td><td>exempt (0.00)</td><td>REQ-040</td></tr>
+    <tr><td>Rounding</td><td>2 decimals, half-up</td><td>REQ-043</td></tr></table>
+  <h2>Quote</h2>
+  <form class="panel" method="get" th:action="@{/commissions}">
+    <label>Amount (MAD)<input name="amount" type="number" step="0.01" th:value="${amount}"></label>
+    <label>Premium<select name="premium"><option value="false">no</option><option value="true" th:selected="${premium}">yes</option></select></label>
+    <label>Same owner<select name="sameOwner"><option value="false">no</option><option value="true" th:selected="${sameOwner}">yes</option></select></label>
+    <button>Compute</button>
+  </form>
+  <div class="card" th:if="${fee != null}"><div class="k">Commission</div><div class="v" th:text="${fee + ' MAD'}"></div></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

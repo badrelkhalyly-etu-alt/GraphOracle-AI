@@ -1,0 +1,14 @@
+# GraphOracle-AI bridge: Python 3.13 + JDK 17 + Graphviz + the GraphOracle-AI repository at the pinned commit.
+# The frozen model is taken unchanged from the repository; run_analysis.py checks its SHA-256 before every run.
+FROM python:3.13-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jdk-headless git unzip graphviz \
+    && rm -rf /var/lib/apt/lists/*
+ENV GO_JDK_HOME=/usr/lib/jvm/java-17-openjdk-amd64 GRAPHORACLE_HOME=/opt/GraphOracle-AI PYTHONUNBUFFERED=1
+RUN git clone -q https://github.com/badrelkhalyly-etu-alt/GraphOracle-AI.git $GRAPHORACLE_HOME \
+    && git -C $GRAPHORACLE_HOME checkout -q c1d38cfd22d72e437868ae2e2ae872412d0a8c74
+COPY graphoracle-bridge/requirements.txt /tmp/req.txt
+RUN pip install -q --no-cache-dir -r /tmp/req.txt
+WORKDIR /smartbank
+# One run = one new directory reports/docker/<UTC timestamp>-docker (never overwrites a previous run or reports/original).
+# Scratch files go to /tmp inside the container (fast, discarded with the container).
+CMD ["python", "graphoracle-bridge/run_analysis.py", "--mode", "docker"]

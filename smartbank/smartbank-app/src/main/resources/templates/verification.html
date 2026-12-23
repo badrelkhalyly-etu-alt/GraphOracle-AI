@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('GraphOracle-AI verification')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>GraphOracle-AI verification reports</h1>
+  <p>The reports are produced by <code>06_run_graphoracle</code> with the frozen GraphOracle-AI verifier (SEV) and
+     <code>07_generate_report</code>. They are read-only: this application never computes or alters a prediction.</p>
+  <ul>
+    <li><a href="/original/graphoracle_viewer_defective.html">Interactive evidence viewer — defective implementation under test</a></li>
+    <li><a href="/original/graphoracle_viewer_correct.html">Interactive evidence viewer — correct implementation under test</a></li>
+    <li><a href="/original/verification_defective.csv">Verification results (CSV)</a> · <a href="/original/traceability_matrix_defective.csv">Traceability matrix (CSV)</a></li>
+  </ul>
+  <p>The links above point to the <strong>recorded</strong> reports shipped with the package (<code>reports/original/</code>).
+     Every new run is kept in its own directory (<code>reports/docker/&lt;run-id&gt;/</code>, <code>reports/maven/&lt;run-id&gt;/</code>)
+     and can be browsed in <a href="/analysis">GraphOracle-AI Analysis</a> and <a href="/analysis/workflow">End-to-End Workflow</a>.</p>
+  <p>If a link returns 404, run <code>06_run_graphoracle</code> and <code>07_generate_report</code> first.</p>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Deposit and withdrawal')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>Deposit and withdrawal</h1><div th:replace="~{fragments :: flash}"></div>
+  <form class="panel" method="post" th:action="@{/operations}">
+    <label>Account<select name="number"><option th:each="a : ${accounts}" th:value="${a.number}" th:text="${a.number + ' — ' + a.balance + ' MAD'}"></option></select></label>
+    <label>Operation<select name="kind"><option value="withdraw">Withdrawal</option><option value="deposit">Deposit</option></select></label>
+    <label>Amount (MAD)<input name="amount" type="number" step="0.01" required value="200.00"></label>
+    <button>Execute</button>
+  </form>
+  <p>Rules: exact debit (REQ-001), no overdraft (REQ-002), daily withdrawal limit 5000.00 MAD inclusive (REQ-020), no operation on a blocked account (REQ-031).</p>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

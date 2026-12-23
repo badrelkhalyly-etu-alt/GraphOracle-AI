@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Transfer')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>Internal transfer</h1><div th:replace="~{fragments :: flash}"></div>
+  <form class="panel" method="post" th:action="@{/transfer}">
+    <label>From<select name="from"><option th:each="a : ${accounts}" th:value="${a.number}" th:text="${a.number + ' — ' + a.owner.fullName}"></option></select></label>
+    <label>To<select name="to"><option th:each="a : ${accounts}" th:value="${a.number}" th:text="${a.number + ' — ' + a.owner.fullName}"></option></select></label>
+    <label>Amount (MAD)<input name="amount" type="number" step="0.01" required value="500.00"></label>
+    <label>Reference<input name="reference" required th:value="${'TRF-' + #dates.format(#dates.createNow(), 'HHmmss')}"></label>
+    <button>Transfer</button>
+  </form>
+  <p>Rules: maximum 10000.00 MAD per transfer (REQ-004), funds must cover amount + commission (REQ-021), duplicate references refused (REQ-022), rollback on failure (REQ-023).</p>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

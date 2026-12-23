@@ -1,0 +1,54 @@
+test_method,requirement,category,scenario
+depositOf250IncreasesBalanceTo1250,REQ-010,A,Correct passing assertion: deposit adds exactly the amount
+depositOf250GivesBalance1200,REQ-010,B,Incorrect failing assertion: wrong expected balance after deposit
+withdrawalOf200LeavesBalance800,REQ-001,C,Scenario 2 - valid bug-revealing assertion (defect D2 debits 150 instead of 200)
+withdrawalOf200LeavesBalance700,REQ-001,B,Scenario 3 - incorrect expected balance (700 instead of 800)
+withdrawalOf200LeavesBalance850,REQ-001,D,Scenario 4 - incorrect passing oracle that copies the defective result 850
+zeroWithdrawalIsRefused,REQ-011,F,Boundary: zero amount
+negativeDepositIsRefused,REQ-010,F,Boundary: negative amount
+withdrawalAboveBalanceIsRefused,REQ-002,A,Correct passing assertion: insufficient funds refused
+withdrawalAboveBalanceIsAllowed,REQ-002,B,Incorrect failing assertion: expects an overdraft to be allowed
+withdrawalBelowDailyLimitIsAllowed,REQ-020,A,Correct passing assertion below the daily limit
+withdrawalOfExactDailyLimitIsAllowed,REQ-020,C,Boundary and bug-revealing: exact daily limit (defect D3 uses >=)
+withdrawalOfExactDailyLimitIsRefused,REQ-020,D,Incorrect passing oracle: exact limit refused like the defective code
+withdrawalJustAboveDailyLimitIsRefused,REQ-020,F,Boundary: 0.01 above the daily limit
+depositOnBlockedAccountIsRefused,REQ-031,C,Valid bug-revealing assertion: blocked account (defect D6 ignores blocking)
+depositOnBlockedAccountIsAccepted,REQ-031,D,Incorrect passing oracle: accepts a deposit on a blocked account
+newAccountHasEmptyHistory,REQ-060,F,Boundary: empty collection
+smallTransferPaysMinimumFee,REQ-042,A,Correct passing assertion: minimum commission 2.00
+smallTransferPaysOnePercent,REQ-042,B,Incorrect failing assertion: ignores the minimum commission
+transferAtThresholdPaysOnePercent,REQ-041,F,Boundary: exact pricing threshold 1000.00
+transferAtThresholdPaysHalfPercent,REQ-041,B,Incorrect failing assertion: wrong tier at the threshold
+transferJustAboveThresholdPaysHalfPercent,REQ-041,C,Boundary and bug-revealing: 1000.01 (defect D1 rate 0.75 %)
+transferOf2000PaysTen,REQ-041,C,Valid bug-revealing assertion (defect D1)
+transferOf2000PaysFifteen,REQ-041,D,Incorrect passing oracle that copies the defective commission
+feeIsRoundedHalfUp,REQ-043,C,Rounding: valid bug-revealing assertion (defect D5 rounds half-down)
+feeIsRoundedHalfDown,REQ-043,D,Rounding: incorrect passing oracle
+largeTransferIsCappedAtFifty,REQ-042,F,Boundary: maximum commission 50.00
+sameOwnerTransferIsExempt,REQ-040,A,Correct passing assertion: fee exemption
+premiumCustomerPaysHalf,REQ-005,C,Valid bug-revealing assertion: premium discount (defects D1 and D8)
+premiumCustomerPaysFullFee,REQ-005,B,Incorrect failing assertion: ignores the premium discount
+premiumCustomerPaysThirteenFifty,REQ-005,D,Incorrect passing oracle that copies the defective premium fee
+foreignExchangeFeeOf125,REQ-044,E,Scenario 5 - ambiguous: the documentation gives no rate and no rounding rule
+foreignExchangeFeeOf125RoundedUp,REQ-044,E,Scenario 5 - ambiguous: assumes half-up rounding that is not documented
+foreignExchangeFeeOf1000,REQ-044,E,Ambiguous: undocumented rate
+transferOf500ChargesFive,REQ-003,A,Correct passing assertion: commission of a transfer
+transferOf500CreditsTarget,REQ-003,A,Correct passing assertion: target credited by the exact amount
+transferOf500DebitsSourceWithFee,REQ-003,A,Correct passing assertion: source debited by amount plus commission
+transferOf500DebitsSourceWithoutFee,REQ-003,B,Incorrect failing assertion: forgets the commission
+sameOwnerTransferIsFree,REQ-040,A,Correct passing assertion: same-owner exemption
+zeroTransferIsRefused,REQ-024,F,Boundary: zero amount
+transferOf8000IsAllowed,REQ-004,C,Valid bug-revealing assertion (defect D7 limit 5000)
+transferOf8000IsRefused,REQ-004,D,Incorrect passing oracle that copies the defective limit
+transferOfExactMaximumIsAllowed,REQ-004,C,Boundary and bug-revealing: exact maximum 10000.00
+transferAboveMaximumIsAllowed,REQ-004,B,Incorrect failing assertion: above the maximum
+transferWithoutFundsForFeeIsRefused,REQ-021,C,Valid bug-revealing assertion (defect D4 removes the funds check)
+transferWithoutFundsForFeeIsAllowed,REQ-021,D,Incorrect passing oracle that copies the missing check
+failedTransferToBlockedAccountKeepsSourceBalance,REQ-023,A,Correct passing assertion: rollback on failure
+duplicateReferenceIsRefused,REQ-022,A,Correct passing assertion: duplicate transfer prevention
+wellFormedEmailIsValid,REQ-051,A,Correct passing assertion
+emailWithoutAtSignIsInvalid,REQ-051,A,Correct passing assertion
+nullEmailIsInvalid,REQ-051,F,Boundary: null value
+emailWithoutTopLevelDomainIsValid,REQ-051,B,Incorrect failing assertion: domain without top-level domain
+blankNameIsInvalid,REQ-050,F,Boundary: blank value
+nameWithDigitsIsValid,REQ-050,E,Ambiguous: the requirement does not say whether digits are allowed

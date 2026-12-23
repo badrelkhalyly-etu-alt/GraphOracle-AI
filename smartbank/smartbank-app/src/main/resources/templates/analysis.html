@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('GraphOracle-AI Analysis')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="wide">
+  <h1>GraphOracle-AI Analysis</h1>
+  <div class="goa-bar">
+    <label>Run<select id="run"></select></label>
+    <label>Implementation under test<select id="variant"><option value="defective">defective</option><option value="correct">correct</option></select></label>
+    <label>Select Java Class<select id="cls"></select></label>
+    <label>Select Method<select id="mth"></select></label>
+    <label>Assertion<select id="asr"></select></label>
+    <span id="prov" class="prov rec">Recorded inference results</span>
+    <span class="small" id="runinfo"></span>
+  </div>
+  <div class="goa-ops" id="ops">
+    <button data-op="source" class="on">View Source Code</button><button data-op="javadoc">View Javadoc</button>
+    <button data-op="tests">View Candidate Tests</button><button data-op="assertions">Extract Assertions</button>
+    <button data-op="cfggen">Generate CFG</button><button data-op="cfg">Visualize CFG</button>
+    <button data-op="junit">Run JUnit Tests</button><button data-op="run">Run GraphOracle-AI</button>
+    <button data-op="soeg">View SOEG</button><button data-op="decisions">View Decisions</button>
+    <button data-op="metrics">View Metrics</button><button data-op="export">Export Report</button>
+  </div>
+  <div class="goa-grid">
+    <section class="goa-pane"><h2 id="lt">Java source</h2><div id="left"></div></section>
+    <section class="goa-pane"><h2 id="rt">Details</h2><div id="right"></div></section>
+  </div>
+  <p class="small">Every probability, decision and graph on this page is read from files written by the GraphOracle-AI engine
+    (frozen SEV, <code>graphoracle-bridge/run_analysis.py</code>); this application never computes or alters a prediction.
+    Reference labels come from the correct implementation and are shown for evaluation only.
+    Independent educational demonstration — not part of the original scientific benchmark.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script src="/vendor/cytoscape.min.js"></script><script src="/vendor/dagre.min.js"></script>
+<script src="/vendor/cytoscape-dagre.js"></script><script src="/vendor/cytoscape-svg.js"></script>
+<script src="/js/goa.js"></script><script src="/js/analysis.js"></script>
+</body></html>

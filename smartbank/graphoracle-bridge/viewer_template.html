@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartBank — GraphOracle-AI evidence viewer</title>
+<style>
+:root{--navy:#0B1F3A;--navy2:#13294B;--teal:#0FA3A3;--teal2:#DDF2EF;--white:#fff;--grey:#8A94A6;--line:#D6DCE5;
+--green:#1E8E3E;--red:#C62828;--orange:#E07A00;--blue:#2F5D8C}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1A1A1A;background:#F4F6F9}
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}header .meta{font-size:12px;color:#C9D3E3}
+.badge{background:var(--teal);color:#fff;border-radius:10px;padding:2px 9px;font-size:12px}
+.bar{display:flex;gap:10px;align-items:center;padding:8px 18px;background:var(--navy2);color:#fff;flex-wrap:wrap;font-size:13px}
+select,button{font:inherit;font-size:13px;padding:4px 8px;border-radius:5px;border:1px solid var(--line);background:#fff;color:#1A1A1A}
+button{cursor:pointer}button.tab{background:transparent;color:#fff;border:1px solid #3B557D}button.tab.on{background:var(--teal);border-color:var(--teal)}
+main{display:grid;grid-template-columns:minmax(280px,30%) 1fr minmax(280px,27%);gap:10px;padding:10px;height:calc(100vh - 104px)}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;display:flex;flex-direction:column}
+section h2{font-size:13px;margin:0;padding:8px 12px;background:#EEF2F7;border-bottom:1px solid var(--line);color:var(--navy)}
+pre{margin:0;font:12px/1.45 Consolas,Menlo,monospace;padding:8px 0}
+pre .ln{display:block;padding:0 10px;white-space:pre}pre .ln.hl{background:#FFF3C4}pre .ln .no{color:#9AA4B2;display:inline-block;width:34px}
+#cy{flex:1;min-height:420px}
+.kv{font-size:12.5px;padding:8px 12px}.kv div{margin:3px 0}.kv b{color:var(--navy)}
+.req{white-space:pre-wrap;font-size:12px;background:#F7F9FC;border-left:3px solid var(--teal);padding:8px;margin:8px 12px}
+.act{display:inline-block;padding:3px 10px;border-radius:12px;color:#fff;font-weight:600;font-size:12px}
+.ACCEPT{background:var(--green)}.REJECT{background:var(--red)}.BUG_FINDING{background:#1D4ED8}.HUMAN_REVIEW{background:var(--orange)}
+.legend{font-size:11.5px;padding:6px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px}
+.legend span{display:inline-flex;align-items:center;gap:4px}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.note{font-size:11.5px;color:#4A5568;padding:6px 12px;background:#FFFBEA;border-top:1px solid #F1E3A0}
+#tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;padding:6px 8px;border-radius:5px;max-width:360px;display:none;z-index:9}
+table.f{font-size:11.5px;border-collapse:collapse;margin:6px 12px}table.f td{border-bottom:1px solid #EEF;padding:2px 6px}
+.fs main{grid-template-columns:0 1fr 0}.fs main section:first-child,.fs main section:last-child{display:none}
+</style>
+</head>
+<body>
+<header><h1>SmartBank · GraphOracle-AI evidence viewer</h1><span class="badge" id="prof"></span><span class="meta" id="meta"></span></header>
+<div id="prov" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;padding:4px 14px;font-size:12.5px"><b>Recorded inference results</b> — produced by the frozen GraphOracle-AI SEV during the run shown on the right; this page never computes a prediction. Independent educational demonstration — not part of the original scientific benchmark.</div>
+<div class="bar">
+  <label>Assertion <select id="sel"></select></label>
+  <label>Category <select id="fcat"><option value="">all</option></select></label>
+  <label>Decision <select id="fact"><option value="">all</option></select></label>
+  <span style="flex:1"></span>
+  <button class="tab on" data-g="cfg">A · CFG</button><button class="tab" data-g="soeg">B · SOEG</button>
+  <button class="tab" data-g="tev">C · Test evidence</button><button class="tab" data-g="cov">D · Coverage</button>
+  <button id="fit">Fit</button><button id="full">Fullscreen</button><button id="png">PNG</button><button id="svg">SVG</button>
+</div>
+<main>
+  <section><h2>Java source (focal method) and JUnit assertion</h2><pre id="src"></pre>
+    <h2>Assertion</h2><pre id="asr" style="padding:8px 10px"></pre></section>
+  <section><h2 id="gtitle"></h2><div id="cy"></div><div class="legend" id="legend"></div><div class="note" id="gnote"></div></section>
+  <section><h2>Requirement, execution evidence and decision</h2><div class="kv" id="kv"></div><div class="req" id="req"></div>
+    <h2>SOEG features consumed by the frozen SEV (non-zero)</h2><table class="f" id="feat"></table>
+    <div class="note">Reference label (from the correct implementation) is shown for teaching only; it is never given to the model.</div></section>
+</main>
+<div id="tip"></div>
+/*__LIBS__*/
+<script>
+const D = __DATA__;
+if (window.cytoscapeDagre) cytoscape.use(cytoscapeDagre);
+if (window.cytoscapeSvg) cytoscape.use(cytoscapeSvg);
+const C = {green:'#1E8E3E', red:'#C62828', orange:'#E07A00', blue:'#2F5D8C', grey:'#8A94A6', teal:'#0FA3A3', purple:'#1D4ED8'};
+let cur = 0, graph = 'cfg', cy = null;
+const M = D.meta;
+document.getElementById('prof').textContent = 'profile: ' + M.version_under_test;
+document.getElementById('meta').textContent = `frozen SEV · sha256 ${M.sha256.slice(0,16)}… · τV=${M.tau_V} τI=${M.tau_I} · ${M.n_assertions} assertions · generated ${M.generated_at}${D.run ? ' · run ' + D.run : ''}`;
+const sel = document.getElementById('sel'), fcat = document.getElementById('fcat'), fact = document.getElementById('fact');
+[...new Set(D.items.map(x => x.r.category))].sort().forEach(c => fcat.add(new Option(c, c)));
+[...new Set(D.items.map(x => x.r.action))].sort().forEach(c => fact.add(new Option(c, c)));
+function fillSel(){ sel.innerHTML=''; D.items.filter(x => (!fcat.value || x.r.category===fcat.value) && (!fact.value || x.r.action===fact.value))
+  .forEach(x => sel.add(new Option(`[${x.r.category}] ${x.title} → ${x.r.action}`, x.i))); if (sel.options.length){ cur=+sel.value; show(); } }
+fcat.onchange = fact.onchange = fillSel; sel.onchange = () => { cur = +sel.value; show(); };
+document.querySelectorAll('button.tab').forEach(b => b.onclick = () => { document.querySelectorAll('button.tab').forEach(x=>x.classList.remove('on')); b.classList.add('on'); graph=b.dataset.g; draw(); });
+document.getElementById('fit').onclick = () => cy && cy.fit(undefined, 20);
+document.getElementById('full').onclick = () => { document.body.classList.toggle('fs'); setTimeout(()=>{cy.resize(); cy.fit(undefined,20);},50); };
+function dl(name, url){ const a=document.createElement('a'); a.href=url; a.download=name; a.click(); }
+document.getElementById('png').onclick = () => dl(`${D.items[cur].title}_${graph}.png`, cy.png({full:true, scale:3, bg:'#ffffff'}));
+document.getElementById('svg').onclick = () => { if(!cy.svg){alert('SVG export unavailable');return;} const b=new Blob([cy.svg({full:true, scale:1, bg:'#ffffff'})],{type:'image/svg+xml'}); dl(`${D.items[cur].title}_${graph}.svg`, URL.createObjectURL(b)); };
+function esc(s){return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function source(hl){ const r=D.items[cur].r, start=r.focal_lines[0];
+  document.getElementById('src').innerHTML = r.method_source.split('\n').map((l,k)=>`<span class="ln${hl && hl.includes(start+k)?' hl':''}"><span class="no">${start+k}</span>${esc(l)}</span>`).join(''); }
+function panels(){ const r=D.items[cur].r;
+  document.getElementById('asr').textContent = r.assertion_source;
+  document.getElementById('req').textContent = (r.requirement_id||'') + '\n' + (r.requirement_text || '(no Javadoc)');
+  const gt=r.ground_truth;
+  document.getElementById('kv').innerHTML = `
+   <div><b>Test</b> ${esc(r.test_class.split('.').pop())}.${esc(r.test_method)}</div>
+   <div><b>Focal method</b> ${esc(r.focal_method)}</div>
+   <div><b>Expected</b> ${esc(r.expected||'-')} &nbsp; <b>Actual expr.</b> ${esc(r.actual_expression||'-')}</div>
+   <div><b>JUnit on ${M.version_under_test} code</b> <span class="act" style="background:${r.junit_status_under_test==='PASS'?C.green:C.red}">${r.junit_status_under_test}</span></div>
+   <div><b>p(valid)</b> ${r.probability_valid.toFixed(4)} &nbsp; <b>verdict</b> ${r.verdict}</div>
+   <div><b>Thresholds</b> VALID if p ≥ ${r.thresholds.tau_V}; INVALID if 1−p ≥ ${r.thresholds.tau_I}; otherwise review</div>
+   <div><b>Decision</b> <span class="act ${r.action}">${r.action}</span></div>
+   <div><b>Channel decision values</b> text ${r.channel_decision_values.text}, SOEG ${r.channel_decision_values.soeg}, execution ${r.channel_decision_values.execution}</div>
+   <div><b>Category (designer)</b> ${r.category} — ${esc(r.scenario)}</div>
+   <div><b>Reference label</b> ${gt.label} (cell ${gt.cell})</div>`;
+  document.getElementById('feat').innerHTML = Object.entries(r.soeg_features).filter(([k,v])=>v!==0).map(([k,v])=>`<tr><td>${k}</td><td>${(+v).toFixed(3)}</td></tr>`).join('') || '<tr><td>none</td></tr>'; }
+const LEG = {
+ cfg:[['Entry/exit',C.teal],['Statement/predicate',C.blue],['Exceptional exit (dashed: local copy)',C.red],['TRUE edge',C.green],['FALSE edge',C.red],['Other edge',C.grey]],
+ soeg:[['Requirement',C.teal],['Assertion',C.blue],['Values',C.grey],['Supporting relation',C.green],['Contradiction indicator',C.red],['Neutral relation',C.grey]],
+ tev:[['Requirement',C.teal],['Method / test / assertion',C.blue],['JUnit pass',C.green],['JUnit fail',C.red],['ACCEPT',C.green],['BUG_FINDING',C.purple],['HUMAN_REVIEW',C.orange],['REJECT',C.red]],
+ cov:[['Covered',C.green],['Partially covered branch',C.orange],['Not covered',C.red],['No line information',C.grey]]};
+const NOTE = {
+ cfg:'Structural view of the focal method (goanalyzer CFG). The standalone CFG is not an input channel of the frozen SEV; it supplies return literals and predicate constants to the SOEG features.',
+ soeg:'Explanatory view of the Semantic Oracle Evidence Graph: only relations whose SOEG feature is non-zero for this assertion are drawn. These features are consumed by the SEV gradient-boosting channel.',
+ tev:'All assertions verified on the same focal method: requirement → method → test → assertion → JUnit outcome → frozen SEV decision. Fusion weights are combination weights, not shares of predictive performance.',
+ cov:'JaCoCo line counters of this test method mapped on CFG nodes. Aggregate coverage only: no execution path is inferred.'};
+function elements(){ const it=D.items[cur];
+  if (graph==='soeg') return it.soeg; if (graph==='tev') return it.tev; return it.cfg; }
+function style(){ return [
+ {selector:'node', style:{'label':'data(label)','text-wrap':'wrap','text-max-width':170,'font-size':9,'text-valign':'center','color':'#fff','shape':'round-rectangle','width':'label','height':'label','padding':7,'background-color':C.blue}},
+ {selector:'edge', style:{'curve-style':'bezier','target-arrow-shape':'triangle','width':1.4,'line-color':C.grey,'target-arrow-color':C.grey,'font-size':8,'label':'data(label)','text-background-color':'#fff','text-background-opacity':0.85,'text-wrap':'wrap','text-max-width':150}},
+ {selector:'node[kind="ENTRY"],node[kind="EXIT"]', style:{'background-color':C.teal}},
+ {selector:'node[kind="EXC_EXIT"]', style:{'background-color':C.red}},
+ {selector:'node[kind="EXC_COPY"]', style:{'background-color':'#FDECEC','color':'#8A1C1C','border-width':1,'border-style':'dashed','border-color':C.red,'width':70,'height':20,'font-size':8}},
+ {selector:'edge[kind="TRUE"]', style:{'line-color':C.green,'target-arrow-color':C.green}},
+ {selector:'edge[kind="FALSE"]', style:{'line-color':C.red,'target-arrow-color':C.red}},
+ {selector:'edge[kind="EXC"]', style:{'line-style':'dashed'}},
+ {selector:'node[cat="req"]', style:{'background-color':C.teal}},
+ {selector:'node[cat="asr"],node[cat="struct"],node[cat="test"]', style:{'background-color':C.blue}},
+ {selector:'node[cat="val"]', style:{'background-color':'#5B6B82'}},
+ {selector:'node[cat="pass"]', style:{'background-color':C.green}}, {selector:'node[cat="fail"]', style:{'background-color':C.red}},
+ {selector:'node[cat="dec_ACCEPT"]', style:{'background-color':C.green}}, {selector:'node[cat="dec_BUG_FINDING"]', style:{'background-color':C.purple}},
+ {selector:'node[cat="dec_HUMAN_REVIEW"]', style:{'background-color':C.orange}}, {selector:'node[cat="dec_REJECT"]', style:{'background-color':C.red}},
+ {selector:'edge[rel="support"]', style:{'line-color':C.green,'target-arrow-color':C.green,'width':2}},
+ {selector:'edge[rel="contra"]', style:{'line-color':C.red,'target-arrow-color':C.red,'width':2,'line-style':'dashed'}},
+ {selector:':selected', style:{'border-width':3,'border-color':'#FFD54F'}} ]
+ .concat(graph==='cov' ? [
+ {selector:'node', style:{'background-color':C.grey}},
+ {selector:'node[cov="covered"]', style:{'background-color':C.green}}, {selector:'node[cov="partial"]', style:{'background-color':C.orange}},
+ {selector:'node[cov="uncovered"]', style:{'background-color':C.red}}, {selector:'node[cov="special"]', style:{'background-color':'#5B6B82'}}] : []); }
+const tip=document.getElementById('tip');
+function draw(){ const it=D.items[cur], m=it.metrics||{};
+  document.getElementById('gtitle').textContent = {cfg:`A · Control Flow Graph — ${it.r.focal_method}` + (m.cyclomatic_graph!==undefined?`  (cyclomatic complexity M=${m.cyclomatic_graph}, decision-based M_d=${m.cyclomatic_decisions})`:''),
+   soeg:'B · Semantic Oracle Evidence Graph (assertion level)', tev:'C · Test Evidence Graph', cov:'D · Execution coverage on the CFG'}[graph];
+  document.getElementById('legend').innerHTML = LEG[graph].map(([t,c])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join('');
+  document.getElementById('gnote').textContent = NOTE[graph];
+  if (cy) cy.destroy();
+  cy = cytoscape({container:document.getElementById('cy'), elements:JSON.parse(JSON.stringify(elements())), style:style(),
+     layout:{name: window.cytoscapeDagre ? 'dagre':'breadthfirst', rankDir:'TB', nodeSep:30, rankSep:45, directed:true}, wheelSensitivity:0.3});
+  cy.on('tap','node', e => { const l=e.target.data('lines'); source(l && l.length ? l : null); });
+  cy.on('mouseover','node,edge', e => { const d=e.target.data(); tip.style.display='block';
+     tip.innerHTML = esc(d.label||d.id).replace(/\n/g,'<br>') + (d.lines&&d.lines.length?`<br>lines ${d.lines[0]}–${d.lines[d.lines.length-1]}`:'') + (d.cov?`<br>coverage: ${d.cov}`:''); });
+  cy.on('mouseout','node,edge', () => tip.style.display='none');
+  cy.on('mousemove', e => { tip.style.left=(e.originalEvent.clientX+12)+'px'; tip.style.top=(e.originalEvent.clientY+12)+'px'; });
+}
+function show(){ source(null); panels(); draw(); }
+fillSel();
+</script>
+</body>
+</html>

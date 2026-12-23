@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.5</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.smartbank</groupId>
+  <artifactId>smartbank-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>SmartBank — GraphOracle-AI Demonstration Case Study</name>
+  <properties>
+    <java.version>17</java.version>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jacoco.version>0.8.12</jacoco.version>
+    <springdoc.version>2.6.0</springdoc.version>
+  </properties>
+  <modules>
+    <module>smartbank-core</module>
+    <module>smartbank-app</module>
+  </modules>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.jacoco</groupId>
+          <artifactId>jacoco-maven-plugin</artifactId>
+          <version>${jacoco.version}</version>
+        </plugin>
+        <!-- mvn graphoracle:analyze : frozen GraphOracle-AI verification of graphoracle-oracles/ (external adapter,
+             install once with: mvnw -f graphoracle-maven-plugin/pom.xml install). Declared here so that the
+             'graphoracle' prefix resolves from the project root; it is not bound to any lifecycle phase. -->
+        <plugin>
+          <groupId>com.smartbank.tools</groupId>
+          <artifactId>graphoracle-maven-plugin</artifactId>
+          <version>1.0.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

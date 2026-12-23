@@ -1,0 +1,15 @@
+#!/bin/sh
+# Simplified Maven wrapper (SmartBank). Reads .mvn/wrapper/maven-wrapper.properties, downloads Apache Maven once
+# into ~/.m2/wrapper/dists, then runs it. Requires Java 17+ (JAVA_HOME or java on PATH) and curl or wget.
+set -e
+BASE=$(cd "$(dirname "$0")" && pwd)
+URL=$(sed -n 's/^distributionUrl=//p' "$BASE/.mvn/wrapper/maven-wrapper.properties" | tr -d '\r')
+NAME=$(basename "$URL" -bin.zip)
+DEST="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists/$NAME"
+if [ ! -x "$DEST/$NAME/bin/mvn" ]; then
+  echo "Downloading $NAME (first run only)..."
+  mkdir -p "$DEST"
+  if command -v curl >/dev/null 2>&1; then curl -fsSL -o "$DEST/maven.zip" "$URL"; else wget -q -O "$DEST/maven.zip" "$URL"; fi
+  (cd "$DEST" && unzip -q -o maven.zip && rm -f maven.zip)
+fi
+exec "$DEST/$NAME/bin/mvn" -f "$BASE/pom.xml" "$@"

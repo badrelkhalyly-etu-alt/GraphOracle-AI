@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.smartbank</groupId>
+    <artifactId>smartbank-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>smartbank-core</artifactId>
+  <name>SmartBank core (framework-free business rules)</name>
+  <properties>
+    <!-- Source variant under build: correct by default, overridden by the 'defective' profile. -->
+    <smartbank.sources>src/main/java</smartbank.sources>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <sourceDirectory>${smartbank.sources}</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <executions>
+          <execution><goals><goal>prepare-agent</goal></goals></execution>
+          <execution><id>report</id><phase>verify</phase><goals><goal>report</goal></goals></execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <!-- mvn -Pdefective ... builds the documented defective variant (src/defective/java, see defects/DEFECTS.md).
+         Regression tests are expected to fail on it; that is the point of the demonstration. -->
+    <profile>
+      <id>defective</id>
+      <properties>
+        <smartbank.sources>src/defective/java</smartbank.sources>
+      </properties>
+    </profile>
+  </profiles>
+</project>

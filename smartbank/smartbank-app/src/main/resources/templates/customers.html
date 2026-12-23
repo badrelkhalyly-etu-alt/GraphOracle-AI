@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Customers')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>Customer management</h1><div th:replace="~{fragments :: flash}"></div>
+  <form class="panel" method="post" th:action="@{/customers}">
+    <label>Customer ID<input name="id" required placeholder="C-004"></label>
+    <label>Full name<input name="fullName" required maxlength="80"></label>
+    <label>E-mail<input name="email" type="email" required></label>
+    <label>Premium<select name="premium"><option value="false">no</option><option value="true">yes</option></select></label>
+    <button>Create / update</button>
+  </form>
+  <table><tr><th>ID</th><th>Name</th><th>E-mail</th><th>Premium</th></tr>
+    <tr th:each="c : ${customers}"><td th:text="${c.id}"></td><td th:text="${c.fullName}"></td><td th:text="${c.email}"></td><td th:text="${c.premium} ? 'yes' : 'no'"></td></tr>
+  </table></main>
+<footer th:replace="~{fragments :: footer}"></footer></body></html>

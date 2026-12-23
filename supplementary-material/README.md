@@ -14,4 +14,5 @@ screenshots of the application, the evidence viewer and the terminals, execution
 - SmartBank is a demonstration, not a benchmark: its results are recorded inference results, reported as they are,
   including the unfavourable ones (e.g. FAR 0.611 on the defective variant), and they are not part of the experimental
   campaign of the paper.
-- The SmartBank application itself is not part of this repository.
+- The SmartBank application, with its reproduction procedures (Maven plugin and Docker), CFG/SOEG generation and
+  recorded reference results, is in [`../smartbank/`](../smartbank/) (see its README).

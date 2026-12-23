@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('History')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>Transaction history</h1>
+  <form class="panel" method="get" th:action="@{/history}">
+    <label>Account<select name="number"><option th:each="a : ${accounts}" th:value="${a.number}" th:text="${a.number}" th:selected="${a.number == number}"></option></select></label>
+    <button>Show</button></form>
+  <table th:if="${rows != null}"><tr><th>#</th><th>Type</th><th class="num">Amount</th><th class="num">Balance after</th><th>Reference</th><th>Booked at</th></tr>
+    <tr th:each="t : ${rows}"><td th:text="${t.id}"></td><td th:text="${t.type}"></td><td class="num" th:text="${t.amount}"></td>
+      <td class="num" th:text="${t.balanceAfter}"></td><td th:text="${t.reference}"></td><td th:text="${#temporals.format(t.bookedAt, 'yyyy-MM-dd HH:mm:ss')}"></td></tr>
+    <tr th:if="${#lists.isEmpty(rows)}"><td colspan="6">No transaction yet (REQ-060).</td></tr>
+  </table></main>
+<footer th:replace="~{fragments :: footer}"></footer></body></html>

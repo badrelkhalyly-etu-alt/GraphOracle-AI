@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('End-to-End Verification Workflow')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="wide">
+  <h1>End-to-End Verification Workflow</h1>
+  <div class="goa-bar">
+    <label>Run<select id="run"></select></label>
+    <label>Implementation under test<select id="variant"><option value="defective">defective</option><option value="correct">correct</option></select></label>
+    <label>Follow an assertion<select id="asr"></select></label>
+    <button id="fit" class="sec">Fit</button><button id="png" class="sec">Export PNG</button><button id="svg" class="sec">Export SVG</button>
+    <span id="prov" class="prov rec">Recorded inference results</span>
+  </div>
+  <div class="goa-grid" style="grid-template-columns:minmax(900px,2.6fr) minmax(330px,1fr)">
+    <section class="goa-pane"><div id="wf"></div>
+      <div class="legend"><span><i style="background:#E0E7FF"></i>input</span><span><i style="background:#F3E8FF"></i>CFG branch (visualisation, not a SEV input)</span>
+        <span><i style="background:#FEF3C7"></i>test oracles</span><span><i style="background:#DCFCE7"></i>semantic evidence</span><span><i style="background:#DBEAFE"></i>frozen verification engine</span>
+        <span>dashed border: not executed for SmartBank (envisaged)</span><span><i style="background:#FDE68A;border:2px solid #F59E0B"></i>path of the selected assertion</span></div>
+    </section>
+    <section class="goa-pane"><h2 id="st">Stage</h2><div id="stage"><p>Click a stage to see its status, inputs, outputs, duration and errors.</p></div></section>
+  </div>
+  <p class="small">Statuses and durations are read from <code>run_manifest.json</code> and the <code>stage_seconds</code> recorded by the engine run;
+    several stages are timed together by the engine and are reported as such. Independent educational demonstration — not part of the original scientific benchmark.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script src="/vendor/cytoscape.min.js"></script><script src="/vendor/dagre.min.js"></script>
+<script src="/vendor/cytoscape-dagre.js"></script><script src="/vendor/cytoscape-svg.js"></script>
+<script src="/js/goa.js"></script><script src="/js/workflow.js"></script>
+</body></html>

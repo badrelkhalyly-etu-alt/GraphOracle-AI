@@ -1,0 +1,20 @@
+# docker compose up --build            -> SmartBank (correct) on http://localhost:8080
+# docker compose --profile tools build graphoracle  -> build the GraphOracle-AI image (first time / after changes)
+# docker compose run --rm graphoracle  -> frozen GraphOracle-AI verification, one new directory per run in
+#                                        ./reports/docker/<UTC timestamp>-docker (exit code 0 = success)
+services:
+  app:
+    build: { context: ., dockerfile: docker/Dockerfile.app, args: { VARIANT: correct } }
+    ports: ["8080:8080"]
+    volumes: ["./reports:/app/reports:ro"]
+  app-defective:
+    profiles: ["defective"]
+    build: { context: ., dockerfile: docker/Dockerfile.app, args: { VARIANT: defective } }
+    ports: ["8081:8080"]
+    volumes: ["./reports:/app/reports:ro"]
+  graphoracle:
+    profiles: ["tools"]
+    build: { context: ., dockerfile: docker/Dockerfile.graphoracle }
+    image: smartbank-graphoracle
+    volumes: [".:/smartbank"]
+    environment: { GO_RUN_MODE: docker }

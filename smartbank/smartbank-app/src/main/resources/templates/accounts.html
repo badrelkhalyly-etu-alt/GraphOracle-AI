@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Accounts')}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main><h1>Account management</h1><div th:replace="~{fragments :: flash}"></div>
+  <form class="panel" method="post" th:action="@{/accounts}">
+    <label>Account number<input name="number" required placeholder="MA-4001"></label>
+    <label>Customer<select name="customerId"><option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.id + ' — ' + c.fullName}"></option></select></label>
+    <label>Opening balance (MAD)<input name="openingBalance" type="number" step="0.01" min="0" value="0.00"></label>
+    <button>Open account</button>
+  </form>
+  <table><tr><th>Account</th><th>Owner</th><th>Status</th><th class="num">Balance</th><th class="num">Withdrawn today</th><th>Action</th></tr>
+    <tr th:each="a : ${accounts}"><td th:text="${a.number}"></td><td th:text="${a.owner.fullName}"></td>
+      <td><span class="status" th:classappend="${a.status}" th:text="${a.status}"></span></td>
+      <td class="num" th:text="${a.balance}"></td><td class="num" th:text="${a.withdrawnToday}"></td>
+      <td><form method="post" th:action="@{/accounts/status}" style="margin:0">
+        <input type="hidden" name="number" th:value="${a.number}">
+        <input type="hidden" name="blocked" th:value="${a.status.name() == 'ACTIVE'}">
+        <button class="sec" th:text="${a.status.name() == 'ACTIVE'} ? 'Block' : 'Reactivate'"></button></form></td></tr>
+  </table></main>
+<footer th:replace="~{fragments :: footer}"></footer></body></html>
